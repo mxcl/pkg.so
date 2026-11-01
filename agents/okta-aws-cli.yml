@@ -105,6 +105,33 @@ history:
       key, then presents an access token to AWS STS using `AssumeRoleWithWebIdentity`.
       The README warns that private-key handling needs state-of-the-art secrets
       management and that `m2m` is not intended for human use.
+related-packages:
+  - id: brew:gimme-aws-creds
+    reason: >
+      Choose gimme-aws-creds when Classic Okta support or its broader legacy SAML
+      workflow is required; Okta's CLI is designed for Identity Engine and documents the
+      operational differences directly.
+    rel: alternative
+    sources:
+      - https://github.com/okta/okta-aws-cli#comparison
+      - https://github.com/Nike-Inc/gimme-aws-creds
+  - id: brew:okta-awscli
+    reason: >
+      The older Python okta-awscli is an alternative API-driven SAML helper, while this
+      Okta-maintained Go client supports Identity Engine, device authorization, process
+      credentials, and machine-to-machine flows.
+    rel: alternative
+    sources:
+      - https://github.com/okta/okta-aws-cli
+      - https://github.com/okta-awscli/okta-awscli
+  - id: brew:awscli
+    reason: >
+      AWS CLI consumes the temporary environment variables, credentials-file profiles,
+      or `credential_process` output produced by okta-aws-cli.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/okta/okta-aws-cli
+      - https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sourcing-external.html
 tags:
   - aws
   - cli
