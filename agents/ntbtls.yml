@@ -59,6 +59,32 @@ history:
       plumbing for GnuPG-adjacent software. It is not a drop-in OpenSSL replacement: the
       README says the server part and TLS 1.3 are not implemented in version 0.3, and
       callers must do certificate verification themselves.
+related-packages:
+  - id: brew:libgcrypt
+    reason: >
+      ntbTLS deliberately delegates its cryptographic primitives to Libgcrypt, so
+      developers building ntbTLS-based clients need this library alongside it.
+    rel: adjacent_workflow
+    sources:
+      - https://www.gnupg.org/software/ntbtls/index.html
+      - https://gnupg.org/software/libgcrypt/index.html
+  - id: brew:libksba
+    reason: >
+      Libksba provides the X.509 and CMS handling that complements ntbTLS's
+      intentionally absent certificate-verification layer in GnuPG-oriented
+      applications.
+    rel: adjacent_workflow
+    sources:
+      - https://www.gnupg.org/software/ntbtls/index.html
+      - https://www.gnupg.org/software/libksba/index.html
+  - id: brew:gnupg
+    reason: >
+      GnuPG's dirmngr already handles certificate, CRL, and OCSP verification and is the
+      official example of a caller suited to ntbTLS.
+    rel: adjacent_workflow
+    sources:
+      - https://www.gnupg.org/software/ntbtls/index.html
+      - https://gnupg.org/
 tags:
   - c
   - cli

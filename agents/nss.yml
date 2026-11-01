@@ -4,8 +4,14 @@ repo: https://hg.mozilla.org/projects/nss
 docs:
   - https://firefox-source-docs.mozilla.org/security/nss/build.html
   - https://firefox-source-docs.mozilla.org/security/nss/index.html
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  unix:
+    - <NSS database directory>/pkcs11.txt
+    - <NSS database directory>/secmod.db
+credentials-file-location:
+  unix:
+    - <NSS database directory>/key4.db
+    - <NSS database directory>/key3.db
 history:
   adoption-history:
     - >
@@ -77,6 +83,15 @@ history:
       includes FreeBL, Softoken, CKBI built-in root certificates, certificate/key
       databases, and SSL/TLS and S/MIME modules, which is why it feels like a complete
       PKI stack rather than a small crypto primitive library.
+related-packages:
+  - id: brew:nspr
+    reason: >
+      NSPR is the platform-neutral runtime beneath NSS and is required when building or
+      integrating the NSS security libraries.
+    rel: adjacent_workflow
+    sources:
+      - https://www-archive.mozilla.org/projects/security/pki/nss/
+      - https://firefox-source-docs.mozilla.org/nspr/
 tags:
   - cli
   - cryptography

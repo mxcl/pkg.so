@@ -34,6 +34,24 @@ history:
       Run against a target volume with administrative privileges. The original
       filesystem image is retained at image/ntfs.img for rollback; upstream documents
       restrictions on active Windows boot and pagefile volumes.
+related-packages:
+  - id: brew:btrfs-progs
+    reason: >
+      After conversion, btrfs-progs provides the official Linux commands for checking
+      the new filesystem and managing its retained `image` subvolume.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/maharmstone/ntfs2btrfs
+      - https://btrfs.readthedocs.io/en/latest/
+      - https://btrfs.readthedocs.io/en/latest/btrfs-subvolume.html
+  - id: brew:ntfs-3g
+    reason: >
+      Choose NTFS-3G when you need continued read-write NTFS interoperability instead of
+      permanently converting the volume to Btrfs.
+    rel: alternative
+    sources:
+      - https://github.com/maharmstone/ntfs2btrfs
+      - https://github.com/tuxera/ntfs-3g/wiki/
 category: system
 package-manager:
   brew: ntfs2btrfs
