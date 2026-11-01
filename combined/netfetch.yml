@@ -5,7 +5,8 @@ repo: https://github.com/deggja/netfetch
 docs:
   - https://github.com/deggja/netfetch#readme
 config-file-location: null
-credentials-file-location: null
+credentials-file-location:
+  unix: ~/.kube/config
 history:
   adoption-history:
     - >
@@ -55,6 +56,34 @@ history:
       The README also documents --cilium for Cilium Network Policies, --target for
       inspecting a specific policy, and netfetch dash for a local dashboard that can
       scan, map pods and policies, preview YAML, and suggest policy changes.
+related-packages:
+  - id: brew:kubernetes-cli
+    reason: >
+      Netfetch uses kubeconfig-backed Kubernetes access, while kubectl is the standard
+      companion for selecting contexts and inspecting or applying the policy resources
+      found during an audit.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/deggja/netfetch#readme
+      - https://kubernetes.io/docs/reference/kubectl/
+      - https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/
+  - id: brew:helm
+    reason: >
+      The Netfetch README documents Helm as the supported way to deploy its interactive
+      dashboard into a Kubernetes cluster.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/deggja/netfetch#readme
+      - https://helm.sh/docs/intro/introduction/
+  - id: brew:cilium-cli
+    reason: >
+      On Cilium-backed clusters, Cilium CLI manages and troubleshoots the networking
+      platform while Netfetch audits whether workloads are covered by Cilium or
+      Kubernetes network policies.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/deggja/netfetch#readme
+      - https://github.com/cilium/cilium-cli#readme
 category: security
 package-manager:
   brew: netfetch

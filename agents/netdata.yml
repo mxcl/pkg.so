@@ -9,7 +9,12 @@ config-file-location:
   macos:
     - /usr/local/etc/netdata/netdata.conf
     - /opt/homebrew/etc/netdata/netdata.conf
-credentials-file-location: null
+credentials-file-location:
+  linux:
+    - /etc/netdata/claim.conf
+    - /var/lib/netdata/cloud.d/cloud.conf
+    - /var/lib/netdata/cloud.d/private.pem
+    - /var/lib/netdata/cloud.d/public.pem
 history:
   adoption-history:
     - >
@@ -68,6 +73,25 @@ history:
       reached from the agent on port 19999; the security docs warn that the local
       dashboard is exposed on port 19999 by default and describe bearer-token
       protection, disabling the local dashboard, or binding to private interfaces.
+related-packages:
+  - id: brew:grafana
+    reason: >
+      Grafana can query Netdata through the official data-source plugin, making it
+      useful when Netdata metrics must appear beside other data sources in custom
+      dashboards.
+    rel: adjacent_workflow
+    sources:
+      - https://learn.netdata.cloud/docs/dashboards-and-charts/grafana-plugin
+      - https://grafana.com/docs/grafana/latest/
+  - id: brew:prometheus
+    reason: >
+      Prometheus can scrape Netdata's metrics endpoint or receive Netdata metrics
+      through remote write, providing centralized querying and retention around Netdata
+      Agents.
+    rel: adjacent_workflow
+    sources:
+      - https://learn.netdata.cloud/docs/exporting-metrics/prometheus
+      - https://prometheus.io/docs/introduction/overview/
 tags:
   - alerts
   - cli
