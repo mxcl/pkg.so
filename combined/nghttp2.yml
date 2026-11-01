@@ -75,6 +75,25 @@ history:
       and feature implications. A curl or Apache build with libnghttp2 available can
       expose HTTP/2 support; without it, the package may build but lose protocol
       behavior that users assume is present.
+related-packages:
+  - id: brew:httpd
+    reason: >
+      Apache HTTP Server's `mod_http2` uses libnghttp2 as its implementation base, so
+      nghttp2 supplies HTTP/2 protocol handling for HTTP Server builds with that module
+      enabled.
+    rel: adjacent_workflow
+    sources:
+      - https://httpd.apache.org/docs/current/howto/http2.html
+      - https://nghttp2.org/documentation/
+  - id: brew:curl
+    reason: >
+      curl uses nghttp2 to provide HTTP/2 support, making the library an adjacent
+      dependency when building a curl client with the HTTP/2 feature enabled.
+    rel: adjacent_workflow
+    sources:
+      - https://curl.se/docs/libs.html
+      - https://curl.se/docs/install.html
+      - https://nghttp2.org/documentation/
 category: networking
 package-manager:
   apk: nghttp2
