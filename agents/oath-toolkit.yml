@@ -76,6 +76,27 @@ history:
       Symmetric Key Container data, and administrators use pam_oath to require OTP
       values during PAM authentication. A common deployment stores token records in a
       usersfile such as /etc/users.oath.
+related-packages:
+  - id: brew:google-authenticator-libpam
+    reason: >
+      Choose google-authenticator-libpam for a focused PAM deployment with per-user
+      enrollment and ~/.google_authenticator state; choose OATH Toolkit when you also
+      need reusable C libraries, oathtool, PSKC processing, or a centralized usersfile.
+    rel: alternative
+    sources:
+      - https://github.com/google/google-authenticator-libpam/blob/master/README.md
+      - https://github.com/google/google-authenticator-libpam/blob/master/FILEFORMAT
+      - https://oath-toolkit.codeberg.page/docs.html
+      - https://oath-toolkit.codeberg.page/pam_oath.html
+  - id: brew:pam-u2f
+    reason: >
+      Choose pam-u2f when Unix login should use hardware-backed FIDO/U2F credentials and
+      user-presence or user-verification checks instead of shared-secret HOTP/TOTP
+      codes.
+    rel: alternative
+    sources:
+      - https://developers.yubico.com/pam-u2f/
+      - https://oath-toolkit.codeberg.page/pam_oath.html
 tags:
   - authentication
   - cli
