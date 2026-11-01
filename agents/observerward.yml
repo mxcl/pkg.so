@@ -4,7 +4,16 @@ repo: null
 docs:
   - https://blog.kali-team.cn/projects/observer_ward
   - https://github.com/emo-crab/observer_ward#readme
-config-file-location: null
+config-file-location:
+  linux:
+    - ~/.config/observer_ward/web_fingerprint_v4.json
+    - ~/.config/observer_ward/service_fingerprint_v4.json
+  macos:
+    - ~/Library/Application Support/observer_ward/web_fingerprint_v4.json
+    - ~/Library/Application Support/observer_ward/service_fingerprint_v4.json
+  windows:
+    - '%APPDATA%\observer_ward\web_fingerprint_v4.json'
+    - '%APPDATA%\observer_ward\service_fingerprint_v4.json'
 credentials-file-location: null
 history:
   adoption-history:
@@ -49,6 +58,17 @@ history:
       The README documents update flags for web fingerprints, separate service
       fingerprint files, probe conversion from YAML directories to JSON, daemon/API
       operation, webhook output, MITM mode, and MCP stdio mode.
+related-packages:
+  - id: brew:nuclei
+    reason: >
+      Use Nuclei after observer_ward identifies a product when vulnerability validation
+      is needed; observer_ward officially maps fingerprint CPE metadata to Nuclei
+      template directories and invokes the Nuclei engine through its plugin workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/emo-crab/observer_ward#readme
+      - https://0x727.github.io/FingerprintHub/
+      - https://docs.projectdiscovery.io/opensource/nuclei
 tags:
   - cli
   - fingerprinting
