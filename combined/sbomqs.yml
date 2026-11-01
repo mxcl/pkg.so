@@ -2,10 +2,106 @@ id: brew:sbomqs
 display-name: sbomqs
 homepage: https://github.com/interlynk-io/sbomqs
 repo: https://github.com/interlynk-io/sbomqs
+docs:
+  - https://github.com/interlynk-io/sbomqs/blob/main/docs/getting-started.md
+  - https://github.com/interlynk-io/sbomqs/tree/main/docs
+config-file-location: null
+credentials-file-location: null
+history:
+  adoption-history:
+    - >
+      sbomqs developed alongside increasing use of CycloneDX and SPDX documents in
+      software-supply-chain and regulatory workflows. The project is distributed as a
+      standalone binary, container image, Go module, Homebrew formula, and CI-compatible
+      tool.
+    - >
+      The official project documents use in research and other SBOM services as well as
+      integration into Interlynk's platform, reflecting adoption of its scoring engine
+      beyond direct command-line use.
+  package-nerd-significance:
+    - >
+      sbomqs distinguishes between merely producing an SBOM and producing one with
+      useful metadata. Its checks expose missing package versions, suppliers, licenses,
+      checksums, package URLs, dependency relationships, source references, and other
+      details on which downstream policy and vulnerability tools depend.
+    - >
+      For package and release engineers, its machine-readable results and compliance
+      profiles provide a repeatable quality gate for SBOM artifacts before publication
+      or exchange.
+  project-history:
+    - >
+      Interlynk created sbomqs as an open-source quality scorer for CycloneDX and SPDX
+      software bills of materials. Its scope expanded from general completeness scoring
+      to named compliance profiles, field-level inspection, configurable checks, and
+      CI-oriented output.
+    - >
+      The project remains both a command-line application and a Go library, allowing its
+      scoring engine to be embedded in broader SBOM services and automation.
+  related-projects:
+    - >
+      Interlynk's sbomasm toolkit assembles, edits, removes, enriches, signs, and
+      verifies SBOM documents, complementing sbomqs assessments with remediation
+      operations.
+    - >
+      SBOM generators such as Syft produce CycloneDX or SPDX documents that can
+      subsequently be evaluated with sbomqs.
+  sources:
+    - https://github.com/interlynk-io/sbomqs
+    - https://github.com/interlynk-io/sbomqs/blob/main/README.md
+    - https://github.com/interlynk-io/sbomqs/blob/main/docs/getting-started.md
+    - https://github.com/interlynk-io/sbomqs/blob/main/docs/reference/quality-checks.md
+  summary:
+    - >
+      sbomqs is Interlynk's open-source command-line tool and Go library for scoring
+      SBOM quality and checking CycloneDX and SPDX documents against completeness and
+      compliance profiles.
+  timeline:
+    - >
+      Initial project era: Interlynk released sbomqs as an open-source SBOM
+      quality-scoring tool.
+    - >
+      Current project era: The tool supports quality scoring, compliance validation,
+      field inspection, configurable checks, and CI/CD execution.
+  usage:
+    - >
+      Users pass a CycloneDX or SPDX file to sbomqs to obtain an overall score and a
+      breakdown of missing or incomplete metadata. Dedicated commands inspect failed
+      fields and validate profiles such as NTIA and BSI requirements.
+    - >
+      Custom check definitions are generated to a user-selected YAML file and supplied
+      with --configpath; because the path is chosen by the user, the project does not
+      document a single standard configuration-file location. Normal local analysis
+      requires no credentials.
+related-packages:
+  - id: brew:sbomasm
+    reason: >
+      Use sbomasm to assemble, edit, or enrich SBOM metadata, then run sbomqs again to
+      verify that identified quality and compliance gaps were resolved.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/interlynk-io/sbomasm
+      - https://github.com/interlynk-io/sbomqs/blob/main/docs/getting-started.md
+  - id: brew:syft
+    reason: >
+      Use Syft to generate a CycloneDX or SPDX SBOM from an image or filesystem, then
+      use sbomqs to measure the resulting document's completeness and compliance.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/anchore/syft
+      - https://github.com/interlynk-io/sbomqs
+category: security
 package-manager:
   brew: sbomqs
 package-manager-url: https://formulae.brew.sh/formula/sbomqs
 license: Apache-2.0
+tags:
+  - cli
+  - compliance
+  - cyclonedx
+  - quality-scoring
+  - sbom
+  - software-supply-chain
+  - spdx
 description: SBOM quality scorer and compliance checker
 executables:
   - sbomqs
