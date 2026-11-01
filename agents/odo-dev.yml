@@ -5,8 +5,13 @@ docs:
   - https://odo.dev/docs/command-reference/dev
   - https://odo.dev/docs/introduction
   - https://odo.dev/docs/overview/installation
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  unix:
+    - <project-root>/devfile.yaml
+credentials-file-location:
+  unix:
+    - $KUBECONFIG
+    - ~/.kube/config
 history:
   adoption-history:
     - >
@@ -96,6 +101,26 @@ history:
       OpenShift. Release notes around v3.9 and v3.10 show work on Pod Security
       Admission, Devfile `autoBuild` and `deployByDefault`, custom port mappings, Podman
       behavior, and `odo analyze` output.
+related-packages:
+  - id: brew:podman
+    reason: >
+      Use Podman for local image builds and container execution when migrating the
+      local-development portions of an odo workflow, as recommended by Red Hat's
+      official transition guidance.
+    rel: adjacent_workflow
+    sources:
+      - https://developers.redhat.com/products/odo
+      - https://podman.io/docs
+  - id: brew:openshift-cli
+    reason: >
+      Use the `oc` CLI for deployment, logs, resource inspection, scaling, and other
+      direct OpenShift operations that Red Hat identifies as replacements for odo
+      cluster commands.
+    rel: adjacent_workflow
+    sources:
+      - https://developers.redhat.com/products/odo
+      - >
+        https://docs.redhat.com/en/documentation/openshift_container_platform/latest/html/cli_tools/openshift-cli-oc
 tags:
   - cli
   - containers
