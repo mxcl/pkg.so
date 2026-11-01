@@ -53,6 +53,24 @@ history:
       servers and named commands in `nrpe.cfg`, then run `check_nrpe` from the
       monitoring server to request those commands. The model deliberately separates the
       remote agent (`nrpe`) from the Nagios-side plugin (`check_nrpe`).
+related-packages:
+  - id: brew:nagios-plugins
+    reason: >
+      NRPE executes Nagios-compatible plugins on remote hosts, so Nagios Plugins
+      supplies the standard checks and status/output conventions used by NRPE commands.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/NagiosEnterprises/nrpe#readme
+      - https://nagios-plugins.org/doc/guidelines.html
+      - https://github.com/nagios-plugins/nagios-plugins
+  - id: brew:nagios
+    reason: >
+      Nagios Core runs check_nrpe on the monitoring server and consumes the remote
+      plugin result, making it NRPE's canonical central monitoring counterpart.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/NagiosEnterprises/nrpe#readme
+      - https://github.com/NagiosEnterprises/nagioscore
 category: system
 package-manager:
   apk: nrpe
