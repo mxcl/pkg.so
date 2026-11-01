@@ -54,6 +54,32 @@ history:
       systems through the installed headers, library, and ncxx4-config, and it inherits
       netCDF-C behavior, fixes, and file-format support because the C++ layer sits on
       top of the C library.
+related-packages:
+  - id: brew:netcdf
+    reason: >
+      Install the core netCDF package first because the C++ interface is implemented as
+      a layer over netCDF-C and inherits its format support and fixes.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.unidata.ucar.edu/netcdf-cxx/current/
+      - https://docs.unidata.ucar.edu/netcdf-c/current/
+  - id: brew:netcdf-fortran
+    reason: >
+      Choose the Fortran binding instead when the consuming scientific application is
+      written in Fortran; both language interfaces use the same netCDF formats and core
+      C library.
+    rel: alternative
+    sources:
+      - https://docs.unidata.ucar.edu/netcdf-fortran/current/
+      - https://docs.unidata.ucar.edu/netcdf-c/current/faq.html
+  - id: brew:nco
+    reason: >
+      Use NCO alongside a C++ producer or consumer when generated netCDF datasets need
+      scriptable inspection, extraction, arithmetic, metadata editing, or concatenation.
+    rel: adjacent_workflow
+    sources:
+      - https://nco.sourceforge.net/nco.html
+      - https://docs.unidata.ucar.edu/netcdf-cxx/current/
 tags:
   - array-data
   - c-plus-plus
