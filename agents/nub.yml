@@ -12,7 +12,13 @@ config-file-location:
     - ~/.config/nub/nub.jsonc
   windows:
     - <project-root>\nub.jsonc
-credentials-file-location: null
+credentials-file-location:
+  unix:
+    - ~/.npmrc
+    - <project-root>/.npmrc
+  windows:
+    - '%UserProfile%\.npmrc'
+    - <project-root>\.npmrc
 history:
   adoption-history:
     - >
@@ -67,6 +73,34 @@ history:
       live at `~/.config/nub/nub.jsonc` on Unix-like systems. Nub may also consume
       incumbent package-manager configuration, but no single credentials-file location
       is documented for every supported mode.
+related-packages:
+  - id: brew:node
+    reason: >
+      Node.js is Nub's underlying runtime: Nub provisions or locates stock Node and
+      augments it with TypeScript execution, script running, package installation, and
+      version-management workflows.
+    rel: adjacent_workflow
+    sources:
+      - https://nubjs.com/docs
+      - https://nodejs.org/docs/latest/api/
+  - id: brew:bun
+    reason: >
+      Choose Bun when you want an integrated JavaScript runtime, package manager, test
+      runner, and bundler with its own runtime; choose Nub when retaining stock Node and
+      incumbent project formats is the priority.
+    rel: alternative
+    sources:
+      - https://github.com/nubjs/nub
+      - https://bun.com/docs
+  - id: brew:pnpm
+    reason: >
+      Choose pnpm for a mature dedicated npm-ecosystem package manager and workspace
+      tool; choose Nub when package installation should be combined with stock-Node
+      execution, TypeScript running, and Node provisioning in one binary.
+    rel: alternative
+    sources:
+      - https://nubjs.com/docs/install
+      - https://pnpm.io/motivation
 tags:
   - cli
   - cross-platform

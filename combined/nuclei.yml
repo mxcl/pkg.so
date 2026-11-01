@@ -73,6 +73,39 @@ history:
       Security teams use it as a repeatable regression scanner: turn a finding into a
       template, commit the template, rerun it across staging or production, and keep
       checking that the vulnerability does not reappear.
+related-packages:
+  - id: brew:httpx
+    reason: >
+      Use httpx immediately before Nuclei to normalize and probe discovered hosts into
+      live HTTP targets; Nuclei itself exposes httpx-based probing for non-URL input.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/projectdiscovery/httpx
+      - https://github.com/projectdiscovery/nuclei
+  - id: brew:subfinder
+    reason: >
+      Use subfinder to passively enumerate an organization's subdomains, then probe and
+      scan the discovered hosts with httpx and Nuclei.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/projectdiscovery/subfinder
+      - https://github.com/projectdiscovery/nuclei
+  - id: brew:naabu
+    reason: >
+      Use Naabu to discover open ports before handing reachable network services to
+      Nuclei's network and application templates.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/projectdiscovery/naabu
+      - https://github.com/projectdiscovery/nuclei
+  - id: brew:katana
+    reason: >
+      Use Katana to crawl web applications and produce additional URLs and endpoints
+      that Nuclei can test with targeted templates.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/projectdiscovery/katana
+      - https://github.com/projectdiscovery/nuclei
 category: security
 package-manager:
   apk: nuclei
