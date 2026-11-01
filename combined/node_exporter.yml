@@ -75,6 +75,22 @@ history:
       and sample cardinality can jump. The textfile collector is the escape hatch for
       local scripts and cron jobs: write Prometheus-format files to a configured
       directory and let node_exporter expose them with the rest of the host metrics.
+related-packages:
+  - id: brew:prometheus
+    reason: >
+      Prometheus scrapes Node Exporter's port 9100 metrics endpoint and stores the
+      resulting host time series for querying and alerting.
+    rel: adjacent_workflow
+    sources:
+      - https://prometheus.io/docs/guides/node-exporter/
+  - id: brew:grafana
+    reason: >
+      Grafana can query Prometheus as a data source to visualize the host metrics that
+      Prometheus collected from Node Exporter.
+    rel: adjacent_workflow
+    sources:
+      - https://prometheus.io/docs/guides/node-exporter/
+      - https://prometheus.io/docs/visualization/grafana/
 category: system
 package-manager:
   brew: node_exporter
