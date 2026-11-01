@@ -72,6 +72,32 @@ history:
       package-manager formulas. Configuration normally combines provider credentials,
       cookie/session settings, upstream routes, and reverse-proxy headers; larger OIDC
       sessions can use Redis-backed session storage.
+related-packages:
+  - id: brew:nginx
+    reason: >
+      Use Nginx with OAuth2 Proxy's documented `auth_request` integration when Nginx
+      should serve the application while delegating authentication decisions to OAuth2
+      Proxy.
+    rel: adjacent_workflow
+    sources:
+      - https://oauth2-proxy.github.io/oauth2-proxy/configuration/integration/
+      - https://nginx.org/en/docs/http/ngx_http_auth_request_module.html
+  - id: brew:redis
+    reason: >
+      Use Redis as OAuth2 Proxy's documented server-side session backend when sessions
+      or OIDC tokens are too large for client-side cookies.
+    rel: adjacent_workflow
+    sources:
+      - https://oauth2-proxy.github.io/oauth2-proxy/configuration/session_storage/
+      - https://redis.io/docs/latest/
+  - id: brew:dexidp
+    reason: >
+      Dex can act as the OpenID Connect identity provider for OAuth2 Proxy using the
+      official Dex-specific configuration workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://oauth2-proxy.github.io/oauth2-proxy/configuration/providers/openid_connect/
+      - https://dexidp.io/docs/
 tags:
   - authentication
   - cli
