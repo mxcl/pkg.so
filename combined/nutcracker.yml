@@ -63,6 +63,24 @@ history:
       instances for availability and to decide explicitly whether failed backend
       ejection is acceptable for cache use or whether a fixed key-to-server map is
       required.
+related-packages:
+  - id: brew:redis
+    reason: >
+      Redis can serve as a twemproxy backend when a pool is configured with `redis:
+      true`, letting the proxy shard keys and consolidate client connections.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/twitter/twemproxy#readme
+      - https://redis.io/docs/latest/
+  - id: brew:memcached
+    reason: >
+      Memcached servers can sit behind twemproxy's default protocol mode, where the
+      proxy distributes keys across a backend pool and reduces backend connection
+      counts.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/twitter/twemproxy#readme
+      - https://docs.memcached.org/
 category: networking
 package-manager:
   brew: nutcracker
