@@ -78,6 +78,32 @@ history:
       The tool and library matter most in build farms, Linux desktop/GPU stacks,
       scientific software, and package-manager dependency graphs, where code should not
       have to link directly to a single vendor's OpenCL runtime.
+related-packages:
+  - id: brew:opencl-icd-loader
+    reason: >
+      Choose KhronosGroup's loader when you prefer the Khronos-maintained implementation
+      of the same OpenCL ICD dispatch role; choose ocl-icd for its independent
+      Unix-oriented loader and extensive runtime overrides.
+    rel: alternative
+    sources:
+      - https://github.com/OCL-dev/ocl-icd
+      - https://github.com/KhronosGroup/OpenCL-ICD-Loader
+  - id: brew:pocl
+    reason: >
+      PoCL supplies an actual OpenCL compute implementation that registers behind
+      ocl-icd, which only provides dispatch and does not execute kernels itself.
+    rel: adjacent_workflow
+    sources:
+      - https://portablecl.org/docs/html/using.html
+      - https://github.com/OCL-dev/ocl-icd/blob/master/doc/libOpenCL.7.txt.in
+  - id: brew:clinfo
+    reason: >
+      Run clinfo after configuring ocl-icd to verify that the dispatcher can find
+      platforms and devices and to inspect their reported capabilities.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/Oblomov/clinfo
+      - https://github.com/OCL-dev/ocl-icd/blob/master/doc/libOpenCL.7.txt.in
 tags:
   - cli
   - gpu
