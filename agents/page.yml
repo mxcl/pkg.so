@@ -6,24 +6,89 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Page is a small Rust utility from the Neovim ecosystem, with its GitHub repository
-    created in December 2017. Its lineage is explicit: it borrows the idea of using Vim
-    or Neovim as a pager from tools such as vimpager and nvimpager, and it borrows
-    Neovim-remote's use of the $NVIM address to talk to an existing editor instance
-    rather than spawning a nested editor.
-  - >
-    The package's distinctive design is to route pager input through a Neovim :term
-    buffer so ANSI escape sequences are rendered by Neovim while text appears as it
-    arrives, making it useful for logs, diffs, command output, and long-running streams.
-    The companion nv executable acts as a small file opener for an existing Neovim
-    instance, with safeguards around non-text files.
-  - >
-    Page sits in a narrow but recognizable niche: terminal users who want less-like
-    paging without leaving their Neovim configuration, mappings, search, and plugin
-    environment. The author also raised a 2019 Neovim issue about turning Neovim itself
-    into a better $PAGER, describing Page as an external client focused on moving text
-    between terminal buffers and normal buffers.
+  adoption-history:
+    - >
+      Page is packaged by Homebrew and Nix according to the supplied package metadata.
+      Its audience is the narrower group of shell users who already use Neovim and want
+      the same configuration and interaction model for logs, diffs, files, and piped
+      output.
+  package-nerd-significance:
+    - >
+      Page treats Neovim as a composable Unix pager while addressing practical costs of
+      editor-backed paging: it interprets ANSI output through a terminal buffer, streams
+      incoming text before EOF, avoids nested Neovim instances, and can bypass Neovim
+      for short output.
+  project-history:
+    - >
+      Page was built as a Neovim-aware pager rather than a standalone text viewer. Its
+      implementation uses terminal buffers for ANSI processing and the `$NVIM`
+      environment variable to route output into an existing Neovim instance.
+    - >
+      The project also ships `nv`, a guarded file-opening client inspired by
+      neovim-remote. Together the commands cover both pager input and opening text files
+      in a running editor without spawning nested sessions.
+  related-projects:
+    - >
+      The README directly contrasts Page with vimpager and nvimpager, and says its `nv`
+      command reimplements a focused subset of neovim-remote behavior.
+  sources:
+    - https://github.com/I60R/page#readme
+    - https://github.com/neovim/neovim/wiki/Related-projects
+  summary:
+    - >
+      Page is a streaming terminal pager that presents command output, files, logs, and
+      diffs through Neovim and can reuse an existing Neovim process.
+  timeline:
+    - >
+      Initial design: Page combined terminal-buffer ANSI handling with Neovim's
+      remote-session address mechanism.
+    - >
+      Current design: The package includes both the `page` pager and the `nv` text-file
+      opener.
+  usage:
+    - >
+      Set Page as `$PAGER`, pipe command output into it, or pass files directly. It
+      exposes Neovim's navigation, search, mappings, plugins, and configuration while
+      displaying input as it arrives.
+    - >
+      The `nv` companion opens text files in an existing Neovim instance and avoids
+      non-text files unless explicitly permitted. Page documents no separate
+      configuration or credentials file because it reuses Neovim's facilities.
+related-packages:
+  - id: brew:nvimpager
+    reason: >
+      nvimpager is a simpler Neovim-specific pager alternative; Page adds streaming
+      input, fast ANSI handling, existing-session reuse, and a short-output mode.
+    rel: alternative
+    sources:
+      - https://github.com/I60R/page#readme
+      - https://github.com/lucc/nvimpager/blob/main/README.md
+  - id: brew:less
+    reason: >
+      Choose less for a conventional lightweight pager, especially for very large or
+      incrementally read streams; choose Page when Neovim highlighting, mappings, and
+      existing-session integration matter.
+    rel: alternative
+    sources:
+      - https://github.com/I60R/page#readme
+      - https://www.greenwoodsoftware.com/less/
+  - id: brew:neovim
+    reason: >
+      Neovim supplies the editing, navigation, search, terminal-buffer, plugin, and
+      remote-session facilities that Page exposes as a pager workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/I60R/page#readme
+      - https://neovim.io/doc/
+  - id: brew:neovim-remote
+    reason: >
+      neovim-remote is the fuller remote-control alternative to Page's deliberately
+      limited `nv` companion when remote commands, expressions, or Git-editor waiting
+      workflows are needed.
+    rel: alternative
+    sources:
+      - https://github.com/I60R/page#readme
+      - https://github.com/mhinz/neovim-remote#readme
 tags:
   - cli
   - neovim
@@ -49,11 +114,8 @@ provenance:
       Official I60R/page README documents usage, CLI options, shell integration, and
       installation
   history-sources:
-    - https://github.com/I60R/page
-    - https://api.github.com/repos/I60R/page
-    - https://github.com/neovim/neovim/issues/9462
-    - https://github.com/lucc/nvimpager
-    - https://formulae.brew.sh/formula/page
+    - https://github.com/I60R/page#readme
+    - https://github.com/neovim/neovim/wiki/Related-projects
   repo-sources:
     - >
       source_facts.repo already contains https://github.com/I60R/page; repo lookup

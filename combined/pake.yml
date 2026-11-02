@@ -8,29 +8,84 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Pake began as tw93's Rust/Tauri project for wrapping arbitrary websites as desktop
-    applications; the GitHub repository was created in October 2022. Its README
-    positions the tool around a single command that turns a URL into a macOS, Windows,
-    or Linux desktop app.
-  - >
-    The project belongs to the post-Electron wave of desktop web-wrapper tools. Instead
-    of bundling Chromium like many Electron-based wrappers, Pake uses Tauri and the
-    platform webview, advertising much smaller installers, lower memory use, and
-    Rust-backed packaging while keeping the workflow close to earlier 'make this website
-    an app' tools.
-  - >
-    Adoption grew around both the CLI and prebuilt examples. The README lists
-    downloadable packages for services such as WeRead, Twitter/X, ChatGPT, Gemini,
-    YouTube, YouTube Music, Excalidraw, and others, while also documenting online builds
-    through GitHub Actions for users who do not want to set up Rust, Node, and Tauri
-    locally.
-  - >
-    Practitioners use Pake for personal site-specific browsers and lightweight internal
-    desktop shells: install the CLI, run pake with a URL and app name, then customize
-    icons, window size, title-bar behavior, shortcuts, injected style, drag-and-drop, or
-    ad-removal behavior. Its package role is less a general GUI framework than a
-    convenience layer over Tauri for web apps that deserve a dock/taskbar entry.
+  adoption-history:
+    - >
+      Pake developed a broad cross-platform audience around its one-command workflow and
+      ready-made web-app packages. The project supports macOS, Windows, and Linux and
+      distributes its CLI through npm, pnpm, Homebrew, and project releases.
+    - >
+      Its official documentation also supports noninteractive use through JSON output,
+      declarative input files, and CI-oriented workflows, extending adoption beyond
+      one-off desktop wrapping.
+  package-nerd-significance:
+    - >
+      Pake is a package-building tool whose outputs are themselves desktop packages. It
+      appeals to package enthusiasts because it replaces a bundled Chromium runtime with
+      operating-system webviews and exposes signing, installer formats, architecture
+      targets, and CI automation behind one command.
+    - >
+      It also illustrates an important packaging tradeoff: system webviews reduce
+      bundled runtime weight but can produce platform-specific behavior, so packaged
+      sites must still be tested on WKWebView, WebView2, and WebKitGTK.
+  project-history:
+    - >
+      Pake began with the goal of turning an existing website into a lightweight desktop
+      application with minimal ceremony. It adopted Rust and Tauri so generated
+      applications could use the platform webview instead of packaging a complete
+      Chromium runtime.
+    - >
+      The project expanded from a simple URL wrapper into a configurable cross-platform
+      packager with local-site support, injected styles and scripts, window and tray
+      controls, multi-window behavior, authentication options, multiple Linux package
+      targets, machine-readable results, and declarative JSON builds.
+    - >
+      The official project now explicitly positions Pake as a maintained successor for
+      Nativefier-style one-command wrapping while documenting the behavioral differences
+      between Electron's bundled Chromium and Tauri's platform webviews.
+  related-projects:
+    - >
+      Tauri provides the underlying desktop framework and platform-webview layer.
+      Nativefier is the archived Electron-based predecessor most directly compared in
+      Pake's official documentation.
+  sources:
+    - https://github.com/tw93/Pake#readme
+    - https://github.com/tw93/Pake/blob/main/docs/cli-usage.md
+    - https://pake.run/
+    - https://pake.run/blog/nativefier-alternative
+  summary:
+    - >
+      Pake is a Rust- and Tauri-based command-line packager that turns remote websites,
+      local HTML, or static web directories into standalone desktop applications.
+  timeline:
+    - 'Early project: Pake established a one-command Tauri workflow for wrapping websites.'
+    - '2023: Nativefier was archived, creating a clear migration use case documented by Pake.'
+    - >
+      Version 3 era: Pake expanded its cross-platform packaging, automation, webview
+      integration, and declarative build features.
+  usage:
+    - >
+      Run `pake URL --name NAME` to build a desktop application, or provide a local HTML
+      file or static-site directory. Options control icons, dimensions, decorations,
+      navigation, injected assets, permissions, installer targets, and installation
+      behavior.
+    - >
+      `--config <path>` accepts a user-selected JSON file whose fields mirror CLI
+      options, but Pake does not prescribe a persistent default config-file location.
+      `--json` provides stable machine-readable results for scripts and agents.
+    - >
+      Packaged applications retain their own site cookies, storage, and logins. Pake
+      does not document a separate credentials file; HTTP Basic credentials are entered
+      at runtime and retained only for the session.
+related-packages:
+  - id: cask:webcatalog
+    reason: >
+      Choose WebCatalog for a graphical catalog, one-click site installation, isolated
+      account profiles, and workspace organization; choose Pake when you want
+      reproducible CLI-built application artifacts and detailed packaging controls.
+    rel: alternative
+    sources:
+      - https://pake.run/
+      - https://webcatalog.io/en/solutions/dedicated-desktop-apps
 category: productivity
 package-manager:
   brew: pake
