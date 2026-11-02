@@ -75,6 +75,33 @@ history:
     - >
       The documented paths are build-time configurable. The listed /etc/pkcs11 and
       $HOME/.pkcs11 locations are the upstream usual/default layouts.
+related-packages:
+  - id: brew:opensc
+    reason: >
+      OpenSC supplies PKCS #11 modules for smart cards, while p11-kit provides the
+      standard discovery and coordinated-loading layer through which applications can
+      use those modules.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/OpenSC/OpenSC/wiki
+      - https://p11-glue.github.io/p11-glue/p11-kit/manual/pkcs11-conf.html
+  - id: brew:softhsm
+    reason: >
+      SoftHSM provides a software-backed PKCS #11 token that can be registered as a
+      p11-kit module for development and integration testing without physical HSM
+      hardware.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/softhsm/SoftHSMv2#readme
+      - https://p11-glue.github.io/p11-glue/p11-kit/manual/pkcs11-conf.html
+  - id: brew:gnutls
+    reason: >
+      GnuTLS applications can consume tokens exposed through configured p11-kit modules,
+      including forwarded providers documented by p11-kit.
+    rel: adjacent_workflow
+    sources:
+      - https://p11-glue.github.io/p11-glue/p11-kit/manual/remoting.html
+      - https://gnutls.org/manual/gnutls.html
 tags:
   - certificates
   - cli

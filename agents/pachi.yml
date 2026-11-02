@@ -7,31 +7,97 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Pachi is an open-source Go/Weiqi/Baduk engine and research codebase associated with
-    Petr Baudis and Jean-loup Gailly. It belongs to the Monte Carlo Tree Search wave of
-    computer-Go programs, when UCT, RAVE, pattern-guided playouts, and cluster scaling
-    pushed open engines beyond older hand-tuned knowledge systems.
-  - >
-    The 2010 paper "Pachi: State of the Art Open Source Go Program" presented it as a
-    Computer Go framework focused on a RAVE-based Monte Carlo Tree Search engine, with
-    original work on adaptive time control, dynamic komi, criticality statistics, and
-    parallel or distributed search. The paper described Pachi as one of the strongest
-    open-source Go programs of that period and placed it in the research ecosystem
-    alongside programs such as Fuego and GNU Go.
-  - >
-    The project homepage and README describe Pachi as both a modular framework for
-    Go-playing programs and a reasonably strong engine built inside that framework. Its
-    default engine combines UCT-style Monte Carlo tree search, UCB1-AMAF/RAVE tree
-    policy, pattern-guided playouts, tactical checks, and later pattern/deep-learning
-    guidance; on large clusters it was reported to reach high online ranks and score
-    notable handicap-game results against professional opposition.
-  - >
-    Pachi is usually not used as a polished end-user game app. It implements the playing
-    algorithm and is commonly driven through the Go Text Protocol by frontends such as
-    GoGui, internet-server connectors such as kgsGtp, test harnesses, or research
-    scripts. For package users, the `pachi` executable is mainly a command-line engine
-    for play, experimentation, benchmarking, and reproducing computer-Go ideas.
+  adoption-history:
+    - >
+      Pachi became one of the notable open-source engines from the Monte Carlo Tree
+      Search era of computer Go. Its official history and research material describe
+      competitive online rankings and distributed-cluster play.
+    - >
+      The engine is packaged as a command-line GTP program rather than a self-contained
+      desktop game. That encouraged use with independent frontends and Go servers,
+      including GoGui, Sabaki, Lizzie, and kgsGtp.
+  package-nerd-significance:
+    - >
+      Pachi preserves an important generation of computer-Go engineering: UCT search,
+      RAVE statistics, pattern-guided playouts, dynamic komi, and distributed search in
+      a modular C codebase.
+    - >
+      Its package boundary illustrates the composable Unix model particularly well: an
+      engine speaks GTP, a separate frontend supplies the board and analysis interface,
+      and optional networks or cluster resources improve play.
+  project-history:
+    - >
+      Petr Baudis originated Pachi as both a modular framework for Go-playing programs
+      and a strong engine within that framework. Jean-loup Gailly contributed
+      extensively to distributed search, tuning, memory allocation, and time management;
+      later maintenance continued under lemonsqueeze.
+    - >
+      The 2010 paper by Baudis and Gailly presented Pachi as a state-of-the-art
+      open-source Go program centered on RAVE-based Monte Carlo Tree Search, with work
+      on time control, dynamic komi, criticality, and parallel search. Later releases
+      added pattern and deep-learning guidance while retaining the project's
+      GTP-oriented architecture.
+  related-projects:
+    - GNU Go represents the earlier knowledge-driven open-source Go-engine tradition.
+    - >
+      KataGo represents the later neural-network and self-play generation of strong Go
+      engines.
+    - Sabaki and GoGui are GTP frontends capable of presenting Pachi's play and analysis.
+  sources:
+    - http://pasky.or.cz/go/pachi-tr.pdf
+    - https://github.com/pasky/pachi#readme
+    - https://github.com/pasky/pachi/releases
+    - https://pachi.or.cz/
+  summary:
+    - >
+      Pachi is an open-source Go, Weiqi, or Baduk engine and research framework built
+      around Monte Carlo Tree Search and the Go Text Protocol.
+  timeline:
+    - '2010: Baudis and Gailly published “Pachi: State of the Art Open Source Go Program.”'
+    - >
+      2010s: Pachi developed distributed search, pattern guidance, and
+      deep-learning-assisted play.
+    - '2026: The project released Pachi 12.90 and remained available through Homebrew.'
+  usage:
+    - >
+      Run Pachi as a GTP engine behind a compatible graphical frontend or connect it to
+      a Go server through a GTP bridge. The defaults provide an initial configuration,
+      while command-line parameters control engines, logging, networks, rules, and
+      analysis behavior.
+    - >
+      Pachi does not document a persistent application configuration or credentials
+      file. Internet-server authentication belongs to the selected frontend or bridge
+      rather than the engine.
+    - >
+      Upstream warns that its GTP parser is not secure and should not be exposed
+      directly to untrusted users.
+related-packages:
+  - id: brew:katago
+    reason: >
+      Choose KataGo for a modern neural-network Go engine with score estimation and
+      broad rules support; choose Pachi to explore the earlier UCT, RAVE, and
+      playout-based engine tradition.
+    rel: alternative
+    sources:
+      - https://github.com/lightvector/KataGo#readme
+      - https://pachi.or.cz/
+  - id: brew:gnu-go
+    reason: >
+      Choose GNU Go for a classic knowledge-driven engine with its own analysis tools;
+      choose Pachi for Monte Carlo Tree Search, RAVE, and distributed-search
+      experimentation.
+    rel: alternative
+    sources:
+      - https://www.gnu.org/software/gnugo/gnugo.html
+      - https://pachi.or.cz/
+  - id: cask:sabaki
+    reason: >
+      Sabaki can provide the graphical Go board and analysis interface while Pachi runs
+      as its GTP engine.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/pasky/pachi#readme
+      - https://github.com/SabakiHQ/Sabaki/blob/master/docs/README.md
 tags:
   - baduk
   - cli
@@ -61,9 +127,10 @@ provenance:
       Official GitHub README and wiki are the best official documentation surfaces; the
       README notes documentation limitations but provides usage guidance.
   history-sources:
+    - http://pasky.or.cz/go/pachi-tr.pdf
+    - https://github.com/pasky/pachi#readme
+    - https://github.com/pasky/pachi/releases
     - https://pachi.or.cz/
-    - https://github.com/pasky/pachi
-    - https://pasky.or.cz/go/pachi-tr.pdf
   repo-sources:
     - >
       source_facts.repo already provides https://github.com/pasky/pachi, so repository

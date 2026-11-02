@@ -6,24 +6,85 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PackCC is Arihiro Yoshida's compact parser generator for C, created for grammars
-    written as Parsing Expression Grammars rather than the LR-style grammars associated
-    with yacc-family tools. Its niche is small C projects that want generated
-    recursive-descent-style parsers without adopting a large compiler framework.
-  - >
-    The project combines PEG syntax with packrat parsing, memoizing recursive-descent
-    results so inputs can be parsed in linear time despite PEG lookahead. A
-    distinguishing feature is support for direct and indirect left-recursive grammar
-    rules, based on the Warth, Douglass, and Millstein work on left recursion in packrat
-    parsers, which makes expression grammars less awkward than in many PEG tools.
-  - >
-    PackCC's adoption is specialist but real: it appears in package managers because it
-    is a single-source, MIT-licensed code generator that emits readable C, supports
-    reentrant and thread-safe parsers, and keeps tokenization in the grammar instead of
-    requiring a separate lexer. Practitioners use it by writing a `.peg` grammar,
-    running `packcc`, and compiling the generated C parser into an interpreter,
-    config-language reader, DSL implementation, or protocol parser.
+  adoption-history:
+    - >
+      PackCC occupies a specialist parser-tooling niche: C projects use it when they
+      want a compact PEG-to-C generator, packrat performance, and left-recursive
+      expression rules without a separate lexer.
+    - >
+      Its availability through package managers makes the single-source generator
+      reproducible as a build-time dependency rather than requiring each project to
+      vendor the tool.
+  package-nerd-significance:
+    - >
+      PackCC combines several traits attractive to small systems projects: a compact
+      MIT-licensed generator, readable C output, reentrant parsers, integrated lexical
+      rules, and direct and indirect left-recursion support.
+    - >
+      For parser-tool enthusiasts, it is a useful counterpoint to yacc-family LALR
+      generators: the grammar uses ordered PEG choices and unlimited lookahead, with
+      memoization controlling worst-case parsing cost.
+  project-history:
+    - >
+      Arihiro Yoshida developed PackCC as a parser generator that emits C from Parsing
+      Expression Grammars. The implementation uses packrat memoization and an algorithm
+      based on Warth, Douglass, and Millstein's work to support left-recursive rules.
+    - >
+      The project later added UTF-8 handling, source-line mapping, imports, reusable
+      grammar and AST helpers, and additional grammar features while retaining a compact
+      standalone generator.
+  related-projects:
+    - >
+      Packrat parsing supplies the memoized recursive-descent strategy used by generated
+      parsers.
+    - >
+      Lemon and GNU Bison are alternative C parser generators based on LR-family
+      techniques rather than PEG ordered choice.
+  sources:
+    - https://github.com/arithy/packcc#readme
+    - https://github.com/arithy/packcc/releases
+  summary:
+    - >
+      PackCC is a compact parser generator that turns a PEG grammar into reentrant C
+      source and header files using packrat parsing with left-recursion support.
+  timeline:
+    - >
+      Initial project: PackCC established PEG-to-C generation with packrat memoization
+      and left-recursive grammar support.
+    - >
+      Later releases: The project added UTF-8 support, source-line directives, imports,
+      markers, and bundled grammar utilities.
+  usage:
+    - >
+      Write a `.peg` grammar and run `packcc grammar.peg`; by default it produces
+      matching `.c` and `.h` parser files. The output basename can be changed with `-o`,
+      and import search paths can be supplied with `-I`.
+    - >
+      Compile the generated files into an interpreter, DSL implementation, configuration
+      reader, or protocol parser. Lexical rules can live in the same PEG rather than
+      requiring a separate tokenizer.
+    - >
+      PackCC documents command-line options and the `PCC_IMPORT_PATH` search-path
+      environment variable, but no persistent configuration or credentials file.
+related-packages:
+  - id: brew:lemon
+    reason: >
+      Choose Lemon for a reentrant LALR(1) C parser closely associated with SQLite;
+      choose PackCC when PEG ordered choice, integrated tokenization, packrat parsing,
+      or left-recursive PEG rules fit the grammar better.
+    rel: alternative
+    sources:
+      - https://www.hwaci.com/sw/lemon/
+      - https://github.com/arithy/packcc#readme
+  - id: brew:bison
+    reason: >
+      Choose GNU Bison for yacc-compatible LR, GLR, or IELR workflows and mature yacc
+      ecosystem compatibility; choose PackCC for a compact PEG-to-C workflow without a
+      separate lexer requirement.
+    rel: alternative
+    sources:
+      - https://www.gnu.org/software/bison/manual/
+      - https://github.com/arithy/packcc#readme
 tags:
   - c
   - cli
@@ -51,9 +112,8 @@ provenance:
       Official GitHub README contains installation, command usage, and PEG syntax
       documentation.
   history-sources:
-    - https://github.com/arithy/packcc
-    - https://bford.info/packrat/
-    - https://github.com/Leandros/PackCC
+    - https://github.com/arithy/packcc#readme
+    - https://github.com/arithy/packcc/releases
   repo-sources:
     - >
       source_facts.repo already provides https://github.com/arithy/packcc, so repository
