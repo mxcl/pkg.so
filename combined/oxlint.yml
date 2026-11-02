@@ -10,29 +10,77 @@ config-file-location:
     - ./oxlint.config.ts
 credentials-file-location: null
 history:
-  - >
-    Oxlint is the linter component of Oxc, a Rust-based JavaScript and TypeScript
-    toolchain whose repository GitHub records as created on 2023-02-09. The Oxc README
-    describes the broader project as the Oxidation Compiler, with tools for parsing,
-    transforming, minifying, resolving, linting, and formatting JavaScript-family code.
-  - >
-    The Oxc team announced Oxlint's initial General Availability on 2023-12-11. That
-    announcement presented it as a JavaScript linter for catching erroneous or useless
-    code with no configuration required by default, and explicitly framed early adoption
-    as an enhancement for workflows where ESLint's runtime was a bottleneck rather than
-    a full ESLint replacement. VoidZero's later 1.0 announcement said the linter had
-    grown from that December 2023 launch into a stable release with a dedicated
-    maintainer, a core team, and production use by companies and projects including
-    Shopify, Airbnb, and Mercedes-Benz.
-  - >
-    Oxlint's practical role is fast linting with an ESLint migration path. The docs
-    describe a dedicated JavaScript and TypeScript linter built on the Oxc compiler
-    stack, oriented toward large repositories and CI, with benchmarked 50-100x speedups
-    over ESLint, more than 835 rules, built-in coverage for common ESLint plugin
-    families, automatic fixes, multi-file analysis, type-aware linting through tsgo, and
-    JS plugin compatibility work. Teams run `oxlint` in package scripts and CI, often
-    with `oxlint --fix`, either replacing ESLint or running before ESLint while
-    disabling overlapping rules during migration.
+  adoption-history:
+    - >
+      Oxlint was initially positioned as a fast companion to ESLint, running first in
+      local or CI workflows. As rule coverage and configuration support grew, official
+      guidance expanded to replacing ESLint outright or migrating incrementally with
+      overlapping rules disabled.
+    - >
+      The project reports production use in large JavaScript and TypeScript
+      repositories, where native parallel execution reduces linting time and CI cost.
+  package-nerd-significance:
+    - >
+      Oxlint is a prominent example of JavaScript tooling moving performance-critical
+      analysis into native Rust binaries while retaining familiar ESLint rules and
+      configuration concepts.
+    - >
+      Package enthusiasts care about its zero-configuration default, standalone binary
+      distribution, built-in ports of popular plugin rules, migration tooling,
+      multi-file analysis, editor support, and evolving compatibility with JavaScript
+      plugins.
+  project-history:
+    - >
+      The Oxc project announced Oxlint's general availability in December 2023 as a
+      fast, correctness-oriented JavaScript linter built on the Oxc compiler stack.
+    - >
+      A beta release in March 2025 substantially expanded rules, fixes, nested
+      configuration, and framework-file support. Oxlint reached its first stable major
+      release in June 2025, after which development added broader plugin compatibility
+      and type-aware linting.
+  related-projects:
+    - ESLint is Oxlint's principal compatibility and migration reference.
+    - >
+      eslint-plugin-oxlint disables overlapping ESLint rules when both linters run
+      during an incremental migration.
+    - >
+      The wider Oxc compiler project supplies the parsing and analysis infrastructure
+      used by Oxlint.
+  sources:
+    - https://oxc.rs/blog/2023-12-12-announcing-oxlint.html
+    - https://oxc.rs/blog/2025-03-15-oxlint-beta
+    - https://oxc.rs/blog/2025-06-10-oxlint-stable
+    - https://oxc.rs/docs/guide/usage/linter.html
+  summary:
+    - >
+      Oxlint is a high-performance JavaScript and TypeScript linter built in Rust on the
+      Oxc compiler stack.
+  timeline:
+    - '2023: Oxlint became generally available.'
+    - '2025: Oxlint entered beta with expanded rule and configuration support.'
+    - '2025: Oxlint 1.0 became the first stable release.'
+    - '2026: JavaScript plugins reached alpha and type-aware linting became stable.'
+  usage:
+    - >
+      Oxlint can run without configuration and supports JavaScript, TypeScript, JSX,
+      TSX, and script blocks in several framework file formats. It provides fixes,
+      ignore handling, multi-file rules, type-aware analysis, and built-in
+      implementations of many familiar plugin rule sets.
+    - >
+      Projects can replace ESLint directly or migrate incrementally: the official guide
+      recommends running Oxlint first and using eslint-plugin-oxlint to disable
+      duplicate ESLint checks. Configuration discovery starts in the working directory
+      and supports nested files.
+related-packages:
+  - id: brew:eslint
+    reason: >
+      Choose ESLint when its mature plugin ecosystem or full compatibility is essential;
+      choose Oxlint for native parallel performance and built-in rule coverage, or run
+      both during migration.
+    rel: alternative
+    sources:
+      - https://oxc.rs/docs/guide/usage/linter.html
+      - https://eslint.org/docs/latest/use/getting-started
 category: developer-tools
 package-manager:
   brew: oxlint

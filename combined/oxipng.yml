@@ -7,27 +7,80 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Oxipng began in 2015 as a Rust rewrite of OptiPNG, according to the project's own
-    history section. The rewrite was motivated by multithreading, which the maintainers
-    describe as difficult to add cleanly to OptiPNG's C codebase, and by the chance to
-    use Rust for a safer implementation. GitHub records the public repository as created
-    on 2016-01-11, matching the mid-2010s Rust CLI wave that reimplemented older
-    Unix-style media utilities with parallelism and safer memory handling.
-  - >
-    Although Oxipng kept some OptiPNG-like options, the maintainers caution that it is
-    not a drop-in replacement because its architecture and capabilities diverged. Its
-    role is lossless PNG optimization: try combinations of filters, compression levels,
-    palette reductions, stripping metadata, and optional Zopfli compression to reduce
-    file size without changing rendered pixels. The project ships both a command-line
-    binary and a Rust library, with feature flags for embedding it without the CLI.
-  - >
-    Adoption spread beyond direct shell use into image-optimization pipelines. The
-    README lists ImageOptim, Squoosh, FileOptimizer, Curtail, pyoxipng, jSquash, and
-    Trunk among software using Oxipng. In package-manager form, users typically run
-    `oxipng` over PNG assets in repositories, release builds, static-site workflows, app
-    bundles, and CI jobs where shaving PNG bytes matters more than changing image
-    quality.
+  adoption-history:
+    - >
+      Oxipng is distributed through numerous system package managers, including Homebrew
+      and major Linux, macOS, and Windows channels. It is also available as a Rust crate
+      and command-line application.
+  package-nerd-significance:
+    - >
+      Oxipng exemplifies the Rust generation of established Unix-style media utilities:
+      a fast native binary, parallel operation, reproducible command-line behavior, and
+      a reusable library behind the CLI.
+    - >
+      Its choice between quick presets and progressively more expensive compression
+      trials makes it useful both in interactive asset work and automated build
+      pipelines.
+  project-history:
+    - >
+      Oxipng began as a multithreaded lossless PNG optimizer. Its initial beta already
+      combined color and bit-depth reduction, recompression, metadata stripping, and
+      parallel processing.
+    - >
+      Later development added a library interface, WebAssembly support, additional
+      compression engines, improved palette and alpha-channel processing, APNG support,
+      and parallel processing across multiple input files.
+  related-projects:
+    - OptiPNG is an older lossless PNG optimizer serving the same fundamental task.
+    - >
+      pngquant instead uses lossy color quantization and is useful when smaller output
+      matters more than exact pixel preservation.
+    - >
+      Zopfli is one of the slow, high-compression Deflate approaches available in
+      Oxipng's optimization workflow.
+  sources:
+    - https://github.com/oxipng/oxipng#readme
+    - https://github.com/oxipng/oxipng/blob/master/CHANGELOG.md
+    - source_facts.package-manager
+  summary:
+    - >
+      Oxipng is a multithreaded lossless PNG and APNG optimizer available as both a
+      command-line program and a Rust library.
+  timeline:
+    - >
+      Initial release: Version 0.1.0 introduced the beta optimizer with multithreading
+      and PNG reductions.
+    - 'Library expansion: Version 0.8.0 added an interface for optimizing in-memory images.'
+    - 'Web expansion: Version 2.3.0 added WebAssembly support.'
+    - >
+      Toolchain expansion: Version 9.0.0 added basic APNG support and parallel
+      processing of multiple files.
+  usage:
+    - >
+      Users normally pass one or more PNG files to `oxipng`; optimization presets trade
+      execution time for compression, while flags control metadata stripping, alpha
+      optimization, interlacing, recursion, and output placement.
+    - >
+      Oxipng has no persistent configuration or credentials file documented by the
+      project. Repeatable settings are normally expressed as command-line arguments in
+      scripts, build systems, or CI jobs.
+related-packages:
+  - id: brew:optipng
+    reason: >
+      Choose OptiPNG for the established classic lossless PNG optimizer; Oxipng
+      emphasizes multithreading and also exposes a Rust library.
+    rel: alternative
+    sources:
+      - https://github.com/oxipng/oxipng#readme
+      - https://optipng.sourceforge.net/
+  - id: brew:pngquant
+    reason: >
+      Choose pngquant when lossy palette quantization and substantially smaller PNGs are
+      acceptable instead of Oxipng's lossless optimization.
+    rel: alternative
+    sources:
+      - https://github.com/oxipng/oxipng#readme
+      - https://pngquant.org/
 category: media
 package-manager:
   apk: oxipng
