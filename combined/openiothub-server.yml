@@ -4,7 +4,12 @@ homepage: https://github.com/OpenIoTHub/server-go
 repo: https://github.com/OpenIoTHub/server-go
 docs:
   - https://github.com/OpenIoTHub/server-go#readme
-config-file-location: null
+config-file-location:
+  linux:
+    - $HOMEBREW_PREFIX/etc/server-go.yaml
+    - /etc/server-go/server-go.yaml
+    - /root/snap/server-go/current/server-go.yaml
+  macos: $HOMEBREW_PREFIX/etc/server-go.yaml
 credentials-file-location: null
 history:
   adoption-history:
@@ -48,6 +53,16 @@ history:
       to a self-built relay. The configuration covers TCP, UDP/KCP, TLS, gRPC, HTTP,
       HTTPS, a login key, certificates, logging, public host information, and optional
       Redis persistence for HTTP proxy configuration.
+related-packages:
+  - id: brew:gateway-go
+    reason: >
+      gateway-go is the LAN-side OpenIoTHub component that connects to an optional
+      self-hosted OpenIoTHub Server and receives remote device-access requests.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/OpenIoTHub/server-go#readme
+      - https://github.com/OpenIoTHub/gateway-go#readme
+      - https://docs.iothub.cloud/gateway/index.html
 category: networking
 package-manager:
   brew: openiothub-server

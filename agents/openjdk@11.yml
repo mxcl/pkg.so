@@ -5,7 +5,9 @@ docs:
   - https://docs.oracle.com/en/java/javase/11
   - https://openjdk.org/guide
   - https://openjdk.org/projects/jdk/11
-config-file-location: null
+config-file-location:
+  unix:
+    - $JAVA_HOME/conf/security/java.security
 credentials-file-location: null
 history:
   adoption-history:
@@ -71,6 +73,26 @@ history:
       The Homebrew formula is keg-only and tells users how to symlink the JDK bundle
       into /Library/Java/JavaVirtualMachines as openjdk-11.jdk. That keeps Java 11
       available without forcing it to override Homebrew's general openjdk formula.
+related-packages:
+  - id: brew:openjdk@25
+    reason: >
+      Choose openjdk@25 when the application is compatible with a newer
+      long-term-support-era JDK; retain openjdk@11 only for Java 11 compatibility or
+      certification constraints.
+    rel: alternative
+    sources:
+      - https://openjdk.org/projects/jdk/11/
+      - https://openjdk.org/projects/jdk/25/
+      - https://formulae.brew.sh/formula/openjdk@11
+      - https://formulae.brew.sh/formula/openjdk@25
+  - id: brew:jenv
+    reason: >
+      jenv works alongside openjdk@11 and other installed JDKs to select Java versions
+      globally, per project, or per shell without installing Java itself.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/jenv/jenv#readme
+      - https://formulae.brew.sh/formula/openjdk@11
 tags:
   - cli
   - compiler

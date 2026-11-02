@@ -4,7 +4,9 @@ repo: null
 docs:
   - https://docs.oracle.com/en/java/javase
   - https://openjdk.org/guide
-config-file-location: null
+config-file-location:
+  unix:
+    - $JAVA_HOME/conf/security/java.security
 credentials-file-location: null
 history:
   adoption-history:
@@ -82,6 +84,34 @@ history:
       /usr/libexec/java_home and other system Java wrappers to find the JDK bundle. That
       detail is a classic Java-packaging issue: package managers can install many JDKs,
       but tools need a policy for which one wins.
+related-packages:
+  - id: brew:openjdk@25
+    reason: >
+      Choose openjdk@25 when a project needs a pinned long-term-support-era JDK instead
+      of the unversioned formula's moving current feature line.
+    rel: alternative
+    sources:
+      - https://openjdk.org/projects/jdk/25/
+      - https://formulae.brew.sh/formula/openjdk@25
+      - https://formulae.brew.sh/formula/openjdk
+  - id: brew:jenv
+    reason: >
+      jenv complements package-manager-installed OpenJDKs by selecting among multiple
+      JDK installations and setting JAVA_HOME globally, per directory, or per shell.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/jenv/jenv#readme
+      - https://openjdk.org/
+  - id: brew:openj9
+    reason: >
+      Choose OpenJ9 when you need an OpenJDK-compatible JDK with an independent JVM and
+      different startup, footprint, garbage-collection, class-sharing, and diagnostic
+      characteristics.
+    rel: alternative
+    sources:
+      - https://github.com/eclipse-openj9/openj9
+      - https://eclipse.dev/openj9/docs/cmdline_migration/
+      - https://openjdk.org/
 tags:
   - cli
   - compiler
