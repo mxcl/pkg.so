@@ -52,6 +52,40 @@ history:
       passt commonly supplies networking to a virtual machine through a tap-like
       interface, while pasta joins or creates a network namespace and forwards its
       traffic without requiring host-side interface setup or elevated capabilities.
+related-packages:
+  - id: brew:qemu
+    reason: >
+      QEMU is the hypervisor directly supported by passt, connecting to it over a
+      Unix-domain socket for guest networking.
+    rel: adjacent_workflow
+    sources:
+      - https://passt.top/builds/latest/web/passt.1.html
+      - https://www.qemu.org/docs/master/system/devices/net.html
+  - id: brew:libvirt
+    reason: >
+      Choose libvirt alongside passt when you want a higher-level management layer to
+      configure and launch passt-backed QEMU guests.
+    rel: adjacent_workflow
+    sources:
+      - https://passt.top/passt/about/
+      - https://libvirt.org/formatdomain.html
+  - id: brew:podman
+    reason: >
+      Podman can use pasta as its rootless container-network backend through the
+      documented `--network=pasta` workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://passt.top/passt/about/
+      - https://docs.podman.io/en/latest/markdown/podman-run.1.html
+  - id: brew:slirp4netns
+    reason: >
+      slirp4netns is an alternative for unprivileged network-namespace connectivity when
+      compatibility with its userspace TCP/IP-stack approach matters more than pasta's
+      socket-translation design.
+    rel: alternative
+    sources:
+      - https://passt.top/builds/latest/web/passt.1.html
+      - https://github.com/rootless-containers/slirp4netns#readme
 category: networking
 package-manager:
   apk: passt
