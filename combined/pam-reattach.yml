@@ -48,6 +48,23 @@ history:
       On Apple-silicon Homebrew installations, the PAM service entry may need the full
       /opt/homebrew/lib/pam/pam_reattach.so path. The ignore_ssh option makes the module
       a no-op when SSH environment variables are present.
+related-packages:
+  - id: brew:tmux
+    reason: >
+      Use pam-reattach with tmux when sudo or another PAM client inside a persistent
+      tmux session must regain access to macOS Touch ID.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/fabianishere/pam_reattach#readme
+      - https://github.com/tmux/tmux/wiki
+  - id: brew:screen
+    reason: >
+      GNU Screen is the other persistent-session program explicitly identified by
+      pam-reattach as needing access to services tied to the active macOS login session.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/fabianishere/pam_reattach#readme
+      - https://www.gnu.org/software/screen/manual/
 category: system
 package-manager:
   brew: pam-reattach

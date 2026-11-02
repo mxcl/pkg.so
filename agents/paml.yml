@@ -6,36 +6,80 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PAML, short for Phylogenetic Analysis by Maximum Likelihood, is Ziheng Yang's
-    long-running package for maximum-likelihood analysis of DNA and protein sequence
-    evolution. The original PAML paper appeared in 1997 in Computer Applications in the
-    Biosciences, and the PAML 4 overview appeared in Molecular Biology and Evolution in
-    2007.
-  - >
-    The package became influential because it bundled several command-line programs
-    around evolutionary model fitting rather than general-purpose tree search. The PAML
-    4 paper describes BASEML, BASEMLG, CODEML, EVOLVER, PAMP, YN00, MCMCTREE, and CHI2,
-    with the project's main strength in estimating parameters under rich substitution
-    models and testing biological hypotheses.
-  - >
-    In practice, researchers often infer trees with other tools such as RAxML-NG,
-    IQ-TREE, PAUP*, PHYLIP, or PhyML, then use PAML to fit models and run hypothesis
-    tests. CODEML is especially associated with codon models, dN/dS estimation, and
-    tests for positive selection; MCMCtree is used for Bayesian molecular-clock dating
-    and divergence-time estimation.
-  - >
-    PAML's distribution history reflects academic bioinformatics packaging: ANSI C
-    source and platform executables were distributed for Unix-like systems and Windows,
-    later mirrored and maintained on GitHub under GPL-3. The repository's documentation
-    routes user questions to a long-running discussion group and keeps pre-4.10 changes
-    in doc/pamlHistory.txt, while GitHub releases document changes from v4.10.0 onward.
-  - >
-    The software remains a specialist tool with sharp edges: the README warns that PAML
-    is not good for tree making, emphasizes exact sequence/control-file formatting, and
-    points users to examples, FAQs, and program-specific documentation. That workflow
-    has made it a standard package-page fixture for evolutionary biology users who know
-    exactly which model and control file they need.
+  adoption-history:
+    - >
+      PAML became an established specialist package in molecular evolution by bundling
+      programs for nucleotide, amino-acid, codon-model, simulation, and molecular-clock
+      analyses. It is distributed through Homebrew, Debian, Ubuntu, and Nix according to
+      source_facts.
+    - >
+      The project moved its maintained distribution and post-4.10 release record to
+      GitHub, while retaining earlier changes in doc/pamlHistory.txt and directing
+      scientific questions to a dedicated discussion group.
+  package-nerd-significance:
+    - >
+      PAML is a canonical example of academically developed Unix bioinformatics
+      software: multiple focused executables, text control files, strict input formats,
+      example datasets, and a workflow designed around model-driven batch analysis.
+    - >
+      CODEML's codon models and MCMCtree's divergence-time analyses make PAML important
+      even in workflows where a newer tool performs initial tree reconstruction.
+  project-history:
+    - >
+      Ziheng Yang introduced PAML in a 1997 paper as a package for maximum-likelihood
+      phylogenetic analysis. The 2007 PAML 4 paper described a mature suite centered on
+      rich evolutionary models, parameter estimation, and biological hypothesis testing.
+    - >
+      The suite includes BASEML and CODEML for model-based sequence analysis, MCMCtree
+      for Bayesian molecular-clock dating, EVOLVER for simulation, YN00 for pairwise
+      synonymous and nonsynonymous rates, and supporting utilities.
+  related-projects:
+    - >
+      The official README distinguishes PAML's model-fitting role from general tree
+      construction and points users to RAxML-NG, IQ-TREE, PAUP*, PHYLIP, and PhyML for
+      reconstructing trees before downstream PAML analysis.
+  sources:
+    - https://doi.org/10.1093/MOLBEV/MSM088
+    - https://doi.org/10.1093/bioinformatics/13.5.555
+    - https://github.com/abacus-gene/paml#readme
+    - https://github.com/abacus-gene/paml/blob/master/doc/pamlHistory.txt
+    - https://github.com/abacus-gene/paml/wiki
+    - source_facts.package-manager
+  summary:
+    - >
+      PAML, short for Phylogenetic Analysis by Maximum Likelihood, is Ziheng Yang's
+      long-running suite for model-based analysis of DNA and protein sequence evolution.
+  timeline:
+    - '1997: The original PAML application paper was published.'
+    - '2007: The PAML 4 overview documented the expanded evolutionary-model suite.'
+    - 'Post-4.10: Release-specific changes moved to the official GitHub releases record.'
+  usage:
+    - >
+      Researchers commonly reconstruct a candidate tree with another phylogenetic tool,
+      then use PAML to estimate evolutionary parameters and test hypotheses under
+      explicit substitution models.
+    - >
+      CODEML is widely used for codon models, dN/dS estimation, and positive-selection
+      tests; MCMCtree is used for molecular-clock dating. Users must prepare
+      program-specific sequence, tree, and control files carefully.
+related-packages:
+  - id: brew:iqtree3
+    reason: >
+      Use IQ-TREE 3 to infer and assess phylogenetic trees before fitting evolutionary
+      models in PAML; PAML's official README explicitly recommends IQ-TREE for tree
+      reconstruction.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/abacus-gene/paml#readme
+      - https://www.iqtree.org/doc/
+  - id: brew:raxml-ng
+    reason: >
+      Use RAxML-NG for scalable maximum-likelihood tree inference, then pass the
+      reconstructed tree into PAML for parameter estimation and hypothesis testing.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/abacus-gene/paml#readme
+      - https://github.com/amkozlov/raxml-ng#readme
 tags:
   - bioinformatics
   - cli
@@ -66,12 +110,12 @@ provenance:
       Official abacus-gene/paml README directs users to the project Wiki for
       installation and usage details
   history-sources:
-    - https://github.com/abacus-gene/paml
+    - https://doi.org/10.1093/MOLBEV/MSM088
+    - https://doi.org/10.1093/bioinformatics/13.5.555
+    - https://github.com/abacus-gene/paml#readme
     - https://github.com/abacus-gene/paml/blob/master/doc/pamlHistory.txt
-    - https://academic.oup.com/mbe/article/24/8/1586/1103731
-    - https://pubmed.ncbi.nlm.nih.gov/17483113/
-    - http://abacus.gene.ucl.ac.uk/ziheng/pdf/1997YangCABIOSv13p555.pdf
     - https://github.com/abacus-gene/paml/wiki
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo already contains https://github.com/abacus-gene/paml; repo

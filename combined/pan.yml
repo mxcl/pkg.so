@@ -4,38 +4,84 @@ homepage: https://gitlab.gnome.org/GNOME/pan
 repo: https://gitlab.gnome.org/GNOME/pan
 docs:
   - https://gitlab.gnome.org/GNOME/pan
-config-file-location: null
+config-file-location:
+  unix: $PAN_HOME (defaults to $HOME/.pan2)
 credentials-file-location: null
 history:
-  - >
-    Pan is a GTK Usenet newsreader that dates to the late 1990s; the historical package
-    record identifies Matt Eagleson as the original author and 1999-07-30 as the initial
-    0.4.0 release date. Later development is associated with Charles Kerr and other
-    contributors in the GNOME ecosystem.
-  - >
-    Its niche was to be good at both reading discussion groups and handling binary
-    Usenet traffic. The README highlights threading, sorting, offline reading, scoring
-    and filtering rules, multiple server connections, queued posts, multipart grouping,
-    yEnc and MIME attachments, inline images, PGP signing/encryption, and TLS
-    connections.
-  - >
-    Pan became known among Unix newsreaders for passing the Good Net-Keeping Seal of
-    Approval newsreader evaluations and for offering keyboard-heavy workflows alongside
-    binary-download features. That mix gave it a role different from minimal text
-    newsreaders: it served users who wanted a graphical GNOME/GTK client but still
-    needed scoring, killfile-like behavior, and serious attachment handling.
-  - >
-    The project has moved with the Linux desktop stack. Its repository is hosted under
-    GNOME's GitLab with a GitHub mirror, GTK3 became the default build in the 0.150
-    series, GTK2 support was removed in 0.152 in 2022, CMake support was added in 0.157
-    in 2024, and autotools was removed in 0.159. Those transitions show an old Usenet
-    client being kept buildable on newer GTK and distribution toolchains.
-  - >
-    Practitioners use Pan by configuring NNTP servers and subscribed groups, then
-    fetching headers, reading or scoring threads, saving or decoding multipart posts,
-    and optionally storing passwords through GNOME Keyring/libsecret when the feature is
-    enabled at build time. Package managers such as Debian, Ubuntu, Arch, Nix, zypper,
-    and Homebrew keep it available for users who still participate in NNTP workflows.
+  adoption-history:
+    - >
+      Pan became known among Unix newsreaders for combining a graphical GTK interface
+      with keyboard-driven reading, scoring, filtering, offline operation, and
+      substantial binary-post handling.
+    - >
+      It remains packaged across Homebrew, Debian, Ubuntu, Arch, Nix, and openSUSE
+      according to source_facts, preserving access to a mature NNTP workflow on current
+      systems.
+  package-nerd-significance:
+    - >
+      Pan occupies a distinctive middle ground between minimal text-mode newsreaders and
+      binary-oriented download clients. It supports serious discussion reading while
+      also handling multipart articles, yEnc, MIME attachments, NZB jobs, and parallel
+      downloads.
+    - >
+      Its continuing GTK and build-system migrations illustrate the maintenance work
+      required to keep a late-1990s network client usable on modern desktop
+      distributions.
+  project-history:
+    - >
+      Pan is a long-running GTK Usenet client developed within the GNOME ecosystem. The
+      official repository credits an extensive contributor history and maintains its
+      release record in NEWS.
+    - >
+      Later releases added TLS, PGP signing and encryption, NZB processing, and optional
+      GNOME Keyring or libsecret password storage. GTK2 support was removed in the 0.152
+      series as the project standardized on GTK3.
+  related-projects:
+    - >
+      tin and slrn represent established terminal-based Usenet alternatives. Pan instead
+      emphasizes a GTK interface and an integrated mix of text-reading and
+      binary-transfer features.
+  sources:
+    - https://github.com/GNOME/pan#readme
+    - https://github.com/GNOME/pan/blob/master/NEWS
+    - https://github.com/GNOME/pan/blob/master/pan.1
+    - https://gitlab.gnome.org/GNOME/pan
+    - source_facts.package-manager
+  summary:
+    - >
+      Pan is a GTK Usenet newsreader for reading and posting text discussions and
+      handling binary articles over NNTP.
+  timeline:
+    - '0.136: Pan added TLS, PGP, upload, NZB, and GNOME Keyring features.'
+    - '2022: The 0.152 series removed GTK2 support and retained GTK3.'
+    - 'Later development: CMake replaced the older Autotools build workflow.'
+  usage:
+    - >
+      Users configure one or more NNTP servers, subscribe to groups, fetch headers, read
+      or score threads, and save or decode multipart posts. Pan can also process NZB
+      files without its GUI.
+    - >
+      Pan stores user data beneath PAN_HOME, which defaults to ~/.pan2. When built with
+      libsecret support, server passwords can be placed in the desktop password store
+      rather than ordinary project files.
+related-packages:
+  - id: brew:tin
+    reason: >
+      Choose tin for a terminal-oriented NNTP and local-spool workflow with traditional
+      tinrc and newsrc configuration instead of Pan's GTK interface.
+    rel: alternative
+    sources:
+      - https://github.com/GNOME/pan#readme
+      - http://www.tin.org/
+  - id: brew:slrn
+    reason: >
+      Choose slrn for a keyboard-focused console newsreader with scoring and offline
+      support when a graphical GTK client and Pan's binary-oriented interface are
+      unnecessary.
+    rel: alternative
+    sources:
+      - https://github.com/GNOME/pan#readme
+      - https://slrn.info/docs/slrn-manual.html
 category: networking
 package-manager:
   brew: pan

@@ -4,25 +4,115 @@ homepage: https://panache.bz
 repo: https://github.com/jolars/panache
 docs:
   - https://panache.bz/
-config-file-location: null
+config-file-location:
+  linux:
+    - $XDG_CONFIG_HOME/panache/config.toml
+    - ~/.config/panache/config.toml
+  macos: ~/Library/Application Support/panache/config.toml
+  unix:
+    - .panache.toml
+    - panache.toml
+    - .config/panache.toml
+    - path named by PANACHE_CONFIG
+  windows: '%APPDATA%\panache\config.toml'
 credentials-file-location: null
 history:
-  - >
-    Origin and lineage: Panache was publicly announced in March 2026 by Johan Larsson as
-    a Rust-based language server, formatter, and linter for Markdown, Quarto, Pandoc
-    Markdown, and R Markdown. Its design is explicitly tied to the Pandoc-family
-    authoring stack: the project follows Pandoc syntax closely and targets constructs
-    that generic Markdown tools often mishandle, such as fenced divs, grid tables,
-    definition lists, citations, inline footnotes, math, and document attributes.
-  - >
-    Ecosystem role and use: Panache occupies the editor-tooling layer above Pandoc and
-    Quarto rather than the document-conversion layer itself. Users run it as `panache
-    format`, `panache lint`, or `panache lsp`, and the project documents editor,
-    command-line, and CI usage so that the same formatter and diagnostics can be applied
-    in local editing and automated checks. Its comparison documentation positions the
-    tool against Prettier, markdownlint, mdformat, marksman, rumdl, and Pandoc's own
-    Markdown writer, with the differentiator being a single lossless concrete syntax
-    tree for formatting, linting, and LSP features.
+  adoption-history:
+    - >
+      Panache entered the Pandoc-family authoring ecosystem as a Rust tool that applies
+      the same parser to formatting, linting, and language-server features. Homebrew and
+      Nix packaging make it available outside editor-specific extension channels.
+    - >
+      Its documented integrations cover editors, command-line checks, pre-commit hooks,
+      and CI, allowing one configuration and diagnostic model to be reused throughout an
+      authoring workflow.
+  package-nerd-significance:
+    - >
+      Panache targets a gap left by generic Markdown tools: Pandoc, Quarto, and R
+      Markdown constructs such as fenced divs, citations, attributes, math, tables, and
+      executable code chunks require dialect-aware parsing.
+    - >
+      Package users may replace separate formatter, linter, and language-server
+      installations with one binary, while retaining project-level TOML configuration
+      and a generated JSON Schema for editor validation.
+  project-history:
+    - >
+      Panache was developed by Johan Larsson as a Rust-based formatter, linter, and
+      language server for Markdown-family formats, with particular emphasis on Pandoc
+      Markdown, Quarto, and R Markdown.
+    - >
+      The official changelog records a 1.0 release in February 2026 with a basic
+      formatter, language server, parsing, completion, and automatic flavor detection.
+      Subsequent releases added linting, broader syntax coverage, integrations, and more
+      project-aware language-server behavior.
+  related-projects:
+    - >
+      Pandoc is the document-conversion engine and syntax family around which much of
+      Panache's dialect support is organized. The official comparison also distinguishes
+      Panache from focused tools such as mdformat, Marksman, and rumdl.
+  sources:
+    - https://github.com/jolars/panache
+    - https://panache.bz/
+    - https://panache.bz/changelog.html
+    - https://panache.bz/guide/
+    - https://panache.bz/guide/comparison.html
+    - source_facts.package-manager
+  summary:
+    - >
+      Panache is a formatter, linter, and language server for Markdown, Pandoc Markdown,
+      Quarto, and R Markdown documents.
+  timeline:
+    - >
+      2026-02-11: Version 1.0.0 introduced the formatter, language server, parser,
+      completion, and flavor detection.
+    - '2026-02-12: Version 2.0.0 added the linter and expanded formatting behavior.'
+    - >
+      2026: Subsequent releases broadened Pandoc-family syntax, editor features,
+      integrations, and configuration.
+  usage:
+    - >
+      Users run panache format, panache lint, or panache lsp locally and can apply the
+      same behavior in editor and CI integrations.
+    - >
+      Configuration is discovered from project TOML files, PANACHE_CONFIG, or a
+      platform-specific user configuration directory. The nearest project configuration
+      takes precedence.
+related-packages:
+  - id: brew:rumdl
+    reason: >
+      Choose rumdl when the main requirement is fast Markdown linting with partial
+      formatting and LSP support rather than Panache's deeper Pandoc, Quarto, and R
+      Markdown syntax coverage.
+    rel: alternative
+    sources:
+      - https://panache.bz/guide/comparison.html
+      - https://rumdl.dev/
+  - id: brew:mdformat
+    reason: >
+      Choose mdformat for an opinionated, formatter-only CommonMark workflow with a
+      plugin ecosystem; choose Panache when Pandoc or Quarto constructs must be
+      understood natively.
+    rel: alternative
+    sources:
+      - https://panache.bz/guide/comparison.html
+      - https://mdformat.readthedocs.io/en/stable/
+  - id: brew:marksman
+    reason: >
+      Choose Marksman when cross-file wikilinks and Markdown knowledge-base navigation
+      are the priority; choose Panache when formatting, linting, and Pandoc-family
+      syntax are also required.
+    rel: alternative
+    sources:
+      - https://panache.bz/guide/comparison.html
+      - https://github.com/artempyanykh/marksman#readme
+  - id: brew:pandoc
+    reason: >
+      Use Pandoc after Panache in a document workflow: Panache formats and diagnoses
+      Pandoc-family source, while Pandoc converts that source into publication formats.
+    rel: adjacent_workflow
+    sources:
+      - https://panache.bz/guide/comparison.html
+      - https://pandoc.org/MANUAL.html
 category: developer-tools
 package-manager:
   brew: panache
