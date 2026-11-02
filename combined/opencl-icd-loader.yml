@@ -5,7 +5,10 @@ repo: https://github.com/KhronosGroup/OpenCL-ICD-Loader
 docs:
   - https://github.com/KhronosGroup/OpenCL-ICD-Loader#readme
   - https://registry.khronos.org/OpenCL
-config-file-location: null
+config-file-location:
+  unix:
+    - /etc/OpenCL/vendors/*.icd
+    - /etc/OpenCL/layers/*.icd
 credentials-file-location: null
 history:
   adoption-history:
@@ -78,6 +81,25 @@ history:
       Operators and developers use the package to make OpenCL discovery work in
       heterogeneous installations. The Homebrew package also installs `cllayerinfo`, a
       Khronos diagnostic tool for inspecting OpenCL layers and loader behavior.
+related-packages:
+  - id: brew:pocl
+    reason: >
+      PoCL supplies an actual portable OpenCL implementation and officially recommends
+      exposing it through an ICD loader, so it provides devices on which loader-linked
+      programs can run.
+    rel: adjacent_workflow
+    sources:
+      - https://portablecl.org/docs/html/using.html
+      - https://github.com/KhronosGroup/OpenCL-ICD-Loader
+  - id: brew:clinfo
+    reason: >
+      clinfo enumerates platforms and devices through OpenCL and is an official
+      upstream-recommended sanity check for whether the loader and installed ICDs are
+      working.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/Oblomov/clinfo
+      - https://github.com/KhronosGroup/OpenCL-ICD-Loader
 category: system
 package-manager:
   apk: cllayerinfo
