@@ -15,47 +15,105 @@ config-file-location:
     - '%APPDATA%\pandoc\defaults\*.yaml'
 credentials-file-location: null
 history:
-  - >
-    Origin: Pandoc was created by John MacFarlane, a philosophy professor at UC
-    Berkeley, after he began experimenting with Haskell around 2004. MacFarlane has
-    described the project as starting with a Markdown parser, an HTML writer, and then
-    reStructuredText and LaTeX support for his own lecture notes and writing. He
-    published Pandoc on his website around 2006 as a tarball, before Hackage and
-    cabal-install were available, and early Debian packaging by Recai Oktas gave the
-    project a much wider path to users.
-  - >
-    Architecture and lineage: Pandoc's core idea is an intermediate document
-    representation with readers and writers around it. That made it more than a Markdown
-    converter: a Haskell library and command-line program able to translate among
-    lightweight markup, HTML, TeX, word-processor, ebook, XML, wiki, notebook,
-    bibliography, slideshow, and PDF-through-engine workflows. The project also exposed
-    extension points through templates, metadata, JSON filters, Lua filters, custom
-    readers and writers, and citation processing.
-  - >
-    Adoption in writing workflows: By the early 2010s, Pandoc had become a standard
-    recommendation in plain-text scholarly and technical writing circles. Lincoln
-    Mullen's 2012 ProfHacker article presented it as a practical bridge among text
-    formats, and the 2014 Programming Historian lesson taught Pandoc and Markdown as a
-    sustainable authorship workflow for PDF, Word, HTML, LaTeX, slides, bibliographies,
-    figures, and citation-style switching. That public teaching material helped make
-    Pandoc familiar outside the Haskell community.
-  - >
-    Ecosystem role: Pandoc became infrastructure for higher-level publishing systems
-    rather than only an end-user CLI. The R Markdown package described its
-    implementation as based on Pandoc, and Quarto documentation states that Quarto is
-    based on Pandoc and uses Pandoc Markdown as its underlying document syntax. That
-    lineage made Pandoc a conversion engine for reproducible research, books, reports,
-    websites, blogs, slide decks, and notebooks across R, Python, Julia, and general
-    Markdown authoring workflows.
-  - >
-    How practitioners use it: Users usually run Pandoc as a command-line converter, for
-    example from Markdown to HTML, PDF, Word, EPUB, Beamer, reveal.js, or many other
-    targets. Advanced users add YAML defaults files, templates, citation styles,
-    bibliography data, Lua or executable filters, and custom data directories to make
-    repeatable publishing pipelines. Package managers distribute it broadly across
-    Homebrew, Debian/Ubuntu, Fedora, MacPorts, Nix, pacman, Scoop, Chocolatey, winget,
-    and other channels, while Hackage records it as both a library package and the
-    foundation for many reverse dependencies.
+  adoption-history:
+    - >
+      Pandoc is distributed through numerous operating-system and language package
+      ecosystems, including Homebrew, Debian-family distributions, Fedora-family
+      distributions, Arch, Nix, MacPorts, Chocolatey, Scoop, and WinGet. That breadth
+      has made it a standard dependency for documentation generators, publishing
+      frontends, editor integrations, and reproducible-writing pipelines.
+    - >
+      Its reader, writer, filter, template, citation, and defaults-file interfaces
+      support a large extension ecosystem. Tools such as pandoc-crossref, pandoc-plot,
+      Pandocomatic, and Pandemics build specialized workflows around the core converter.
+  package-nerd-significance:
+    - >
+      Pandoc is a canonical package-nerd utility because it provides one programmable
+      conversion layer across many markup and document formats. Installing one command
+      exposes a broad matrix of readers and writers rather than a collection of
+      format-pair converters.
+    - >
+      Its Haskell implementation and library API also make packaging consequential:
+      command-line tools and compiled filters may track Pandoc API compatibility, while
+      templates, filters, citation processors, and defaults files form a largely
+      package-manager-independent extension layer.
+  project-history:
+    - >
+      Pandoc was created by John MacFarlane and has an official copyright history
+      beginning in 2006. It developed from a markup converter into both a comprehensive
+      command-line application and a reusable Haskell library for parsing, transforming,
+      and writing document formats.
+    - >
+      Over time the project accumulated native readers and writers, a JSON
+      abstract-syntax-tree filter protocol, Lua filters, templates, citation processing,
+      defaults files, and dedicated APIs. The official release history records
+      continuing changes to formats and the library interface.
+  related-projects:
+    - >
+      pandoc-crossref extends Pandoc documents with numbered cross-references.
+      pandoc-plot executes plotting blocks and inserts generated figures. Pandocomatic
+      automates reusable Pandoc conversion templates and processing pipelines. Pandemics
+      supplies an opinionated manuscript-publishing framework around Pandoc.
+  sources:
+    - https://github.com/jgm/pandoc/blob/main/README.md
+    - https://pandoc.org/MANUAL.html
+    - https://pandoc.org/releases.html
+    - source_facts.package-manager
+  summary:
+    - >
+      Pandoc is a universal document converter and Haskell library created by John
+      MacFarlane. It converts between numerous markup, publishing, ebook,
+      office-document, and presentation formats through a shared document model.
+  timeline:
+    - '2006: The official project copyright history begins.'
+    - >
+      Later evolution: Pandoc added a reusable Haskell library, JSON and Lua filtering,
+      templates, citation processing, and defaults files.
+    - >
+      Current era: Pandoc is packaged across major Unix-like and Windows package
+      ecosystems and underpins a broad document-tooling ecosystem.
+  usage:
+    - >
+      Typical use converts an input document by selecting or inferring a reader and
+      choosing a writer with `--to`; templates, metadata, filters, citations, and
+      resource paths refine the result.
+    - >
+      Reusable YAML or JSON defaults files can capture complete command-line
+      configurations. Pandoc searches first in the working directory and then in the
+      `defaults` subdirectory of its user data directory.
+related-packages:
+  - id: brew:pandoc-crossref
+    reason: >
+      Use pandoc-crossref in Pandoc's filter pipeline to number and reference figures,
+      equations, tables, sections, and listings in technical documents.
+    rel: adjacent_workflow
+    sources:
+      - https://lierdakil.github.io/pandoc-crossref/
+      - https://pandoc.org/filters.html
+  - id: brew:pandoc-plot
+    reason: >
+      Use pandoc-plot as a Pandoc filter when documents should execute plotting code and
+      embed the resulting figures during conversion.
+    rel: adjacent_workflow
+    sources:
+      - https://laurentrdc.github.io/pandoc-plot/MANUAL.html
+      - https://pandoc.org/filters.html
+  - id: brew:pandocomatic
+    reason: >
+      Pandocomatic adds reusable YAML templates, preprocessors, postprocessors, and
+      directory conversion around Pandoc for repeatable publishing pipelines.
+    rel: adjacent_workflow
+    sources:
+      - https://heerdebeer.org/Software/markdown/pandocomatic/
+      - https://pandoc.org/MANUAL.html
+  - id: brew:pandemics
+    reason: >
+      Pandemics provides a more opinionated recipe-and-template layer over Pandoc for
+      users producing manuscripts and styled publications.
+    rel: adjacent_workflow
+    sources:
+      - https://pandemics.gitlab.io/style/
+      - https://pandoc.org/MANUAL.html
 category: developer-tools
 package-manager:
   brew: pandoc

@@ -3,29 +3,82 @@ display-name: Pandocomatic
 repo: null
 docs:
   - https://heerdebeer.org/Software/markdown/pandocomatic
-config-file-location: null
+config-file-location:
+  unix:
+    - pandocomatic.yaml in the pandocomatic data directory
+    - >
+      pandocomatic.yaml in the Pandoc data directory, falling back to the current
+      working directory
+    - pandocomatic.yaml encountered while converting a directory tree
+    - file specified with --config
+    - '-c'
 credentials-file-location: null
 history:
-  - >
-    Origin and lineage: Pandocomatic is Huub de Beer's Ruby tool for automating repeated
-    Pandoc invocations. RubyGems lists 94 versions beginning on 2015-03-14, and the
-    project manual describes it as a way to express common document-generation patterns
-    instead of repeatedly hand-writing long Pandoc command lines. It is built around
-    Pandoc and installs with `paru`, de Beer's Ruby wrapper around Pandoc.
-  - >
-    Ecosystem role and use: Pandocomatic users define templates, options, preprocessors,
-    postprocessors, and metadata-driven recipes in YAML, then apply those recipes to
-    individual files or directories. Applied to a directory, the tool can act as a
-    static site generator. This placed it in the pre-Quarto/Pandoc-manager family of
-    tools that made Pandoc more reproducible for personal publishing, academic writing,
-    and Scrivener-oriented workflows.
-  - >
-    Adoption and packaging: The public footprint is smaller than Pandoc itself but
-    broader than a one-off script: RubyGems records more than 160,000 total downloads,
-    the manual was itself generated with Pandocomatic, and Scrivomatic documentation
-    uses Pandocomatic recipes to automate Pandoc settings from Scrivener projects.
-    Homebrew packages it as `pandocomatic` for users who want the Ruby tool without
-    managing the gem directly.
+  adoption-history:
+    - >
+      Pandocomatic is distributed as a Ruby application and through Homebrew. Its
+      documented audience includes authors who want reusable conversion templates and
+      maintainers using Pandoc as part of a directory-based publishing or static-site
+      workflow.
+  package-nerd-significance:
+    - >
+      Pandocomatic treats Pandoc invocations as reusable declarative configuration. It
+      is useful when a long command line has grown into a build pipeline involving
+      templates, metadata, preprocessing, postprocessing, and repeated directory
+      conversion.
+    - >
+      Its configuration hierarchy is particularly relevant to tool-oriented users:
+      bundled defaults, shared data-directory configuration, project configuration,
+      per-directory files, and command-line overrides can be composed rather than
+      copied.
+  project-history:
+    - >
+      Huub de Beer created Pandocomatic to automate Pandoc using Paru, the Ruby wrapper
+      around Pandoc that the author wrote for this purpose. The project expanded from
+      single-document conversion into reusable templates and recursive directory
+      processing suitable for static-site generation.
+    - >
+      The official manual describes internal templates embedded in Markdown metadata,
+      external templates stored in YAML, template inheritance, preprocessors,
+      postprocessors, setup and cleanup hooks, and incremental conversion of modified
+      files.
+  related-projects:
+    - >
+      Pandoc performs the underlying document conversions. Paru is the Ruby interface
+      Pandocomatic uses to run Pandoc.
+  sources:
+    - https://github.com/htdebeer/pandocomatic
+    - https://heerdebeer.org/Software/
+    - https://heerdebeer.org/Software/markdown/pandocomatic/
+  summary:
+    - >
+      Pandocomatic is a Ruby automation layer for Pandoc that expresses conversion
+      pipelines as reusable YAML templates and can process individual documents or
+      directory trees.
+  timeline:
+    - "Initial design: Pandocomatic automated Pandoc through the author's Paru Ruby wrapper."
+    - >
+      Expanded workflow: External templates, processors, configuration inheritance,
+      recursive conversion, and modified-only builds made it usable as a static-site
+      generator.
+  usage:
+    - >
+      Users place a `pandocomatic_` block in Markdown metadata or select an external
+      template from a YAML configuration file, then run `pandocomatic` on a file or
+      directory.
+    - >
+      A template can set Pandoc options and arrange setup scripts, preprocessors,
+      postprocessors, and cleanup steps. Directory mode can apply templates by glob,
+      recurse through subdirectories, and rebuild only modified inputs.
+related-packages:
+  - id: brew:pandoc
+    reason: >
+      Pandoc is the conversion engine invoked by Pandocomatic; use Pandocomatic when its
+      direct command line needs reusable templates, processors, or directory automation.
+    rel: adjacent_workflow
+    sources:
+      - https://heerdebeer.org/Software/markdown/pandocomatic/
+      - https://pandoc.org/MANUAL.html
 tags:
   - automation
   - cli
@@ -57,12 +110,9 @@ provenance:
       Official heerdebeer.org Pandocomatic page is a full manual with installation,
       quick start, and reference chapters.
   history-sources:
-    - https://rubygems.org/gems/pandocomatic/versions
-    - https://rubygems.org/gems/pandocomatic/versions/2.1.0
-    - https://heerdebeer.org/Software/markdown/pandocomatic/
     - https://github.com/htdebeer/pandocomatic
-    - https://iandol.github.io/scrivomatic/
-    - https://formulae.brew.sh/formula/pandocomatic
+    - https://heerdebeer.org/Software/
+    - https://heerdebeer.org/Software/markdown/pandocomatic/
   repo-sources:
     - >
       source_facts.repo already provides https://github.com/htdebeer/pandocomatic; per
@@ -79,6 +129,6 @@ category-path:
   - automation
 display-name-confidence: high
 docs-confidence: high
-history-confidence: medium
+history-confidence: high
 repo-confidence: high
 tags-confidence: high
