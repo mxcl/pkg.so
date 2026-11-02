@@ -7,26 +7,53 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Ouch began as a Rust command-line project in 2021 and later moved under the ouch-org
-    organization. Its name expands to "Obvious Unified Compression Helper," which
-    captures the project's main idea: make common archive operations feel like one tool
-    rather than a collection of format-specific commands.
-  - >
-    The tool sits in the same practical space as tar, unzip, unrar, gzip, xz, zstd, lz4,
-    and brotli front ends, but its interface is deliberately extension-driven. Users run
-    `ouch decompress`, `ouch compress`, or `ouch list`; Ouch detects archive formats
-    from filenames or file signatures, supports chained formats such as `.tar.gz` and
-    `.tar.gz.xz.zst`, and can list archive contents without switching to a separate
-    tool.
-  - >
-    Adoption followed the path typical for Rust CLI utilities: source builds through
-    Cargo, release binaries on GitHub, and packaging in system package managers. The
-    Homebrew formula packages the `ouch` executable from tagged GitHub releases, builds
-    it with Rust, and lists bottled macOS and Linux artifacts; the upstream README also
-    points users to Homebrew, Arch Linux, Scoop, crates.io, and release bundles. Its
-    ecosystem role is therefore a convenience layer over established compression
-    formats, not a new archive format.
+  adoption-history:
+    - >
+      Ouch is distributed through multiple package ecosystems, including Homebrew, Arch
+      Linux, Scoop, MacPorts, Nix, Alpine Linux, and openSUSE, giving the Rust utility a
+      cross-platform terminal audience.
+  package-nerd-significance:
+    - >
+      Ouch gives archive handling a consistent command vocabulary independent of the
+      underlying format. Package users can replace memorized combinations of `tar`,
+      gzip, xz, zstd, zip, and related tools with extension-driven commands and a single
+      statically distributable program.
+  project-history:
+    - >
+      Ouch is an open-source Rust CLI whose name expands to Obvious Unified Compression
+      Helper. Development broadened the program from basic compression and extraction
+      into archive listing, standard-input decompression, accessibility-oriented output,
+      shell completions, signed release artifacts, and support for layered formats.
+  related-projects:
+    - >
+      Ouch occupies the same archive-helper tradition as format-specific Unix programs
+      and wrapper tools, while distinguishing itself through automatic format selection,
+      chained extensions, and no required runtime dependencies.
+  sources:
+    - https://github.com/ouch-org/ouch
+    - https://github.com/ouch-org/ouch/releases
+    - source_facts.package-manager
+  summary:
+    - >
+      Ouch is a cross-platform terminal utility for compressing, decompressing, and
+      inspecting archives. It infers formats from filenames or file signatures and
+      presents the same command structure across numerous archive and compression
+      formats.
+  timeline:
+    - '2020s: Ouch developed into a broadly packaged, cross-platform archive utility.'
+    - >
+      2020s: The project added formats including 7z and decompression-only RAR support
+      while retaining a unified CLI.
+  usage:
+    - >
+      Use `ouch decompress` for extraction, `ouch compress` with an output filename
+      whose extension identifies the desired format, and `ouch list` to inspect archive
+      contents. Multiple archives and standard-input decompression are supported.
+    - >
+      Ouch supports tar combinations and standalone formats including ZIP, 7z, gzip,
+      zstd, xz, bzip2, lz4, Brotli, and others; RAR support is limited to decompression
+      and listing because of the format's licensing restrictions.
+related-packages: []
 tags:
   - archives
   - cli
@@ -61,10 +88,8 @@ provenance:
     - Official README points to the GitHub wiki for compiling from source.
   history-sources:
     - https://github.com/ouch-org/ouch
-    - https://raw.githubusercontent.com/ouch-org/ouch/main/README.md
-    - https://api.github.com/repos/ouch-org/ouch
-    - https://github.com/ouch-org/ouch/releases/tag/0.8.0
-    - https://formulae.brew.sh/api/formula/ouch.json
+    - https://github.com/ouch-org/ouch/releases
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo already has https://github.com/ouch-org/ouch; per instruction,
@@ -81,6 +106,6 @@ category-path:
   - compression
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high

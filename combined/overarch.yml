@@ -9,26 +9,75 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Overarch is a Clojure project created under soulspace-org in 2023 to describe
-    software architecture as data. Its design documents position it as a response to
-    diagram-oriented architecture tools where model information is duplicated across
-    PlantUML or C4 diagrams and is hard to reuse outside the rendering step.
-  - >
-    The project borrows from C4, UML, PlantUML, GraphViz, Structurizr, and the
-    docs-as-code tradition, but its central choice is EDN: models and views are plain
-    data structures that can be composed, queried, exported, and rendered. The README
-    says it supports core and supplementary C4 diagrams except code diagrams, plus UML
-    use case, state machine, and class diagrams, with JSON and experimental Structurizr
-    export paths.
-  - >
-    In practice, Overarch is used either as an uberjar or through the Homebrew
-    `overarch` wrapper. Users keep EDN model files and template files in a project, then
-    run the CLI to render PlantUML/GraphViz/Markdown, export JSON, query elements by
-    criteria, watch model directories, or generate artifacts. Its adoption appears
-    specialized but coherent: the upstream docs link Clojars and cljdoc, example model
-    repositories, VS Code Calva and PlantUML workflows, and a Homebrew formula that
-    installs the jar-based command.
+  adoption-history:
+    - >
+      Overarch is available through Homebrew and as a standalone Java archive with
+      templates. Its documented editor workflow combines EDN models, version control,
+      watch mode, and PlantUML-aware editor extensions.
+  package-nerd-significance:
+    - >
+      Overarch is notable among architecture-as-code packages because it treats the
+      architecture model as reusable, queryable data rather than making a diagram source
+      file the canonical model. This permits one model to drive diagrams, documentation,
+      reports, templates, code, and other generated artifacts.
+  project-history:
+    - >
+      The soulspace-org project developed Overarch as a Clojure-based data model and CLI
+      for holistic descriptions of software systems and organizations. Its model covers
+      C4 and UML concepts while separating model data from views and rendered
+      representations.
+    - >
+      The changelog documents sustained expansion of its model APIs, selection criteria,
+      templates, analytics, C4 and UML views, Graphviz and PlantUML rendering, and
+      experimental Structurizr export.
+  related-projects:
+    - >
+      Overarch generates PlantUML representations for C4 and UML diagrams and Graphviz
+      representations for concept and model views. It can also export model data as JSON
+      or an experimental Structurizr representation.
+  sources:
+    - https://github.com/soulspace-org/overarch
+    - https://github.com/soulspace-org/overarch/blob/main/Changelog.md
+    - https://github.com/soulspace-org/overarch/blob/main/doc/design.md
+    - https://github.com/soulspace-org/overarch/blob/main/doc/usage.md
+  summary:
+    - >
+      Overarch is an architecture-as-data CLI and ontology for describing software
+      systems and organizations. It stores composable models in textual data and
+      generates multiple architectural views and other artifacts from them.
+  timeline:
+    - >
+      2020s: Overarch established EDN-based reusable models with C4, UML, PlantUML, and
+      Graphviz outputs.
+    - >
+      2020s: Successive releases expanded model queries, navigation APIs, template
+      generation, domain modeling, traceability, and architecture-documentation support.
+  usage:
+    - >
+      Place model and view specifications in a project directory and run `overarch` with
+      a model path and desired render format. Supported outputs include PlantUML,
+      Graphviz, Markdown, JSON, and experimental Structurizr data.
+    - >
+      Watch mode can regenerate views as model files change. Advanced workflows use
+      selection criteria, template directories, and generation configuration files to
+      produce documentation, reports, code, infrastructure, or other project artifacts.
+related-packages:
+  - id: brew:plantuml
+    reason: >
+      Overarch generates PlantUML source for its C4 and UML views, which PlantUML can
+      render into visual diagram formats.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/soulspace-org/overarch
+      - https://plantuml.com/starting
+  - id: brew:graphviz
+    reason: >
+      Overarch supports Graphviz output for concept maps and whole-model views, making
+      Graphviz the rendering tool for that documented workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/soulspace-org/overarch
+      - https://graphviz.org/documentation/
 category: developer-tools
 package-manager:
   brew: overarch
