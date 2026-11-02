@@ -94,6 +94,39 @@ history:
       OSV records and because it can run without a custom service. The README also
       documents offline scanning after downloading local OSV databases, which matters
       for reproducible audits and restricted build environments.
+related-packages:
+  - id: brew:trivy
+    reason: >
+      Choose Trivy when one tool must also cover Kubernetes, infrastructure-as-code,
+      secrets, and broad container security checks; choose OSV-Scanner for an officially
+      supported OSV frontend with developer-focused dependency extraction and
+      remediation workflows.
+    rel: alternative
+    sources:
+      - https://google.github.io/osv-scanner/
+      - https://google.github.io/osv-scanner/usage/
+      - https://trivy.dev/docs/latest/scanner/vulnerability/
+      - https://trivy.dev/docs/dev/target/sbom/
+  - id: brew:grype
+    reason: >
+      Choose Grype for Anchore's container, filesystem, and SBOM vulnerability workflow
+      backed by its aggregated local database; choose OSV-Scanner for direct OSV
+      ecosystem matching, source-project scanning, and its guided remediation features.
+    rel: alternative
+    sources:
+      - https://google.github.io/osv-scanner/
+      - https://google.github.io/osv-scanner/usage/
+      - https://oss.anchore.com/docs/projects/
+      - https://oss.anchore.com/docs/guides/vulnerability/database/
+  - id: brew:syft
+    reason: >
+      Syft can generate SPDX or CycloneDX SBOMs from images and filesystems, which
+      OSV-Scanner can then ingest as package inventory for vulnerability matching.
+    rel: adjacent_workflow
+    sources:
+      - https://google.github.io/osv-scanner/usage/
+      - https://google.github.io/osv-scanner/experimental/manual-plugin-selection/
+      - https://oss.anchore.com/docs/projects/
 category: security
 package-manager:
   apk: osv-scanner
