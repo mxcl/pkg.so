@@ -7,29 +7,92 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Packmol is a molecular-simulation utility from the Martinez/M3G research ecosystem
-    for generating initial configurations for molecular dynamics. Its documented roots
-    are in packing optimization: the Packmol README asks users to cite both a 2003
-    Journal of Computational Chemistry paper on automated generation of complex initial
-    configurations and the 2009 Journal of Computational Chemistry Packmol paper by L.
-    Martinez, R. Andrade, E. G. Birgin, and J. M. Martinez.
-  - >
-    The package solved a common preparatory problem in molecular dynamics: arranging
-    many copies of one or more molecule types into a physically reasonable starting
-    geometry before running a simulation. Packmol packs molecules into defined regions
-    of space and aims to avoid short-range repulsive interactions that would disrupt
-    early simulation steps. Its constraint model supports ordered systems such as
-    lamellar, spherical, and tubular lipid layers, while requiring only one coordinate
-    file per molecule type, molecule counts, and spatial constraints.
-  - >
-    Packmol became part of the practical computational-chemistry toolchain because it
-    focuses on an awkward setup task rather than on trajectory integration itself. Users
-    feed it PDB, TINKER, or XYZ coordinates and a Packmol input file, then pass the
-    generated coordinates into downstream molecular-dynamics or modeling packages. Its
-    ecosystem footprint includes source builds with Fortran tooling, a Python/PyPI
-    installation path, a Julia wrapper that provides executables for common platforms,
-    Debian packaging, and a Homebrew formula.
+  adoption-history:
+    - >
+      The official 2009 Packmol paper reports that successive versions had been used by
+      many members of the molecular-dynamics community since the package's 2003
+      introduction. Its practical appeal was automating starting structures that
+      previously required substantial manual work.
+    - >
+      Packmol's support for PDB, TINKER, and XYZ coordinates and its independence from a
+      particular simulation engine made it useful as a preparation step for multiple
+      molecular-dynamics ecosystems. The official site now documents command-line,
+      Julia, Python, and Conda-oriented distribution paths.
+  package-nerd-significance:
+    - >
+      Packmol is a small, focused scientific command-line program that solves an awkward
+      preprocessing problem shared by much larger simulation suites. It is commonly
+      installed beside, rather than instead of, a molecular-dynamics engine.
+    - >
+      Its text input language and portable coordinate output make system construction
+      reproducible. A packing recipe can record molecule counts, tolerances, geometry,
+      fixed structures, and spatial constraints without committing a large hand-built
+      coordinate file.
+  project-history:
+    - >
+      José Mario Martínez and Leandro Martínez introduced the packing-optimization
+      approach in work received in 2002 and published in 2003. The method formulates
+      molecular placement as a constrained optimization problem that avoids excessively
+      close atoms.
+    - >
+      Packmol was introduced in 2003 as a proof-of-concept implementation. Leandro
+      Martínez, Ricardo Andrade, Ernesto Birgin, and José Mario Martínez later
+      documented performance, scaling, parallelization, and practical use in a 2009
+      Journal of Computational Chemistry paper.
+    - >
+      The project continues under the Martínez Molecular Modeling Group at the
+      University of Campinas, with an MIT-licensed implementation and documentation
+      covering mixtures, interfaces, lipid layers, solvation, periodic boxes, and other
+      constrained geometries.
+  related-projects:
+    - >
+      GROMACS is a molecular-dynamics engine that can consume coordinate structures
+      prepared by Packmol; Packmol's user guide documents an output option specifically
+      for GROMACS box information.
+    - Packmol.jl is the project's official Julia wrapper and graphical launch path.
+    - >
+      ComplexMixtures.jl and CellListMap.jl are related tools maintained by the same
+      molecular-modeling group.
+  sources:
+    - https://m3g.github.io/main/home.html
+    - https://m3g.github.io/packmol/
+    - https://m3g.github.io/packmol/citation.shtml
+    - https://m3g.github.io/packmol/packmol.pdf
+    - https://m3g.github.io/packmol/packmol2.pdf
+  summary:
+    - >
+      Packmol constructs initial molecular configurations by optimizing molecule
+      positions and orientations under distance and spatial constraints, helping prevent
+      severe short-range clashes at the start of a simulation.
+  timeline:
+    - '2002: The foundational packing-optimization paper is submitted.'
+    - '2003: The method and original Packmol proof of concept are published.'
+    - >
+      2008: The documented check mode becomes available for validating constraints
+      without full packing.
+    - >
+      2009: A major Packmol paper documents the package's scaling, parallelization, and
+      community use.
+  usage:
+    - >
+      Users provide one coordinate file for each molecule type, molecule counts, an
+      output filename, a minimum-distance tolerance, and geometric constraints in a text
+      input file. Packmol writes a combined PDB, TINKER, or XYZ structure.
+    - >
+      Typical jobs build solvent boxes, mixtures, interfaces, membranes, shells around
+      biomolecules, and other constrained starting systems. The resulting coordinates
+      are then passed to a molecular-dynamics engine for topology preparation,
+      minimization, equilibration, and simulation.
+related-packages:
+  - id: brew:gromacs
+    reason: >
+      Use Packmol to build a clash-reduced starting coordinate system, then use GROMACS
+      to prepare, minimize, equilibrate, and run the molecular-dynamics simulation;
+      Packmol documents GROMACS-specific box metadata in its PDB output.
+    rel: adjacent_workflow
+    sources:
+      - https://m3g.github.io/packmol/userguide.shtml
+      - https://www.gromacs.org/about.html
 category: science
 package-manager:
   brew: packmol

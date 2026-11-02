@@ -9,25 +9,70 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PacketQ is a DNS-OARC command-line tool for querying packet captures with an
-    SQL-like language. Its lineage goes back to DNS2db; DNS-OARC says the project was
-    renamed PacketQ in 2011 when it was rebuilt to handle protocols beyond DNS. That
-    origin explains its niche: it kept the DNS-operations habit of post-processing PCAP
-    data, but exposed it as ad hoc queries instead of a purpose-built report generator.
-  - >
-    The tool's practical role is offline packet analysis for operators who want counts,
-    filters, aggregations, and exports without loading a capture into a full GUI
-    analyzer. DNS-OARC documents JSON as the default output, with CSV and XML options,
-    plus a simple web-server mode for inspecting captures remotely. The public release
-    list on the DNS-OARC page shows continuing packaged releases from 1.3.0 in May 2017
-    through 1.7.3 in September 2024.
-  - >
-    In packaging terms, PacketQ sits with DNS-OARC's operational tooling rather than a
-    broad developer ecosystem. DNS-OARC publishes distribution packages for Debian,
-    Ubuntu, RPM-family systems, and openSUSE/SLE; Homebrew also packages it as
-    `packetq`, preserving it as a small but useful CLI for DNS and network-analysis
-    workflows.
+  adoption-history:
+    - >
+      PacketQ became part of DNS-OARC's community software collection and has been
+      distributed through several Unix-like package ecosystems. Official DNS-OARC
+      material documents its continuing use for querying captured DNS traffic.
+    - >
+      The official record supports sustained specialist use in DNS operations and
+      research, but does not establish adoption as a general-purpose replacement for
+      full protocol-analyzer suites.
+  package-nerd-significance:
+    - >
+      PacketQ treats packet captures like queryable datasets. That makes familiar SQL
+      projections, filters, grouping, and aggregation available without first importing
+      a capture into a database.
+    - >
+      Its structured JSON, CSV, and XML output makes it useful in shell pipelines and
+      repeatable DNS-analysis jobs where an interactive packet viewer would be
+      cumbersome.
+  project-history:
+    - >
+      PacketQ originated as DNS2db, a tool centered on DNS capture analysis. It was
+      rebuilt and renamed PacketQ in 2011 when its scope expanded beyond DNS and its
+      query model became more general.
+    - >
+      The project later moved under DNS-OARC stewardship and is maintained in the
+      DNS-OARC PacketQ repository. Its core design remains a command-line SQL-like
+      interface over PCAP and DNSTAP data.
+  related-projects:
+    - DNS2db was PacketQ's predecessor before the 2011 rewrite and rename.
+    - PacketQ belongs to DNS-OARC's collection of DNS operations and measurement tools.
+    - >
+      Wireshark and TShark are alternative packet-analysis interfaces; PacketQ
+      emphasizes SQL queries and structured results.
+  sources:
+    - https://codeberg.org/DNS-OARC/PacketQ
+    - https://www.dns-oarc.net/oarc/software
+    - https://www.dns-oarc.net/tools/packetq
+  summary:
+    - >
+      PacketQ is a DNS-OARC command-line tool that runs SQL-like queries directly
+      against PCAP and DNSTAP data and emits JSON, CSV, or XML results.
+  timeline:
+    - '2011: DNS2db is rebuilt and renamed PacketQ as support expands beyond DNS.'
+    - >
+      2017: The official release record shows the modern 1.x release line in public
+      distribution.
+  usage:
+    - >
+      Users supply a SQL-like SELECT query and one or more capture inputs to extract
+      fields, filter records, calculate aggregates, or group traffic observations.
+    - >
+      PacketQ is particularly suited to DNS capture analysis, batch processing, and
+      pipelines that consume JSON or delimited output. It also includes a simple web
+      server for remote capture inspection.
+related-packages:
+  - id: brew:wireshark
+    reason: >
+      Choose PacketQ for repeatable SQL-style queries and structured output from
+      captures; choose Wireshark for interactive inspection and detailed visual protocol
+      dissection.
+    rel: alternative
+    sources:
+      - https://www.dns-oarc.net/tools/packetq
+      - https://www.wireshark.org/docs/
 tags:
   - cli
   - dns
@@ -55,9 +100,9 @@ provenance:
       Official DNS-OARC PacketQ page links to README, FAQ, functions, and fields
       documentation on the official Codeberg repository.
   history-sources:
+    - https://codeberg.org/DNS-OARC/PacketQ
+    - https://www.dns-oarc.net/oarc/software
     - https://www.dns-oarc.net/tools/packetq
-    - https://github.com/DNS-OARC/PacketQ
-    - https://formulae.brew.sh/formula/packetq
   repo-sources:
     - >
       source_facts.repo is empty; official DNS-OARC PacketQ page lists Code Repositories

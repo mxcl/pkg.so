@@ -18,30 +18,91 @@ credentials-file-location:
   windows:
     - Packetbeat keystore in the directory defined by path.data
 history:
-  - >
-    Packetbeat began as an open-source network packet analytics project by Monica Sarbu
-    and Tudor Golubenco. Elastic acquired it on May 27, 2015, describing it as a
-    real-time packet analytics solution built on the Elasticsearch/Kibana stack and
-    introducing Beats, a broader framework for lightweight data shippers.
-  - >
-    That acquisition made Packetbeat the first Beat and set the pattern for the Beats
-    family: small Go agents installed near workloads, collecting a single class of
-    operational data and sending it to Elasticsearch directly or through Logstash.
-    Elastic positioned libbeat as the shared forwarding library and named future Beats
-    for logs, infrastructure metrics, applications, operating systems, and
-    virtualization data.
-  - >
-    Packetbeat's practical job is application-level network observability rather than
-    full packet capture. Elastic's documentation describes it as a real-time network
-    packet analyzer that captures traffic between application servers, decodes protocols
-    such as HTTP, MySQL, and Redis, correlates requests and responses, and records
-    transaction fields for analysis in Elasticsearch and Kibana.
-  - >
-    In the Elastic ecosystem, Packetbeat filled the gap between log shippers and metrics
-    collectors by showing service behavior from the wire. Operators deploy it on hosts
-    or containers to troubleshoot latency, errors, database calls, and protocol-level
-    behavior without changing application code, while security and observability teams
-    use the indexed transactions as another stream in the Elastic Stack.
+  adoption-history:
+    - >
+      Elastic acquired Packetbeat in May 2015 and used it as the starting point for the
+      broader Beats family of lightweight data shippers. Packetbeat became one of the
+      first officially supported Beats when the production-ready Beats platform was
+      announced in November 2015.
+    - >
+      Packetbeat is deployed on application hosts, containers, dedicated monitoring
+      servers, switch mirror ports, and network taps. Its integration with
+      Elasticsearch, Logstash, and Kibana made application-layer network observations
+      part of the same operational-data workflow as logs and metrics.
+  package-nerd-significance:
+    - >
+      Packetbeat helped establish the lightweight-agent pattern in the Elastic
+      ecosystem: capture data close to its source, normalize it into structured events,
+      and ship it to a central analysis system.
+    - >
+      For package maintainers and operators it combines several traditionally separate
+      concerns—privileged packet capture, protocol decoding, service configuration,
+      secret storage, and observability-stack integration—in one deployable agent.
+  project-history:
+    - >
+      Monica Sarbu and Tudor Golubenco created Packetbeat after working in network
+      packet analytics and encountering the complexity of extracting useful application
+      information from wire data. The project correlated requests and responses from
+      captured application protocols and emitted structured events for Elasticsearch.
+    - >
+      Elastic acquired Packetbeat on May 27, 2015. Packetbeat then became the foundation
+      for the Beats framework, a shared Go-based platform for small operational-data
+      shippers.
+    - >
+      Beats 1.0.0 was released on November 24, 2015 with Packetbeat, Filebeat, and
+      Topbeat as the first officially supported Beats. Packetbeat has since been
+      maintained in Elastic's shared Beats repository.
+  related-projects:
+    - >
+      Packetbeat is built on the libbeat framework and maintained in the Elastic Beats
+      monorepo.
+    - >
+      Elasticsearch stores and searches Packetbeat events, Logstash can process them in
+      transit, and Kibana provides visualization and analysis.
+    - >
+      Other official Beats apply the same shipper model to logs, metrics, availability,
+      audit data, and Windows events.
+  sources:
+    - https://www.elastic.co/blog/beats-1-0-0
+    - https://www.elastic.co/cn/about/press/elastic-acquires-packetbeat
+    - https://www.elastic.co/docs/reference/beats
+    - https://www.elastic.co/docs/reference/beats/packetbeat
+  summary:
+    - >
+      Packetbeat is Elastic's lightweight real-time network packet analyzer and data
+      shipper. It captures traffic, decodes supported application protocols, correlates
+      requests with responses, and sends structured transactions to Elasticsearch or
+      Logstash.
+  timeline:
+    - '2015-05-27: Elastic acquires Packetbeat and announces the Beats framework.'
+    - '2015-11-24: Beats 1.0.0 makes Packetbeat one of the first officially supported Beats.'
+  usage:
+    - >
+      Operators configure capture interfaces and protocols in packetbeat.yml, then run
+      Packetbeat on application hosts or against mirrored or tapped traffic. It extracts
+      fields such as latency, status, addresses, and protocol-specific transaction data.
+    - >
+      Packetbeat can publish directly to Elasticsearch or through Logstash. Elastic
+      provides setup commands for index templates and Kibana dashboards, while sensitive
+      configuration values can be placed in the Packetbeat keystore under path.data.
+related-packages:
+  - id: brew:wireshark
+    reason: >
+      Choose Wireshark for interactive inspection of individual packets and broad
+      protocol dissection; choose Packetbeat when decoded transactions should be
+      continuously shipped into an observability datastore.
+    rel: alternative
+    sources:
+      - https://www.elastic.co/docs/reference/beats/packetbeat
+      - https://www.wireshark.org/docs/
+  - id: brew:logstash
+    reason: >
+      Packetbeat can send its events through Logstash when they need centralized
+      filtering, transformation, or routing before reaching Elasticsearch.
+    rel: adjacent_workflow
+    sources:
+      - https://www.elastic.co/docs/reference/beats/packetbeat
+      - https://www.elastic.co/docs/reference/logstash
 tags:
   - cli
   - elasticsearch
@@ -70,10 +131,10 @@ provenance:
       Official Elastic documentation page provides Packetbeat reference, quick start,
       traffic sniffing, fields, and supported protocols.
   history-sources:
-    - https://www.elastic.co/about/press/elastic-acquires-packetbeat
+    - https://www.elastic.co/blog/beats-1-0-0
+    - https://www.elastic.co/cn/about/press/elastic-acquires-packetbeat
+    - https://www.elastic.co/docs/reference/beats
     - https://www.elastic.co/docs/reference/beats/packetbeat
-    - https://www.elastic.co/beats
-    - https://github.com/elastic/beats
   repo-sources:
     - >
       source_facts.repo already provides https://github.com/elastic/beats, so repository

@@ -8,29 +8,73 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Packetry was created by Great Scott Gadgets as the host-side analysis application
-    for Cynthion, the company's FPGA-based USB 2.0 analysis and experimentation
-    hardware. Great Scott Gadgets introduced it publicly in a 7 April 2023 engineering
-    post as a new front-end for using Cynthion to capture and analyze USB traffic on the
-    wire.
-  - >
-    Its design reflects the data rate problem of high-speed USB analysis. Great Scott
-    Gadgets described high-speed captures, with metadata, as producing more than half a
-    gigabit per second of raw data, so Packetry was designed around streaming captured
-    packets to a flat byte stream plus indexes rather than building heavyweight
-    in-memory packet objects. The user interface presents USB traffic hierarchically as
-    packets, transactions, transfers, endpoints, and devices, borrowing the structured
-    browsing style associated with tools such as ViewSB while targeting larger
-    high-speed captures.
-  - >
-    Practitioners use Packetry either for live capture with Cynthion or to inspect saved
-    captures. The documentation lists support for visualizing physical-layer packet data
-    at High Speed, Full Speed, and Low Speed USB rates, and its quick-start workflow
-    covers installing Cynthion host software, launching Packetry, selecting Cynthion,
-    and starting capture. Distribution is developer-oriented: prebuilt release artifacts
-    are documented for Linux and Windows, Homebrew installs it on macOS, and source
-    builds use Rust plus GTK 4.
+  adoption-history:
+    - >
+      Packetry is distributed as the primary graphical analysis application in Great
+      Scott Gadgets' Cynthion workflow. The official quick start documents Homebrew
+      installation on macOS, an AppImage on Linux, and a Windows installer, alongside
+      source builds.
+    - >
+      Official sources document its intended Cynthion and saved-capture workflows, but
+      provide too little evidence to claim broad adoption outside the USB
+      hardware-development and reverse-engineering community.
+  package-nerd-significance:
+    - >
+      Packetry brings hardware-assisted USB capture into a cross-platform desktop
+      package while retaining a command-line launcher and standard capture-file
+      interchange.
+    - >
+      Its ability to show USB packets, transactions, transfers, descriptors, and device
+      topology gives package users a specialized analyzer rather than a generic network
+      sniffer with incidental USB support.
+  project-history:
+    - >
+      Great Scott Gadgets developed Packetry as a USB 2.0 protocol-analysis application
+      for Cynthion and for previously recorded USB traffic. The implementation is
+      written in Rust and uses GTK for its graphical interface.
+    - >
+      The first public release was published in July 2024. Later 2024 releases added a
+      command-line wrapper, AppImage packaging, transaction- and packet-level views,
+      keyboard shortcuts, additional capture-device support, and early HID-descriptor
+      support.
+    - >
+      Development subsequently added PcapNG support, Cynthion non-packet events, target
+      VBUS power control, and deeper HID report-descriptor decoding.
+  related-projects:
+    - >
+      Cynthion is the documented hardware capture device that sends observed USB traffic
+      to Packetry over its control connection.
+    - >
+      Packetry reads and writes USB capture files, including pcap data using the
+      LINKTYPE_USB_2_0 link-layer type.
+  sources:
+    - https://github.com/greatscottgadgets/packetry/blob/main/CHANGELOG.md
+    - https://packetry.readthedocs.io/en/latest/quick_start.html
+    - https://packetry.readthedocs.io/en/latest/user_interface.html
+    - https://packetry.readthedocs.io/en/latest/what_is_packetry.html
+  summary:
+    - >
+      Packetry is Great Scott Gadgets' graphical USB 2.0 protocol analyzer for live
+      Cynthion captures and previously saved USB traffic.
+  timeline:
+    - "2024-07-16: Packetry's initial public release is published."
+    - '2024-08: A command-line wrapper and Linux AppImage are added.'
+    - >
+      2024-10: Transaction-level views, additional capture-device support, and initial
+      HID support arrive.
+    - >
+      2025-09: PcapNG, Cynthion event and power-control support, and HID
+      report-descriptor decoding are added.
+  usage:
+    - >
+      For live analysis, users connect Cynthion's control port to the analysis computer
+      and place its target ports between the USB host and device. Packetry then captures
+      and visualizes low-, full-, or high-speed USB traffic.
+    - >
+      Packetry can also open and save compatible capture files without Cynthion. Its
+      interface organizes traffic into packets, transactions, transfers, descriptors,
+      devices, and detailed decoded fields.
+related-packages: []
 category: networking
 package-manager:
   brew: packetry
