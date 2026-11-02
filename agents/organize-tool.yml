@@ -4,7 +4,19 @@ repo: https://github.com/tfeldmann/organize
 docs:
   - https://organize.readthedocs.io/
   - https://github.com/tfeldmann/organize#readme
-config-file-location: null
+config-file-location:
+  linux:
+    - $ORGANIZE_CONFIG
+    - ~/.config/organize/config.yaml
+    - config.yaml at the path reported by `organize show --path`
+  macos:
+    - $ORGANIZE_CONFIG
+    - ~/Library/Application Support/organize/config.yaml
+    - config.yaml at the path reported by `organize show --path`
+  windows:
+    - '%ORGANIZE_CONFIG%'
+    - '%APPDATA%\organize\config.yaml'
+    - config.yaml at the path reported by `organize show --path`
 credentials-file-location: null
 history:
   adoption-history:
@@ -76,6 +88,16 @@ history:
       Rules combine locations, targets, filters, and actions. This makes the package
       useful for small automations that would otherwise become one-off shell scripts,
       Finder/Explorer drag-and-drop work, or proprietary desktop automation rules.
+related-packages:
+  - id: cask:hazel
+    reason: >
+      Hazel is the official macOS graphical alternative cited by organize; choose it for
+      continuously monitored folders and a native rule editor instead of a
+      cross-platform YAML CLI.
+    rel: alternative
+    sources:
+      - https://github.com/tfeldmann/organize
+      - https://www.noodlesoft.com/manual/hazel
 tags:
   - automation
   - cli
