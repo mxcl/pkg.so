@@ -4,8 +4,14 @@ repo: null
 docs:
   - https://docs.osctrl.net/
   - https://docs.osctrl.net/components/osctrl-mcp
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  unix:
+    - osctrl-api.json (path supplied through --config
+    - OSCTRL_API_FILE)
+credentials-file-location:
+  unix:
+    - osctrl-api.json (contains the API token; path supplied through --config
+    - OSCTRL_API_FILE)
 history:
   adoption-history:
     - >
@@ -35,6 +41,15 @@ history:
     - >
       The standalone server communicates over standard input and output. Fleet tools
       enforce permissions; mutating tools are separately gated and disabled by default.
+related-packages:
+  - id: brew:osctrl-cli
+    reason: >
+      Use osctrl-cli for human-operated shell scripts against the same osctrl-api
+      service, while osctrl-mcp provides typed tools and context to MCP clients.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.osctrl.net/components/osctrl-mcp/
+      - https://docs.osctrl.net/usage/osctrl-cli/
 tags:
   - cli
   - endpoint-management
