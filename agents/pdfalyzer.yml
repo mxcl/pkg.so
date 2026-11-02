@@ -9,25 +9,72 @@ config-file-location:
     - ~/.pdfalyzer
 credentials-file-location: null
 history:
-  - >
-    The Pdfalyzer began as a Python security-analysis tool for inspecting the logical
-    object tree inside PDF files. Its GitHub repository was created in September 2022,
-    and the project positions itself around visualizing PDF internals, scanning embedded
-    streams with YARA rules, and helping analysts reason about suspicious structures
-    such as OpenAction, JavaScript, forms, fonts, and hidden binary data.
-  - >
-    Its lineage is deliberately practical rather than standards-library oriented: the
-    core wraps PDF objects gathered through pypdf in an anytree structure, formats
-    output with Rich, and delegates byte-pattern extraction to the author's Yaralyzer
-    project. The README also points analysts toward Didier Stevens's PDF tools as a
-    cross-check, which places Pdfalyzer in the malware-analysis and document-forensics
-    niche rather than the general PDF manipulation niche.
-  - >
-    In day-to-day use, practitioners run `pdfalyze` against a sample to print or export
-    colored tree views, enable stream scanning when hunting suspicious bytes, and
-    optionally install the `extract` extras for text extraction and OCR-assisted
-    workflows. The package also ships small utilities for combining PDFs, extracting
-    page ranges, extracting text, and installing Didier Stevens's parser tooling.
+  adoption-history:
+    - >
+      The project is available through Python packaging and Homebrew, while the input
+      record also identifies a Nix package. Its preferred end-user installation method
+      is pipx.
+    - >
+      Its adoption niche is security research and suspicious-document triage: it
+      visualizes PDF object relationships and applies PDF-specific YARA rules without
+      executing embedded JavaScript or OpenAction entries.
+  package-nerd-significance:
+    - >
+      Pdfalyzer combines several familiar open-source components—pypdf, anytree, Rich,
+      and YARA—into an opinionated forensic CLI. Package users receive both the main
+      analyzer and small utilities for combining PDFs and extracting pages or text.
+    - >
+      Its colorful tree visualization and rule-assisted stream inspection occupy a
+      narrower security-analysis niche than general PDF renderers, editors, or
+      conversion tools.
+  project-history:
+    - >
+      The Pdfalyzer was created as a Python toolkit for inspecting the logical,
+      tree-like object structure inside PDF documents and finding suspicious content
+      embedded in binary streams.
+    - >
+      The project grew to include PDF-specific YARA scanning, stream decoding through
+      Yaralyzer, font inspection, page and text extraction, and a library interface.
+  related-projects:
+    - >
+      Yaralyzer performs the project's detailed byte-pattern extraction, while YARA
+      supplies its detection-rule model. The README also documents using Didier
+      Stevens's PDF tools as a cross-check during malicious-PDF investigations.
+  sources:
+    - https://github.com/michelcrypt4d4mus/pdfalyzer
+  summary:
+    - >
+      The Pdfalyzer is a PDF security-analysis toolkit that visualizes internal object
+      trees, scans streams with PDF-specific YARA rules, and includes supporting
+      extraction utilities.
+  timeline:
+    - >
+      2022: The project's early public documentation framed it around malicious-PDF
+      analysis and gaps in existing PDF inspection tools.
+    - >
+      The toolkit subsequently expanded its analyzer, bundled rules, extraction
+      commands, tests, and configurable runtime behavior.
+  usage:
+    - >
+      Run `pdfalyze FILE` for the standard analysis set; request stream output when
+      byte-pattern hunting is needed, noting that this mode can be extremely verbose.
+    - >
+      Place a `.pdfalyzer` file in the current directory for project-specific options or
+      in the user's home directory for user defaults. The current-directory file takes
+      precedence.
+    - >
+      Use the optional extraction installation extras when encrypted documents,
+      image-assisted text extraction, or the bundled extraction commands are required.
+related-packages:
+  - id: brew:yara
+    reason: >
+      YARA is the documented rule engine behind Pdfalyzer's PDF-specific
+      malicious-content scans, so the standalone tool is useful for authoring and
+      testing rules outside the PDF visualization workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/michelcrypt4d4mus/pdfalyzer
+      - https://virustotal.github.io/yara/
 tags:
   - analysis
   - cli
@@ -59,9 +106,6 @@ provenance:
       troubleshooting.
   history-sources:
     - https://github.com/michelcrypt4d4mus/pdfalyzer
-    - https://api.github.com/repos/michelcrypt4d4mus/pdfalyzer
-    - https://raw.githubusercontent.com/michelcrypt4d4mus/pdfalyzer/master/README.md
-    - https://formulae.brew.sh/formula/pdfalyzer
   repo-sources:
     - >
       source_facts.repo is empty; source_facts.homepage points to the official GitHub
@@ -78,6 +122,6 @@ category-path:
   - pdf
 display-name-confidence: high
 docs-confidence: high
-history-confidence: medium
+history-confidence: high
 repo-confidence: high
 tags-confidence: high
