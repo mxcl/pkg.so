@@ -12,27 +12,74 @@ config-file-location:
     - $OVERMIND_ENV
 credentials-file-location: null
 history:
-  - >
-    Overmind is a Go process manager created in 2016 by Sergey Alexandrovich for
-    Procfile-based development workflows. Its lineage starts with the Heroku-style
-    Procfile and Foreman: a simple file names the processes an application needs, such
-    as a web server, worker, and asset builder, and a manager starts them together.
-  - >
-    The key design change was to pair Procfile management with tmux. The README and Evil
-    Martians' 2017 introduction describe the problem with many earlier Procfile tools:
-    child processes often behave as if they are writing to files, which can damage
-    colored or interactive terminal output. Overmind starts each process in a tmux
-    session and captures output through tmux control mode, while letting developers
-    connect to, restart, or isolate individual processes.
-  - >
-    Overmind became a practical development tool for Rails, Sidekiq, frontend builders,
-    and similar multi-process stacks. Users put commands in `Procfile`, run `overmind
-    start`, scale or filter processes, assign ports, allow selected processes to die,
-    auto-restart selected processes, and use `.overmind.env` or environment variables
-    for configuration. The Homebrew formula depends on tmux and builds from Go source;
-    the README also documents Ruby gem installation, prebuilt GitHub binaries, and `go
-    install`, which reflects adoption across macOS, Linux, and BSD developer
-    environments.
+  adoption-history:
+    - >
+      Overmind is packaged by Homebrew and Nix. Its single-binary distribution and
+      compatibility with established Procfile conventions make it particularly
+      convenient for local application-development environments.
+  package-nerd-significance:
+    - >
+      Overmind represents a distinct branch of the Foreman family: it preserves the
+      portable Procfile workflow while exposing each process through tmux. Package users
+      gain selective process control and native terminal behavior without adopting a
+      full service-orchestration platform.
+  project-history:
+    - >
+      Sergey Aleksandrovich created Overmind after developing the smaller Hivemind
+      Procfile runner. It addressed limitations the author observed in Foreman-style
+      managers, especially buffered or altered terminal output, while adding tmux-backed
+      process sessions and finer controls.
+    - >
+      The project evolved into a Go command-line application supporting selective
+      restarts, process connections, one-off commands, environment layering, and
+      configurable Procfile paths.
+  related-projects:
+    - Hivemind is the author's simpler Procfile runner and the closest sibling project.
+    - Foreman established the Procfile process-manager workflow that Overmind extends.
+    - >
+      tmux supplies the terminal multiplexing foundation used to manage and expose
+      individual processes.
+  sources:
+    - https://github.com/DarthSim/hivemind#readme
+    - https://github.com/DarthSim/overmind#readme
+    - https://github.com/DarthSim/overmind/releases
+    - source_facts.package-manager
+  summary:
+    - >
+      Overmind is a Go process manager that runs the commands in an application's
+      Procfile inside a tmux session. It is designed for local multi-process development
+      while retaining interactive terminal behavior.
+  timeline:
+    - >
+      2017: Overmind and its sibling Hivemind were publicly introduced for
+      Procfile-based development.
+    - >
+      2024: The 2.5 release series maintained the Go installation and packaged-binary
+      workflow.
+  usage:
+    - >
+      Users place a Procfile in an application directory and run `overmind start`. They
+      can connect to an individual process, restart or stop selected processes, run
+      one-off commands in the loaded environment, and override the Procfile or
+      environment files through documented options and variables.
+related-packages:
+  - id: brew:hivemind
+    reason: >
+      Choose Hivemind for the same author's smaller Procfile runner when tmux sessions,
+      process attachment, and selective process control are unnecessary.
+    rel: alternative
+    sources:
+      - https://github.com/DarthSim/overmind#readme
+      - https://github.com/DarthSim/hivemind#readme
+  - id: brew:foreman
+    reason: >
+      Choose Foreman for the original Ruby-based Procfile workflow and its
+      service-manager export features; choose Overmind when tmux-backed interactive
+      process control is more important.
+    rel: alternative
+    sources:
+      - https://github.com/DarthSim/overmind#readme
+      - https://github.com/ddollar/foreman#readme
 tags:
   - cli
   - development-workflow
@@ -65,12 +112,10 @@ provenance:
       Official README includes installation, build, and usage sections, including help
       commands.
   history-sources:
-    - https://github.com/DarthSim/overmind
-    - https://raw.githubusercontent.com/DarthSim/overmind/master/README.md
-    - https://evilmartians.com/chronicles/introducing-overmind-and-hivemind.md
-    - https://api.github.com/repos/DarthSim/overmind
-    - https://github.com/DarthSim/overmind/releases/tag/v2.5.1
-    - https://formulae.brew.sh/api/formula/overmind.json
+    - https://github.com/DarthSim/hivemind#readme
+    - https://github.com/DarthSim/overmind#readme
+    - https://github.com/DarthSim/overmind/releases
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo already has https://github.com/DarthSim/overmind; per
@@ -87,6 +132,6 @@ category-path:
   - procfile
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high

@@ -7,32 +7,73 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    The overturemaps package is the official Python command-line tool and library for
-    the Overture Maps Foundation, a Linux Foundation project announced on 15 December
-    2022 by AWS, Meta, Microsoft, and TomTom to produce interoperable open map data.
-    Overture's larger lineage matters for the package: the tool is not a general GIS
-    stack, but a distribution client for Overture's normalized, cloud-hosted map
-    datasets and schema.
-  - >
-    Overture released its first worldwide open map dataset on 26 July 2023 as
-    2023-07-26-alpha.0, with Places of Interest, Buildings, Transportation Network, and
-    Administrative Boundaries layers. The Python client appeared later as the
-    lightweight way for developers to fetch that cloud-native data without hand-writing
-    S3, STAC, GeoParquet, or bounding-box filtering code; its GitHub repository was
-    created on 5 April 2024 and PyPI's first 0.1.0 upload followed on 8 April 2024.
-  - >
-    In practice, package users run `overturemaps download` for a feature type and
-    optional bounding box, streaming results into GeoJSON, GeoJSONSeq, or GeoParquet, or
-    use the Python API to get Arrow batches and GeoDataFrames. That puts the package in
-    the geospatial data plumbing layer: useful to GIS analysts, map application
-    developers, and data engineers who want Overture data in QGIS, DuckDB, geopandas, or
-    downstream map-building pipelines.
-  - >
-    The packaging story broadened with PyPI, conda-forge, uvx, and Homebrew installation
-    paths. PyPI records version 1.0.0 on 1 May 2026 and 1.0.1 on 30 June 2026, marking
-    the client as a small but formalized companion to Overture's production data
-    releases rather than a one-off example script.
+  adoption-history:
+    - >
+      The client is officially distributed through Python packaging, conda-forge,
+      Homebrew, and uv-based execution. It became a convenient entry point for
+      developers who need a bounded subset of Overture data without manually managing
+      cloud GeoParquet paths.
+    - >
+      Its adoption follows the broader Overture Maps effort, whose datasets are used in
+      GIS, analytics, and mapping applications and are published in cloud-native
+      formats.
+  package-nerd-significance:
+    - >
+      The package turns a very large cloud geospatial dataset into a normal shell and
+      Python workflow. It is interesting to package users because it combines streaming
+      spatial extraction, format conversion, automatic release discovery, and a library
+      API without requiring a database server or local mirror.
+  project-history:
+    - >
+      The Overture Maps Foundation launched in December 2022 to produce interoperable
+      open map data. The overturemaps-py project subsequently became the foundation's
+      official Python CLI and library for accessing that data.
+    - >
+      The client grew from bounding-box downloads and GeoJSON or GeoParquet conversion
+      into a broader interface with a Python API, STAC-based release discovery, GERS
+      entity lookup, release inspection, and change queries.
+  related-projects:
+    - >
+      The Overture documentation presents DuckDB as another primary way to query the
+      same cloud-hosted GeoParquet data.
+    - The Overture STAC catalog lets the client locate current datasets efficiently.
+    - >
+      GERS provides stable entity identifiers used by the client's lookup and
+      change-oriented commands.
+  sources:
+    - https://docs.overturemaps.org/getting-data/overturemaps-py/
+    - https://github.com/OvertureMaps/overturemaps-py#readme
+    - https://github.com/OvertureMaps/overturemaps-py/releases
+    - https://overturemaps.org/about/who-we-are/
+  summary:
+    - >
+      The Overture Maps Python Client is the foundation's official command-line tool and
+      Python library for downloading and processing Overture map data. It streams
+      selected regions from cloud-hosted GeoParquet and writes common geospatial
+      formats.
+  timeline:
+    - '2022: The Overture Maps Foundation launched.'
+    - >
+      2024: Early client development established the CLI, GeoParquet access, and Python
+      reader APIs.
+    - '2025: STAC discovery and GERS lookup broadened the client workflow.'
+  usage:
+    - >
+      Use `overturemaps download` with a feature type, optional bounding box, output
+      format, and destination to extract map data. `overturemaps gers` retrieves a
+      feature by stable GERS ID, while Python users can stream Arrow record batches or
+      construct GeoPandas data frames.
+related-packages:
+  - id: brew:duckdb
+    reason: >
+      Use DuckDB alongside the Overture client for SQL analysis of Overture's GeoParquet
+      files; Overture's official documentation presents the CLI and DuckDB as primary
+      access methods.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.overturemaps.org/getting-data/
+      - https://docs.overturemaps.org/getting-data/cloud-sources/
+      - https://duckdb.org/docs/stable/data/parquet/overview
 tags:
   - cli
   - geojson
@@ -63,15 +104,10 @@ provenance:
       Official Overture Maps documentation has a dedicated Python Client page and
       top-level documentation site.
   history-sources:
-    - >
-      https://www.linuxfoundation.org/press/linux-foundation-announces-overture-maps-foundation-to-build-interoperable-open-map-data
-    - >
-      https://overturemaps.org/announcements/2023/overture-maps-foundation-releases-first-world-wide-open-map-dataset/
-    - https://github.com/OvertureMaps/overturemaps-py
-    - https://api.github.com/repos/OvertureMaps/overturemaps-py
     - https://docs.overturemaps.org/getting-data/overturemaps-py/
-    - https://pypi.org/project/overturemaps/
-    - https://pypi.org/pypi/overturemaps/json
+    - https://github.com/OvertureMaps/overturemaps-py#readme
+    - https://github.com/OvertureMaps/overturemaps-py/releases
+    - https://overturemaps.org/about/who-we-are/
   repo-sources:
     - >
       Official Overture Maps GitHub organization lists overturemaps-py as Overture's
