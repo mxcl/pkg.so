@@ -5,7 +5,9 @@ repo: https://github.com/openshift/oc
 docs:
   - >
     https://docs.redhat.com/en/documentation/openshift_container_platform/latest/html/cli_tools/openshift-cli-oc
-config-file-location: null
+config-file-location:
+  unix: ${HOME}/.kube/config
+  windows: '%USERPROFILE%\.kube\config'
 credentials-file-location:
   unix: ${HOME}/.kube/config
   windows: '%USERPROFILE%\.kube\config'
@@ -79,6 +81,24 @@ history:
       The CLI reads the same kubeconfig-style credentials location used by Kubernetes
       clients, which lets it fit into the broader Kubernetes tooling ecosystem while
       still exposing OpenShift-specific commands such as project and app helpers.
+related-packages:
+  - id: brew:kubernetes-cli
+    reason: >
+      Choose kubectl for a vendor-neutral Kubernetes client; oc provides the same core
+      capabilities plus native OpenShift resources, authentication, and application
+      helpers.
+    rel: alternative
+    sources:
+      - https://docs.okd.io/latest/cli_reference/openshift_cli/usage-oc-kubectl.html
+      - https://kubernetes.io/docs/reference/kubectl/
+  - id: brew:helm
+    reason: >
+      Helm complements oc by installing and upgrading packaged Kubernetes applications
+      as charts on clusters that oc administers.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.okd.io/latest/cli_reference/index.html
+      - https://helm.sh/docs/intro/introduction/
 category: cloud-infrastructure
 package-manager:
   brew: openshift-cli
