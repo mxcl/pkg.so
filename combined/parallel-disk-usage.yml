@@ -8,27 +8,74 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Parallel Disk Usage, installed as `pdu`, is a Rust disk-usage visualizer created in
-    2021; its GitHub repository was created on 2021-05-16. It entered an ecosystem
-    already full of `du` descendants and terminal disk analyzers, so its pitch was
-    explicit: a highly parallelized directory tree analyzer that renders graphical
-    charts for disk usage and competes with tools such as `dust`, `dutree`, `dua`,
-    `ncdu`, and `gdu`.
-  - >
-    The tool's role is practical filesystem triage. Users point `pdu` at one or more
-    files or directories and get a relative size chart of the tree; options control
-    depth, chart size, progress reporting, and hardlink detection/deduplication. The
-    README also exposes a library crate and JSON input/output flags, allowing users to
-    pipe disk-usage data through other CLI tools or build specialized front ends around
-    the same core.
-  - >
-    Adoption is mostly package-registry and distribution driven rather than
-    institutional. The project publishes through crates.io, GitHub Releases, Homebrew,
-    Nix, pacman/Arch, and similar channels; the README includes a Repology packaging
-    badge and Arch installation instructions. Starting with version 0.23.0, the project
-    documents GitHub release artifact attestations, showing a packaging focus on
-    downloadable binaries as well as `cargo install`.
+  adoption-history:
+    - >
+      The project distributes `pdu` through Cargo and release binaries, while the
+      supplied package metadata records Homebrew, Arch Linux, and Nix packaging. This
+      makes it available both as a Rust ecosystem package and a native system package.
+  package-nerd-significance:
+    - >
+      pdu belongs to the modern wave of fast, single-binary replacements for classic
+      Unix inspection commands. Its notable angle is parallel scanning combined with a
+      compact graphical tree, plus machine-readable JSON interfaces that let it
+      participate in pipelines.
+  project-history:
+    - >
+      Parallel Disk Usage was created as a highly parallel directory-tree analyzer. Its
+      official documentation positions `pdu` as an alternative to `dust` and `dutree`,
+      while also comparing it with `dua`, `ncdu`, `gdu`, and traditional `du`.
+    - >
+      The project is both an executable and a Rust library. JSON input and output modes
+      were added as an integration boundary for other command-line tools.
+  related-projects:
+    - >
+      Its closest peers are non-interactive tree summaries such as Dust and interactive
+      analyzers such as ncdu and dua-cli. The official README maintains a broader list
+      of CLI, TUI, and GUI disk-usage programs.
+  sources:
+    - https://github.com/KSXGitHub/parallel-disk-usage
+    - https://github.com/KSXGitHub/parallel-disk-usage/blob/master/USAGE.md
+    - source_facts.package-manager
+  summary:
+    - >
+      Parallel Disk Usage, invoked as `pdu`, scans files and directories concurrently
+      and renders their relative disk consumption as a terminal tree chart.
+  timeline:
+    - The maintained release history is published in the official GitHub repository.
+  usage:
+    - >
+      Run `pdu` with zero or more paths to compare directory trees. Options control
+      depth, chart dimensions, apparent size, hard-link deduplication, progress
+      reporting, and other scan behavior. `--json-output` and `--json-input` separate
+      scanning from visualization for pipeline integration.
+related-packages:
+  - id: brew:dust
+    reason: >
+      Choose Dust for an immediate, polished non-interactive tree emphasizing the
+      largest entries; choose pdu when parallel scanning, relative comparison, or its
+      library and JSON interfaces matter.
+    rel: alternative
+    sources:
+      - https://github.com/KSXGitHub/parallel-disk-usage
+      - https://github.com/bootandy/dust
+  - id: brew:ncdu
+    reason: >
+      Choose ncdu when you need an interactive terminal browser with navigation and
+      deletion; choose pdu for a fast, non-interactive chart suitable for scripts and
+      captured output.
+    rel: alternative
+    sources:
+      - https://github.com/KSXGitHub/parallel-disk-usage
+      - https://dev.yorhel.nl/ncdu
+  - id: brew:dua-cli
+    reason: >
+      Choose dua-cli when you want both aggregate reporting and an interactive deletion
+      mode; choose pdu for its graphical tree, JSON pipeline, and embeddable Rust
+      library.
+    rel: alternative
+    sources:
+      - https://github.com/KSXGitHub/parallel-disk-usage
+      - https://github.com/Byron/dua-cli
 category: system
 package-manager:
   brew: parallel-disk-usage

@@ -4,35 +4,61 @@ repo: null
 docs:
   - https://www.parca.dev/docs
   - https://github.com/parca-dev/parca#readme
-config-file-location: null
+config-file-location:
+  unix:
+    - parca.yaml
 credentials-file-location: null
 history:
-  - >
-    Parca comes from Polar Signals' continuous-profiling work and the earlier Conprof
-    project. Polar Signals described Parca in 2021 as a ground-up rewrite and evolution
-    of Conprof, which Frederic Branczyk created in late 2018 after presenting the idea
-    at KubeCon Barcelona. The Parca FAQ likewise says Parca is the continuation of
-    Conprof and that Conprof was archived when Parca was open sourced.
-  - >
-    Polar Signals announced Parca on 2021-10-08 as an open source project for profiling
-    storage, querying, and an eBPF-based profiler. The project was shaped by maintainers
-    from the Prometheus, Thanos, Cortex, Kubernetes, and cloud-native observability
-    communities, which is why Parca deliberately uses labels, service discovery, and a
-    Prometheus-like operational model rather than presenting profiling as a one-off
-    debugging action.
-  - >
-    Parca's practical architecture is split between a server and Parca Agent. The server
-    stores and queries time-series profiling data, while the agent is an eBPF-based
-    whole-system profiler; the server can also pull pprof profiles from targets over
-    HTTP. Profiles are organized by profile type plus label sets, queried with label
-    selectors, and visualized in the web UI with icicle graphs.
-  - >
-    The tool's adoption niche is production performance engineering: teams deploy the
-    agent on nodes or point the server at pprof endpoints, then use continuous profiles
-    to compare rollouts, investigate incidents after they happened, and find code paths
-    that dominate CPU or memory usage. Its use of pprof as an interchange format keeps
-    it connected to Go's profiling ecosystem and to other profilers that emit compatible
-    data.
+  adoption-history:
+    - >
+      Parca targets infrastructure-wide production profiling and follows operational
+      patterns familiar from the Prometheus ecosystem: service discovery, labels, a
+      purpose-built query engine, and an integrated web interface. Its official site
+      highlights contributors with backgrounds in Prometheus, Thanos, Kubernetes, and
+      related cloud-native projects.
+    - >
+      The supplied package metadata records Homebrew and Nix packaging, complementing
+      the project's documented binary and Kubernetes deployment workflows.
+  package-nerd-significance:
+    - >
+      Parca helped make continuous profiling feel like a normal observability service
+      rather than an occasional developer-only profiler. For package users, the server
+      is the query-and-storage side of an ecosystem that also includes the Linux
+      eBPF-based Parca Agent and pprof-compatible profile data.
+  project-history:
+    - >
+      Parca was originally created by Polar Signals as an open-source
+      continuous-profiling system. It combines profile ingestion, storage, querying, and
+      visualization so CPU and memory behavior can be compared over time and across
+      labeled dimensions.
+    - >
+      The broader project separates the Parca server from Parca Agent. The agent
+      continuously samples Linux user-space and kernel-space stacks with eBPF and can
+      send pprof-formatted profiles to a Parca server.
+  related-projects:
+    - >
+      Parca Agent supplies low-overhead Linux profiles to the Parca server. pprof
+      compatibility lets profiles participate in the wider Go profiling-tool ecosystem.
+  sources:
+    - https://github.com/parca-dev/parca
+    - https://www.parca.dev/
+    - https://www.parca.dev/docs
+    - https://www.parca.dev/docs/parca-agent/
+    - source_facts.package-manager
+  summary:
+    - >
+      Parca is an open-source continuous-profiling server for storing, querying, and
+      comparing CPU and memory profiles over time, down to function and line-number
+      detail.
+  timeline:
+    - Parca was created by Polar Signals and developed publicly as an Apache-licensed project.
+  usage:
+    - >
+      Run the server with its default `parca.yaml` or select another file with
+      `--config-path`. Profiles may be scraped or pushed, stored by the server, queried
+      with label selectors, compared across time or deployment dimensions, and explored
+      in the web interface.
+related-packages: []
 tags:
   - cli
   - cpu-profiling
@@ -67,14 +93,11 @@ provenance:
       guides and documentation.
     - source_facts.homepage is the official Parca website.
   history-sources:
-    - https://www.polarsignals.com/blog/posts/2021/10/08/introducing-parca-we-got-funded
-    - >
-      https://www.businesswire.com/news/home/20211008005440/en/Polar-Signals-Launches-Parca-the-Continuous-Profiling-Open-Source-Project-and-Announces-New-Funding-from-GV-and-Lightspeed
-    - https://www.parca.dev/docs/overview/
-    - https://www.parca.dev/docs/faq/
     - https://github.com/parca-dev/parca
-    - https://api.github.com/repos/parca-dev/parca
-    - https://api.github.com/repos/parca-dev/parca/releases?per_page=100
+    - https://www.parca.dev/
+    - https://www.parca.dev/docs
+    - https://www.parca.dev/docs/parca-agent/
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo already contains https://github.com/parca-dev/parca, so repo is
@@ -91,6 +114,6 @@ category-path:
   - profiling
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high

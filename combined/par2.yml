@@ -8,34 +8,53 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    par2cmdline is the command-line reference client for PAR2, the second-generation
-    Parchive parity archive format. Parchive began as a response to unreliable binary
-    file transfer on Usenet: parity files accompanied data files so users could verify
-    integrity and reconstruct missing or damaged parts. The Parchive history records
-    version 1.0 of the Parity Volume Set specification in October 2001 and version 2.0
-    in September 2002, with Peter Clements writing the first PAR2 implementations,
-    QuickPar and par2cmdline.
-  - >
-    PAR2 fixed practical limits of PAR1. The par2cmdline README explains that PAR2 can
-    protect up to 32,768 files rather than 256, avoids forcing large files into
-    equal-sized chunks, can repair only the damaged amount of a file, supports
-    differently sized recovery files, and can use damaged recovery files during repair.
-    Those properties made `.par2` files a de facto companion to Usenet downloads and a
-    useful offline recovery layer for backups, optical media, and file sets stored
-    across unreliable media.
-  - >
-    The original development happened on SourceForge and later stalled; the maintained
-    official repository moved to GitHub, where the repository was created on 2011-11-30.
-    The maintained fork folded in OpenMP multithreading work that originated in
-    `par2cmdline-mt`, making the command more practical for large datasets.
-  - >
-    Users interact with it through `par2 create`, `par2 verify`, and `par2 repair`, or
-    the helper executable names `par2create`, `par2verify`, and `par2repair`. A typical
-    workflow creates `.par2` index and recovery volume files for a set of data files,
-    verifies later that the data still match, and repairs missing or damaged blocks when
-    enough recovery data is present. Package managers expose it as `par2` or
-    `par2cmdline` because it is both a format tool and a storage hygiene utility.
+  adoption-history:
+    - >
+      PAR files became associated particularly with incomplete or damaged Usenet
+      downloads, while the format and client remain usable with any kind of file. The
+      maintained client is available through several Unix-like package ecosystems listed
+      in source_facts.package-manager.
+  package-nerd-significance:
+    - >
+      par2cmdline gives package-manager users a format-level recovery tool rather than
+      another backup program: small parity volumes can verify a file set and reconstruct
+      damaged or missing blocks when sufficient recovery data remains.
+  project-history:
+    - >
+      Parchive's first stable format dates to October 2001. PAR2 followed to remove
+      practical PAR1 constraints and allow more flexible recovery sets. Peter Clements
+      was among the PAR2 specification authors and developed the original par2cmdline
+      client.
+    - >
+      Original par2cmdline development occurred on SourceForge and later stalled.
+      Development was revived in the official GitHub repository in December 2011,
+      incorporating distribution patches and OpenMP work descended from par2cmdline-mt.
+  related-projects:
+    - >
+      The PAR2 specification defines the recovery format; par2cmdline is its maintained
+      command-line creation, verification, and repair implementation.
+  sources:
+    - https://github.com/Parchive/par2cmdline
+    - https://github.com/Parchive/par2cmdline/blob/master/ChangeLog
+    - https://parchive.github.io/doc/Parity%20Volume%20Set%20Specification%20v1.0.html
+    - https://parchive.github.io/doc/Parity%20Volume%20Set%20Specification%20v2.0.html
+    - source_facts.package-manager
+  summary:
+    - >
+      par2cmdline creates, verifies, and repairs PAR2 parity archives. It adds
+      recoverable redundancy to a set of files without replacing the original data or
+      acting as a general backup system.
+  timeline:
+    - '2001-10-14: PAR1 specification became stable.'
+    - '2003-05-11: PAR2 specification was published.'
+    - '2011-12-12: Maintained par2cmdline development was revived on GitHub.'
+  usage:
+    - >
+      Run `par2 create` with a target `.par2` name and protected files, later use `par2
+      verify` to detect damage, and use `par2 repair` when enough recovery blocks
+      remain. Equivalent helper commands are `par2create`, `par2verify`, and
+      `par2repair`.
+related-packages: []
 category: system
 package-manager:
   brew: par2

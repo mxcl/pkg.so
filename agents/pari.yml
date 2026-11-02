@@ -3,44 +3,72 @@ display-name: PARI/GP
 repo: https://pari.math.u-bordeaux.fr/git/pari.git
 docs:
   - https://pari.math.u-bordeaux.fr/dochtml/html-stable
-config-file-location: null
+config-file-location:
+  unix:
+    - $GPRC
+    - ~/.gprc
+    - /etc/gprc
+    - <PARI data directory>/gprc
 credentials-file-location: null
 history:
-  - >
-    PARI/GP is one of the long-running specialist systems of computational number
-    theory. Its official chronology starts with ISABELLE, an interpreter for higher
-    arithmetic written in 1979 by Henri Cohen and Francois Dress, followed by the first
-    stages of PARI in 1983. In 1986 Christian Batut, Henri Cohen, and Michel Olivier
-    wrote the first PARI assembly kernel and began building the PARI library; Dominique
-    Bernardi joined in 1987 and wrote the algebraic-notation calculator that became
-    `gp`.
-  - >
-    The project's name reflects its early design history: PARI came from Pascal
-    arithmetic and the French pun on Pascal's wager, although the implementation moved
-    to C; GP came from Grand Programmable Calculator. In 1995 Karim Belabas became
-    maintainer, in 2000 the 2.1.0 release moved under the GNU GPL, and the project later
-    migrated through CVS, Subversion, and Git as it settled into a long-lived open
-    source development model.
-  - >
-    PARI/GP's package shape is intentionally layered. PARI is the C library for fast
-    arithmetic and algebraic-number-theory computation, `gp` is the interactive shell,
-    GP is the scripting language, and `gp2c` compiles GP scripts into C for faster
-    execution through `gp`. The public site emphasizes fast computations in
-    factorization, algebraic number theory, elliptic curves, modular forms, L-functions,
-    matrices, polynomials, power series, and high-precision numerical routines.
-  - >
-    Adoption has been strongest in research mathematics and systems that need a fast
-    arithmetic core. Inria described PARI/GP as used by the wider arithmetic community,
-    included in standard Linux distributions, cited in hundreds of research articles,
-    and used by WIMS and SageMath; the SageMath package documentation similarly
-    describes PARI/GP as a widely used computer algebra system for number theory.
-  - >
-    Practitioners use the Homebrew package mainly for `gp`, `gphelp`, and library-backed
-    development. In an interactive session `gp` acts like a programmable calculator for
-    exact and high-precision experiments; in scripts it becomes a compact language for
-    number-theory algorithms; and in larger systems libpari is called from C,
-    Python/Sage, and other host environments when speed and mature arithmetic routines
-    matter more than a general-purpose CAS interface.
+  adoption-history:
+    - >
+      PARI developed from a Bordeaux research tool into a GPL-licensed, portable system
+      with regular releases and public version control. The project changed
+      maintainership in 1995, entered CVS in 1999, moved through Subversion, and adopted
+      Git in 2011.
+    - >
+      The supplied package metadata shows distribution across Homebrew, Debian, Ubuntu,
+      Fedora, Arch, Alpine, Nix, MacPorts, and openSUSE families, reflecting its dual
+      role as the interactive `gp` calculator and the reusable libpari library.
+  package-nerd-significance:
+    - >
+      PARI/GP is unusually valuable to package users because it is simultaneously a fast
+      interactive calculator, a scripting language specialized for number theory, and a
+      C library embedded by other mathematical software. It offers serious research
+      algorithms without requiring a full general-purpose mathematics environment.
+  project-history:
+    - >
+      PARI's roots reach back to the ISABELLE higher-arithmetic interpreter written by
+      Henri Cohen and François Dress in 1979. The PARI project began taking shape in
+      1983; Christian Batut, Henri Cohen, and Michel Olivier wrote its first assembly
+      kernel and expanded the library in 1986.
+    - >
+      Dominique Bernardi produced a programmable calculator in 1987 and renamed it `gp`.
+      Karim Belabas became maintainer in 1995, and the project subsequently opened its
+      development model, adopted the GPL, and established public source-control history.
+  related-projects:
+    - >
+      GP is the interactive language and calculator built on the PARI library. GP2C is
+      the same project's compiler for translating GP code into C that uses libpari.
+  sources:
+    - https://pari.math.u-bordeaux.fr/dochtml/gpman
+    - https://pari.math.u-bordeaux.fr/dochtml/html-stable/
+    - https://pari.math.u-bordeaux.fr/git.html
+    - https://pari.math.u-bordeaux.fr/timeline.html
+    - source_facts.package-manager
+  summary:
+    - >
+      PARI/GP is a computer-algebra system optimized for fast computations in number
+      theory. The distribution pairs the interactive GP language with the embeddable
+      PARI C library.
+  timeline:
+    - '1979: Henri Cohen and François Dress wrote the ISABELLE interpreter.'
+    - '1983: The first stages of the PARI project began.'
+    - '1986: The first PARI assembly kernel and core library were developed.'
+    - '1987: The programmable calculator was renamed `gp`.'
+    - '1990-02-28: PARI 1.31 received an international release.'
+    - '1995: Karim Belabas became project maintainer.'
+    - '1999: PARI entered public CVS development.'
+    - '2000-11-17: PARI 2.1.0 was released under the GPL.'
+    - '2011-09-08: The source repository migrated to Git.'
+  usage:
+    - >
+      Start `gp` for interactive exact and high-precision computation, define functions
+      or load `.gp` scripts for repeatable work, and use libpari from C when embedding
+      the algorithms. Startup preferences such as precision, colors, paths, memory
+      limits, help, and persistent command history can be placed in a gprc file.
+related-packages: []
 tags:
   - cli
   - computer-algebra
@@ -66,11 +94,11 @@ provenance:
   docs-sources:
     - Official PARI/GP site provides dedicated documentation under /dochtml/.
   history-sources:
-    - https://pari.math.u-bordeaux.fr/
+    - https://pari.math.u-bordeaux.fr/dochtml/gpman
+    - https://pari.math.u-bordeaux.fr/dochtml/html-stable/
+    - https://pari.math.u-bordeaux.fr/git.html
     - https://pari.math.u-bordeaux.fr/timeline.html
-    - https://www.inria.fr/en/parigp-historical-library-number-theory
-    - https://doc.sagemath.org/html/en/reference/spkg/pari.html
-    - https://pari.math.u-bordeaux.fr/dochtml/gpman.html
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo is empty; official PARI/GP site is the authoritative project
