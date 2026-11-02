@@ -9,32 +9,60 @@ config-file-location:
   unix: owfs.conf
 credentials-file-location: null
 history:
-  - >
-    OWFS, the One Wire File System, is a long-running C suite for exposing Dallas/Maxim
-    1-Wire and iButton devices through filesystem-like names. Project materials credit
-    Paul H. Alfille with the concept and original work, and the OWFS site carries a
-    2003-era copyright trail, placing the package in the early Linux hardware-monitoring
-    and home-automation world.
-  - >
-    The design turns each uniquely addressed 1-Wire device into a directory and its
-    properties into readable or writable virtual files. That simple model let shell
-    scripts and language bindings interact with temperature sensors, switches, memory
-    chips, counters, LCDs, and other small devices without each application needing to
-    know the bus protocol.
-  - >
-    OWFS grew into a family of front ends around a common `owlib` core: `owfs` for FUSE
-    mounts, `owserver` as the recommended shared backend, `owhttpd` for a lightweight
-    web interface, `owftpd`, command-line tools such as `owread` and `owwrite`, and
-    bindings for Perl, Python, Tcl, PHP, C, C#, and Java clients. SourceForge described
-    the project as ported to embedded routers, Mac OS X, and Windows, and later noted
-    that source, issues, and merge requests moved to GitHub.
-  - >
-    In day-to-day use, OWFS sits between cheap sensor networks and automation scripts.
-    Users mount a 1-Wire bus, point clients at an `owserver`, list device directories,
-    and read or write property files for logging temperatures, controlling outputs, or
-    feeding monitoring systems. The GitHub README cautions that the literal FUSE `owfs`
-    component has race issues and recommends `owserver` as the main access path, a
-    useful detail for modern package users.
+  adoption-history:
+    - >
+      OWFS grew into a suite rather than a single mount command: its official
+      documentation covers a server, shell commands, HTTP and FTP front ends, monitoring
+      tools, and bindings for several programming languages. This allowed the same
+      1-Wire network to serve interactive, scripted, and networked consumers.
+  package-nerd-significance:
+    - >
+      OWFS is a classic Unix abstraction project: it turns hardware sensors, switches,
+      memories, and loggers into directories and readable or writable files. Scripts can
+      therefore inspect physical devices with ordinary filesystem and shell operations
+      instead of device-specific protocols.
+    - >
+      Its separation between owserver and multiple clients also lets one process own the
+      physical bus while monitoring programs and remote front ends share access,
+      caching, and device discovery.
+  project-history:
+    - >
+      Paul Alfille's OWFS repository history begins in 2003. The project was created to
+      hide Dallas/Maxim 1-Wire bus-master and device details behind a consistent
+      virtual-filesystem interface, emphasizing ease of use, flexibility, and
+      correctness.
+  related-projects:
+    - >
+      OWFS supports numerous 1-Wire bus masters and presents the same device model
+      through FUSE, owserver, command-line tools, language bindings, HTTP, and other
+      interfaces.
+  sources:
+    - https://github.com/owfs/owfs
+    - https://www.owfs.org/
+    - https://www.owfs.org/gitinspector.html
+    - https://www.owfs.org/uploads/owfs.html
+  summary:
+    - >
+      OWFS is a suite for monitoring and controlling Dallas/Maxim 1-Wire devices through
+      a virtual filesystem and related network, command-line, and language interfaces.
+  timeline:
+    - '2003: The official repository history begins.'
+    - >
+      Later development expanded the filesystem core into server, web, shell,
+      monitoring, and language-binding interfaces.
+  usage:
+    - >
+      Select a serial, USB, I2C, network, simulated, or remote owserver source, then
+      access discovered devices by their unique-address directories and property files.
+    - >
+      Use owserver when several applications or machines need to share a bus. Use
+      owread, owwrite, owdir, and related shell commands when mounting a FUSE filesystem
+      is unnecessary.
+    - >
+      Runtime options may be placed in owfs.conf; command-line and configuration options
+      are processed in order, and configuration files can include other configuration
+      files.
+related-packages: []
 category: system
 package-manager:
   apk: owfs

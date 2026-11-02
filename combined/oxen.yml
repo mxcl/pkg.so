@@ -4,36 +4,95 @@ homepage: https://www.oxen.ai/
 repo: https://github.com/Oxen-AI/Oxen
 docs:
   - https://docs.oxen.ai/
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  unix:
+    - ./.oxen/config.toml
+    - '--config <path>'
+credentials-file-location:
+  unix: ~/.config/oxen/auth_config.toml
 history:
-  - >
-    Oxen is a Rust-based data version-control system for machine-learning datasets,
-    created to make dataset versioning feel closer to code versioning. The GitHub
-    repository was created on 1 August 2022, and early project material framed Oxen as a
-    response to the pain of storing large model and dataset artifacts in tarballs, S3
-    buckets, Git LFS, or generic version-control systems built primarily for source
-    code.
-  - >
-    The core tool deliberately mirrors Git's mental model while targeting structured and
-    unstructured data: commits, branches, remotes, synchronization, and repository-style
-    collaboration for images, videos, audio, text, CSVs, model weights, prompts, labels,
-    metadata, and generated outputs. The project claims design emphasis on repositories
-    with millions of files and terabytes of data, where ordinary Git workflows are
-    awkward or slow.
-  - >
-    Oxen's adoption path combined an open-source CLI/server with Oxen.ai's hosted
-    collaboration layer. Documentation and tutorials describe command-line tooling and
-    Python libraries for developers, plus a web interface for engineers, data
-    scientists, and non-coding collaborators to browse datasets and review changes. That
-    gives the package an ecosystem role similar to Git plus a dataset hub, but focused
-    on AI/ML data provenance and reproducibility.
-  - >
-    Practitioners use `oxen` to initialize repositories, add large data assets, commit
-    dataset versions, branch experiments, push to remotes, and share or review data
-    changes. By 2026 the public repository had moved through frequent 0.x releases, with
-    v0.50.7 published on 27 June 2026, showing an actively developed pre-1.0 tool rather
-    than a stable legacy utility.
+  adoption-history:
+    - >
+      Oxen expanded from a Rust data-version-control library into a toolchain comprising
+      the oxen CLI, an embeddable liboxen crate, a Python package, an HTTP API, the
+      self-hostable oxen-server, and hosted collaboration through Oxen.ai.
+    - >
+      Development formerly housed in oxen-archive was consolidated into the main Oxen
+      repository; the old repository was officially deprecated and archived in 2025.
+  package-nerd-significance:
+    - >
+      Oxen applies familiar Git vocabulary—init, add, commit, branch, push, pull, and
+      clone—to repositories containing large structured and unstructured datasets. Its
+      distinguishing goal is handling millions of files and terabytes of data rather
+      than storing only lightweight pointers beside a separate Git history.
+    - >
+      For package enthusiasts, it is notable as a Rust-native attempt to make data
+      version control a complete repository system, with the same core exposed through
+      CLI, server, library, Python, and HTTP interfaces.
+  project-history:
+    - >
+      Oxen began as a Rust data-version-control project focused on making dataset
+      versioning as straightforward as source-code versioning. It was designed for
+      arbitrary data including machine-learning training sets, model weights, game
+      assets, and studio media.
+    - >
+      The project later broadened into Oxen.ai's data infrastructure for organizing,
+      versioning, collaborating on, and serving AI data, while retaining an open-source
+      client and self-hostable server.
+  related-projects:
+    - >
+      DVC takes a Git-centered approach in which small metadata files represent data
+      stored in a cache or remote storage. git-annex also extends Git, moving large
+      contents into a key-value store while versioning links or pointers. Oxen instead
+      presents its own Git-like repository implementation optimized for very large data
+      collections.
+  sources:
+    - https://docs.oxen.ai/getting-started/data
+    - https://docs.oxen.ai/getting-started/intro
+    - https://github.com/Oxen-AI/Oxen
+    - https://github.com/Oxen-AI/oxen-archive
+  summary:
+    - >
+      Oxen is a Git-like data version-control system and collaboration stack optimized
+      for large structured and unstructured datasets.
+  timeline:
+    - >
+      2025: The former oxen-archive repository was archived after development moved into
+      the main Oxen repository.
+    - >
+      The project expanded from a Rust data-versioning core into CLI, Python, HTTP,
+      hosted, and self-hosted interfaces.
+  usage:
+    - >
+      Initialize or clone a repository, stage files with oxen add, commit them, and
+      synchronize branches with a remote using Git-like commands.
+    - >
+      Use ~/.config/oxen/auth_config.toml for per-host bearer tokens configured by oxen
+      config --auth. Each client working tree stores repository metadata and remotes in
+      .oxen/config.toml.
+    - >
+      Choose the Python or HTTP interfaces for application integration, or run
+      oxen-server when repository storage must remain under local organizational
+      control.
+related-packages:
+  - id: brew:dvc
+    reason: >
+      Choose DVC when you want dataset versions, ML pipelines, metrics, and experiments
+      represented by lightweight metadata inside an existing Git workflow rather than
+      using Oxen's standalone Git-like repository engine.
+    rel: alternative
+    sources:
+      - https://github.com/Oxen-AI/Oxen
+      - https://doc.dvc.org/user-guide
+  - id: brew:git-annex
+    reason: >
+      Choose git-annex when the main requirement is distributed placement,
+      synchronization, backup, and archival of large file contents while retaining
+      ordinary Git history and remotes.
+    rel: alternative
+    sources:
+      - https://github.com/Oxen-AI/Oxen
+      - https://git-annex.branchable.com/
 category: ai
 package-manager:
   brew: oxen

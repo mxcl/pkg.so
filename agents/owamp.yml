@@ -14,29 +14,65 @@ credentials-file-location:
   unix:
     - owamp-server.pfs
 history:
-  - >
-    OWAMP implements the One-Way Active Measurement Protocol, standardized by the IETF
-    as RFC 4656 in September 2006. The protocol was designed for unidirectional
-    measurements such as one-way delay and one-way packet loss, made practical by wider
-    availability of accurate time sources such as GPS and CDMA clocks.
-  - >
-    The Internet2 OWAMP cookbook describes the application as a sample implementation of
-    the IETF IPPM Working Group protocol, named after the protocol in the same spirit as
-    FTP. It also records why the tool mattered: one-way congestion and asymmetric
-    routing problems are hard to diagnose with round-trip tools, and earlier
-    one-way-delay systems suffered from interoperability barriers.
-  - >
-    OWAMP's adoption history is tied to research and education networking. The cookbook
-    says One-Way Ping was heavily used in the E2E piPEs project and the Abilene
-    Measurement Infrastructure, and the package later lived under the perfSONAR
-    umbrella, where active measurement tools support multi-domain network
-    troubleshooting.
-  - >
-    Practitioners use OWAMP as a daemon plus clients: deploy `owampd` at measurement
-    endpoints, run tools such as `owping` to schedule tests, and use fetch/statistics
-    utilities to retrieve results. Its ecosystem role is narrow but important: it is not
-    a general speed test, but a standards-oriented probe for engineers who need
-    directional latency/loss evidence across synchronized hosts.
+  adoption-history:
+    - >
+      OWAMP became part of the perfSONAR measurement toolkit, where it is used for
+      packet-loss and one-way-delay testing. perfSONAR's tools bundle also distributes
+      OWAMP command-line clients for on-demand troubleshooting.
+  package-nerd-significance:
+    - >
+      OWAMP matters because it measures each direction independently, exposing
+      asymmetric delay or loss that round-trip tools can obscure. Accurate one-way delay
+      requires synchronized clocks, making it especially relevant to serious
+      network-performance laboratories and research networks.
+    - >
+      The package combines the owping client with a policy-controlled daemon and
+      supporting result and statistics utilities. Its authenticated and encrypted modes
+      use a passphrase store; that file contains sensitive, merely encoded secrets and
+      must be protected by filesystem permissions.
+  project-history:
+    - >
+      The implementation supplies clients and a server for the One-Way Active
+      Measurement Protocol developed through the IETF IP Performance Metrics work. The
+      protocol separates control from UDP test traffic and supports open, authenticated,
+      and encrypted operation.
+  related-projects:
+    - >
+      perfSONAR incorporates OWAMP alongside other active-measurement tools, including
+      iperf3, to cover latency, loss, and throughput testing.
+  sources:
+    - https://docs.perfsonar.net/install_options.html
+    - https://docs.perfsonar.net/intro_about.html
+    - https://github.com/perfsonar/owamp
+    - https://software.internet2.edu/owamp/manpages.html
+    - https://www.rfc-editor.org/info/rfc4656/
+  summary:
+    - >
+      OWAMP is the perfSONAR/Internet2 implementation of the standardized protocol for
+      active one-way delay and loss measurements.
+  timeline:
+    - '2006: The IETF published OWAMP as RFC 4656.'
+    - >
+      2006: The upstream manual documented the owampd passphrase-store format and its
+      security requirements.
+  usage:
+    - >
+      Run owping against an OWAMP endpoint for bidirectional one-way measurements, or
+      operate owampd to provide a policy-controlled measurement endpoint. Use owstats
+      and related utilities to inspect collected results.
+    - >
+      Protect owampd.pfs carefully when authentication is enabled: it stores
+      identity/passphrase material in hex-encoded rather than encrypted form.
+related-packages:
+  - id: brew:iperf3
+    reason: >
+      Use iperf3 alongside OWAMP when troubleshooting also requires TCP, UDP, or SCTP
+      throughput measurements; perfSONAR officially distributes both tools in its
+      command-line tools bundle.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.perfsonar.net/install_options.html
+      - https://software.es.net/iperf/
 tags:
   - cli
   - latency
@@ -65,11 +101,11 @@ provenance:
       Official Internet2 OWAMP cookbook is project documentation; official perfSONAR
       GitHub README is an additional source surface.
   history-sources:
-    - https://datatracker.ietf.org/doc/html/rfc4656
-    - https://software.internet2.edu/owamp/owamp-cookbook.pdf
+    - https://docs.perfsonar.net/install_options.html
+    - https://docs.perfsonar.net/intro_about.html
     - https://github.com/perfsonar/owamp
-    - https://api.github.com/repos/perfsonar/owamp
-    - https://www.iana.org/assignments/owamp-parameters/owamp-parameters.xhtml
+    - https://software.internet2.edu/owamp/manpages.html
+    - https://www.rfc-editor.org/info/rfc4656/
   repo-sources:
     - >
       Official perfSONAR GitHub repository for owamp describes it as a tool for one-way

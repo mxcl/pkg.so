@@ -14,30 +14,87 @@ config-file-location:
     - ./.editorconfig
 credentials-file-location: null
 history:
-  - >
-    Oxfmt is the formatter component of Oxc, the Oxidation Compiler project: a
-    Rust-based JavaScript and TypeScript toolchain started in the Oxc repository, which
-    GitHub records as created on 2023-02-09. Oxc's own README frames the project as a
-    collection of high-performance JavaScript tools and part of VoidZero's unified
-    toolchain effort, alongside parser, transformer, minifier, resolver, linter, and
-    formatter pieces.
-  - >
-    The formatter was announced as Oxfmt Alpha in December 2025 by Boshen, Dunqing, and
-    Yuji Sugiura. The alpha positioned Oxfmt as a Rust-powered, Prettier-compatible
-    formatter focused first on JavaScript and TypeScript, with goals of high throughput,
-    Prettier-compatible adoption, and developer-experience features such as import
-    sorting and broader option/plugin support. A February 2026 beta announcement
-    reported expanded file-format support, embedded language formatting, import sorting,
-    Tailwind CSS support, and adoption by projects including Vue core, Turborepo,
-    Hugging Face's JavaScript libraries, and Sentry JavaScript.
-  - >
-    Oxfmt's ecosystem role is deliberately adjacent to Prettier rather than a wholly new
-    formatting culture. The docs describe a Prettier-compatible workflow, support for
-    common web formats such as JavaScript, TypeScript, JSX, JSON, YAML, HTML, Vue,
-    Svelte, CSS, Markdown, MDX, and GraphQL, and built-in features that often require
-    Prettier plugins. Practitioners use it through `oxfmt`, package-manager scripts,
-    `--check` in CI, `--write` for in-place formatting, and config migration from
-    Prettier or Biome.
+  adoption-history:
+    - >
+      Oxfmt was announced as an alpha in December 2025 and reached beta in February
+      2026. The beta announcement reported broader ecosystem adoption after expansion
+      into more file formats, embedded-language formatting, import sorting, and Tailwind
+      CSS support.
+    - >
+      Its Prettier-compatible command conventions and migration command are intended to
+      let existing JavaScript projects change formatters with limited workflow
+      disruption. Editor, CI, and coding-agent integrations are documented as
+      first-class use cases.
+  package-nerd-significance:
+    - >
+      Oxfmt represents the Rust rewrite wave in JavaScript tooling: it reuses Oxc's
+      parser and compiler infrastructure to target large repositories and CI workloads
+      while preserving the output conventions developers expect from Prettier.
+    - >
+      It is especially interesting because compatibility is paired with built-in
+      capabilities commonly supplied by separate Prettier plugins, including import,
+      Tailwind-class, and package.json sorting.
+  project-history:
+    - >
+      Oxfmt was developed inside the Oxc project as a high-performance formatter for the
+      JavaScript ecosystem. Its design uses Prettier-compatible output as a baseline
+      while implementing formatting on Oxc's Rust compiler stack.
+    - >
+      The project progressed through an alpha and beta while adding native support for
+      JavaScript, TypeScript, JSON, CSS-family formats, GraphQL, YAML, TOML, and
+      Markdown, with additional formats handled through bundled compatibility
+      components.
+  related-projects:
+    - >
+      Oxfmt is designed as the formatting counterpart to Oxlint within the Oxc
+      toolchain. Official workflow guidance runs Oxlint fixes first and Oxfmt afterward.
+      Prettier is the primary compatibility and migration reference.
+  sources:
+    - https://oxc.rs/blog/
+    - https://oxc.rs/blog/2026-02-24-oxfmt-beta
+    - https://oxc.rs/docs/guide/usage/coding-agents.html
+    - https://oxc.rs/docs/guide/usage/formatter.html
+  summary:
+    - >
+      Oxfmt is Oxc's high-performance, Rust-powered, Prettier-compatible formatter for
+      JavaScript and related web formats.
+  timeline:
+    - '2025: The Oxc project announced Oxfmt Alpha.'
+    - >
+      2026: Oxfmt reached beta with expanded language, embedded-formatting, sorting, and
+      compatibility support.
+  usage:
+    - >
+      Run oxfmt to rewrite supported files or oxfmt --check in CI. It works without
+      configuration, but projects can commit an Oxfmt configuration to keep editors and
+      automation consistent.
+    - >
+      Oxfmt searches upward for .oxfmtrc.json, .oxfmtrc.jsonc, oxfmt.config.ts, or
+      oxfmt.config.mts and also reads selected .editorconfig properties. Use oxfmt
+      --migrate prettier to convert supported Prettier configuration and ignore
+      settings.
+    - >
+      In a combined Oxc workflow, apply oxlint --fix before oxfmt so semantic lint fixes
+      occur before final formatting.
+related-packages:
+  - id: brew:prettier
+    reason: >
+      Choose Prettier when exact plugin behavior or an established editor integration is
+      still required; choose Oxfmt for a largely Prettier-compatible workflow with
+      higher throughput and built-in sorting features.
+    rel: alternative
+    sources:
+      - https://oxc.rs/docs/guide/usage/formatter.html
+      - https://prettier.io/docs
+  - id: brew:oxlint
+    reason: >
+      Run Oxlint fixes before Oxfmt to combine semantic JavaScript and TypeScript
+      linting with final formatting, following the workflow documented by the Oxc
+      project.
+    rel: adjacent_workflow
+    sources:
+      - https://oxc.rs/docs/guide/usage/coding-agents.html
+      - https://oxc.rs/docs/guide/usage/linter
 category: developer-tools
 package-manager:
   brew: oxfmt
