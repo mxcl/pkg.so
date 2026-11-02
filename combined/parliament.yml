@@ -4,41 +4,64 @@ homepage: https://github.com/duo-labs/parliament
 repo: https://github.com/duo-labs/parliament
 docs:
   - https://github.com/duo-labs/parliament#readme
-config-file-location: null
+config-file-location:
+  unix: config_override.yaml
 credentials-file-location: null
 history:
-  - >
-    Parliament is Duo Labs' AWS IAM policy linter, developed in the AWS security tooling
-    orbit around Scott Piper, Summit Route, and Duo Security. The public GitHub
-    repository was created on 2019-09-13, and its early GitHub releases include 0.2.5 on
-    2019-11-20.
-  - >
-    The project grew from a concrete IAM problem: policy JSON can be syntactically
-    acceptable to AWS while still containing misspelled actions, wrong resources,
-    unsupported conditions, bad patterns, or privilege-escalation risks. In a 2020
-    cloudonaut interview, Piper described manually reviewing AWS managed IAM policies,
-    finding recurring mistakes, and turning that knowledge into a tool that evolved from
-    spelling-like checks into custom auditors and deeper privilege analysis.
-  - >
-    Parliament is both a CLI and a Python library. The README shows `pip install
-    parliament`, `parliament --file`, directory scans, account authorization details
-    input, configurable severities and ignores, private auditors, and use through
-    `analyze_policy_string`. It also maintains IAM privilege metadata scraped from AWS
-    documentation, which is what lets it reason about action names, resource ARN
-    formats, and condition compatibility.
-  - >
-    Its adoption history is visible through integrations rather than a hosted service.
-    The README lists CloudMapper, tf-parliament, iam-lint, Paco, ConsoleMe, and iamlive
-    as projects using Parliament; the GitHub Marketplace `iam-lint` action wraps it for
-    CI. AWS's own IAM Access Analyzer policy-validation announcement referred to
-    Parliament from Duo Labs as a well-known open source policy linter, placing it in
-    the pre-native-validation tooling lineage.
-  - >
-    Practitioners use Parliament to shift IAM review into local development, pull
-    requests, Terraform/CloudFormation-adjacent tooling, and custom audit pipelines. It
-    is most useful where teams want machine-checkable IAM mistakes before policies reach
-    production, while still retaining the ability to encode organization-specific
-    auditors for buckets, roles, or other sensitive resources.
+  adoption-history:
+    - >
+      Parliament's official README identifies CloudMapper, tf-parliament, iam-lint,
+      Paco, ConsoleMe, and iamlive as projects that use or integrate the library.
+    - >
+      Homebrew distribution gives the Python-based linter a standalone command-line
+      installation path in addition to its library-oriented Python packaging.
+  package-nerd-significance:
+    - >
+      Parliament is notable for extracting AWS console-style IAM policy checks into a
+      reusable open-source library and CLI. That makes the same analysis available to
+      local scripts, continuous integration, Terraform-oriented tooling, and larger AWS
+      administration systems.
+  project-history:
+    - >
+      Duo Labs created Parliament because it wanted the IAM policy-review functionality
+      available in the AWS web console as a reusable library, while adding checks of its
+      own.
+    - >
+      The project grew beyond basic JSON and IAM action validation through configurable
+      severities, ignored findings, community auditors, and private custom auditors.
+  related-projects:
+    - >
+      The documented integration list spans AWS environment auditing, Terraform policy
+      checks, GitHub Actions, cloud orchestration, multi-account administration, and
+      policy generation.
+  sources:
+    - https://github.com/duo-labs/parliament#readme
+    - source_facts.package-manager
+  summary:
+    - >
+      Parliament is a Duo Labs library and command-line linter for finding structural,
+      semantic, resource, condition, and risky-pattern problems in AWS IAM policies.
+  timeline:
+    - >
+      Initial design: Duo Labs extracted and extended AWS console-style IAM policy
+      validation into a reusable library.
+    - >
+      Later development: Parliament added configurable findings, custom auditors,
+      directory and account-authorization inputs, and integrations with other AWS
+      security tools.
+  usage:
+    - >
+      Users can lint a policy file, directory, JSON string, AWS managed-policy
+      collection, or account-authorization-details export.
+    - >
+      Library consumers call Parliament's analysis functions and inspect returned
+      findings, while CLI users can produce human-readable or JSON output and use the
+      process exit status in automation.
+    - >
+      The documented optional override file is supplied with --config and is commonly
+      named config_override.yaml; it changes finding severity, descriptions, and ignore
+      rules. No credentials file is required for ordinary local policy analysis.
+related-packages: []
 category: security
 package-manager:
   brew: parliament

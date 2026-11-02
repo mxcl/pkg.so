@@ -49,6 +49,31 @@ history:
     - >
       Snyk-backed commands require a token supplied through the SNYK_TOKEN environment
       variable; the official documentation does not prescribe a credentials file.
+related-packages:
+  - id: brew:syft
+    reason: >
+      Use Syft to generate a CycloneDX SBOM, then pipe it into Parlay for additional
+      package or vulnerability metadata as demonstrated by Parlay's official README.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/snyk/parlay#readme
+      - https://github.com/anchore/syft
+  - id: brew:cdxgen
+    reason: >
+      Use cdxgen to create a CycloneDX SBOM and Parlay to enrich that output before
+      further analysis, following Parlay's documented pipeline.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/snyk/parlay#readme
+      - https://github.com/CycloneDX/cdxgen
+  - id: brew:bomber
+    reason: >
+      Use Bomber downstream of Parlay when the enriched SBOM should be scanned for
+      vulnerabilities and surfaced license data, as shown in Parlay's official example.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/snyk/parlay#readme
+      - https://github.com/devops-kung-fu/bomber
 tags:
   - cli
   - enrichment

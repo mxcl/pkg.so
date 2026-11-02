@@ -7,27 +7,83 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Apache Parquet began in 2013 as a Twitter and Cloudera collaboration to create an
-    open columnar storage format for the Hadoop ecosystem. Its lineage is tied to
-    Google's Dremel-style nested data representation and to the Hadoop need for a format
-    that could serve multiple processing frameworks rather than one query engine. The
-    Apache Software Foundation announced Parquet as a top-level project in 2015, framing
-    it as a community standard for columnar storage across languages, data models, and
-    engines.
-  - >
-    The `parquet-cli` package is the command-line face of the Java Parquet
-    implementation, the codebase formerly known as `parquet-mr` and later
-    `parquet-java`. It sits in the same ecosystem role as `parquet-tools`: a small
-    operational utility around a binary format that is efficient for machines but
-    awkward for humans to inspect directly.
-  - >
-    Practitioners use the `parquet` executable to inspect and debug files without
-    starting Spark, Hive, DuckDB, or a language REPL. Its documented commands include
-    printing metadata, page summaries, dictionaries, schemas, versions, and checking
-    corrupt page or column statistics. That makes it useful in data pipeline triage,
-    compatibility investigations, and validating files produced by other Parquet
-    writers.
+  adoption-history:
+    - >
+      The CLI is primarily a format-aware diagnostic utility for Parquet developers and
+      data engineers. It is maintained and released as a module of parquet-java rather
+      than as an independent end-user data platform.
+    - >
+      Homebrew packages the module as a directly invocable parquet command, removing the
+      need for users to assemble its Java or Hadoop invocation manually.
+  package-nerd-significance:
+    - >
+      Apache Parquet CLI is valuable to package enthusiasts as the upstream Java
+      implementation's own toolbox for inspecting and transforming the on-disk
+      structures behind a major analytics format.
+    - >
+      Unlike a general SQL engine or dataframe library, it exposes commands for pages,
+      dictionaries, indexes, bloom filters, footers, statistics validation, and file
+      rewrites.
+  project-history:
+    - >
+      parquet-cli developed within Apache parquet-java, the Java implementation of the
+      Apache Parquet columnar storage format.
+    - >
+      Its command set expanded from basic schema, metadata, and record display into
+      validation, format conversion, column-index inspection, bloom-filter inspection,
+      masking, compression changes, and file rewriting.
+  related-projects:
+    - >
+      The CLI is built and maintained inside parquet-java and operates on files
+      conforming to the Apache Parquet format.
+    - >
+      Higher-level query engines such as DuckDB complement it by analyzing Parquet data
+      through SQL rather than exposing the same low-level diagnostic command set.
+  sources:
+    - https://github.com/apache/parquet-java
+    - https://github.com/apache/parquet-java/blob/master/parquet-cli/README.md
+    - https://parquet.apache.org/
+    - source_facts.package-manager
+  summary:
+    - >
+      Apache Parquet CLI is parquet-java's command-line module for inspecting,
+      validating, converting, and rewriting Parquet files.
+  timeline:
+    - >
+      Project integration: parquet-cli became a module of the Apache parquet-java
+      implementation.
+    - >
+      Subsequent development: Its command set grew to cover schemas, metadata, pages,
+      dictionaries, indexes, bloom filters, conversion, validation, and rewriting.
+  usage:
+    - >
+      Users invoke subcommands such as meta, pages, dictionary, schema, footer, cat,
+      scan, check-stats, convert, and rewrite against Parquet or convertible data files.
+    - >
+      It is especially useful when diagnosing encoding, statistics, schema, or
+      file-layout problems hidden by higher-level analytical interfaces.
+    - >
+      The CLI accepts an explicitly selected properties or XML file through
+      --config-file, but the official documentation does not define a default
+      config-file location.
+related-packages:
+  - id: brew:duckdb
+    reason: >
+      Choose DuckDB when the goal is to query, filter, join, or aggregate Parquet data
+      with SQL rather than inspect or repair low-level file structures.
+    rel: alternative
+    sources:
+      - https://github.com/apache/parquet-java/blob/master/parquet-cli/README.md
+      - https://duckdb.org/docs/data/parquet
+  - id: brew:parqeye
+    reason: >
+      Choose parqeye for keyboard-driven interactive browsing of Parquet rows, schemas,
+      metadata, and row groups rather than Apache Parquet CLI's subcommand-oriented
+      diagnostics.
+    rel: alternative
+    sources:
+      - https://github.com/apache/parquet-java/blob/master/parquet-cli/README.md
+      - https://github.com/kaushiksrini/parqeye#readme
 category: data
 package-manager:
   brew: parquet-cli
