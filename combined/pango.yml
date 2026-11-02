@@ -8,41 +8,68 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Pango is one of the core libraries of the GNOME/GTK text stack: a C library for
-    internationalized text layout and rendering. Its name combines `pan`, meaning all,
-    and `go`, meaning language, which captures the original GNOME-era goal of making
-    complex, multilingual text handling a normal toolkit service rather than an
-    application-by-application problem.
-  - >
-    The project grew out of the late-1990s GNOME text work around GnomeText and GScript.
-    Early design material framed the problem as Unicode, bidirectional layout, complex
-    scripts, font discovery, and multiple rendering systems; by March 2002, Pango 1.0
-    tarballs were in the GNOME source archive and Owen Taylor announced Pango 1.0.0 on
-    the GNOME internationalization list.
-  - >
-    Pango's major adoption event was GTK 2.x. GTK's architecture documentation describes
-    Pango as the core of text and font handling for GTK, and the 2001 Ottawa Linux
-    Symposium paper described Pango as the text engine for the then-upcoming GTK 2.0
-    release. That made Pango part of the default path for GNOME applications and many
-    Linux desktop applications, because application authors could rely on GTK widgets
-    and Pango layouts rather than hand-code script-specific shaping and line breaking.
-  - >
-    Technically, Pango became a high-level coordinator above lower-level font and
-    drawing libraries. Its architecture supports FreeType/fontconfig client-side fonts,
-    native Windows fonts, native macOS fonts, Cairo and Xft rendering paths, and
-    HarfBuzz for complex-text shaping. The common developer-facing abstraction is
-    `PangoLayout`, which lays out paragraphs and exposes measurements, wrapping,
-    attributes, scripts, fonts, glyph runs, and rendering integration through the Pango
-    and PangoCairo APIs.
-  - >
-    In packaging terms, Pango is infrastructure rather than an end-user app. It is
-    shipped by Linux distributions and cross-platform package managers because GTK,
-    desktop applications, document tools, and image/text rendering stacks depend on it.
-    The Homebrew formula exposes utilities such as `pango-view`, `pango-list`, and
-    `pango-segmentation`, but most real-world use is indirect: GUI applications,
-    renderers, and language bindings call Pango to shape and measure multilingual text
-    before Cairo or a platform backend draws it.
+  adoption-history:
+    - >
+      Pango became the core text and font handling layer for GTK, making it part of the
+      normal dependency path for GNOME and many cross-platform GTK applications.
+      Distribution packaging generally exposes it as shared infrastructure, although it
+      also ships diagnostic and rendering utilities.
+  package-nerd-significance:
+    - >
+      Pango is a classic dependency-tree package: users rarely invoke it directly, but
+      multilingual correctness across GUI, graphics, and document stacks depends on it.
+      Its presence commonly links GLib, HarfBuzz, font discovery, and Cairo-based
+      rendering.
+  project-history:
+    - >
+      Pango grew as an offshoot of GTK and GNOME work on internationalized text layout.
+      Early project reports focused on Unicode, bidirectional layout, complex scripts,
+      font handling, and multiple rendering systems; Pango 1.0 supplied the text
+      features needed by the GTK 2-era toolkit architecture.
+  related-projects:
+    - >
+      Pango exposes high-level paragraph layout, delegates shaping to HarfBuzz, and
+      offers PangoCairo integration for drawing layouts to Cairo surfaces.
+  sources:
+    - https://gnome.pages.gitlab.gnome.org/gtk/Pango/
+    - https://infrastructure.pages.gitlab.gnome.org/pango-web-static/
+    - https://www.gtk.org/docs/architecture/pango
+    - source_facts.package-manager
+  summary:
+    - >
+      Pango is GNOME's internationalized text-layout and rendering library, providing
+      paragraph layout, script handling, font selection, wrapping, measurement, and
+      rendering integration.
+  timeline:
+    - >
+      2000: Public Pango status reports documented development of the internationalized
+      text framework.
+    - '2002: Pango 1.0 was released for the GTK 2-era text stack.'
+    - >
+      2019: Pango's 1.44 series moved its font and shaping pipeline more fully toward
+      HarfBuzz.
+  usage:
+    - >
+      Developers create Pango layouts to shape and measure UTF-8 text, apply fonts and
+      attributes, wrap or ellipsize paragraphs, and render through backends such as
+      Cairo. End users usually receive Pango indirectly as an application dependency.
+related-packages:
+  - id: brew:harfbuzz
+    reason: >
+      Pango depends on HarfBuzz for text shaping, so HarfBuzz is the lower-level
+      companion that converts Unicode text and font data into positioned glyphs.
+    rel: adjacent_workflow
+    sources:
+      - https://gnome.pages.gitlab.gnome.org/gtk/Pango/
+      - https://harfbuzz.github.io/
+  - id: brew:cairo
+    reason: >
+      PangoCairo renders Pango layouts onto Cairo surfaces, making Cairo the documented
+      drawing-backend companion for image, screen, and document output.
+    rel: adjacent_workflow
+    sources:
+      - https://gnome.pages.gitlab.gnome.org/gtk/PangoCairo/
+      - https://www.cairographics.org/
 category: developer-tools
 package-manager:
   apk: pango

@@ -7,22 +7,70 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Papeer is a Go command-line/web-scraping project that started as a public GitHub
-    repository in 2021. Its README positions it around e-reader workflows: scrape
-    websites and RSS feeds, keep readable article content and images, and export the
-    result as Markdown, HTML, EPUB, or MOBI.
-  - >
-    The project belongs to the small ecosystem of personal read-it-later and
-    document-conversion tools rather than the larger general-purpose scraping
-    frameworks. Its practical use is batch or ad hoc conversion: give it a site or feed,
-    produce files suitable for Kindle-style or reMarkable-style reading, or run it as an
-    HTTP proxy when a workflow needs on-demand conversion.
-  - >
-    Papeer's adoption appears package-manager-oriented and modest. Homebrew and Nix
-    packaging make the `papeer` executable installable without building from source,
-    while the upstream README still describes `go install
-    github.com/lapwat/papeer@latest` as the source build path.
+  adoption-history:
+    - >
+      PaperJam remains a specialist Unix document utility rather than a broad desktop
+      application. Packaging in Homebrew, Nix, and openSUSE supports repeatable
+      shell-based use without requiring users to build the PDF toolchain themselves.
+  package-nerd-significance:
+    - >
+      PaperJam preserves the Unix tradition of a compact, scriptable tool with a
+      purpose-built transformation language. It is especially useful when PDF imposition
+      and print geometry must be reproducible in a pipeline rather than adjusted
+      manually in a GUI.
+  project-history:
+    - >
+      Martin Mareš conceived the underlying document-processing language while handling
+      prepress formatting in the early 2000s. Aleš Šnupárek later implemented those
+      ideas in PsPdfTool for PostScript and PDF. As modern PDFs outgrew that design,
+      Mareš adopted the QPDF library and wrote PaperJam as its successor.
+  related-projects:
+    - >
+      QPDF provides the modern PDF foundation behind PaperJam, while Ghostscript is
+      invoked by PaperJam's optional bounding-box recalculation mode.
+  sources:
+    - https://mj.ucw.cz/sw/paperjam/
+    - https://mj.ucw.cz/sw/paperjam/paperjam.1.html
+    - https://www.ucw.cz/gitweb?p=paperjam.git%3Ba%3Dsummary
+    - source_facts.package-manager
+  summary:
+    - >
+      PaperJam is Martin Mareš's command-line PDF transformer for page selection and
+      reordering, scaling, rotation, n-up layout, booklet imposition, margins, clipping,
+      crop marks, and related print preparation.
+  timeline:
+    - >
+      Early 2000s: Mareš developed the language ideas while struggling with prepress
+      formatting.
+    - "2000s: Aleš Šnupárek implemented the predecessor PsPdfTool as a bachelor's project."
+    - >
+      2010s: Modern PDF features exposed limits in PsPdfTool, prompting a QPDF-based
+      successor.
+    - '2020s: PaperJam continued as a packaged command-line PDF transformation utility.'
+  usage:
+    - >
+      Users supply an input PDF, a sequence of transformation commands, and an output
+      path. Commands can select or reorder page ranges, impose booklets, arrange n-up
+      sheets, change paper geometry, scale or rotate content, and add crop marks.
+related-packages:
+  - id: brew:qpdf
+    reason: >
+      Choose qpdf for low-level, content-preserving PDF structural transformations and
+      inspection; choose PaperJam for its higher-level page-layout, n-up, crop-mark, and
+      booklet command language.
+    rel: alternative
+    sources:
+      - https://mj.ucw.cz/sw/paperjam/paperjam.1.html#HISTORY
+      - https://qpdf.readthedocs.io/en/stable/overview.html
+  - id: brew:ghostscript
+    reason: >
+      PaperJam's `--bbox` option calls Ghostscript to render pages and recalculate their
+      image boxes, making Ghostscript a documented companion for content-aware cropping
+      and layout.
+    rel: adjacent_workflow
+    sources:
+      - https://mj.ucw.cz/sw/paperjam/paperjam.1.html#OPTIONS
+      - https://ghostscript.readthedocs.io/en/latest/Use.html
 tags:
   - cli
   - ebook
@@ -55,10 +103,10 @@ provenance:
       source_facts.repo is the official GitHub project whose README is an official
       documentation fallback.
   history-sources:
-    - https://github.com/lapwat/papeer
-    - https://api.github.com/repos/lapwat/papeer
-    - https://papeer.tech
-    - https://formulae.brew.sh/formula/papeer
+    - https://mj.ucw.cz/sw/paperjam/
+    - https://mj.ucw.cz/sw/paperjam/paperjam.1.html
+    - https://www.ucw.cz/gitweb?p=paperjam.git%3Ba%3Dsummary
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo already provides https://github.com/lapwat/papeer; per
@@ -75,6 +123,6 @@ category-path:
   - web-conversion
 display-name-confidence: high
 docs-confidence: medium
-history-confidence: medium
+history-confidence: high
 repo-confidence: high
 tags-confidence: high
