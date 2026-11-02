@@ -7,31 +7,61 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Paperkey is David Shaw's OpenPGP key-archiving tool, with upstream copyright dates
-    beginning in 2007. It addresses a specific operational-security problem from the
-    GnuPG/OpenPGP world: long-term recovery of a private key when digital backup media
-    fail, without forcing the user to print and retype an entire secret-key packet.
-  - >
-    The core observation is that an OpenPGP secret key contains public-key material and
-    metadata in addition to the secret bytes. Paperkey extracts just the secret parts
-    into a compact printable representation; restoration combines those bytes with an
-    existing public key to reconstruct the secret key. The README gives the canonical
-    workflow of exporting a secret key through `paperkey` to a text file or printer,
-    then restoring with `--pubring`, `--secrets`, and `--output`.
-  - >
-    Its ecosystem role is deliberately conservative. Paperkey does not add encryption or
-    change passphrase semantics; if the original secret key was passphrase-protected,
-    the paper backup represents the same encrypted secret material. That made it
-    attractive as a last-resort backup component for OpenPGP users who already publish
-    or escrow public keys elsewhere and want a human-readable recovery path that can
-    outlive disks, USB drives, and optical media.
-  - >
-    Distribution across Homebrew, Debian, Ubuntu, Fedora, Arch, Alpine, MacPorts, Nix,
-    and openSUSE reflects that Paperkey is small but operationally useful security
-    plumbing. It is normally used rarely, during backup drills and disaster-recovery
-    preparation, but its value depends on exactly that boring repeatability: print,
-    store, and verify restoration before the archive is needed.
+  adoption-history:
+    - >
+      Paperkey is distributed by numerous Unix-oriented package ecosystems, including
+      Homebrew, Debian, Fedora, Arch, Alpine, MacPorts, Nix, Ubuntu, and openSUSE. This
+      breadth reflects its enduring niche in OpenPGP disaster-recovery workflows.
+  package-nerd-significance:
+    - >
+      Paperkey is deliberately small security plumbing rather than another key manager.
+      Package enthusiasts value its Unix-filter design, interoperability with GnuPG
+      exports, and unusual focus on backups intended to remain recoverable after
+      contemporary storage hardware has failed.
+  project-history:
+    - >
+      David Shaw created Paperkey as an OpenPGP key-archiving utility, with upstream
+      copyright beginning in 2007. Its design is based on the observation that an
+      OpenPGP secret-key packet duplicates public material that usually exists
+      elsewhere, so only the secret portion needs to be printed.
+    - >
+      Paperkey does not encrypt or otherwise alter the secret material. A
+      passphrase-protected key remains protected by the same passphrase, while an
+      unprotected key produces an equally unprotected paper backup.
+  related-projects:
+    - >
+      GnuPG supplies the secret-key exports and public-key material used in Paperkey's
+      documented backup and recovery workflow.
+  sources:
+    - https://github.com/dmshaw/paperkey#readme
+    - https://www.jabberwocky.com/software/paperkey/
+    - source_facts.package-manager
+  summary:
+    - >
+      Paperkey is David Shaw's command-line archiver for extracting the secret portion
+      of an OpenPGP private key into a compact representation suitable for printing and
+      later recovery.
+  timeline:
+    - "2007: Paperkey's upstream copyright period began."
+    - "2020: The official repository's copyright record extended through this year."
+  usage:
+    - >
+      A typical backup exports a secret key from GnuPG and pipes it through `paperkey`
+      to printable base16 output. Recovery combines the transcribed secret data with a
+      public-key file to reconstruct the secret key.
+    - >
+      The official guidance treats paper as a last-resort complement to machine-readable
+      backups and recommends testing restoration before storing the printed copy.
+related-packages:
+  - id: brew:gnupg
+    reason: >
+      GnuPG exports the secret and public key material consumed by Paperkey, and
+      Paperkey's official example pipes `gpg --export-secret-key` directly into the
+      archiver.
+    rel: adjacent_workflow
+    sources:
+      - https://www.jabberwocky.com/software/paperkey/
+      - https://gnupg.org/documentation/manuals/gnupg/OpenPGP-Key-Management.html
 category: security
 package-manager:
   apk: paperkey

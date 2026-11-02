@@ -7,31 +7,70 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PaPILO, short for Parallel Presolve for Integer and Linear Optimization, came out of
-    the SCIP optimization ecosystem as a solver-independent presolving component for
-    linear and mixed-integer linear optimization. Its public GitHub mirror was created
-    in April 2021, while the project notes that the original repository is hosted at
-    ZIB's GitLab instance. A 2022/2023 PaPILO paper describes the motivation: presolving
-    had become essential to MIP solver performance and numerical robustness, but
-    reusable implementations that were solver-independent, parallel, and
-    multiprecision-aware were missing.
-  - >
-    The package occupies a narrow but important role in mathematical optimization
-    infrastructure. It is a C++14 header-based library and executable that applies
-    presolve and postsolve routines to LP/MILP instances, with template support for
-    higher precision or rational arithmetic through Boost.Multiprecision. Its parallel
-    design uses transaction-style reduction handling and Intel TBB to exploit recursive
-    parallelism in expensive presolvers such as probing, dominated columns, and
-    constraint sparsification.
-  - >
-    In practice PaPILO is used both as part of the SCIP Optimization Suite and as a
-    front end around optimization solvers. The README documents integration with SCIP,
-    SoPlex, Gurobi, Glop, and HiGHS: PaPILO can read model files, presolve them, pass
-    the reduced problem to a solver, then postsolve the optimal solution back to the
-    original problem. This makes it less a general command-line utility than a package
-    for optimization researchers and solver builders who need high-performance presolve
-    machinery outside a single monolithic solver.
+  adoption-history:
+    - >
+      PaPILO became part of the SCIP Optimization Suite and is integrated with SCIP and
+      SoPlex when built as part of that suite. Its upstream documentation also describes
+      frontend integration with Gurobi, Glop, and HiGHS and a separately maintained
+      Julia wrapper.
+  package-nerd-significance:
+    - >
+      PaPILO separates solver-independent presolving infrastructure from the
+      optimization solver itself. Its templated numeric types, parallel reduction
+      machinery, header-based interface, and standalone executable make sophisticated
+      presolve and postsolve routines reusable across solver stacks.
+  project-history:
+    - >
+      PaPILO—Parallel Presolve for Integer and Linear Optimization—was developed in the
+      SCIP optimization ecosystem as a C++ library and executable for presolving linear
+      and mixed-integer linear programs.
+    - >
+      The project uses templated arithmetic so the same routines can work with ordinary
+      floating point, higher precision, or rational arithmetic. Its original repository
+      is hosted by Zuse Institute Berlin, with the scipopt GitHub repository maintained
+      as an official read-only mirror.
+    - >
+      PaPILO was introduced as a component of SCIP Optimization Suite 7.0 and
+      subsequently continued as part of later suite releases.
+  related-projects:
+    - >
+      SCIP and SoPlex are automatically linked solver backends when PaPILO is built
+      within the SCIP Optimization Suite.
+    - >
+      HiGHS, Gurobi, and Glop can also serve as solver backends for PaPILO's frontend
+      workflow.
+    - PaPILO.jl exposes a Julia wrapper for the library.
+  sources:
+    - https://arxiv.org/abs/2206.10709
+    - https://github.com/scipopt/papilo#readme
+    - https://optimization-online.org/wp-content/uploads/2020/03/7705.pdf
+  summary:
+    - >
+      PaPILO is a parallel, solver-independent presolve and postsolve library and
+      command-line tool for linear and mixed-integer linear optimization.
+  timeline:
+    - '2020: PaPILO was introduced with SCIP Optimization Suite 7.0.'
+    - >
+      2022: The PaPILO architecture and multiprecision support were described in a
+      dedicated research paper.
+  usage:
+    - >
+      The standalone executable can reduce an MPS problem, write the reduced instance
+      and a postsolve archive, then transform a solver's reduced-space solution back
+      into the original variable space.
+    - >
+      As a library or solver frontend, PaPILO can preprocess a model, pass it to a
+      linked solver, and apply postsolve to the resulting solution.
+related-packages:
+  - id: brew:scip
+    reason: >
+      SCIP is a directly supported solver backend, and building PaPILO as part of the
+      SCIP Optimization Suite links SCIP automatically for an integrated
+      presolve-solve-postsolve workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/scipopt/papilo#readme
+      - https://www.scipopt.org/
 tags:
   - c-plus-plus
   - cli
@@ -63,10 +102,9 @@ provenance:
     - GitHub README documents dependencies, building, binary usage, and library usage.
     - Repository README says PaPILO is part of the SCIP Optimization Suite at scipopt.org.
   history-sources:
-    - https://github.com/scipopt/papilo
-    - https://api.github.com/repos/scipopt/papilo
-    - https://arxiv.org/html/2206.10709v3
-    - https://www.scipopt.org/
+    - https://arxiv.org/abs/2206.10709
+    - https://github.com/scipopt/papilo#readme
+    - https://optimization-online.org/wp-content/uploads/2020/03/7705.pdf
   repo-sources:
     - >
       source_facts.repo already contains https://github.com/scipopt/papilo, so repo is
