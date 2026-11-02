@@ -6,44 +6,92 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PDAL, the Point Data Abstraction Library, emerged as the point-cloud analogue to
-    GDAL: an open-source C/C++ library plus command-line applications for translating
-    and processing point cloud data. Its early public history is tied to the libLAS
-    ecosystem. A 2012 LIDAR Magazine article by Michael P. Gerlek described PDAL as a
-    new C++ library developed by Howard Butler and Gerlek after libLAS proved too
-    LAS-specific, lacked a general processing pipeline, and could not scale cleanly to
-    the growing number of lidar and point-cloud formats.
-  - >
-    The project documentation gives a more specific origin story: PDAL evolved from
-    database storage and access work for the U.S. Army Corps of Engineers CRREL GRiD
-    project, while functionality that was accumulating inside libLAS was moved into a
-    new library. The design intentionally borrowed from successful geospatial
-    extract-transform-load libraries, and PDAL's own docs say its pipeline model
-    conceptually takes cues from GDAL's Virtual Raster Format.
-  - >
-    PDAL's architecture made it attractive beyond a single file format. The core
-    abstraction is a staged pipeline of readers, filters, and writers, often declared in
-    JSON and run through the `pdal pipeline` command. That positioned PDAL differently
-    from LAStools, which historically exposed many specialized commands around LAS
-    workflows, and differently from PCL, whose community centered more on robotics,
-    computer vision, and algorithm development.
-  - >
-    Adoption followed the shape of geospatial infrastructure software rather than
-    desktop software. PDAL became an OSGeo community project, is packaged by major
-    Unix-like package managers, and is used as a C++ API, a command-line toolkit, and
-    through language bindings or extensions. The 2021 Computers & Geosciences PDAL paper
-    describes it as providing a standalone point-cloud processing application, a C++
-    library for new applications, and support for Python, MATLAB, Julia, and Java
-    workflows.
-  - >
-    Practitioners use PDAL for repeatable point-cloud ETL: inspecting metadata with
-    `pdal info`, translating between LAS/LAZ/E57/BPF/PLY/text/database/network formats,
-    reprojecting coordinates, clipping or tiling large datasets, classifying ground
-    points, removing noise, generating terrain models, and building automated workflows
-    around JSON pipelines. In cloud and web lidar stacks, PDAL also serves as the
-    reader/writer engine underneath formats and services such as Entwine Point Tiles and
-    COPC-oriented workflows.
+  adoption-history:
+    - >
+      PDAL became an OSGeo geospatial library and a reusable engine for point-cloud ETL.
+      Its staged driver model lets software combine file formats, databases, network
+      services, transformations, and analysis filters without implementing each
+      capability independently.
+    - >
+      The supplied package metadata shows adoption across several Unix-like package
+      ecosystems, reflecting use as both a command-line toolkit and a native-library
+      dependency.
+  package-nerd-significance:
+    - >
+      PDAL fills a role for point clouds analogous to GDAL's role for raster and vector
+      data. Its JSON pipelines are especially valuable for reproducible, inspectable
+      geospatial processing.
+    - >
+      For maintainers, PDAL is notable for its broad optional integration surface:
+      available readers, writers, filters, database connectors, and cloud capabilities
+      depend on how the package is built.
+  project-history:
+    - >
+      PDAL evolved from database-storage and access work for the U.S. Army Corps of
+      Engineers CRREL GRiD project. General point-cloud functionality accumulating in
+      libLAS was moved into a new library designed around geospatial
+      extract-transform-load patterns.
+    - >
+      The design took cues from GDAL and modeled point-cloud processing as pipelines of
+      readers, filters, and writers that can be constructed through an API or declared
+      in JSON.
+  related-projects:
+    - >
+      GDAL handles raster and vector geospatial data and inspired PDAL's abstraction and
+      pipeline approach.
+    - PROJ definitions and parameters are used in PDAL coordinate-reprojection workflows.
+    - >
+      libLAS was the earlier LAS-focused project from which general processing
+      functionality was separated into PDAL.
+  sources:
+    - https://pdal.io/en/stable/about.html
+    - https://pdal.io/en/stable/pipeline.html
+    - https://pdal.io/en/stable/stages/filters.reprojection.html
+    - https://www.osgeo.org/projects/pdal/
+    - source_facts.package-manager
+  summary:
+    - >
+      PDAL is an OSGeo C++ library and command-line toolkit for translating, filtering,
+      querying, and processing point-cloud data, particularly LiDAR.
+  timeline:
+    - >
+      Origins: PDAL grew from CRREL GRiD database work and functionality previously
+      accumulating in libLAS.
+    - >
+      Early design: The project adopted a staged ETL model inspired by established
+      geospatial libraries such as GDAL.
+    - >
+      Ongoing adoption: PDAL became an OSGeo project used through native APIs,
+      command-line applications, and language workflows.
+  usage:
+    - >
+      Users compose readers, filters, and writers into JSON pipelines or invoke commands
+      such as pdal info, pdal translate, and pdal pipeline.
+    - >
+      Common jobs include format conversion, coordinate reprojection, clipping, tiling,
+      classification, noise removal, metadata inspection, and movement of point clouds
+      between files, databases, and network-oriented formats.
+    - >
+      PDAL has no single documented global runtime configuration or credentials file;
+      individual pipeline stages accept their own options and may consume
+      service-specific connection parameters.
+related-packages:
+  - id: brew:gdal
+    reason: >
+      GDAL complements PDAL by processing raster and vector datasets, and PDAL
+      explicitly models its point-cloud role and pipeline approach after GDAL.
+    rel: adjacent_workflow
+    sources:
+      - https://pdal.io/en/stable/about.html
+      - https://gdal.org/en/stable/
+  - id: brew:proj
+    reason: >
+      Use PROJ with PDAL when point-cloud pipelines need coordinate-reference
+      definitions or reprojection parameters between spatial reference systems.
+    rel: adjacent_workflow
+    sources:
+      - https://pdal.io/en/stable/stages/filters.reprojection.html
+      - https://proj.org/
 tags:
   - c-plus-plus
   - cli
@@ -72,12 +120,10 @@ provenance:
   docs-sources:
     - official pdal.org documentation for the current packaged version
   history-sources:
-    - https://pdal.io/en/2.8.4/about.html
-    - https://lidarmag.com/2012/03/10/the-pdal-project/
+    - https://pdal.io/en/stable/about.html
+    - https://pdal.io/en/stable/pipeline.html
+    - https://pdal.io/en/stable/stages/filters.reprojection.html
     - https://www.osgeo.org/projects/pdal/
-    - https://pdal.io/en/2.8.4/references.html
-    - https://github.com/PDAL/PDAL
-    - https://api.github.com/repos/PDAL/PDAL
     - source_facts.package-manager
   repo-sources:
     - source_facts.repo already has a value; per instructions repo returned as null

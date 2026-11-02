@@ -6,34 +6,74 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PCRE2 is the successor line to Philip Hazel's PCRE library, released in January 2015
-    as PCRE with a revised API rather than as a drop-in replacement. Hazel's release
-    announcement explicitly said PCRE2 did not replace PCRE 8.36 because the API was
-    incompatible, that development work would concentrate on PCRE2, and that new
-    projects should use PCRE2 where possible.
-  - >
-    The redesign addressed limits that had built up after nearly two decades of the
-    original API. The PCRE2 manual describes a more extensible API, automatic
-    optimization instead of a separate study step, renamed calls such as pcre2_match,
-    size_t-based offsets, redesigned error handling, explicit pcre2_jit_compile,
-    pcre2_substitute, and support for binary zeros in patterns, subjects, and
-    replacement strings.
-  - >
-    PCRE2 kept PCRE's ecosystem role as an embeddable C regex engine with
-    Perl-compatible syntax, while making the library easier to integrate in modern
-    codebases. The upstream README describes it as self-contained, portable,
-    BSD-licensed, suitable for proprietary software, Unicode-capable, available in 8-,
-    16-, and 32-bit code-unit libraries, optionally accelerated by JIT, and consumed by
-    open-source and commercial products including Apache, Git, PHP, R, Excel, and
-    Safari.
-  - >
-    Practitioners use PCRE2 either indirectly through applications and language runtimes
-    or directly through libpcre2-8, libpcre2-16, or libpcre2-32. The package also ships
-    pcre2grep for Perl-compatible file searching, pcre2test for exploring and debugging
-    pattern behavior, and pcre2-config for build integration. For new C/C++ software,
-    PCRE2 is the maintained branch; the original PCRE remains a legacy ABI for older
-    dependents.
+  adoption-history:
+    - >
+      PCRE2 became the maintained PCRE generation for applications and language bindings
+      needing Perl-compatible matching without embedding Perl. Separate library names
+      allow it to coexist with legacy PCRE during migrations.
+    - >
+      Its self-contained, permissively licensed implementation is consumed directly by
+      software and indirectly through runtimes, bindings, and command-line tools.
+  package-nerd-significance:
+    - >
+      PCRE2 is a foundational library in many dependency graphs. Maintainers care about
+      its distinct 8-, 16-, and 32-bit code-unit libraries, optional Unicode and JIT
+      features, and its deliberate ABI break from PCRE1.
+    - >
+      The pcre2grep and pcre2test utilities also make the package useful outside
+      compiled applications for searching, experimentation, and diagnostics.
+  project-history:
+    - >
+      PCRE2 was created after nearly two decades of the original API made further
+      development difficult. The redesign introduced a more extensible interface,
+      automatic optimization, refactored internals, and new functionality under distinct
+      pcre2-prefixed APIs.
+    - >
+      The first PCRE2 release established a successor line rather than a drop-in
+      replacement. The original library is now obsolete, while PCRE2 continues as the
+      maintained project.
+  related-projects:
+    - >
+      PCRE1 is the compatibility predecessor; migration requires source changes because
+      PCRE2 exposes a redesigned API.
+    - >
+      Perl remains the principal syntax and semantics reference for PCRE2's
+      regular-expression behavior.
+  sources:
+    - https://github.com/PCRE2Project/pcre2/blob/main/README.md
+    - https://www.pcre.org/
+    - https://www.pcre.org/current/doc/html/pcre2.html
+    - source_facts.package-manager
+  summary:
+    - >
+      PCRE2 is the maintained Perl-Compatible Regular Expressions library, providing C
+      APIs for pattern compilation and matching, Unicode support, multiple code-unit
+      widths, and optional JIT compilation.
+  timeline:
+    - '2015: PCRE2 10.00 introduced the redesigned API generation.'
+    - >
+      2021: The original PCRE line reached its final release, leaving PCRE2 as the
+      maintained generation.
+  usage:
+    - >
+      Developers link libpcre2-8, libpcre2-16, or libpcre2-32 according to the required
+      code-unit width and use the compile and match APIs.
+    - >
+      pcre2grep supplies command-line searching, pcre2test supports pattern experiments
+      and diagnostics, and pcre2-config reports build settings.
+    - >
+      PCRE2 has no documented runtime configuration or credentials file; Unicode, JIT,
+      and related capabilities are primarily build-time features controlled through APIs
+      at runtime.
+related-packages:
+  - id: brew:pcre
+    reason: >
+      Use legacy PCRE only when existing software explicitly requires the older 8.x API,
+      because PCRE2 is a redesigned rather than drop-in replacement.
+    rel: alternative
+    sources:
+      - https://www.pcre.org/
+      - https://www.pcre.org/current/doc/html/pcre2.html
 tags:
   - c-library
   - cli
@@ -60,12 +100,9 @@ provenance:
   docs-sources:
     - official PCRE site links to PCRE2 HTML documentation
   history-sources:
+    - https://github.com/PCRE2Project/pcre2/blob/main/README.md
     - https://www.pcre.org/
-    - https://github.com/PCRE2Project/pcre2
-    - https://raw.githubusercontent.com/PCRE2Project/pcre2/master/README.md
-    - https://raw.githubusercontent.com/PCRE2Project/pcre2/master/doc/pcre2.txt
-    - https://lists.exim.org/lurker/message/20150105.162835.0666407a.en.html
-    - source_facts.executables
+    - https://www.pcre.org/current/doc/html/pcre2.html
     - source_facts.package-manager
   repo-sources:
     - source_facts.repo already has a value; per instructions repo returned as null
