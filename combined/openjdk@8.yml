@@ -5,7 +5,8 @@ repo: https://github.com/openjdk/jdk8u
 docs:
   - https://docs.oracle.com/javase/8/docs
   - https://openjdk.org/projects/jdk8u
-config-file-location: null
+config-file-location:
+  unix: $JAVA_HOME/jre/lib/security/java.security
 credentials-file-location: null
 history:
   adoption-history:
@@ -78,6 +79,48 @@ history:
       jdb, jcmd, jps, jstack, jstat, and related utilities. Its value is not novelty; it
       is being able to reproduce an older Java build environment exactly enough for
       maintenance work.
+related-packages:
+  - id: brew:openjdk@17
+    reason: >
+      Choose OpenJDK 17 when the application can move to a modern LTS baseline; retain 8
+      only for source, bytecode, dependency, or runtime compatibility constraints.
+    rel: alternative
+    sources:
+      - https://openjdk.org/projects/jdk/8/
+      - https://openjdk.org/projects/jdk/17/
+  - id: brew:openjdk@21
+    reason: >
+      Choose OpenJDK 21 for a newer LTS platform with modern language and runtime
+      capabilities when a legacy Java 8 target is no longer required.
+    rel: alternative
+    sources:
+      - https://openjdk.org/projects/jdk/8/
+      - https://openjdk.org/projects/jdk/21/
+  - id: brew:openjdk@25
+    reason: >
+      Choose OpenJDK 25 for the current Java SE 25 toolchain and vendor LTS line after
+      validating migration from the much older Java 8 platform.
+    rel: alternative
+    sources:
+      - https://openjdk.org/projects/jdk/8/
+      - https://openjdk.org/projects/jdk/25/
+  - id: brew:maven
+    reason: >
+      Maven uses a JDK for compilation and supports selecting the installed Java
+      toolchain through JAVA_HOME, making OpenJDK 8 useful for Maven projects that still
+      target Java 8.
+    rel: adjacent_workflow
+    sources:
+      - https://maven.apache.org/install.html
+      - https://maven.apache.org/guides/mini/guide-using-toolchains.html
+  - id: brew:gradle@8
+    reason: >
+      Gradle's compatibility matrix documents Gradle 8.x support for running on Java 8
+      and for compiling with Java toolchains, which is useful for legacy Java 8 builds.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.gradle.org/current/userguide/compatibility.html
+      - https://docs.gradle.org/current/userguide/toolchains.html
 category: language-runtime
 package-manager:
   apk: openjdk8

@@ -6,7 +6,8 @@ docs:
   - https://docs.oracle.com/en/java/javase/17
   - https://openjdk.org/guide
   - https://openjdk.org/projects/jdk/17
-config-file-location: null
+config-file-location:
+  unix: $JAVA_HOME/conf/security/java.security
 credentials-file-location: null
 history:
   adoption-history:
@@ -86,6 +87,49 @@ history:
       stable Java language and class-library level. That matters for Gradle/Maven
       builds, language-server setups, container images, and projects whose dependencies
       certify against Java 17 rather than a moving latest-JDK target.
+related-packages:
+  - id: brew:openjdk@21
+    reason: >
+      Choose OpenJDK 21 when the application is ready for the newer LTS baseline and
+      features such as finalized virtual threads; retain 17 for dependencies certified
+      specifically against Java 17.
+    rel: alternative
+    sources:
+      - https://openjdk.org/projects/jdk/17/
+      - https://openjdk.org/projects/jdk/21/
+      - https://openjdk.org/jeps/444
+  - id: brew:openjdk@8
+    reason: >
+      Choose OpenJDK 8 only for legacy builds that require the pre-module Java 8 API and
+      bytecode baseline.
+    rel: alternative
+    sources:
+      - https://openjdk.org/projects/jdk/8/
+      - https://openjdk.org/projects/jdk/17/
+  - id: brew:openjdk@25
+    reason: >
+      Choose OpenJDK 25 for the newer Java SE 25 toolchain and vendor LTS line when
+      application and build-tool compatibility has been verified.
+    rel: alternative
+    sources:
+      - https://openjdk.org/projects/jdk/17/
+      - https://openjdk.org/projects/jdk/25/
+  - id: brew:gradle
+    reason: >
+      Gradle runs on a JDK and explicitly documents Java 17 as a supported runtime and
+      toolchain, making OpenJDK 17 a practical companion for Gradle builds.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.gradle.org/current/userguide/installation.html
+      - https://docs.gradle.org/current/userguide/compatibility.html
+  - id: brew:maven
+    reason: >
+      Maven requires a JDK to compile Java projects, and OpenJDK 17 supplies the
+      compiler and runtime selected through JAVA_HOME.
+    rel: adjacent_workflow
+    sources:
+      - https://maven.apache.org/install.html
+      - https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html
 category: language-runtime
 package-manager:
   apk: openjdk17

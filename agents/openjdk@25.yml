@@ -69,6 +69,48 @@ history:
       archives, signing, documentation, dependency analysis, debugging, monitoring,
       flight recording, runtime-image linking, native packaging, JShell, and a minimal
       web server.
+related-packages:
+  - id: brew:openjdk@21
+    reason: >
+      Choose OpenJDK 21 for the established preceding LTS baseline when dependencies or
+      build tools have not yet qualified Java 25.
+    rel: alternative
+    sources:
+      - https://openjdk.org/projects/jdk/21/
+      - https://openjdk.org/projects/jdk/25/
+  - id: brew:openjdk@17
+    reason: >
+      Choose OpenJDK 17 for applications still certified against that older LTS
+      contract; choose 25 for the newer language and platform baseline.
+    rel: alternative
+    sources:
+      - https://openjdk.org/projects/jdk/17/
+      - https://openjdk.org/projects/jdk/25/
+  - id: brew:openjdk@8
+    reason: >
+      Choose OpenJDK 8 only when maintaining software that requires the legacy Java 8
+      API, bytecode, or pre-module toolchain.
+    rel: alternative
+    sources:
+      - https://openjdk.org/projects/jdk/8/
+      - https://openjdk.org/projects/jdk/25/
+  - id: brew:gradle
+    reason: >
+      Gradle's Java compatibility matrix documents the Gradle releases that can run on
+      and provision Java 25 toolchains, making it a supported build companion when
+      versions are aligned.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.gradle.org/current/userguide/compatibility.html
+      - https://docs.gradle.org/current/userguide/toolchains.html
+  - id: brew:maven
+    reason: >
+      Maven uses an installed JDK for Java compilation and execution, so OpenJDK 25 can
+      provide its selected toolchain through JAVA_HOME.
+    rel: adjacent_workflow
+    sources:
+      - https://maven.apache.org/install.html
+      - https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html
 tags:
   - cli
   - compiler

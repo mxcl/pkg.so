@@ -5,7 +5,9 @@ docs:
   - https://docs.oracle.com/en/java/javase/21
   - https://openjdk.org/guide
   - https://openjdk.org/projects/jdk/21
-config-file-location: null
+config-file-location:
+  unix:
+    - $JAVA_HOME/conf/security/java.security
 credentials-file-location: null
 history:
   adoption-history:
@@ -83,6 +85,49 @@ history:
       Java 21 toolchain independent of the unversioned latest JDK. That is useful for
       reproducible Maven/Gradle builds, container base images, local development shells,
       and production systems that certify against a particular Java release family.
+related-packages:
+  - id: brew:openjdk@17
+    reason: >
+      Choose OpenJDK 17 when dependencies or production platforms are certified against
+      the earlier LTS baseline; choose 21 for newer language, library, and
+      virtual-thread support.
+    rel: alternative
+    sources:
+      - https://openjdk.org/projects/jdk/17/
+      - https://openjdk.org/projects/jdk/21/
+      - https://openjdk.org/jeps/444
+  - id: brew:openjdk@25
+    reason: >
+      Choose OpenJDK 25 when a project is ready for the newer Java SE 25 toolchain and
+      vendor LTS line; retain 21 for established Java 21 compatibility.
+    rel: alternative
+    sources:
+      - https://openjdk.org/projects/jdk/21/
+      - https://openjdk.org/projects/jdk/25/
+  - id: brew:openjdk@8
+    reason: >
+      Choose OpenJDK 8 only for legacy applications that require Java 8 APIs, tools, or
+      bytecode rather than the modern Java 21 platform.
+    rel: alternative
+    sources:
+      - https://openjdk.org/projects/jdk/8/
+      - https://openjdk.org/projects/jdk/21/
+  - id: brew:gradle
+    reason: >
+      Gradle documents Java 21 runtime and toolchain compatibility, so OpenJDK 21 can
+      directly provide the selected JDK for Gradle builds.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.gradle.org/current/userguide/installation.html
+      - https://docs.gradle.org/current/userguide/compatibility.html
+  - id: brew:maven
+    reason: >
+      Maven uses an installed JDK selected through JAVA_HOME, making OpenJDK 21 a direct
+      compiler and runtime companion for Maven projects.
+    rel: adjacent_workflow
+    sources:
+      - https://maven.apache.org/install.html
+      - https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html
 tags:
   - cli
   - compiler
