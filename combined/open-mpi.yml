@@ -92,6 +92,41 @@ history:
       small process counts. On clusters it becomes part of the site software stack,
       where application teams expect stable mpirun/mpiexec behavior and admins tune the
       runtime for the interconnect and batch system.
+related-packages:
+  - id: brew:mpich
+    reason: >
+      Choose MPICH when software or cluster tooling expects the MPICH implementation or
+      a compatible derivative; choose Open MPI for its distinct modular component and
+      runtime ecosystem.
+    rel: alternative
+    sources:
+      - https://www.mpich.org/about/overview/
+      - https://docs.open-mpi.org/en/main/history.html
+      - https://docs.open-mpi.org/
+  - id: brew:hdf5-mpi
+    reason: >
+      Use hdf5-mpi with Open MPI when an application needs Parallel HDF5 collective
+      access through MPI-IO.
+    rel: adjacent_workflow
+    sources:
+      - https://support.hdfgroup.org/documentation/hdf5/latest/_intro_par_h_d_f5.html
+      - https://docs.open-mpi.org/
+  - id: brew:hwloc
+    reason: >
+      hwloc provides the hardware-topology discovery and process-placement support that
+      Open MPI requires and is useful for diagnosing MPI binding behavior.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.open-mpi.org/en/main/installing-open-mpi/required-support-libraries.html
+      - https://www.open-mpi.org/projects/hwloc/
+  - id: brew:libfabric
+    reason: >
+      libfabric supplies OFI fabric providers that Open MPI can use for communication
+      over supported HPC and cloud interconnects.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.open-mpi.org/en/main/tuning-apps/networking/ofi.html
+      - https://ofiwg.github.io/libfabric/
 category: developer-tools
 package-manager:
   brew: open-mpi
