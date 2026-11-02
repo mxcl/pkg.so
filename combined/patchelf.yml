@@ -49,6 +49,25 @@ history:
       replace declared shared-library dependencies, alter SONAME metadata, and perform
       related post-build binary adjustments. Because these changes affect runtime
       linking, outputs normally require validation in the target environment.
+related-packages:
+  - id: brew:chrpath
+    reason: >
+      Choose chrpath for the narrower job of listing, deleting, converting, or replacing
+      ELF RPATH/RUNPATH values; choose PatchELF when interpreter, SONAME, or dependency
+      entries must also change.
+    rel: alternative
+    sources:
+      - https://codeberg.org/pere/chrpath/src/branch/master/chrpath.rst
+      - https://github.com/NixOS/patchelf/blob/master/README.md
+  - id: brew:binutils
+    reason: >
+      Use GNU readelf and objdump to inspect ELF headers and dynamic metadata before and
+      after PatchELF rewrites, while retaining PatchELF for the actual metadata changes.
+    rel: adjacent_workflow
+    sources:
+      - https://sourceware.org/binutils/docs/binutils/readelf.html
+      - https://sourceware.org/binutils/docs/binutils/objdump.html
+      - https://github.com/NixOS/patchelf/blob/master/README.md
 category: developer-tools
 package-manager:
   apk: patchelf

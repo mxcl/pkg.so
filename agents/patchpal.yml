@@ -6,25 +6,68 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Patchpal is a young patch-backporting tool rather than an established package with a
-    long public lineage. GitLab metadata records the patchpal-ai/patchpal-gui project as
-    created on May 13, 2025, and its README presents it as an AI-assisted cherry-picking
-    and merge-conflict-resolution application for applying fixes and features across
-    different code bases.
-  - >
-    Its stated niche is the maintenance workflow around backports, rebases, stashes, and
-    cherry-picks. The README describes a GUI-oriented application with Git integration,
-    AI conflict-resolution suggestions, dependency detection for prerequisite patches,
-    hunk-location algorithms, file add/delete/rename handling, language-agnostic
-    operation, and a non-interactive CLI frontend for scripting.
-  - >
-    The release notes show the tool growing around real backport ergonomics: v0.4.0
-    introduced dependency detection and improved patch application, v0.6.0 added a
-    merge-conflict-resolution mode, v0.7.0 added per-hunk undo and commit details, and
-    v0.8.0 added multi-commit support plus the CLI interface. Public packaging metadata
-    in Homebrew and Fedora Copr shows distribution outside the source repository, but
-    the available public history remains thin.
+  adoption-history:
+    - >
+      Patchpal remains a comparatively young project. Its official installation guidance
+      offers a Fedora Copr package as well as source builds, so evidence supports early
+      distribution rather than broad cross-ecosystem adoption.
+  package-nerd-significance:
+    - >
+      Patchpal applies AI-assisted matching to a traditional downstream-maintenance
+      problem: moving fixes across branches whose surrounding code has diverged. Its
+      dependency detection and filename matching target the repetitive work behind
+      stable-branch and distribution backports.
+  project-history:
+    - >
+      The official GitLab project was created in 2025 as an AI-assisted cherry-picking
+      and merge-conflict-resolution application. Early releases expanded its
+      patch-location algorithm, dependency detection, file-add/delete/rename handling,
+      and support beyond kernel-oriented use cases.
+    - >
+      Subsequent releases added merge-conflict mode, per-hunk undo, multi-commit
+      operation, a non-interactive CLI, dependency management, and fast-forward handling
+      for clean hunks.
+  related-projects:
+    - >
+      Patchpal integrates directly with Git operations, including merge, rebase,
+      cherry-pick, and stash conflict workflows. A separate official Patchpal backend
+      repository provides model training and JSON-RPC inference facilities.
+  sources:
+    - https://gitlab.com/patchpal-ai/patchpal-backend
+    - https://gitlab.com/patchpal-ai/patchpal-gui
+    - https://gitlab.com/patchpal-ai/patchpal-gui/-/blob/main/README.md
+    - https://gitlab.com/patchpal-ai/patchpal-gui/-/blob/main/Usage.md
+  summary:
+    - >
+      Patchpal is an AI-assisted application and CLI for cherry-picking, backporting
+      commits, locating patch hunks, detecting prerequisite changes, and resolving Git
+      conflicts.
+  timeline:
+    - '2025: The official GitLab repository was created.'
+    - >
+      Early releases: Improved hunk placement, dependency detection, and file-operation
+      support were introduced.
+    - >
+      Later releases: Merge-conflict mode, per-hunk undo, multi-commit processing, and a
+      non-interactive CLI were added.
+  usage:
+    - >
+      Users can apply one or more commits to a diverged target tree, review or reorder
+      hunks and commits, add detected prerequisites, and accept clean changes quickly.
+    - >
+      Running Patchpal without commit arguments supports an ongoing Git merge-conflict
+      workflow; its CLI frontend supports scripting and automation.
+related-packages:
+  - id: brew:git
+    reason: >
+      Patchpal operates inside Git merge, rebase, cherry-pick, and stash workflows,
+      adding assisted hunk placement and conflict resolution to the underlying
+      version-control operations.
+    rel: adjacent_workflow
+    sources:
+      - https://gitlab.com/patchpal-ai/patchpal-gui/-/blob/main/README.md
+      - https://git-scm.com/docs/git-cherry-pick
+      - https://git-scm.com/docs/git-rebase
 tags:
   - ai
   - ai-assisted
@@ -56,10 +99,10 @@ provenance:
   docs-sources:
     - Official GitLab repository README is the primary documentation surface.
   history-sources:
+    - https://gitlab.com/patchpal-ai/patchpal-backend
     - https://gitlab.com/patchpal-ai/patchpal-gui
-    - https://gitlab.com/api/v4/projects/patchpal-ai%2Fpatchpal-gui
-    - https://gitlab.com/patchpal-ai/patchpal-gui/-/raw/main/README.md
-    - https://formulae.brew.sh/formula/patchpal
+    - https://gitlab.com/patchpal-ai/patchpal-gui/-/blob/main/README.md
+    - https://gitlab.com/patchpal-ai/patchpal-gui/-/blob/main/Usage.md
   repo-sources:
     - source_facts.repo is already populated, so repo is returned as null per instruction.
   tags-sources:
@@ -71,6 +114,6 @@ category-path:
   - coding-agents
 display-name-confidence: high
 docs-confidence: medium
-history-confidence: low
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high
