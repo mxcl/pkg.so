@@ -11,7 +11,10 @@ docs:
 config-file-location:
   unix: $XDG_CONFIG_HOME/openshell/gateway.toml
   windows: Linux-side $XDG_CONFIG_HOME/openshell/gateway.toml when using WSL 2
-credentials-file-location: null
+credentials-file-location:
+  unix:
+    - $XDG_STATE_HOME/openshell/gateway/openshell.db
+    - $XDG_STATE_HOME/openshell/gateway/credentials/key-encryption-key.bin
 history:
   adoption-history:
     - >
@@ -60,6 +63,31 @@ history:
       owns durable state and credential handling, while a supervisor enforces policy
       within each sandbox. Kubernetes installations provide a clustered deployment
       option.
+related-packages:
+  - id: brew:docker
+    reason: >
+      Docker supplies one of OpenShell's built-in compute runtimes, letting the gateway
+      create and manage agent sandboxes as Docker containers.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.nvidia.com/openshell/latest/reference/sandbox-compute-drivers
+      - https://docs.docker.com/reference/cli/docker/
+  - id: brew:podman
+    reason: >
+      Podman is OpenShell's documented rootless Linux container-runtime option for users
+      who want sandbox execution without a rootful Docker daemon.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.nvidia.com/openshell/latest/reference/sandbox-compute-drivers
+      - https://docs.podman.io/en/latest/
+  - id: brew:kubernetes-cli
+    reason: >
+      kubectl provides the standard operator CLI for the Kubernetes clusters on which
+      OpenShell can run its built-in Kubernetes gateway and sandbox driver.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.nvidia.com/openshell/latest/reference/sandbox-compute-drivers
+      - https://kubernetes.io/docs/reference/kubectl/
 category: security
 package-manager:
   brew: openshell
