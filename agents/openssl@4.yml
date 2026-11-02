@@ -82,6 +82,53 @@ history:
       can affect downstream builds. A versioned package such as `openssl@4` lets build
       scripts and CI select the 4.0 branch while older software remains on a 3.x or LTS
       branch.
+related-packages:
+  - id: brew:openssl@3
+    reason: >
+      Choose OpenSSL 3 when an application needs the established LTS branch or still
+      relies on compatibility that OpenSSL 4 removed; choose OpenSSL 4 for the current
+      feature line.
+    rel: alternative
+    sources:
+      - https://formulae.brew.sh/formula/openssl@4
+      - https://formulae.brew.sh/formula/openssl@3
+      - https://openssl-library.org/post/2026-04-14-openssl-40-final-release/
+  - id: brew:libressl
+    reason: >
+      Choose LibreSSL for an OpenBSD-led, smaller OpenSSL-derived stack when its limited
+      API compatibility is sufficient and OpenSSL 4 features are unnecessary.
+    rel: alternative
+    sources:
+      - https://www.libressl.org/goals.html
+      - https://github.com/libressl/portable
+      - https://docs.openssl.org/4.1/
+  - id: brew:gnutls
+    reason: >
+      Choose GnuTLS when software targets the GNU TLS API or its certificate and
+      handshake tooling rather than OpenSSL's provider-based interfaces.
+    rel: alternative
+    sources:
+      - https://gnutls.org/manual/gnutls.html
+      - https://docs.openssl.org/4.1/man7/ossl-guide-introduction/
+  - id: brew:wolfssl
+    reason: >
+      Choose wolfSSL for compact embedded and RTOS deployments where footprint,
+      portability, and certification-oriented builds are more important than full
+      OpenSSL behavior.
+    rel: alternative
+    sources:
+      - https://www.wolfssl.com/products/wolfssl/
+      - https://docs.openssl.org/4.1/
+  - id: brew:aws-lc
+    reason: >
+      Choose AWS-LC for AWS-maintained, optimized BoringSSL/OpenSSL-derived
+      cryptography; choose OpenSSL 4 when the upstream provider model and full OpenSSL
+      interfaces are required.
+    rel: alternative
+    sources:
+      - https://github.com/aws/aws-lc
+      - https://github.com/aws/aws-lc/blob/main/PORTING.md
+      - https://docs.openssl.org/4.1/man7/ossl-guide-introduction/
 tags:
   - certificates
   - cli

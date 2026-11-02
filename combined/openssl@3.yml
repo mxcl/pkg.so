@@ -94,6 +94,53 @@ history:
       On Homebrew systems, dependent formulae use `openssl@3` as the normal OpenSSL 3
       dependency, while users may need the formula's prefix, include path, library path,
       and certificate directory when compiling software outside Homebrew.
+related-packages:
+  - id: brew:openssl@4
+    reason: >
+      Choose OpenSSL 4 for the current feature line when downstream software has been
+      tested against its removed legacy APIs and other major-version compatibility
+      changes; retain OpenSSL 3 for its LTS and compatibility profile.
+    rel: alternative
+    sources:
+      - https://formulae.brew.sh/formula/openssl@3
+      - https://formulae.brew.sh/formula/openssl@4
+      - https://openssl-library.org/post/2026-04-14-openssl-40-final-release/
+  - id: brew:libressl
+    reason: >
+      Choose LibreSSL for an OpenBSD-led, security-focused simplification of the OpenSSL
+      codebase, accepting that it is not ABI-compatible and has only partial API
+      compatibility with OpenSSL.
+    rel: alternative
+    sources:
+      - https://www.libressl.org/goals.html
+      - https://github.com/libressl/portable
+      - https://docs.openssl.org/3.5/
+  - id: brew:gnutls
+    reason: >
+      Choose GnuTLS when an application is designed for the GNU TLS API and tooling
+      rather than OpenSSL's libssl and provider interfaces.
+    rel: alternative
+    sources:
+      - https://gnutls.org/manual/gnutls.html
+      - https://docs.openssl.org/3.5/man7/ossl-guide-introduction/
+  - id: brew:wolfssl
+    reason: >
+      Choose wolfSSL for embedded or resource-constrained deployments needing a compact
+      TLS library, an OpenSSL compatibility layer, and certification-oriented options.
+    rel: alternative
+    sources:
+      - https://www.wolfssl.com/products/wolfssl/
+      - https://docs.openssl.org/3.5/
+  - id: brew:aws-lc
+    reason: >
+      Choose AWS-LC for an AWS-maintained BoringSSL/OpenSSL-derived cryptographic
+      library optimized for AWS workloads; use OpenSSL when upstream provider
+      architecture and full OpenSSL API behavior are required.
+    rel: alternative
+    sources:
+      - https://github.com/aws/aws-lc
+      - https://github.com/aws/aws-lc/blob/main/PORTING.md
+      - https://docs.openssl.org/3.5/man7/ossl-guide-introduction/
 category: security
 package-manager:
   apk: libssl3
