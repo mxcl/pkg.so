@@ -4,48 +4,97 @@ homepage: https://www.phusionpassenger.com/
 repo: https://github.com/phusion/passenger
 docs:
   - https://www.phusionpassenger.com/docs
-config-file-location: null
+config-file-location:
+  unix: <application-directory>/Passengerfile.json
 credentials-file-location: null
 history:
-  - >
-    Phusion Passenger began in the 2008 Ruby on Rails deployment era, when Rails
-    applications were commonly run behind Apache or Nginx via clusters of Mongrel or
-    similar app servers. Early coverage described it as Phusion Passenger/mod_rails and
-    emphasized its goal of making Apache deployment of Rails applications simple; the
-    GitHub repository metadata records the public repository as created on 2008-03-27,
-    and the Apache configuration reference still marks core directives such as
-    PassengerRoot as present since 1.0.0.
-  - >
-    The project grew from a Rails-focused Apache module into a general application
-    server. Its own repository describes Passenger as a fast, robust web server and
-    application server for Ruby, Python, Node.js, and Meteor, built around a C++ core,
-    zero-copy architecture, watchdog supervision, and a hybrid evented, threaded, and
-    process-based design. The design documentation explains the Ruby lineage: Passenger
-    supports Rack as well as old Rails 1.x and 2.x applications, reflecting its bridge
-    from pre-Rack Rails deployment into the Rack ecosystem.
-  - >
-    Adoption was helped by a packaging model that fit Ruby deployment habits while still
-    integrating with system web servers. RubyGems metadata records the passenger gem and
-    tens of millions of downloads, while the source record also maps the package into
-    Homebrew, Debian, Ubuntu, Arch, and related distribution packages. In practice,
-    operators install Passenger as a Ruby gem, tarball, or native package, then enable
-    it as an Apache or Nginx module or run Passenger Standalone with its built-in
-    Nginx-based frontend.
-  - >
-    Passenger's ecosystem role expanded beyond Ruby. InfoQ's 2013 coverage of Node.js
-    support quotes the project position that most features were available across
-    supported languages, including Node.js and Python, and that Python support had
-    existed only a few months after the first release even if it was not heavily
-    marketed. The configuration reference exposes this multilingual model in production
-    terms through directives such as PassengerRuby, PassengerPython, and PassengerNodejs
-    for selecting interpreters per deployment.
-  - >
-    The business model also shaped the project history. Phusion documents Passenger as
-    available in both an open source edition and a paid Passenger Enterprise edition,
-    with Enterprise revenue funding open source development. That split let Passenger
-    remain a package-manager-visible open source app server while also offering
-    production features and support aimed at organizations running many Ruby, Python, or
-    Node.js apps behind Apache or Nginx.
+  adoption-history:
+    - >
+      Passenger's early appeal came from replacing more manually assembled Rails
+      application-server deployments with a module integrated into an existing web
+      server. The project subsequently developed Nginx, Apache, and Standalone modes.
+    - >
+      Distribution as a Ruby gem, native operating-system package, source build, and
+      Homebrew formula allowed Passenger to fit both language-level and system-level
+      deployment workflows. Its language scope expanded beyond Ruby to Python, Node.js,
+      Meteor, and generic applications.
+  package-nerd-significance:
+    - >
+      Passenger sits at an unusual boundary between language package and system
+      infrastructure: it can be installed as a Ruby gem yet compiles a C++
+      application-server core and integrates deeply with Nginx or Apache.
+    - >
+      For operators, the package combines process supervision, application spawning,
+      request handling, status inspection, and multi-application hosting, reducing the
+      amount of glue normally required between a language runtime and a front-end web
+      server.
+  project-history:
+    - >
+      Passenger's first work began in January 2008 under the name mod_rails, targeting
+      simple Ruby on Rails deployment through Apache. Phusion was founded later that
+      year around the project.
+    - >
+      Passenger evolved into a multilingual web application server with a C++ core,
+      watchdog supervision, and evented, threaded, and process-based operation. It added
+      Nginx integration and a Standalone mode alongside Apache.
+    - >
+      The project later introduced generic language support while retaining first-class
+      Ruby, Python, Node.js, and Meteor workflows. Open-source and commercial Enterprise
+      editions are developed in parallel.
+  related-projects:
+    - >
+      Nginx and Apache HTTP Server are Passenger's documented integration hosts; Rack,
+      WSGI, Node.js, and generic application adapters connect hosted applications to
+      Passenger.
+  sources:
+    - https://blog.phusion.nl/happy-birthday-phusion/
+    - https://blog.phusion.nl/passenger-6-0-generic-language-support/
+    - https://github.com/phusion/passenger
+    - https://www.phusionpassenger.com/docs/
+    - source_facts.package-manager
+  summary:
+    - >
+      Phusion Passenger is an open-source web application server that manages
+      application processes and serves Ruby, Python, Node.js, Meteor, and generic
+      applications through Nginx, Apache, or Standalone modes.
+  timeline:
+    - '2008-01-25: The project took its first steps as mod_rails.'
+    - '2008-04-02: Phusion was founded around the emerging Passenger project.'
+    - >
+      Later development: Passenger added Nginx and Standalone integration alongside
+      Apache and expanded beyond Ruby.
+    - '2018: Generic Language Support was introduced for Passenger 6.'
+  usage:
+    - >
+      For Nginx or Apache integration, operators add Passenger directives to the host
+      web server's configuration and manage the combined service through that server.
+    - >
+      Passenger Standalone is started from an application directory and can persist
+      options in Passengerfile.json; command-line arguments and environment variables
+      take precedence.
+    - >
+      Operational tools such as passenger-status, passenger-memory-stats, and
+      passenger-config expose process state, memory use, installation details, and
+      maintenance actions.
+related-packages:
+  - id: brew:nginx
+    reason: >
+      Use nginx with Passenger's documented Nginx integration mode to combine front-end
+      HTTP serving and virtual-host configuration with Passenger-managed application
+      processes.
+    rel: adjacent_workflow
+    sources:
+      - https://www.phusionpassenger.com/docs/references/config_reference/nginx/
+      - https://nginx.org/en/docs/
+  - id: brew:httpd
+    reason: >
+      Use Apache HTTP Server with Passenger's Apache module when an Apache virtual-host
+      or module-based deployment is preferred.
+    rel: adjacent_workflow
+    sources:
+      - >
+        https://www.phusionpassenger.com/docs/advanced_guides/config_and_optimization/apache/intro.html
+      - https://httpd.apache.org/docs/2.4/
 category: cloud-infrastructure
 package-manager:
   brew: passenger
