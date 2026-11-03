@@ -8,45 +8,77 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Origin and lineage: pgBadger is Gilles Darold's PostgreSQL log analyzer, first
-    publicly released as version 1.0 on 2012-05-04. Darold's site describes it as a
-    pure-Perl tool built for speed, intended to replace and outperform the older PHP
-    pgFouine script, with JavaScript-rendered graphs and no extra Perl module
-    requirements for the default HTML report path.
-  - >
-    Early adoption: pgBadger was presented in a lightning talk at PGCon 2012, and its
-    early changelog shows rapid expansion through 2012: stdin and multiple-log support
-    in 1.1, a rewritten parser and richer error/deadlock reporting in 1.2, and version
-    2.0 on 2012-08-21 with default graph/progress behavior, a rewritten CSV parser, SQL
-    query beautification, and the move to the PostgreSQL license.
-  - >
-    Maturity: Version 5.0 on 2014-02-05 added incremental mode, an old PGCon 2012
-    request that let operators build cumulative daily and weekly reports from repeated
-    runs. Version 10.0 on 2018-09-09 refreshed the report design and helped cement
-    pgBadger's role as the familiar offline HTML report generator for PostgreSQL logs.
-    Version 13.0 on 2024-12-08 added custom query/session histogram bins and broader
-    csv/json auto_explain handling.
-  - >
-    Adoption history: pgBadger became widely packaged because it is a single `pgbadger`
-    command that turns existing PostgreSQL, PgBouncer, RDS, Redshift, syslog, stderr,
-    csvlog, jsonlog, and compressed logs into browsable performance reports. Homebrew,
-    Alpine, Debian/Ubuntu, Fedora-family, MacPorts, Nix, and SUSE-family packages make
-    it easy to install on database hosts, reporting hosts, and developer machines.
-  - >
-    How it is used: DBAs run `pgbadger` against one or more log files, stdin, remote
-    files over SSH, or URLs, then generate HTML, text, binary, JSON, or incremental
-    report output. Common workflows include finding slow and frequent queries, grouping
-    traffic by user/database/application, inspecting checkpoints, locks, autovacuum,
-    temp files, errors, sessions, and PgBouncer activity, or scheduling daily
-    incremental reports under a web directory.
-  - >
-    Ecosystem role: pgBadger complements live monitoring tools rather than replacing
-    them. It is valuable when teams need forensic log analysis, shareable HTML reports,
-    historical summaries from rotated logs, or performance triage on systems where
-    installing agents is undesirable. AWS documentation has even described serverless
-    architectures for processing PostgreSQL logs with pgBadger, showing how the CLI is
-    often embedded into larger reporting pipelines.
+  adoption-history:
+    - >
+      pgBadger's single-command, pure-Perl design and ability to work from existing log
+      files made it straightforward to package and run on database hosts, reporting
+      hosts, and administrative workstations. source_facts.package-manager records
+      availability across Homebrew and several major Unix distribution ecosystems.
+    - >
+      Support expanded beyond ordinary PostgreSQL stderr logs to formats and
+      environments including csvlog, jsonlog, syslog, cloud-hosted PostgreSQL logs,
+      compressed or remote inputs, and PgBouncer statistics logs.
+  package-nerd-significance:
+    - >
+      pgBadger represents the classic Unix package pattern of converting
+      already-available operational text into a portable artifact. It provides deep
+      PostgreSQL-specific analysis and shareable HTML reports without requiring a
+      permanently running agent or monitoring service.
+  project-history:
+    - >
+      Gilles Darold created pgBadger as a fast PostgreSQL log analyzer and released its
+      early series in 2012. It was positioned as a replacement for the older pgFouine
+      workflow and used JavaScript-rendered graphs in self-contained reports.
+    - >
+      The project added incremental reporting, additional log formats, richer
+      performance and error analysis, and multiple machine-readable outputs while
+      retaining a command-line workflow and PostgreSQL license.
+  related-projects:
+    - >
+      pgBadger complements live PostgreSQL activity monitors by providing retrospective
+      analysis of retained logs. It also directly understands PgBouncer log formats,
+      allowing the pooler and database logs to participate in the same reporting
+      workflow.
+  sources:
+    - https://github.com/darold/pgbadger/blob/master/ChangeLog
+    - https://pgbadger.darold.net/
+    - https://pgbadger.darold.net/documentation.html
+    - source_facts.package-manager
+  summary:
+    - >
+      pgBadger is an offline PostgreSQL log analyzer that generates interactive HTML and
+      other report formats for query performance, sessions, locks, checkpoints,
+      autovacuum, errors, and related operational activity.
+  timeline:
+    - >
+      2012: The first pgBadger release series established the PostgreSQL log-analysis
+      and HTML-report workflow.
+    - '2014: Incremental reporting enabled cumulative scheduled reports.'
+    - '2018: The 10.x series introduced a redesigned reporting interface.'
+  usage:
+    - >
+      DBAs run pgBadger against one or more local, compressed, remote, or streamed log
+      inputs. Common uses include identifying slow or frequent queries, inspecting
+      errors and lock activity, evaluating checkpoints and autovacuum, and generating
+      scheduled daily or weekly reports.
+related-packages:
+  - id: brew:pgbouncer
+    reason: >
+      pgBadger explicitly parses PgBouncer log formats, so it can turn the pooler's
+      statistics logs into historical reports alongside PostgreSQL log analysis.
+    rel: adjacent_workflow
+    sources:
+      - https://pgbadger.darold.net/documentation.html
+      - https://www.pgbouncer.org/usage.html
+  - id: brew:pg_activity
+    reason: >
+      Choose pg_activity for an interactive live view of PostgreSQL sessions and
+      queries; choose pgBadger for retrospective analysis and shareable reports built
+      from retained logs.
+    rel: alternative
+    sources:
+      - https://github.com/dalibo/pg_activity/blob/master/README.md
+      - https://pgbadger.darold.net/documentation.html
 category: developer-tools
 package-manager:
   apk: pgbadger

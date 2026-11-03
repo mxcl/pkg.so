@@ -11,56 +11,67 @@ config-file-location:
     - /etc/pgbackrest.conf
 credentials-file-location: null
 history:
-  - >
-    Origin and lineage: pgBackRest is a PostgreSQL backup, restore, and WAL-archive tool
-    whose GitHub repository was created on 2013-11-11. It grew as an alternative to
-    simpler file-copy and rsync-style backup scripts, with PostgreSQL-specific
-    repository metadata, manifests, checksums, archiving commands, and point-in-time
-    recovery workflows.
-  - >
-    Stabilization: The first stable 1.00 release was announced on 2016-04-14. Its
-    release notes describe a flag-day repository and configuration change: new manifest
-    format, on-disk structure, configuration scheme, executable/path names, simpler
-    stanza/global configuration, `pgbackrest.conf`, `/var/lib/pgbackrest`,
-    `/var/log/pgbackrest`, and the `pgbackrest` executable name. Those conventions
-    shaped the package's long-lived operational footprint.
-  - >
-    Version 2 era: Version 2.00 was released on 2018-02-23 and moved the executable from
-    Perl to a C binary, with time-critical archive-push work partially coded in C. The
-    release notes also record the option-name migration from `db-*` and `backup-*` to
-    `pg-*` and `repo-*`, while stating that v2 repositories and options remained
-    compatible with v1. This was a major packaging and performance milestone without
-    forcing repository conversion.
-  - >
-    Adoption history: pgBackRest became a standard PostgreSQL backup component in
-    self-managed and vendor-managed stacks because it combines full, differential,
-    incremental, and later block-incremental backups with WAL archiving, retention,
-    delta restore, repository verification, remote operation, and object-storage
-    repositories. It is packaged by Homebrew, Alpine, Debian/Ubuntu, Arch, Nix, and
-    SUSE-family systems, and is integrated into PostgreSQL operator ecosystems such as
-    Crunchy Data's Kubernetes tooling.
-  - >
-    How it is used: Administrators define one or more stanzas in
-    `/etc/pgbackrest/pgbackrest.conf` or `/etc/pgbackrest.conf`, configure PostgreSQL
-    `archive_command`/restore behavior, create a repository, run `stanza-create` and
-    `check`, schedule `backup`, inspect `info`, expire old backups through retention
-    settings, and use `restore` for disaster recovery, point-in-time recovery, or
-    creating standbys. Repository targets can be local, remote over SSH/TLS, or
-    S3/Azure/GCS-compatible object stores.
-  - >
-    Operational role: pgBackRest's importance comes from treating backup as a
-    database-specific protocol rather than a generic copy job. It validates page
-    checksums when enabled, fsyncs repository state, waits for required WAL, supports
-    asynchronous WAL push/get for high-write systems, deduplicates identical WAL
-    segments, resumes interrupted backups, and can perform delta restores by comparing
-    manifest checksums to files already present.
-  - >
-    Maintenance history: The project README records a 2026 maintenance transition:
-    notices on 2026-04-27, 2026-05-07, and 2026-05-18 moved from a no-longer-maintained
-    announcement to a continuation plan supported by sponsors. That episode is part of
-    pgBackRest's package history because the tool is infrastructure-critical and depends
-    on sustained maintenance for new PostgreSQL releases, object-storage APIs, and
-    recovery correctness.
+  adoption-history:
+    - >
+      pgBackRest is packaged across major Unix-oriented ecosystems, as recorded in
+      source_facts.package-manager, and has become a common component in self-managed
+      PostgreSQL backup deployments. Its support for local, remote, and object-storage
+      repositories makes it suitable for installations ranging from one server to
+      dedicated backup infrastructure.
+  package-nerd-significance:
+    - >
+      pgBackRest is notable for turning PostgreSQL physical backup, WAL archiving,
+      retention, verification, and point-in-time recovery into one purpose-built
+      package. Its repository formats, stanza-based configuration, resumable operations,
+      parallel processing, and explicit upgrade compatibility make it especially
+      relevant to operators who care about reproducible disaster recovery.
+  project-history:
+    - >
+      pgBackRest began as a PostgreSQL-specific backup and WAL-archive utility. Its
+      early releases developed the core backup, restore, archive-push, and archive-get
+      workflow before the stable 1.00 release established a new repository format and
+      configuration scheme.
+    - >
+      The 2.x line began a migration from Perl to C for performance-sensitive
+      operations. The migration was completed in version 2.21, while the project
+      retained compatibility with version 1 repositories and options.
+  related-projects:
+    - >
+      pgBackRest works directly with PostgreSQL clusters and WAL archiving. Barman
+      occupies the same broad PostgreSQL backup and disaster-recovery space but
+      emphasizes management from a dedicated backup server.
+  sources:
+    - https://pgbackrest.org/
+    - https://pgbackrest.org/configuration.html
+    - https://pgbackrest.org/release.html
+    - https://pgbackrest.org/user-guide.html
+    - source_facts.package-manager
+  summary:
+    - >
+      pgBackRest is a PostgreSQL backup, restore, and WAL-archiving system supporting
+      full, differential, incremental, and block-incremental backups, retention
+      policies, repository verification, parallel operation, and point-in-time recovery.
+  timeline:
+    - '2014: Early public releases established functional backup and archiving commands.'
+    - '2016: Version 1.00 introduced the stable repository and configuration scheme.'
+    - '2018: Version 2.00 began the performance-oriented C implementation era.'
+    - '2020: Version 2.21 completed the migration to C.'
+  usage:
+    - >
+      Administrators define PostgreSQL clusters as stanzas, configure a backup
+      repository, enable PostgreSQL archive_command integration, run stanza-create and
+      check, schedule backup and retention operations, and use restore for disaster
+      recovery or point-in-time recovery.
+related-packages:
+  - id: brew:barman
+    reason: >
+      Choose Barman when you prefer a dedicated backup-server model with centralized
+      catalogs and WAL management; choose pgBackRest for its stanza-based repositories,
+      parallel backup and restore, and broad repository-storage support.
+    rel: alternative
+    sources:
+      - https://docs.pgbarman.org/release/latest/user_guide/
+      - https://pgbackrest.org/user-guide.html
 tags:
   - backup
   - cli
@@ -88,15 +99,10 @@ provenance:
       Official pgbackrest.org documentation includes the user guide, configuration
       reference, and command reference.
   history-sources:
-    - https://github.com/pgbackrest/pgbackrest
-    - https://raw.githubusercontent.com/pgbackrest/pgbackrest/main/README.md
+    - https://pgbackrest.org/
+    - https://pgbackrest.org/configuration.html
     - https://pgbackrest.org/release.html
     - https://pgbackrest.org/user-guide.html
-    - https://pgbackrest.org/command.html
-    - https://pgbackrest.org/configuration.html
-    - https://www.postgresql.org/about/news/pgbackrest-10-released-1661/
-    - https://www.postgresql.org/about/news/pgbackrest-233-released-2206/
-    - https://api.github.com/repos/pgbackrest/pgbackrest
     - source_facts.package-manager
   repo-sources:
     - >

@@ -12,46 +12,79 @@ credentials-file-location:
   unix:
     - userlist.txt
 history:
-  - >
-    PgBouncer came out of Skype's PostgreSQL tooling. Marko Kreen announced PgBouncer
-    1.0 on the PostgreSQL announce list on March 13, 2007 as a lightweight connection
-    pooler with special support for PL/Proxy 2, low overhead, online reconfiguration,
-    and upgrade without dropping client connections. The copyright headers in upstream
-    source files also tie the early project to Marko Kreen and Skype Technologies OU in
-    2007-2009.
-  - >
-    The project's niche became the standard PostgreSQL answer to connection churn: sit
-    between applications and PostgreSQL, accept many client sessions, and multiplex them
-    onto a smaller set of server connections. Its three pooling modes define its
-    operational trade-offs. Session pooling preserves PostgreSQL session behavior;
-    transaction pooling reuses server connections after each transaction but requires
-    applications to avoid session-bound features; statement pooling is the most
-    aggressive mode and was explicitly aimed at PL/Proxy-style autocommit workloads.
-  - >
-    PgBouncer's design stayed deliberately small. Its feature documentation emphasizes
-    low memory use, destination databases on different hosts, online reconfiguration,
-    and restart/upgrade without dropping clients. Its configuration file is an ini-style
-    `pgbouncer.ini`, with defaults such as port 6432, `pool_mode = session`,
-    `max_client_conn = 100`, and `default_pool_size = 20`; operators usually tune these
-    alongside OS file-descriptor limits, authentication files, TLS settings, and
-    PostgreSQL session-reset behavior.
-  - >
-    Adoption followed PostgreSQL's growth in web and SaaS deployments, where application
-    worker counts can exceed the practical number of backend PostgreSQL processes.
-    PgBouncer is packaged by Homebrew and major Unix distributions, documented by hosted
-    Postgres platforms such as Heroku as a way to stay within database connection
-    limits, and shipped by enterprise PostgreSQL vendors. That ecosystem role is closer
-    to infrastructure plumbing than an application library: teams place it near the app,
-    near the database, or both, then monitor pools through its admin console and `SHOW`
-    commands.
-  - >
-    Feature work has mostly tracked real production friction in the PostgreSQL wire
-    protocol. For example, PgBouncer 1.21 added prepared-statement tracking for
-    transaction pooling through `max_prepared_statements`, reducing one of the
-    long-standing incompatibilities between transaction pooling and modern client
-    drivers. The changelog also records security releases, protocol fixes, and platform
-    improvements, reflecting its role as a network-facing daemon rather than a
-    convenience CLI.
+  adoption-history:
+    - >
+      PgBouncer became a standard PostgreSQL infrastructure component for applications
+      that open more client connections than a database server should handle directly.
+      Its lightweight process model and broad package-manager availability made it
+      practical to deploy near applications, near PostgreSQL, or on both tiers.
+    - >
+      Its continuing development has tracked production PostgreSQL protocol concerns,
+      including authentication, TLS, observability, failover behavior, and support for
+      protocol-level prepared statements in transaction and statement pooling modes.
+  package-nerd-significance:
+    - >
+      PgBouncer is the canonical small PostgreSQL connection-pooling package: it changes
+      the scaling characteristics of client connectivity without replacing PostgreSQL or
+      requiring application-specific libraries. Its three pooling modes also expose an
+      important operational trade-off between connection reuse and session semantics.
+  project-history:
+    - >
+      Marko Kreen announced PgBouncer 1.0 from Skype on March 13, 2007. The initial
+      release emphasized low overhead, online administration, restart without dropping
+      connections, and statement pooling for PL/Proxy workloads.
+    - >
+      The project remained deliberately focused on PostgreSQL connection pooling.
+      Session, transaction, and statement modes became its defining interface, while
+      later releases improved protocol compatibility and reduced limitations in
+      transaction-pooled applications.
+  related-projects:
+    - >
+      PgBouncer sits between PostgreSQL clients and PostgreSQL servers while speaking
+      the PostgreSQL wire protocol on both sides. Standard clients such as psql can
+      connect through it, and pgBadger can analyze its statistics logs.
+  sources:
+    - https://github.com/pgbouncer/pgbouncer/releases
+    - https://www.pgbouncer.org/config.html
+    - https://www.pgbouncer.org/downloads/
+    - https://www.pgbouncer.org/usage.html
+    - >
+      https://www.postgresql.org/message-id/54333.194.126.108.9.1173801248.squirrel%40mail.skype.net
+  summary:
+    - >
+      PgBouncer is a lightweight PostgreSQL connection pooler that accepts client
+      connections and reuses a smaller set of server connections through session,
+      transaction, or statement pooling.
+  timeline:
+    - '2007: Skype announced PgBouncer 1.0.'
+    - '2007: The 1.1 series followed with continued operational refinements.'
+    - >
+      2023: Version 1.21 added protocol-level prepared-statement tracking for
+      transaction and statement pooling.
+  usage:
+    - >
+      Operators create a pgbouncer.ini file describing target databases, listeners,
+      authentication, pooling mode, and pool sizes; maintain an authentication file or
+      auth_query; direct applications to PgBouncer's port; and inspect or control pools
+      through its administrative database and SHOW commands.
+related-packages:
+  - id: brew:libpq
+    reason: >
+      libpq supplies PostgreSQL client tooling such as psql, which the official
+      PgBouncer quick start uses to test application and administrative connections
+      through the pooler.
+    rel: adjacent_workflow
+    sources:
+      - https://www.pgbouncer.org/usage.html
+      - https://www.postgresql.org/docs/current/app-psql.html
+  - id: brew:pgbadger
+    reason: >
+      pgBadger can parse PgBouncer statistics logs to produce historical activity
+      reports for the connection-pooling layer.
+    rel: adjacent_workflow
+    sources:
+      - https://pgbadger.darold.net/documentation.html
+      - https://www.pgbouncer.org/usage.html
 tags:
   - cli
   - connection-pooling
@@ -80,15 +113,12 @@ provenance:
   docs-sources:
     - Official pgbouncer.org documentation includes usage, configuration, and features pages.
   history-sources:
+    - https://github.com/pgbouncer/pgbouncer/releases
+    - https://www.pgbouncer.org/config.html
+    - https://www.pgbouncer.org/downloads/
+    - https://www.pgbouncer.org/usage.html
     - >
       https://www.postgresql.org/message-id/54333.194.126.108.9.1173801248.squirrel%40mail.skype.net
-    - https://github.com/pgbouncer/pgbouncer/blob/master/src/proto.c
-    - https://www.pgbouncer.org/features.html
-    - https://www.pgbouncer.org/config.html
-    - https://www.pgbouncer.org/faq.html
-    - https://www.pgbouncer.org/changelog.html
-    - https://devcenter.heroku.com/articles/best-practices-pgbouncer-configuration
-    - https://formulae.brew.sh/formula/pgbouncer
   repo-sources:
     - >
       Official PgBouncer GitHub repository identifies itself as the source and bug
