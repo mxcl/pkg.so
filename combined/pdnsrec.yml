@@ -10,37 +10,103 @@ config-file-location:
     - recursor.conf
 credentials-file-location: null
 history:
-  - >
-    PowerDNS Recursor is the recursive-resolver half of the PowerDNS lineage. PowerDNS
-    originally offered only authoritative DNS, but Bert Hubert began building a resolver
-    after concluding that existing resolver codebases were too complex for the style of
-    linear, understandable code he wanted. The resulting design used lightweight
-    cooperative multitasking so many DNS questions could be in flight while the code
-    remained closer to sequential logic than a large event-driven state machine.
-  - >
-    The Recursor's production history was shaped by ISP deployments. In 2005, XS4ALL
-    paid to bring the Recursor to production quality at a time when large operators were
-    dissatisfied with available resolver options; later, AOL-scale work added features
-    needed for millions of subscribers, with Hubert writing that AOL was able to
-    decommission about 120 servers based on the improved software. Beginning in 2007,
-    operators leaving Nominum also helped pull PowerDNS into larger resolver
-    deployments.
-  - >
-    The official Recursor documentation describes it as a high-performance DNS recursor
-    with built-in scripting capabilities, DNSSEC validation, Lua scripting, modern
-    packet parsing, source-port randomization, spoofing detection, and support for
-    multiplexing facilities such as kqueue and epoll. PowerDNS states that Recursor has
-    powered resolving needs for more than 150 million internet connections, while its
-    product page targets ISP, broadband, mobile, and enterprise DNS resolving
-    deployments.
-  - >
-    Administrators use `pdns_recursor` as a caching recursive resolver and `rec_control`
-    for operational control. In package form it is distributed separately from the
-    authoritative server on systems such as Homebrew, Debian, Fedora, Alpine, Nix, Arch,
-    Ubuntu, and openSUSE. In modern PowerDNS deployments it often sits with dnsdist in
-    front for load balancing, encrypted DNS, abuse filtering, or edge/ISP routing, while
-    Recursor itself remains the recursive engine answering subscriber or internal
-    resolver traffic.
+  adoption-history:
+    - >
+      The official company history says Recursor grew into a resolver serving hundreds
+      of millions of Internet users. Its design and feature set target ISP, broadband,
+      mobile, and enterprise recursive-DNS deployments.
+    - >
+      Recursor is distributed across numerous Unix package ecosystems and can be
+      operated alone or within the larger PowerDNS family alongside Authoritative Server
+      and dnsdist.
+  package-nerd-significance:
+    - >
+      Recursor is one of the major independently packaged validating resolver
+      implementations, giving operators a distinct alternative to BIND, Unbound, and
+      Knot Resolver.
+    - >
+      Its transition from traditional key-value configuration to YAML is especially
+      relevant to maintainers and administrators: recent releases recognize recursor.yml
+      and YAML-formatted recursor.conf while retaining explicitly controlled
+      compatibility with the older syntax.
+  project-history:
+    - >
+      PowerDNS first concentrated on authoritative DNS. Its official history records the
+      later launch of PowerDNS Recursor as a separate non-authoritative resolving
+      server.
+    - >
+      The project developed into a high-performance resolver with DNSSEC validation,
+      scripting and policy facilities, caching, spoofing defenses, and support for
+      high-concurrency operating-system interfaces.
+  related-projects:
+    - >
+      PowerDNS Authoritative Server serves zones for which it is authoritative; Recursor
+      instead follows DNS delegations and caches answers for clients. dnsdist can
+      distribute or filter traffic in front of DNS servers.
+  sources:
+    - https://docs.powerdns.com/recursor/
+    - https://docs.powerdns.com/recursor/yamlsettings.html
+    - https://www.powerdns.com/company
+    - https://www.powerdns.com/powerdns-recursor
+  summary:
+    - PowerDNS Recursor is the recursive, caching DNS resolver in the PowerDNS project family.
+  timeline:
+    - '1999: Development of the broader PowerDNS project began.'
+    - '2002: PowerDNS became open source.'
+    - >
+      After the Authoritative Server: PowerDNS launched Recursor as its
+      recursive-resolution product.
+    - '5.x era: Recursor introduced and progressively adopted YAML configuration.'
+  usage:
+    - >
+      Network operators run pdns_recursor to resolve client queries and use rec_control
+      to inspect or modify the running service.
+    - >
+      The main configuration is recursor.yml or recursor.conf in a build-time-selected
+      configuration directory, usually /etc/powerdns. If both legacy-named files are
+      present, documented precedence and parsing rules depend on the configuration
+      generation.
+related-packages:
+  - id: brew:unbound
+    reason: >
+      Choose Unbound for an NLnet Labs validating, caching resolver with a deliberately
+      small and security-focused design; choose PowerDNS Recursor when its Lua policy
+      facilities and PowerDNS operational ecosystem are a better fit.
+    rel: alternative
+    sources:
+      - https://www.nlnetlabs.nl/projects/unbound/about/
+      - https://unbound.docs.nlnetlabs.nl/
+      - https://docs.powerdns.com/recursor/
+  - id: brew:knot-resolver
+    reason: >
+      Choose Knot Resolver when you want CZ.NIC’s modular caching resolver and its
+      policy/configuration ecosystem; both projects target scalable validating recursive
+      DNS service.
+    rel: alternative
+    sources:
+      - https://www.knot-resolver.cz/
+      - https://www.knot-resolver.cz/documentation/latest/
+      - https://docs.powerdns.com/recursor/
+  - id: brew:bind
+    reason: >
+      Choose BIND 9 when one ISC codebase providing both recursive and authoritative DNS
+      roles is preferable to PowerDNS’s separately packaged Recursor and Authoritative
+      Server.
+    rel: alternative
+    sources:
+      - https://www.isc.org/bind/
+      - https://bind9.readthedocs.io/
+      - https://docs.powerdns.com/
+  - id: brew:pdns
+    reason: >
+      Pair the PowerDNS Authoritative Server with Recursor when an installation needs
+      separately administered authoritative zone hosting and recursive client
+      resolution.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.powerdns.com/
+      - https://docs.powerdns.com/authoritative/
+      - https://docs.powerdns.com/recursor/
 category: networking
 package-manager:
   apk: pdns-recursor

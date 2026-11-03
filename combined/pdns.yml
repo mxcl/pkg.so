@@ -13,38 +13,80 @@ credentials-file-location:
     - /etc/powerdns/pdns.conf
     - ${config-dir}/pdns.conf
 history:
-  - >
-    PowerDNS began in 1999, when Bert Hubert and partners set out to build DNS-based
-    geographical load balancing software during the dot-com boom. The first prototype
-    was based on djbdns, but the project soon restarted as a C++ authoritative
-    nameserver, then called AhuDNS, with modular backends for databases and other
-    storage systems. That database-backed model was the key break from BIND-style
-    zone-file operations: PowerDNS aimed to serve large DNS estates without regenerating
-    text zone files for every change.
-  - >
-    The early company struggled commercially and shrank by 2002, but the software was
-    kept alive and released under GPLv2. That open-source turn mattered: by the
-    mid-2000s the authoritative server had enough track record to be considered by
-    larger operators, and PowerDNS accumulated real deployment experience in hosting and
-    domain infrastructure. Bert Hubert's history notes Wikipedia running DNS on PowerDNS
-    for years after Wikimedia contributed geographical load-balancing code, while later
-    customers pushed performance and denial-of-service hardening work.
-  - >
-    PowerDNS Authoritative Server became the authoritative half of a broader DNS
-    platform that also includes Recursor and dnsdist. Its product documentation
-    describes it as a flexible, scalable authoritative server for hosting domain names
-    and emphasizes DNSSEC and database backend support. In practice, operators use
-    `pdns_server` for authoritative DNS service, `pdns_control` for runtime control,
-    `pdnsutil` for zone and DNSSEC administration, and migration helpers such as
-    `zone2sql` or `zone2json` when moving zones into supported backends.
-  - >
-    The 2013-2020 development period brought a major internal cleanup for the PowerDNS
-    codebase. The project replaced ad hoc domain-name string handling with a DNSName
-    abstraction, moved to C++11, and used DNSSEC correctness as a forcing function for
-    cleaner internals. The project also expanded automated testing and package
-    distribution across Linux platforms, reflecting its move from a small open-source
-    server into infrastructure software maintained inside the Open-Xchange/PowerDNS
-    organization.
+  adoption-history:
+    - >
+      PowerDNS says the software became open source in 2002. The Authoritative Server
+      subsequently found a durable role among hosting providers and other operators that
+      benefit from database-backed DNS administration.
+  package-nerd-significance:
+    - >
+      PowerDNS is a notable alternative to zone-file-centered authoritative servers: its
+      backend interface lets packaged deployments connect DNS service to SQL databases,
+      BIND-format zones, and other storage systems.
+    - >
+      Its packaging is operationally interesting because backend modules, database
+      schemas, DNSSEC support, service configuration, and the accompanying pdnsutil and
+      pdns_control commands all affect what an installation can do.
+  project-history:
+    - >
+      PowerDNS development began in 1999 as an attempt to provide DNS-based geographic
+      load balancing. The company’s official history says the initially closed-source
+      software was released as open source in 2002.
+    - >
+      The Authoritative Server became one part of a wider PowerDNS family that also
+      includes the Recursor and dnsdist. Its distinguishing architecture places
+      authoritative DNS logic in the server while interchangeable backends retrieve
+      records from the selected datastore.
+  related-projects:
+    - >
+      PowerDNS Recursor provides recursive resolution rather than authoritative hosting,
+      while dnsdist distributes and filters DNS traffic in front of DNS servers.
+  sources:
+    - https://docs.powerdns.com/
+    - https://docs.powerdns.com/authoritative/
+    - https://docs.powerdns.com/authoritative/appendices/backend-writers-guide.html
+    - https://www.powerdns.com/company
+  summary:
+    - >
+      PowerDNS Authoritative Server is an open-source authoritative DNS server known for
+      flexible storage backends, DNSSEC support, and tooling for operating hosted DNS
+      zones.
+  timeline:
+    - '1999: PowerDNS development began around DNS-based geographic load balancing.'
+    - '2002: PowerDNS was released as open-source software.'
+    - >
+      Later development: The Authoritative Server became part of a suite with Recursor
+      and dnsdist.
+  usage:
+    - >
+      Operators use pdns_server to answer authoritatively for managed zones, pdnsutil
+      for zone and DNSSEC administration, and pdns_control for a running server.
+    - >
+      Settings reside in pdns.conf or are supplied on the command line. The
+      configuration directory is usually /etc/powerdns but is determined at build time;
+      API keys and backend connection secrets may therefore reside in the same
+      configuration file.
+related-packages:
+  - id: brew:bind
+    reason: >
+      Choose BIND 9 when you want the long-established ISC server that can provide both
+      authoritative and recursive DNS roles; choose PowerDNS Authoritative Server for
+      its modular datastore-backend model.
+    rel: alternative
+    sources:
+      - https://www.isc.org/bind/
+      - https://bind9.readthedocs.io/
+      - https://docs.powerdns.com/authoritative/appendices/backend-writers-guide.html
+  - id: brew:pdnsrec
+    reason: >
+      Pair PowerDNS Recursor with the Authoritative Server when the same environment
+      needs a separately operated recursive resolver as well as authoritative zone
+      service.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.powerdns.com/
+      - https://docs.powerdns.com/authoritative/
+      - https://docs.powerdns.com/recursor/
 category: networking
 package-manager:
   apk: pdns
