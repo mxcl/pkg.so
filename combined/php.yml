@@ -11,36 +11,83 @@ config-file-location:
     - .user.ini
 credentials-file-location: null
 history:
-  - >
-    PHP began as PHP/FI, a set of CGI binaries written in C by Rasmus Lerdorf in 1994 to
-    track visits to his online resume. Lerdorf released the source for PHP Tools in June
-    1995, then expanded the system through FI, form handling, database interaction, and
-    embedded HTML syntax that made small dynamic web applications easy to build.
-  - >
-    The language became recognizably modern with PHP 3. Andi Gutmans and Zeev Suraski
-    rewrote the parser in 1997 while working on an e-commerce application, then
-    collaborated with Lerdorf on a new language named PHP: Hypertext Preprocessor. PHP
-    3.0 was announced in June 1998 as the successor to PHP/FI 2.0, with extensibility,
-    database/protocol APIs, object-oriented support, and a more consistent syntax as
-    major adoption drivers.
-  - >
-    PHP's runtime lineage is tightly bound to the Zend engines. PHP 4.0 shipped in May
-    2000 on the first Zend Engine with better performance, broader web-server support,
-    HTTP sessions, and output buffering. PHP 5 followed in July 2004 with Zend Engine
-    2.0 and a new object model. The abandoned PHP 6 Unicode work fed later PHP 5.x
-    features, PHP 7.0 arrived in 2015 with Zend Engine 3.0 and large performance gains,
-    and PHP 8.0 began the next series in 2020 with named arguments, union types,
-    attributes, constructor property promotion, match expressions, the nullsafe
-    operator, and a JIT compiler.
-  - >
-    As a package, `php` is a full runtime bundle rather than only the `php` interpreter.
-    Homebrew's formula builds against web, database, crypto, compression, regex, and
-    internationalization libraries, documents Apache module setup, and installs
-    runtime-adjacent tools such as `php-fpm`, `php-cgi`, `phpize`, `pecl`, `pear`,
-    `php-config`, `phpdbg`, and PHAR commands. That packaging mirrors how PHP is used:
-    command-line scripts and build tooling, FastCGI process managers for web servers,
-    extension builds through `phpize`/PECL, and per-project configuration through
-    `php.ini` and `.user.ini`.
+  adoption-history:
+    - >
+      PHP spread with server-rendered web development because it could be embedded in
+      HTML and deployed through common web-server configurations. It grew from a Unix
+      CGI utility into a cross-platform language used by major publishing systems,
+      frameworks, and web applications.
+    - >
+      Package-manager installations commonly combine the interpreter with selected
+      extensions, a web-server integration or PHP-FPM, and Composer for project
+      dependencies. This division between system packages and project-local libraries is
+      central to modern PHP deployment.
+  package-nerd-significance:
+    - >
+      PHP exposes several layers of packaging at once: the interpreter, multiple SAPIs,
+      compiled extensions, version-specific configuration trees, and Composer-managed
+      application libraries.
+    - >
+      Its extension ABI boundaries, parallel major releases, PECL history, and
+      CLI/FastCGI/server-module variants make PHP a prominent example of coordination
+      between operating-system and language-level package managers.
+  project-history:
+    - >
+      Rasmus Lerdorf created PHP's predecessor in 1994 as C-based CGI binaries and
+      publicly released PHP Tools in June 1995. The project subsequently evolved from
+      personal web utilities into a general-purpose scripting language.
+    - >
+      Andi Gutmans and Zeev Suraski rewrote the parser for PHP 3 and later developed the
+      Zend Engine used by PHP 4. PHP 5 introduced Zend Engine 2 and a revised object
+      model; PHP 7 brought Zend Engine 3 and major performance improvements; PHP 8 added
+      features including union types, attributes, named arguments, and an optimizing JIT
+      compiler.
+  related-projects:
+    - Composer is PHP's standard project-level dependency manager.
+    - >
+      PEAR historically distributed reusable PHP components, while PECL distributed
+      native extensions; the PHP source repository now describes PECL as deprecated in
+      favor of PIE for extension installation.
+    - >
+      PHP-FPM is the FastCGI process manager shipped as a PHP SAPI for production web
+      deployments.
+  sources:
+    - https://getcomposer.org/doc/00-intro.md
+    - https://github.com/php/php-src
+    - https://www.php.net/manual/en/configuration.file.per-user.php
+    - https://www.php.net/manual/en/configuration.file.php
+    - https://www.php.net/manual/en/history.php.php
+    - https://www.php.net/manual/en/intro-whatis.php
+  summary:
+    - >
+      PHP is an open-source, general-purpose scripting language particularly suited to
+      web development, with an official interpreter implemented primarily in C.
+  timeline:
+    - '1994: Rasmus Lerdorf creates the CGI programs that become PHP.'
+    - '1995: PHP Tools source code is released publicly.'
+    - '1998: PHP 3 establishes the collaboratively rewritten language.'
+    - '2000: PHP 4 introduces the first Zend Engine.'
+    - '2004: PHP 5 introduces Zend Engine 2 and a revised object model.'
+    - '2015: PHP 7 introduces Zend Engine 3 and major performance improvements.'
+    - '2020: PHP 8 adds union types, attributes, named arguments, and JIT compilation.'
+  usage:
+    - >
+      PHP runs command-line scripts and serves web requests through server modules,
+      CGI/FastCGI, and PHP-FPM. The active primary and scanned INI files are build- and
+      SAPI-dependent and can be inspected with `php --ini`.
+    - >
+      System packages supply PHP and compiled extensions, while application libraries
+      are normally declared per project and installed into `vendor` with Composer.
+related-packages:
+  - id: brew:composer
+    reason: >
+      Composer manages PHP libraries per project and is the standard companion for
+      dependency resolution, lock files, and installation into a project's vendor
+      directory.
+    rel: adjacent_workflow
+    sources:
+      - https://getcomposer.org/doc/00-intro.md
+      - https://github.com/php/php-src
 category: language-runtime
 package-manager:
   brew: php

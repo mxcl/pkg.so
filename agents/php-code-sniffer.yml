@@ -12,26 +12,82 @@ config-file-location:
     - ./ruleset.xml
 credentials-file-location: null
 history:
-  - >
-    PHP_CodeSniffer originated in the Squiz ecosystem and became one of PHP's standard
-    code-style enforcement tools. It was distributed through PEAR and Composer-era
-    package channels, with PEAR describing it as a tokenizer-based tool for PHP,
-    JavaScript, and CSS coding-standard checks and fixes; the Composer package notes
-    that the PHPCSStandards package is the official continuation of the abandoned
-    Squizlabs package.
-  - >
-    The tool's model is built around coding standards made from individual "sniff"
-    files. The `phpcs` command tokenizes source files and reports violations against a
-    selected standard, while `phpcbf` applies automatic fixes where possible. The
-    bundled PEAR standard gave it an early default, but teams commonly use project
-    rulesets such as `phpcs.xml`, `phpcs.xml.dist`, or `ruleset.xml` to encode local
-    conventions.
-  - >
-    In PHP projects, PHP_CodeSniffer fills the linting side of the style-tooling stack:
-    it is run from editors, pre-commit hooks, and CI jobs to keep code reviews focused
-    on behavior instead of whitespace, naming, and layout. Its extensible sniff
-    architecture also made it a base for ecosystem-specific standards, because a project
-    can install one engine and swap or compose standards per repository.
+  adoption-history:
+    - >
+      PHP_CodeSniffer became a standard PHP development tool because coding policies can
+      be represented as reusable standards and project rulesets, then applied
+      consistently from terminals, editors, hooks, and continuous-integration jobs.
+    - >
+      The PHPCSStandards repository describes itself as the official continuation of the
+      package created by Squizlabs. It retains the established Composer package and the
+      long-standing `phpcs` and `phpcbf` commands.
+  package-nerd-significance:
+    - >
+      The package supplies two complementary executables: `phpcs` reports violations,
+      while `phpcbf` automatically corrects violations for which a safe fixer exists.
+    - >
+      Its discoverable project rulesets and installable external standards let one
+      engine enforce PHP-FIG, framework, organization, or repository-specific
+      conventions.
+  project-history:
+    - >
+      PHP_CodeSniffer originated at Squiz as a tokenizer-based coding-standard checker
+      and fixer. It developed built-in standards, an extensible sniff architecture,
+      machine-readable reports, and project rulesets.
+    - >
+      Maintenance subsequently continued under the PHPCSStandards organization, whose
+      official repository explicitly identifies the project as the continuation of the
+      abandoned Squizlabs package.
+  related-projects:
+    - >
+      PHP CS Fixer overlaps with PHP_CodeSniffer's automatic-repair workflow but is
+      centered on configurable source rewriting.
+    - >
+      Composer is an officially documented installation method for both global and
+      project-local PHP_CodeSniffer use.
+  sources:
+    - https://github.com/PHPCSStandards/PHP_CodeSniffer
+    - https://github.com/PHPCSStandards/PHP_CodeSniffer/wiki
+    - >
+      https://github.com/PHPCSStandards/PHP_CodeSniffer/wiki/About-Standards-for-PHP_CodeSniffer
+    - https://github.com/PHPCSStandards/PHP_CodeSniffer/wiki/Advanced-Usage
+    - https://github.com/PHPCSStandards/PHP_CodeSniffer/wiki/Usage
+  summary:
+    - >
+      PHP_CodeSniffer is an extensible command-line linter and fixer that tokenizes
+      source files and checks them against defined coding standards.
+  timeline:
+    - '2000s: PHP_CodeSniffer begins in the Squiz ecosystem.'
+    - >
+      2010s: Composer installation and project rulesets become established distribution
+      and configuration workflows.
+    - '2020s: PHPCSStandards becomes the official continuation of the Squizlabs project.'
+  usage:
+    - >
+      Run `phpcs` against files or directories to report coding-standard violations,
+      selecting a built-in, external, or project-defined standard as needed.
+    - >
+      Run `phpcbf` to repair fixable violations. When no standard is supplied,
+      PHP_CodeSniffer searches the current directory and its parents for `.phpcs.xml`,
+      `phpcs.xml`, `.phpcs.xml.dist`, or `phpcs.xml.dist`, in that precedence order.
+related-packages:
+  - id: brew:php-cs-fixer
+    reason: >
+      Choose PHP CS Fixer when configurable automatic rewriting and code modernization
+      are the primary goal; choose PHP_CodeSniffer when diagnostics and its extensible
+      standards-and-sniffs ecosystem are central.
+    rel: alternative
+    sources:
+      - https://github.com/PHP-CS-Fixer/PHP-CS-Fixer
+      - https://github.com/PHPCSStandards/PHP_CodeSniffer
+  - id: brew:composer
+    reason: >
+      PHP_CodeSniffer officially supports Composer installation as a project development
+      dependency, keeping the checker and its standards reproducible with the codebase.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/PHPCSStandards/PHP_CodeSniffer
+      - https://getcomposer.org/doc/00-intro.md
 tags:
   - cli
   - code-sniffer
@@ -57,13 +113,12 @@ provenance:
   docs-sources:
     - Official PHPCSStandards GitHub wiki and README are the project documentation surfaces.
   history-sources:
-    - https://pear.php.net/package/PHP_CodeSniffer/redirected
-    - https://packagist.org/packages/squizlabs/php_codesniffer
-    - https://github.com/squizlabs/PHP_CodeSniffer/wiki
-    - https://github.com/squizlabs/PHP_CodeSniffer/issues/3932
-    - source_facts.executables
-    - source_facts.config-file-location
-    - source_facts.package-manager
+    - https://github.com/PHPCSStandards/PHP_CodeSniffer
+    - https://github.com/PHPCSStandards/PHP_CodeSniffer/wiki
+    - >
+      https://github.com/PHPCSStandards/PHP_CodeSniffer/wiki/About-Standards-for-PHP_CodeSniffer
+    - https://github.com/PHPCSStandards/PHP_CodeSniffer/wiki/Advanced-Usage
+    - https://github.com/PHPCSStandards/PHP_CodeSniffer/wiki/Usage
   repo-sources:
     - >
       source_facts.repo already supplies
@@ -79,6 +134,6 @@ category-path:
   - code-quality
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high

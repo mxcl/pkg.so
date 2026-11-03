@@ -9,24 +9,86 @@ config-file-location:
     - ./.php-cs-fixer.dist.php
 credentials-file-location: null
 history:
-  - >
-    PHP CS Fixer began in the Symfony orbit. Fabien Potencier described the original
-    tool as a small script written to fix common coding-standard mistakes in Symfony
-    pull requests, replacing repetitive review comments with an automated cleanup step;
-    the project later became the PHP Coding Standards Fixer maintained by Fabien
-    Potencier and Dariusz Ruminski.
-  - >
-    Its role differs from a pure linter: PHP CS Fixer parses valid PHP and rewrites it,
-    with the project documentation describing fixers as compiler-like passes that should
-    be atomic and preferably idempotent. The tool includes rule sets for PHP-FIG/PER
-    coding style, Symfony, and the project's own opinionated style, while still allowing
-    per-project configuration in `.php-cs-fixer.php` or `.php-cs-fixer.dist.php`.
-  - >
-    Practitioners usually install it as a Composer dev dependency, a PHAR, or a system
-    package, then run `php-cs-fixer fix` locally and `php-cs-fixer check` or `fix
-    --dry-run` in CI. Beyond spacing and formatting, the project also positions itself
-    as a modernization tool, with rule sets that can migrate code toward newer PHP and
-    PHPUnit idioms when teams opt into those transformations.
+  adoption-history:
+    - >
+      PHP CS Fixer became a common Composer-era project tool: teams install it as a
+      development dependency, commit a shared executable PHP configuration, and run
+      checks or fixes locally and in continuous integration.
+    - >
+      Support for PHP-FIG, Symfony, migration, and project-defined rule sets broadened
+      its role from whitespace normalization to repeatable coding-style enforcement and
+      opt-in source modernization.
+  package-nerd-significance:
+    - >
+      Its configuration is executable PHP, allowing projects to compose rules, file
+      discovery, parallelism, risky-fixer policy, and environment-specific overrides in
+      code.
+    - >
+      The official documentation recommends project-local Composer installation so every
+      contributor and CI job uses the version expected by the repository.
+  project-history:
+    - >
+      PHP CS Fixer grew in the Symfony ecosystem as an automated response to repetitive
+      coding-style corrections. The official site credits Symfony creator Fabien
+      Potencier and Dariusz Rumiński and carries Sensio Labs copyright dating from 2010
+      onward.
+    - >
+      The project developed an extensive catalog of atomic fixers, named rule sets,
+      dry-run and diff-oriented CI workflows, and migration rules for newer PHP and
+      PHPUnit idioms. It is now maintained in the dedicated PHP-CS-Fixer GitHub
+      organization.
+  related-projects:
+    - >
+      PHP_CodeSniffer provides an alternative standards-checking architecture and
+      includes the `phpcbf` automatic fixer.
+    - >
+      Composer is the officially recommended way to install PHP CS Fixer as a direct
+      project development dependency.
+  sources:
+    - https://cs.symfony.com/
+    - https://cs.symfony.com/doc/config.html
+    - https://cs.symfony.com/doc/installation.html
+    - https://cs.symfony.com/doc/usage.html
+    - https://github.com/PHP-CS-Fixer/PHP-CS-Fixer
+  summary:
+    - >
+      PHP CS Fixer is a command-line formatter and modernization tool that detects and
+      rewrites PHP code to satisfy selected coding-style rules.
+  timeline:
+    - >
+      2010: Sensio Labs' copyright history marks the beginning of the PHP CS Fixer
+      project era.
+    - >
+      2010s: Composer-based project installation and configurable named rule sets become
+      its standard workflow.
+    - '2020s: The project is maintained under the dedicated PHP-CS-Fixer GitHub organization.'
+  usage:
+    - >
+      Projects normally commit `.php-cs-fixer.dist.php` as shared configuration; an
+      optional `.php-cs-fixer.php` supplies local overrides and takes precedence.
+    - >
+      The `fix` command rewrites files, while `check` or dry-run/diff workflows enforce
+      style in CI. Path selection, caching, parallel execution, and explicit risky-rule
+      controls support both focused and repository-wide runs.
+related-packages:
+  - id: brew:php-code-sniffer
+    reason: >
+      Choose PHP_CodeSniffer when detailed standards diagnostics and reusable custom
+      sniffs matter most; its bundled `phpcbf` command can also repair fixable
+      violations.
+    rel: alternative
+    sources:
+      - https://github.com/PHPCSStandards/PHP_CodeSniffer
+      - https://github.com/PHP-CS-Fixer/PHP-CS-Fixer
+  - id: brew:composer
+    reason: >
+      PHP CS Fixer's official documentation recommends Composer for project-local
+      development installation so the formatter version stays reproducible with the
+      codebase.
+    rel: adjacent_workflow
+    sources:
+      - https://cs.symfony.com/doc/installation.html
+      - https://getcomposer.org/doc/00-intro.md
 tags:
   - cli
   - code-formatting
@@ -50,14 +112,11 @@ provenance:
   docs-sources:
     - Official PHP CS Fixer documentation is hosted at cs.symfony.com/doc.
   history-sources:
-    - https://fabien.potencier.org/php-cs-fixer-finally-reaches-version-1-0.html
     - https://cs.symfony.com/
+    - https://cs.symfony.com/doc/config.html
+    - https://cs.symfony.com/doc/installation.html
     - https://cs.symfony.com/doc/usage.html
-    - https://cs.symfony.com/doc/cookbook_fixers.html
-    - https://packagist.org/packages/friendsofphp/php-cs-fixer
-    - source_facts.executables
-    - source_facts.config-file-location
-    - source_facts.package-manager
+    - https://github.com/PHP-CS-Fixer/PHP-CS-Fixer
   repo-sources:
     - >
       source_facts.repo already supplies https://github.com/PHP-CS-Fixer/PHP-CS-Fixer;
@@ -72,6 +131,6 @@ category-path:
   - code-formatting
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high
