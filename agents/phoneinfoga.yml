@@ -4,33 +4,62 @@ repo: null
 docs:
   - https://github.com/sundowndev/phoneinfoga#readme
   - https://sundowndev.github.io/phoneinfoga
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  unix:
+    - ./.env
+credentials-file-location:
+  unix:
+    - ./.env
 history:
-  - >
-    PhoneInfoga is an open-source intelligence tool for investigating international
-    phone numbers. The GitHub repository was created on October 25, 2018 and describes
-    the project as an information-gathering framework rather than a tracking or
-    exploitation tool.
-  - >
-    Its own documentation defines the core workflow: gather basic metadata such as
-    country, area, carrier, and line type, then search for public footprints through
-    scanners, external APIs, phone books, and search engines. The project is careful
-    about scope, explicitly stating that it does not verify all data, track a phone or
-    owner in real time, obtain precise location, or hack phones.
-  - >
-    The tool evolved into both a CLI and a small web/API application. Users run
-    `phoneinfoga scan -n` with an internationalized number, configure scanners that may
-    require credentials, and can also launch a stateless Go REST API with a Vue.js web
-    client through `phoneinfoga serve` or Docker. That made it useful to investigators
-    and security practitioners who need repeatable phone-number reconnaissance, while
-    still requiring human analysis of the results.
-  - >
-    Adoption is visible through repository scale and packaging: the GitHub project has
-    thousands of stars and forks, Homebrew packages the `phoneinfoga` executable, and
-    release metadata on GitHub lists v2.11.0 on February 21, 2024. The maintainers later
-    marked the project stable but unmaintained, which makes its history stronger than
-    its maintenance trajectory.
+  adoption-history:
+    - >
+      PhoneInfoga is distributed as cross-platform binaries, a container image, and a
+      Homebrew formula. Its official usage guide also exposes a stateless REST API and
+      browser client, extending adoption beyond interactive CLI use.
+  package-nerd-significance:
+    - >
+      PhoneInfoga packages several stages of phone-number OSINT into one tool:
+      normalization and carrier data, optional authenticated data providers,
+      search-engine footprint generation, plugins, a web interface, and an API. Its
+      explicit anti-features distinguish reconnaissance from real-time tracking or
+      verified identity attribution.
+  project-history:
+    - >
+      PhoneInfoga was developed by Sundowndev as an open-source phone-number
+      information-gathering framework. The modern Go-based application combines a CLI
+      and REST API with a Vue.js web client and supports externally supplied scanner
+      credentials and plugins.
+  related-projects:
+    - >
+      External services such as Numverify and Google Custom Search can enrich scans when
+      users supply credentials.
+    - The REST API and Go module expose PhoneInfoga's scanning workflow to other applications.
+  sources:
+    - https://github.com/sundowndev/phoneinfoga/releases
+    - https://sundowndev.github.io/phoneinfoga/
+    - https://sundowndev.github.io/phoneinfoga/getting-started/scanners/
+    - https://sundowndev.github.io/phoneinfoga/getting-started/usage/
+    - source_facts.package-manager
+  summary:
+    - >
+      PhoneInfoga is an OSINT framework for gathering and correlating public information
+      about international phone numbers through local parsing, external services, search
+      footprints, a CLI, and a web API.
+  timeline:
+    - 'Initial project: Sundowndev created PhoneInfoga as a phone-number reconnaissance tool.'
+    - >
+      Version 2 era: The project adopted a Go API and CLI with a Vue.js web client and
+      container distribution.
+    - >
+      2024: The official release history records the v2.11 line with REST API
+      scan-option support.
+  usage:
+    - >
+      Users run `phoneinfoga scan -n` with an international number. Scanner
+      configuration comes from environment variables, `./.env`, or a file selected with
+      `--env-file`; unconfigured authenticated scanners are skipped. `phoneinfoga serve`
+      starts the REST API and optional web client.
+related-packages: []
 tags:
   - cli
   - osint
@@ -58,10 +87,11 @@ provenance:
       source_facts.homepage is the dedicated official documentation site;
       source_facts.repo is the official README source
   history-sources:
-    - https://github.com/sundowndev/phoneinfoga
-    - https://api.github.com/repos/sundowndev/phoneinfoga
+    - https://github.com/sundowndev/phoneinfoga/releases
     - https://sundowndev.github.io/phoneinfoga/
+    - https://sundowndev.github.io/phoneinfoga/getting-started/scanners/
     - https://sundowndev.github.io/phoneinfoga/getting-started/usage/
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo already contains https://github.com/sundowndev/phoneinfoga; per
@@ -76,6 +106,6 @@ category-path:
   - osint
 display-name-confidence: high
 docs-confidence: high
-history-confidence: medium
+history-confidence: high
 repo-confidence: high
 tags-confidence: high

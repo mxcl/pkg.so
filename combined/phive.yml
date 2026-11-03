@@ -12,43 +12,91 @@ config-file-location:
 credentials-file-location:
   unix: auth.xml
 history:
-  - >
-    PHIVE, the PHAR Installation and Verification Environment, grew out of a PHP tooling
-    problem: many command-line PHP developer tools are distributed as PHAR archives, but
-    installing them manually means finding the right archive, choosing a compatible
-    version, checking hashes and GPG signatures, making the file executable, and
-    repeating that work per project. The phar.io homepage positions PHIVE as a way to
-    manage tools such as PHPUnit, PHPMD, phpDox, PHP_CodeSniffer, PHPStan, Psalm,
-    Composer, and others without mixing those tools and their dependencies into a
-    project's Composer dependency graph.
-  - >
-    The public changelog records PHIVE 0.1.0 on September 23, 2015 as the initial
-    release. Early follow-up work added the signature-verification path, alias listing,
-    global PHAR installation, and saving installed PHAR metadata to `phive.xml`. By
-    version 0.3.0, PHIVE supported GitHub Releases as a PHAR distribution source,
-    provided releases included both a `.phar` asset and a matching `.phar.asc`
-    signature.
-  - >
-    PHIVE's core mechanism is deliberately supply-chain oriented. It resolves a
-    requested alias, GitHub project, or direct URL to a PHAR download, verifies TLS
-    certificate information, checks SHA1/SHA256/SHA512 hashes, and verifies
-    OpenPGP/GnuPG signatures. Downloaded archives are cached in `~/.phive` and project
-    directories usually get symlinks plus a `.phive/phars.xml` manifest, with `--copy`
-    available when a repository should carry the PHAR file itself.
-  - >
-    The tool became part of the PHP quality-tooling ecosystem as an alternative to
-    Composer `require --dev` for executable tools. PHPUnit's own documentation shows
-    `phive install phpunit` creating a project-local `tools/phpunit` symlink and records
-    PHIVE's automatic PGP verification as part of the installation story. PHPUnit's
-    release-verification page explicitly says PHIVE was created to automate tedious
-    manual PGP verification for PHAR downloads.
-  - >
-    Later PHIVE releases track shifts in PHP and OpenPGP infrastructure. The changelog
-    notes PHP version floor increases, support for GitLab alias resolution and
-    authenticated PHAR locations, removal of dead keyservers after the SKS pool failure,
-    fingerprint support for `--trust-gpg-keys`, and private GitHub repository downloads
-    in 0.16.0 on April 10, 2025. That history keeps PHIVE narrowly focused:
-    reproducible, project-local installation of signed PHP tool binaries.
+  adoption-history:
+    - >
+      PHIVE is available through Homebrew and can also be installed as a verified PHAR.
+      PHP projects use it to manage development executables such as PHPUnit, PHPStan,
+      Psalm, phpDox, and PHP_CodeSniffer independently of application dependencies.
+  package-nerd-significance:
+    - >
+      PHIVE treats executable PHAR tools as a distinct package class. It verifies
+      archive hashes and OpenPGP or OpenSSL signatures, caches archives in a shared user
+      directory, and normally links them into each project, avoiding repeated downloads
+      and Composer dependency conflicts.
+  project-history:
+    - >
+      PHIVE was created by the phar.io project to automate the repetitive process of
+      locating, selecting, downloading, verifying, and making PHP PHAR applications
+      executable. Its design deliberately separates project tooling from the
+      source-library dependency graph managed by Composer.
+  related-projects:
+    - >
+      Composer is the principal alternative discussed by PHIVE: it can install PHP
+      tools, but PHIVE avoids mixing tool dependencies with application dependencies.
+    - >
+      PHIVE's own project manifest demonstrates management of PHPUnit, PHPStan, Psalm,
+      php-cs-fixer, phpab, and Composer as PHAR tools.
+  sources:
+    - https://github.com/phar-io/phive#readme
+    - https://github.com/phar-io/phive/blob/master/phive.xml
+    - https://phar.io/
+  summary:
+    - >
+      PHIVE—the Phar Installation and Verification Environment—is a package manager for
+      installing and cryptographically verifying command-line PHP applications
+      distributed as PHAR archives.
+  timeline:
+    - >
+      2015 era: PHIVE's copyright and early release history identify the beginning of
+      the project.
+    - >
+      Subsequent development: PHIVE added a repository-backed tool-discovery model,
+      shared archive caching, project manifests, updates, and offline-preference
+      workflows.
+    - >
+      Homebrew adoption: The official README documents PHIVE installation through
+      Homebrew alongside verified PHAR installation.
+  usage:
+    - >
+      Projects use `phive install` to add a tool, `phive update` to refresh managed
+      tools, and manifest files to reproduce the tool set. Archives are cached under
+      `~/.phive` and are normally symlinked into project-selected locations unless copy
+      mode is requested.
+related-packages:
+  - id: brew:composer
+    reason: >
+      Composer is PHIVE's documented alternative for installing PHP tools, but PHIVE
+      keeps PHAR tooling outside the application's Composer dependency graph and
+      verifies signed archives.
+    rel: alternative
+    sources:
+      - https://github.com/phar-io/phive#readme
+      - https://getcomposer.org/doc/00-intro.md
+  - id: brew:phpunit
+    reason: >
+      PHIVE officially uses PHPUnit as a primary installation example and can pin,
+      verify, cache, and expose its PHAR per project.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/phar-io/phive#readme
+      - https://phpunit.de/
+  - id: brew:phpstan
+    reason: >
+      The official PHIVE manifest manages PHPStan as a project tool, making PHIVE useful
+      for reproducibly installing its PHAR without adding it to application
+      dependencies.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/phar-io/phive/blob/master/phive.xml
+      - https://phpstan.org/
+  - id: brew:psalm
+    reason: >
+      The official PHIVE manifest manages Psalm, so PHIVE can provide a verified
+      project-local Psalm executable alongside other PHP quality tools.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/phar-io/phive/blob/master/phive.xml
+      - https://psalm.dev/
 category: developer-tools
 package-manager:
   brew: phive

@@ -9,26 +9,82 @@ config-file-location:
     - ./phantom.config.json
 credentials-file-location: null
 history:
-  - >
-    Phantom is a TypeScript CLI built around Git's `worktree` feature, which lets one
-    repository have multiple linked working trees and therefore multiple branches
-    checked out at once. The project repository was created on GitHub on May 31, 2025,
-    and its own description frames the tool as a convenience layer for parallel
-    development workflows rather than a replacement for Git.
-  - >
-    Its design centers on removing the path and branch bookkeeping that raw `git
-    worktree` commands leave to the user. Phantom creates named worktrees under
-    `.git/phantom/worktrees/`, lets users open shells or editors in a named worktree,
-    runs commands with `phantom exec`, and adds tmux, fzf, shell-completion, GitHub
-    issue/PR, and MCP integration for developers juggling multiple tasks or AI coding
-    sessions.
-  - >
-    Adoption evidence is mostly package and repository-level rather than a long
-    historical record. The README documents Homebrew and npm installation paths, Linux
-    and macOS support, and a 2026 release series, while Homebrew packages it as a Git
-    worktree CLI. Its ecosystem role is therefore best understood as a small
-    productivity wrapper over a native Git feature that became especially useful for
-    isolated concurrent development.
+  adoption-history:
+    - >
+      Phantom is available through Homebrew and npm, while the supplied catalog metadata
+      also records Nix and WinGet packaging. Its official documentation supports Linux
+      and macOS and directs native Windows users to a Linux environment such as WSL.
+  package-nerd-significance:
+    - >
+      Phantom packages Git's lower-level worktree facility into a discoverable CLI
+      workflow with centralized worktree paths, shell completion, project configuration,
+      cleanup hooks, editor and AI-assistant launching, and integrations with
+      terminal-oriented tools.
+  project-history:
+    - >
+      Phantom was developed as a higher-level interface for parallel Git worktree
+      development. The project explicitly positions worktrees as isolated environments
+      for simultaneously developing branches and for running multiple coding-agent
+      tasks.
+  related-projects:
+    - Git provides the underlying worktree mechanism.
+    - >
+      Phantom documents built-in tmux and fzf workflows, GitHub issue and pull-request
+      creation, MCP support, and optional discovery of repositories managed by ghq.
+  sources:
+    - https://github.com/phantompane/phantom#readme
+    - https://github.com/phantompane/phantom/blob/main/docs/configuration.md
+    - https://github.com/phantompane/phantom/tree/main/docs
+    - source_facts.package-manager
+  summary:
+    - >
+      Phantom is a command-line manager for creating, finding, entering, automating, and
+      deleting Git worktrees used in parallel development.
+  timeline:
+    - >
+      Initial project direction: Phantom wrapped Git worktrees in named create, shell,
+      exec, edit, list, and delete workflows.
+    - >
+      Later development: Project configuration, global preferences, GitHub, tmux, fzf,
+      MCP, AI-assistant, and ghq discovery workflows were documented.
+  usage:
+    - >
+      A typical workflow creates a named worktree with `phantom create`, runs a shell,
+      command, editor, or AI assistant inside it, and removes it with `phantom delete`.
+      Repository-level hooks can copy ignored files and run setup or teardown commands.
+related-packages:
+  - id: brew:git
+    reason: >
+      Git's native `git worktree` commands solve the core worktree task directly, while
+      Phantom adds centralized naming, discovery, hooks, and higher-level navigation.
+    rel: alternative
+    sources:
+      - https://git-scm.com/docs/git-worktree
+      - https://github.com/phantompane/phantom#readme
+  - id: brew:tmux
+    reason: >
+      Phantom has built-in options for opening managed worktrees in tmux windows or
+      split panes, making tmux a documented parallel-development companion.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/phantompane/phantom#readme
+      - https://github.com/tmux/tmux
+  - id: brew:ghq
+    reason: >
+      Phantom can discover ghq-managed repositories for its project list, allowing ghq's
+      repository organization to feed Phantom's worktree workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/phantompane/phantom/blob/main/docs/configuration.md
+      - https://github.com/x-motemen/ghq
+  - id: brew:fzf
+    reason: >
+      Phantom documents interactive worktree selection through fzf, which adds fuzzy
+      selection to its managed-worktree commands.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/phantompane/phantom#readme
+      - https://github.com/junegunn/fzf
 tags:
   - cli
   - git
@@ -53,10 +109,10 @@ provenance:
       source_facts.homepage is the official GitHub project; official README links to the
       docs directory
   history-sources:
-    - https://github.com/phantompane/phantom
-    - https://api.github.com/repos/phantompane/phantom
-    - https://git-scm.com/docs/git-worktree
-    - https://formulae.brew.sh/formula/phantom
+    - https://github.com/phantompane/phantom#readme
+    - https://github.com/phantompane/phantom/blob/main/docs/configuration.md
+    - https://github.com/phantompane/phantom/tree/main/docs
+    - source_facts.package-manager
   repo-sources:
     - source_facts.homepage is the official GitHub source-control project URL
   tags-sources:
@@ -70,6 +126,6 @@ category-path:
   - worktrees
 display-name-confidence: high
 docs-confidence: high
-history-confidence: low
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high

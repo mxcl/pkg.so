@@ -6,35 +6,52 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PGXN Client belongs to the PostgreSQL Extension Network lineage, a CPAN-inspired
-    effort to make PostgreSQL extension release packages discoverable, mirrored,
-    documented, and installable. The PostgreSQL wiki specification described PGXN,
-    formerly called PGAN, as a central repository and distribution system with an upload
-    server, rsync-able distribution directory, searchable documentation site, and
-    command-line client for downloading, testing, and installing extensions.
-  - >
-    The client itself was implemented in Python by Daniele Varrazzo and appeared on PyPI
-    in 2011. A PGXN blog post from May 1, 2011 describes the early 0.1a4 release,
-    including the rename to the distribution name `pgxnclient` while keeping the `pgxn`
-    command entry point. The same post shows the client expanding beyond fetching
-    packages into database and system lifecycle commands such as `drop` and `uninstall`,
-    local package testing, and safer use of `sudo` only during installation.
-  - >
-    In practice, `pgxn` is a bridge between PGXN metadata and PostgreSQL's extension
-    build conventions. Its PyPI description documents the everyday workflow: `pgxn
-    install semver` downloads and compiles an extension for a local PostgreSQL
-    installation, while `pgxn load -d somedb semver` loads it into a database. The
-    client talks to the PGXN web service and extension Makefiles, working best with
-    PostgreSQL's Extension Building Infrastructure while degrading for other PGXN-hosted
-    packages.
-  - >
-    Distribution-wise, PGXN Client became a small but important piece of PostgreSQL
-    extension tooling rather than a general package manager. It is published on PyPI,
-    packaged by Homebrew and Linux distributions, and classified for developers and
-    system administrators on POSIX systems. Its release history runs from pre-release
-    0.1a4 on May 2, 2011 to 1.3.2 on August 30, 2021, reflecting a mature, stable tool
-    around a relatively conservative extension-distribution ecosystem.
+  adoption-history:
+    - >
+      PGXN Client is distributed through Homebrew and Debian-family repositories and is
+      also published as a Python package, giving PostgreSQL users both system-package
+      and Python installation paths.
+  package-nerd-significance:
+    - >
+      PGXN Client applies package-manager conventions to PostgreSQL extensions: named
+      package specifications, release-status selection, version constraints, mirrors,
+      metadata inspection, installation, removal, and database loading are exposed
+      through one CLI.
+  project-history:
+    - >
+      PGXN Client was created as the command-line interface to the PostgreSQL Extension
+      Network. Its early 0.1 alpha series established searching, metadata lookup,
+      downloading, installation, and database operations; later releases expanded
+      archive, URL, PostgreSQL, and Python compatibility.
+  related-projects:
+    - PGXN supplies the extension registry and metadata service used by the client.
+    - >
+      PostgreSQL's PGXS build infrastructure is the preferred build convention for
+      extensions installed through the client.
+  sources:
+    - https://pgxn.github.io/pgxnclient/
+    - https://pgxn.github.io/pgxnclient/changes.html
+    - https://pgxn.github.io/pgxnclient/usage.html
+    - source_facts.package-manager
+  summary:
+    - >
+      PGXN Client is the command-line package client for the PostgreSQL Extension
+      Network, covering extension discovery, download, compilation, installation,
+      removal, and loading into PostgreSQL databases.
+  timeline:
+    - 'Early 0.1 alpha series: The first public client commands were released.'
+    - >
+      1.0: Extension selection during load and unload and an extensible command
+      dispatcher were established.
+    - '1.2: Remote URL and tar-archive installation support was added.'
+    - '1.3: HTTPS became the default for the PGXN API and Python 2/3 portability was improved.'
+  usage:
+    - >
+      Users commonly run `pgxn install` to download and build an extension, then `pgxn
+      load` to create it in a selected database. The client also supports search,
+      metadata inspection, testing, download-only workflows, removal, and alternate PGXN
+      mirrors.
+related-packages: []
 tags:
   - cli
   - extensions
@@ -57,11 +74,10 @@ provenance:
   docs-sources:
     - source_facts.homepage is the dedicated official PGXN Client documentation site
   history-sources:
-    - https://wiki.postgresql.org/wiki/PGXN
-    - https://blog.pgxn.org/post/5118152273/new-release-for-the-pgxn-client
-    - https://pypi.org/project/pgxnclient/
-    - https://pgxn.github.io/pgxnclient/install.html
-    - https://pgxn.org/about/
+    - https://pgxn.github.io/pgxnclient/
+    - https://pgxn.github.io/pgxnclient/changes.html
+    - https://pgxn.github.io/pgxnclient/usage.html
+    - source_facts.package-manager
   repo-sources:
     - >
       Official PGXN Client documentation lists source repository:
