@@ -7,29 +7,64 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Policy Sentry was created at Salesforce to automate a painful AWS security workflow:
-    writing least-privilege IAM policies with correct resource ARN constraints. The
-    Salesforce engineering write-up introduced it as a way to turn hours of manual IAM
-    documentation reading into seconds of policy generation.
-  - >
-    The project grew around a bundled database derived from the AWS IAM Actions,
-    Resources, and Condition Keys documentation. That database lets the tool map
-    requested access levels and resource ARNs to IAM actions, resource types, and
-    condition keys, so it can generate scoped policies rather than broad wildcard
-    statements.
-  - >
-    Adoption came from cloud-security and infrastructure-as-code teams that wanted
-    repeatable IAM policy generation without requiring every application developer to
-    become an IAM specialist. Its documentation emphasizes templates, CRUD-style access
-    levels, action-list mode, database queries, shell completion, Docker usage, Python
-    library usage, and Terraform integration.
-  - >
-    In the packaging ecosystem, Policy Sentry is distributed through Homebrew and PyPI
-    as the `policy_sentry` CLI. Practitioners use `create-template`, `write-policy`,
-    `query`, and `initialize` to generate policy documents, inspect the IAM database,
-    refresh local data, and integrate least-privilege policy generation into development
-    workflows.
+  adoption-history:
+    - >
+      Salesforce maintains Policy Sentry as an open-source CLI and Python library. Its
+      official documentation covers package installation, Docker use, Terraform-derived
+      input, and library integration; the supplied package facts also record Homebrew
+      distribution.
+  package-nerd-significance:
+    - >
+      Policy Sentry turns AWS's large Actions, Resources, and Condition Keys corpus into
+      a queryable database and a reproducible least-privilege policy generator. It is
+      particularly useful in policy-as-code workflows where hand-maintaining action
+      lists and resource constraints is error-prone.
+  project-history:
+    - >
+      Policy Sentry was created to reduce the manual work required to write tightly
+      scoped AWS IAM policies. It derives IAM knowledge from authoritative AWS
+      documentation and generates policies from requested access levels, actions, and
+      resource ARNs.
+  related-projects:
+    - >
+      AWS IAM supplies the policy model and authoritative Actions, Resources, and
+      Condition Keys data.
+    - >
+      Terraform output can be used as input for Policy Sentry's IAM-policy generation
+      workflow.
+  sources:
+    - https://github.com/salesforce/policy_sentry
+    - https://policy-sentry.readthedocs.io/en/latest/
+    - https://policy-sentry.readthedocs.io/en/latest/appendices/comparison-to-related-tools/
+    - source_facts.package-manager
+  summary:
+    - >
+      Policy Sentry is Salesforce's AWS IAM least-privilege policy generator, auditor,
+      and IAM analysis database.
+  timeline:
+    - >
+      2019: The project's official GitHub wiki directed users to its dedicated
+      documentation site.
+    - >
+      Current project: Policy Sentry supports policy generation, IAM database queries,
+      Python-library use, Docker, and Terraform-oriented workflows.
+  usage:
+    - >
+      Users create YAML templates describing resource ARNs and CRUD-style access levels
+      or action lists, then run `policy_sentry write-policy` to produce IAM JSON. The
+      `query` commands inspect IAM action, ARN, and condition-key data; optional
+      initialization creates local IAM database material under `~/.policy_sentry/`.
+related-packages:
+  - id: brew:trailscraper
+    reason: >
+      Choose Trailscraper when you want to infer a policy from observed CloudTrail
+      activity; choose Policy Sentry when you want resource-constrained policy
+      generation from declared ARNs and access levels instead of log-derived wildcard
+      resources.
+    rel: alternative
+    sources:
+      - https://policy-sentry.readthedocs.io/en/latest/appendices/comparison-to-related-tools/
+      - https://github.com/flosell/trailscraper
 category: security
 package-manager:
   brew: policy_sentry

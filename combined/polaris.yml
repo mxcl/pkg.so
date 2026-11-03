@@ -8,29 +8,51 @@ config-file-location:
   unix: config.yaml
 credentials-file-location: null
 history:
-  - >
-    Polaris was created by Fairwinds after its SRE team saw the same Kubernetes workload
-    mistakes across managed clusters: missing resource requests and limits, missing
-    liveness and readiness probes, and unnecessary security permissions. Fairwinds
-    described the 1.0 release as arriving roughly a year after the initial launch,
-    turning that operational experience into an open-source validator for Kubernetes
-    best practices.
-  - >
-    The project arrived during the period when Kubernetes operators were formalizing
-    policy-as-code and admission-control workflows. Polaris carved out a pragmatic
-    niche: a curated policy set for workload configuration, plus a way to audit
-    manifests before or after they reached a cluster.
-  - >
-    Adoption broadened because Polaris offered several entry points instead of a single
-    control plane. Teams run it as a CLI in CI, use the dashboard for cluster posture
-    review, deploy it as an admission controller or mutating webhook, and extend it with
-    custom JSON Schema policies.
-  - >
-    In the packaging ecosystem it is distributed as a standalone `polaris` binary
-    through Homebrew, Nix, Scoop, and Linux packages. Practitioners use the package to
-    scan YAML, fail builds on unsafe workload settings, generate remediation guidance,
-    and enforce baseline Kubernetes configuration rules without adopting a larger
-    commercial platform.
+  adoption-history:
+    - >
+      Polaris is distributed as a standalone CLI and can also be deployed in Kubernetes
+      through Helm. The supplied package facts record availability through Homebrew,
+      Nix, Scoop, WinGet, and Zypper.
+  package-nerd-significance:
+    - >
+      Polaris packages Kubernetes configuration checks, policy enforcement, and
+      remediation into one portable tool. It is useful to maintainers who want the same
+      policy checks in local development, CI pipelines, dashboards, and admission
+      control.
+  project-history:
+    - >
+      Fairwinds developed Polaris as an open-source Kubernetes policy engine for
+      validating and remediating workload configuration. Its scope expanded from cluster
+      auditing and a dashboard to admission control, CI-oriented CLI operation, custom
+      JSON Schema policies, and automated fixes.
+  related-projects:
+    - Kubernetes supplies the resources and admission workflows that Polaris validates.
+    - >
+      The official Fairwinds Helm chart provides the cluster deployment path for the
+      dashboard and admission webhook.
+  sources:
+    - https://github.com/FairwindsOps/polaris
+    - https://polaris.docs.fairwinds.com/
+    - https://polaris.docs.fairwinds.com/changelog/
+    - https://polaris.docs.fairwinds.com/customization/configuration/
+    - source_facts.package-manager
+  summary:
+    - >
+      Polaris is Fairwinds' Kubernetes policy engine for auditing, enforcing, and
+      remediating resource-configuration best practices.
+  timeline:
+    - >
+      Early releases: Polaris added persistent dashboard auditing, configurable checks,
+      exemptions, and CI-oriented exit codes.
+    - >
+      Current project: Polaris supports dashboard, admission-controller, and
+      command-line workflows.
+  usage:
+    - >
+      Operators run Polaris as a dashboard or admission controller inside Kubernetes.
+      Developers run its CLI against clusters or local YAML, commonly passing a custom
+      `config.yaml` with `--config` to select severities, exemptions, and custom checks.
+related-packages: []
 category: cloud-infrastructure
 package-manager:
   brew: polaris
