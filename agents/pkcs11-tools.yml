@@ -83,6 +83,32 @@ history:
       .pkcs11rc.<vendor> files. The search begins in the current directory and proceeds
       upward to $HOME. These shell-sourced files may contain PKCS11PASSWORD, so they can
       also act as credential-bearing files and require appropriate permissions.
+related-packages:
+  - id: brew:softhsm
+    reason: >
+      Use SoftHSM as a software PKCS #11 token for development and testing, then manage
+      its keys and objects with the generic `p11*` commands.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/Mastercard/pkcs11-tools/blob/master/docs/MANUAL.md
+      - https://www.softhsm.org/
+  - id: brew:opensc
+    reason: >
+      Choose OpenSC when the primary need is smart-card middleware and its established
+      `pkcs11-tool`; choose pkcs11-tools for a broader Unix-style suite focused on
+      interoperable object and key-management operations.
+    rel: alternative
+    sources:
+      - https://github.com/Mastercard/pkcs11-tools
+      - https://github.com/OpenSC/OpenSC/wiki
+  - id: brew:yubico-piv-tool
+    reason: >
+      Use Yubico PIV Tool for YubiKey-specific PIV provisioning and pkcs11-tools for
+      generic PKCS #11 object workflows against supported Yubico tokens.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/Mastercard/pkcs11-tools/releases
+      - https://developers.yubico.com/yubico-piv-tool/
 tags:
   - certificate-management
   - cli

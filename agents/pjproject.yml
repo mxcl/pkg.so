@@ -6,37 +6,94 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PJPROJECT is the umbrella project around PJSIP, a portable C multimedia
-    communications stack. The old PJSIP reference documentation says active PJSIP
-    development began in 2003 and traces the author's SIP-stack work back to the RFC
-    2543 era in 1999, before the design settled into the third-generation C
-    implementation.
-  - >
-    The stack grew beyond SIP signaling into a layered communications framework: PJLIB
-    provides the portability base, PJLIB-UTIL adds helpers such as parsing, XML, and
-    STUN support, PJMEDIA handles media, PJNATH handles NAT traversal, and PJSUA/PJSUA2
-    provide high-level APIs. The modern README summarizes the protocol set as SIP, SDP,
-    RTP, STUN, TURN, and ICE, with high-level bindings for C, C++, Java, C#, and Python.
-  - >
-    PJPROJECT's adoption history is strongly tied to embedded and VoIP software that
-    needed a compact SIP/media stack instead of a monolithic application. The upstream
-    docs describe the stack as small-footprint, high-performance, and portable across
-    desktops, embedded systems, and mobile handsets; the repository topics and docs
-    cover Android, iOS, NAT traversal, RTP, SIP, and VoIP.
-  - >
-    A major ecosystem endorsement came from Asterisk. Asterisk's documentation describes
-    the newer chan_pjsip/res_pjsip stack as based on Teluu's pjproject stack, in
-    contrast to the original chan_sip implementation. Asterisk also documents tightly
-    integrating pjproject and, for Asterisk 13.8.0 and later, using a bundled pjproject
-    build path for compatibility.
-  - >
-    In practice, developers use PJPROJECT either through the high-level PJSUA/PJSUA2
-    APIs for softphones and SIP user agents, or directly through PJSIP and PJMEDIA when
-    they need more control over transports, sessions, media, NAT traversal, and
-    memory/threading behavior. The Homebrew package exposes pjsua, the sample SIP
-    user-agent application, reflecting the project's dual role as a library stack and a
-    runnable diagnostic/demo tool.
+  adoption-history:
+    - >
+      PJSIP has been developed by a dedicated team since 2005, with contributions from
+      hundreds of developers. The project reports routine testing at SIP
+      interoperability events since 2007 and supports desktop, embedded, and mobile
+      environments.
+    - >
+      Its layered C and C++ APIs have been adopted in softphones, embedded communication
+      devices, mobile applications, SIP testing tools, and products needing a portable
+      signaling, media, and NAT-traversal stack.
+  package-nerd-significance:
+    - >
+      PJPROJECT packages a complete real-time communications stack rather than only a
+      SIP parser: PJLIB portability primitives, SIP signaling, media processing, RTP,
+      and NAT traversal are exposed through low-level libraries and the higher-level
+      PJSUA and PJSUA2 APIs.
+    - >
+      The included `pjsua` client also makes the library package useful for endpoint
+      testing and troubleshooting, while packagers must account for codecs, TLS
+      backends, audio/video systems, and platform-specific integrations.
+  project-history:
+    - >
+      PJSIP development began before its first public release, which appeared in
+      February 2005 as version 0.2. Even that small early release could establish a
+      voice call and ran on Windows and Linux.
+    - >
+      The project subsequently developed a layered architecture covering SIP, SDP, RTP,
+      media, STUN, TURN, and ICE. High-level PJSUA-LIB and PJSUA2 APIs made the
+      lower-level components more accessible to application developers, while mobile
+      support incorporated native multimedia facilities.
+  related-projects:
+    - >
+      PJPROJECT contains the PJSIP signaling stack, PJMEDIA media framework, PJNATH
+      NAT-traversal library, PJSUA-LIB C API, and PJSUA2 C++ API.
+    - >
+      SIPp is commonly useful for exercising SIP endpoints and scenarios, while Baresip
+      and Sofia-SIP occupy neighboring command-line user-agent and SIP-library roles.
+  sources:
+    - https://docs.pjsip.org/
+    - https://docs.pjsip.org/en/latest/overview/intro.html
+    - https://github.com/pjsip/pjproject/releases
+    - https://www.pjsip.org/
+    - https://www.pjsip.org/about.htm
+  summary:
+    - >
+      PJPROJECT is a portable C multimedia-communications project implementing SIP
+      signaling, audio and video media, RTP, SDP, STUN, TURN, and ICE, with both
+      low-level libraries and high-level user-agent APIs.
+  timeline:
+    - '2005-02: PJSIP 0.2 became the first public release.'
+    - '2007: The project began reporting routine testing at SIP interoperability events.'
+    - '2010s: PJSUA2 added a higher-level C++ API and bindings-oriented application layer.'
+    - >
+      2020s: Continued releases expanded mobile, video, security, WebRTC, and real-time
+      communication capabilities.
+  usage:
+    - >
+      Developers embed PJPROJECT libraries in SIP and real-time communication
+      applications through PJSUA-LIB, PJSUA2, or lower-level APIs. Package users can run
+      `pjsua` as a configurable SIP endpoint for registration, calls, media tests, and
+      protocol troubleshooting.
+related-packages:
+  - id: brew:baresip
+    reason: >
+      Choose Baresip for a compact, modular command-line SIP user agent; choose
+      PJPROJECT when embedding a broader SIP, media, and NAT-traversal SDK or using its
+      `pjsua` reference client.
+    rel: alternative
+    sources:
+      - https://github.com/baresip/baresip
+      - https://docs.pjsip.org/en/latest/overview/intro.html
+  - id: brew:sofia-sip
+    reason: >
+      Choose Sofia-SIP for a SIP-focused C user-agent library; choose PJPROJECT when the
+      application also needs its integrated media framework and ICE, STUN, and TURN
+      stack.
+    rel: alternative
+    sources:
+      - https://sofia-sip.sourceforge.net/
+      - https://docs.pjsip.org/en/latest/overview/intro.html
+  - id: brew:sipp
+    reason: >
+      Use SIPp to generate repeatable SIP scenarios, traffic, and load against
+      applications or `pjsua` endpoints built with PJPROJECT.
+    rel: adjacent_workflow
+    sources:
+      - https://sipp.readthedocs.io/
+      - https://docs.pjsip.org/en/latest/overview/intro.html
 tags:
   - cli
   - multimedia
@@ -69,16 +126,11 @@ provenance:
     - Official GitHub repository lists https://docs.pjsip.org as the main documentation site.
     - Official docs site is titled PJSIP Project Online Documentation.
   history-sources:
-    - https://www.pjsip.org/pjsip/docs/html/index.htm
-    - https://github.com/pjsip/pjproject
-    - https://raw.githubusercontent.com/pjsip/pjproject/master/README.md
     - https://docs.pjsip.org/
-    - >
-      https://docs.asterisk.org/Getting-Started/Installing-Asterisk/Installing-Asterisk-From-Source/Prerequisites/PJSIP-pjproject/
-    - https://docs.asterisk.org/Latest_API/API_Documentation/Module_Configuration/res_pjsip/
-    - >
-      source_facts.description: C library for multimedia protocols such as SIP, SDP, RTP
-      and more.
+    - https://docs.pjsip.org/en/latest/overview/intro.html
+    - https://github.com/pjsip/pjproject/releases
+    - https://www.pjsip.org/
+    - https://www.pjsip.org/about.htm
   repo-sources:
     - >
       source_facts.repo already contains https://github.com/pjsip/pjproject, so repo was
