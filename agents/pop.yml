@@ -6,26 +6,65 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Pop is a Charmbracelet command-line and terminal-interface mail sender. Charm
-    introduced it in 2023 as a way to compose and send email from the terminal,
-    initially tied to Resend for delivery and later documented with both Resend API-key
-    and SMTP configuration paths.
-  - >
-    The project fits Charmbracelet's broader Go-based terminal-software ecosystem:
-    polished TUIs, scriptable CLIs, and tools that make terminal workflows feel closer
-    to graphical applications without leaving the shell. Pop applies that style to a
-    narrow job: turn Markdown or typed content into an email message with sender,
-    recipient, subject, and attachment handling.
-  - >
-    Its adoption path is mostly practitioner-driven rather than
-    infrastructure-standardizing. Developers use it for one-off terminal email, scripted
-    notifications, invoice or report sending, and workflows where stdin, Markdown,
-    attachments, and environment variables are easier than opening a full mail client.
-  - >
-    Packaging through Homebrew, Nix, Winget, and openSUSE-style package indexes gives
-    Pop a normal CLI distribution story across macOS, Linux, and Windows. The Homebrew
-    package exposes a single pop executable, matching the project's focused design.
+  adoption-history:
+    - >
+      Pop is distributed through Homebrew, Nix, Arch-oriented packaging, winget, and
+      openSUSE-style packaging as well as Go installation and upstream release binaries.
+      Its documented Gum and Invoice examples place it within the modern ecosystem of
+      composable, polished terminal utilities.
+  package-nerd-significance:
+    - >
+      Pop turns a traditionally GUI- or server-oriented task into a pipe-friendly
+      command: Markdown can arrive on standard input, attachments can be supplied by
+      path, and interactive selection can be delegated to another CLI. It is also
+      representative of newer terminal applications that offer both a TUI and
+      automation-oriented flags in one packaged executable.
+  project-history:
+    - >
+      Charmbracelet developed Pop as a terminal email client focused on sending rather
+      than managing a mailbox. Its release series began with v0.1.0 and later added
+      Resend OAuth authentication while retaining API-key and SMTP configuration through
+      environment variables.
+  related-projects:
+    - >
+      The official README documents direct workflows with Gum for choosing sender and
+      recipient addresses, Invoice for generating and attaching PDF invoices, and Crush
+      for generating a draft message body.
+  sources:
+    - https://github.com/charmbracelet/pop#readme
+    - https://github.com/charmbracelet/pop/releases
+    - source_facts.package-manager
+  summary:
+    - >
+      Pop is a Charmbracelet command-line and text-interface utility for sending email
+      from the terminal through Resend or SMTP.
+  timeline:
+    - 'v0.1.0: The first listed Pop release established the terminal email utility.'
+    - 'Later releases: Resend OAuth authentication was added alongside API-key and SMTP setup.'
+    - '2026: The project documented built-in AI-agent skill output and installation commands.'
+  usage:
+    - >
+      Running `pop` launches the TUI, while scripts can pipe a message body into `pop`
+      and provide sender, recipient, subject, and attachment flags. Authentication uses
+      `pop auth` for Resend OAuth or environment variables for a Resend API key or SMTP
+      connection details.
+related-packages:
+  - id: brew:gum
+    reason: >
+      Use Gum to interactively choose sender and recipient values before invoking Pop;
+      Pop's official README provides this exact command-line workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/charmbracelet/pop#readme
+      - https://github.com/charmbracelet/gum#readme
+  - id: brew:invoice
+    reason: >
+      Invoice generates a PDF that Pop can immediately attach and send, and Pop's
+      official README documents the complete generate-and-email pipeline.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/charmbracelet/pop#readme
+      - https://github.com/maaslalani/invoice#readme
 tags:
   - cli
   - email
@@ -55,9 +94,9 @@ provenance:
       Official README is the primary documentation surface for usage, CLI examples, and
       configuration: https://github.com/charmbracelet/pop#readme.
   history-sources:
-    - https://charm.land/blog/pop/
-    - https://github.com/charmbracelet/pop
-    - https://formulae.brew.sh/formula/pop
+    - https://github.com/charmbracelet/pop#readme
+    - https://github.com/charmbracelet/pop/releases
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo already provides https://github.com/charmbracelet/pop, so repo

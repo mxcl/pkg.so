@@ -9,36 +9,84 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Poppler began in 2005 as a freedesktop.org fork of Derek Noonburg's Xpdf 3.0 code
-    base. Kristian Hogsberg announced it as a common PDF rendering library for desktop
-    applications, with the explicit goal of moving PDF support out of isolated viewer
-    code and into a shared library that could be maintained and integrated across the
-    free desktop stack.
-  - >
-    The fork gave Linux and Unix desktop projects a PDF engine that fit the freedesktop
-    ecosystem: fontconfig for fonts, Cairo for rendering, and frontends for GLib, Qt,
-    C++, and command-line tools. That positioning made Poppler the practical PDF
-    substrate for applications such as document viewers, indexers, import filters, and
-    conversion utilities, even when those applications exposed very different user
-    interfaces.
-  - >
-    Poppler's command-line programs became part of its adoption story as much as the
-    library APIs. Tools such as pdftotext, pdfinfo, pdftoppm, pdftocairo, pdfimages,
-    pdffonts, pdfseparate, and pdfunite made the same rendering and parsing engine
-    useful in scripts, packaging pipelines, OCR workflows, search indexing, and test
-    fixtures. Distributions commonly split or name Poppler packages around libraries,
-    GLib introspection bindings, and utilities, which is why package-manager names
-    differ across Debian, Ubuntu, Fedora, Arch, Homebrew, MacPorts, Windows package
-    managers, and other ecosystems.
-  - >
-    In the PDF ecosystem, Poppler occupies the free-software system-library role rather
-    than the all-in-one commercial SDK role. Practitioners use it when they need
-    dependable PDF inspection, rasterization, text extraction, or desktop integration
-    from system packages, and they often reach for its small CLI tools before embedding
-    an API. Its GPL licensing and Xpdf ancestry matter for downstream packagers and
-    application authors, while its freedesktop home explains why it remains closely
-    associated with Linux desktop infrastructure.
+  adoption-history:
+    - >
+      Poppler became shared PDF infrastructure for Unix-like desktop and application
+      ecosystems through its core renderer, GLib, C++, Qt 5, and Qt 6 interfaces. Its Qt
+      documentation identifies KDE's Okular document viewer as a consumer, while the
+      supplied package facts show distribution across Homebrew and numerous Linux,
+      macOS, and Windows package systems.
+  package-nerd-significance:
+    - >
+      Poppler is significant because installing one package supplies both embeddable PDF
+      APIs and a dense Unix-style toolbox: pdfinfo inspects documents, pdftotext
+      extracts text, pdfimages extracts images, pdftocairo and pdftoppm render pages,
+      pdfseparate and pdfunite manipulate pages, and pdfsig handles signatures. It is
+      consequently both a library dependency and a directly useful shell package.
+  project-history:
+    - >
+      Poppler began as a freedesktop.org PDF rendering library based on the Xpdf 3.0
+      code base. The official release archive records an early 0.1 release and a
+      long-running sequence of incremental renderer, security, binding, build-system,
+      and command-line utility improvements.
+    - >
+      The project developed multiple maintained frontend APIs around the shared core and
+      added utilities such as pdftocairo for producing PNG, JPEG, PostScript, EPS, PDF,
+      and SVG output. Its release archive reflects sustained maintenance of
+      malformed-document handling, text extraction, fonts, annotations, forms, and
+      digital signatures.
+  related-projects:
+    - >
+      Xpdf 3.0 supplied Poppler's original code base. The Qt frontend is used by Okular,
+      while the GLib, C++, and Qt APIs expose the rendering core to different
+      application stacks.
+  sources:
+    - https://poppler.freedesktop.org/
+    - https://poppler.freedesktop.org/api/glib/
+    - https://poppler.freedesktop.org/api/qt5/
+    - https://poppler.freedesktop.org/releases/
+    - source_facts.executables
+    - source_facts.package-manager
+  summary:
+    - >
+      Poppler is a freedesktop.org PDF rendering library derived from Xpdf 3.0, with
+      C++, GLib, and Qt interfaces plus command-line tools for rendering, inspection,
+      extraction, conversion, signatures, and page operations.
+  timeline:
+    - "2005: The official release archive records Poppler's early 0.1 release series."
+    - '2011: pdftocairo joined the utility suite for Cairo-based conversion and rendering.'
+    - >
+      Later development: GLib, C++, Qt 5, and Qt 6 interfaces became maintained
+      documentation surfaces.
+    - >
+      Present: Calendar-based releases continue renderer, utility, signature, and
+      binding maintenance.
+  usage:
+    - >
+      Application developers embed Poppler through its C++, GLib, or Qt APIs to load,
+      inspect, and render PDFs. Shell users employ its individual `pdf*` commands for
+      tasks such as extracting text and images, examining fonts and metadata, rendering
+      pages, checking signatures, separating pages, and joining documents.
+related-packages:
+  - id: brew:pymupdf
+    reason: >
+      Choose PyMuPDF when PDF rendering, text extraction, search, and page manipulation
+      need a high-level Python API; choose Poppler for its native libraries and broad
+      standalone `pdf*` command suite.
+    rel: alternative
+    sources:
+      - https://pymupdf.readthedocs.io/en/latest/
+      - https://pymupdf.readthedocs.io/en/latest/tutorial.html
+      - https://poppler.freedesktop.org/
+  - id: brew:qpdf
+    reason: >
+      Use qpdf alongside Poppler for content-preserving structural operations such as
+      encryption, linearization, object inspection, and page rearrangement that do not
+      require rendering PDF content.
+    rel: adjacent_workflow
+    sources:
+      - https://qpdf.readthedocs.io/en/latest/overview.html
+      - https://poppler.freedesktop.org/
 tags:
   - cli
   - command-line-tools
@@ -71,10 +119,10 @@ provenance:
       Official homepage lists generated API documentation for cpp, glib, qt5, and qt6:
       https://poppler.freedesktop.org/.
   history-sources:
-    - https://lists.freedesktop.org/archives/xdg/2005-March/004335.html
     - https://poppler.freedesktop.org/
-    - https://gitlab.freedesktop.org/poppler/poppler
-    - source_facts.description
+    - https://poppler.freedesktop.org/api/glib/
+    - https://poppler.freedesktop.org/api/qt5/
+    - https://poppler.freedesktop.org/releases/
     - source_facts.executables
     - source_facts.package-manager
   repo-sources:

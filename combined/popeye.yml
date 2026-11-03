@@ -9,29 +9,74 @@ config-file-location:
 credentials-file-location:
   unix: ~/.kube/config
 history:
-  - >
-    Popeye is a Kubernetes cluster sanitizer from the Derailed projects ecosystem, the
-    same developer orbit as K9s. Its upstream documentation frames the tool around
-    live-cluster inspection: it scans resources and configurations deployed to a
-    Kubernetes cluster and reports potential issues, rather than only linting YAML
-    sitting on disk.
-  - >
-    The project emerged as Kubernetes operations made it harder for humans to track the
-    condition of many workloads, manifests, policies, and runtime objects by eye.
-    Popeye's role is to turn that live state into a scored report of misconfigurations,
-    wasted resources, and best-practice violations that operators can act on.
-  - >
-    In the Kubernetes tooling ecosystem, Popeye sits between manifest linters, cluster
-    observability tools, and terminal operations dashboards. It is used for health
-    checks before releases, periodic audits, handoff reviews, and cluster cleanup work;
-    integrations and adjacent documentation show it feeding reports into tools such as
-    Robusta and being configured alongside K9s workflows.
-  - >
-    Practitioners run the popeye CLI against the cluster selected by their kubeconfig,
-    optionally tune exclusions and checks with a spinach configuration file, then review
-    the report output in local terminals, CI jobs, or operational reporting channels.
-    Packaging across Homebrew, Alpine, MacPorts, Nix, Arch, Scoop, and zypper reflects
-    its role as a portable operations binary rather than a library.
+  adoption-history:
+    - >
+      Popeye is distributed as a cross-platform binary, container image, Go-installed
+      command, and package across Homebrew, MacPorts, Nix, Arch-oriented, Scoop, and
+      openSUSE-style ecosystems. It can run from an operator workstation, as an
+      ephemeral container, or inside a cluster as a one-off job or CronJob.
+  package-nerd-significance:
+    - >
+      Popeye represents the live-cluster side of Kubernetes linting: it examines
+      deployed state instead of only checking manifests on disk. Its read-only
+      operation, terminal and structured report formats, Prometheus output, tunable
+      exclusions, and single-binary distribution make it useful for both interactive
+      diagnosis and scheduled cluster hygiene.
+  project-history:
+    - >
+      Popeye was created by the derailed project as a Kubernetes live-cluster resource
+      sanitizer. Its scope expanded from terminal reports into JSON, YAML, HTML, JUnit,
+      score, and Prometheus outputs, with spinach YAML providing threshold, exclusion,
+      registry, and severity customization.
+  related-projects:
+    - >
+      Popeye consumes the same kubeconfig contexts used by kubectl and explicitly
+      follows kubectl's context-namespace behavior. Static analyzers such as KubeLinter
+      cover the complementary pre-deployment stage by checking YAML, Helm charts, and
+      Kustomize manifests.
+  sources:
+    - https://github.com/derailed/popeye#readme
+    - https://github.com/derailed/popeye/releases
+    - https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/
+    - https://popeyecli.io/
+    - source_facts.package-manager
+  summary:
+    - >
+      Popeye is a read-only Kubernetes live-cluster linter that detects
+      misconfigurations, stale resources, best-practice violations, and potential
+      capacity problems in deployed resources.
+  timeline:
+    - 'Initial releases: Popeye established read-only linting of live Kubernetes resources.'
+    - >
+      Later releases: Structured reports, Prometheus metrics, and in-cluster execution
+      were added.
+    - '2025: The official release series reached v0.22.x.'
+  usage:
+    - >
+      Running `popeye` scans the cluster and namespace selected by the current
+      kubeconfig context. Operators can select other contexts or namespaces, scan all
+      namespaces, restrict resource linters, save reports, or pass `-f spinach.yaml` to
+      tune checks and exclusions.
+related-packages:
+  - id: brew:kubernetes-cli
+    reason: >
+      kubectl manages and inspects Kubernetes objects using the same kubeconfig contexts
+      that Popeye reads, making it the natural tool for investigating and correcting
+      issues that Popeye reports.
+    rel: adjacent_workflow
+    sources:
+      - https://popeyecli.io/
+      - https://kubernetes.io/docs/concepts/overview/kubectl/
+      - https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/
+  - id: brew:kube-linter
+    reason: >
+      Run KubeLinter against YAML, Helm charts, and Kustomize manifests before
+      deployment, then use Popeye's explicitly live-cluster analysis to catch problems
+      visible only in deployed state.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/stackrox/kube-linter#readme
+      - https://popeyecli.io/
 category: cloud-infrastructure
 package-manager:
   apk: popeye
