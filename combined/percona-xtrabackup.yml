@@ -14,29 +14,82 @@ config-file-location:
 credentials-file-location:
   unix: ~/.my.cnf
 history:
-  - >
-    Percona XtraBackup is Percona's physical hot-backup tool for MySQL-family databases.
-    Percona describes it as open-source MySQL hot backup software for InnoDB and XtraDB
-    databases, designed to perform non-blocking backups so transaction processing can
-    continue during backup windows.
-  - >
-    The project dates back to the MySQL 5.x/InnoDB era. Percona announced XtraBackup 1.0
-    on December 10, 2009, with a changelog that included a Windows port and packaging
-    work. The older 2.4 documentation shows its long role across MySQL 5.1, 5.5, 5.6,
-    and 5.7, including InnoDB, XtraDB, MyISAM, and Percona Server with XtraDB.
-  - >
-    Its adoption came from a practical gap: logical dumps such as `mysqldump` are
-    portable but slow for large databases and can impose painful locks or restore times.
-    XtraBackup copies physical data files and redo information, supports full and
-    incremental backups, compression/encryption workflows, streaming via `xbstream`, and
-    cloud-oriented helpers such as `xbcloud`. Backup locks in Percona Server reduce the
-    need for disruptive global read locks when copying non-transactional data.
-  - >
-    Operationally, DBAs use `xtrabackup` in backup jobs, replication provisioning,
-    disaster-recovery drills, and Percona XtraDB Cluster state snapshot transfers. The
-    common workflow is to take a hot backup, prepare it by applying logs into a
-    consistent state, then restore or stream it elsewhere; the surrounding commands
-    handle encryption, compression, streaming, and object-storage transfer.
+  adoption-history:
+    - >
+      XtraBackup addressed a practical gap between portable logical dumps and
+      storage-aware physical backups for large MySQL installations. It became useful
+      where operators needed transaction processing to continue during backup windows.
+    - >
+      The project is used for scheduled backups, replication provisioning,
+      disaster-recovery exercises, and streamed cloud backups. Its version lines follow
+      server storage formats closely because redo logs and data dictionaries change
+      between MySQL generations.
+  package-nerd-significance:
+    - >
+      XtraBackup demonstrates why a backup utility cannot be treated as a generic
+      interchangeable CLI: its major line must understand the target server's physical
+      formats. Package version selection directly affects whether a backup can be
+      created and safely restored.
+    - >
+      The package also provides a small Unix-style toolchain: `xtrabackup` creates and
+      prepares backups, `xbstream` transports streams, `xbcrypt` handles encryption, and
+      `xbcloud` transfers streamed backups to supported object storage.
+  project-history:
+    - >
+      Percona introduced XtraBackup during the MySQL 5.x and InnoDB era as an
+      open-source physical hot-backup utility. An early alpha was public in March 2009,
+      and XtraBackup 1.0 was announced on 10 December 2009.
+    - >
+      Later generations tracked major MySQL storage changes. The current Homebrew
+      formula corresponds to the 8.4 documentation line, which supports MySQL 8.4,
+      Percona Server for MySQL 8.4, and Percona XtraDB Cluster 8.4 rather than 8.0 or
+      9.x servers.
+  related-projects:
+    - >
+      Percona Server for MySQL 8.4 is a principal compatible backup target. The
+      versioned XtraBackup 8.0 package serves the older MySQL 8.0 generation.
+  sources:
+    - https://docs.percona.com/percona-xtrabackup/8.4/
+    - https://docs.percona.com/percona-xtrabackup/8.4/xbcloud-binary-overview.html
+    - https://docs.percona.com/percona-xtrabackup/8.4/xtrabackup-option-reference.html
+    - https://www.percona.com/blog/xtrabackup-1-0/
+    - https://www.percona.com/blog/xtrabackup-doing-once/
+  summary:
+    - >
+      Percona XtraBackup is Percona's open-source physical hot-backup tool for supported
+      MySQL-compatible servers, providing backup, preparation, restoration, streaming,
+      encryption, and cloud-transfer utilities.
+  timeline:
+    - '2009: Percona publishes an early XtraBackup alpha.'
+    - '2009: XtraBackup 1.0 is released.'
+    - '2024: The 8.4 generation begins tracking the MySQL 8.4 LTS storage format.'
+  usage:
+    - >
+      A typical workflow runs `xtrabackup --backup`, prepares the resulting files by
+      applying redo with `--prepare`, and restores them with `--copy-back` or
+      `--move-back`. Full and incremental backups can also be compressed, encrypted, or
+      streamed.
+    - >
+      `xtrabackup` reads the `xtrabackup` and `mysqld` groups from standard MySQL option
+      files. Before relying on a backup, operators should verify server compatibility
+      and test restoration.
+related-packages:
+  - id: brew:percona-server@8.4
+    reason: >
+      Use this XtraBackup generation for documented physical backup and restore
+      workflows with Percona Server for MySQL 8.4.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.percona.com/percona-xtrabackup/8.4/
+      - https://docs.percona.com/percona-xtrabackup/8.4/server-backup-version-comparison.html
+  - id: brew:percona-xtrabackup@8.0
+    reason: >
+      Choose the versioned 8.0 formula instead when the target database uses MySQL or
+      Percona Server 8.0 storage formats.
+    rel: alternative
+    sources:
+      - https://docs.percona.com/percona-xtrabackup/8.0/supported-versions.html
+      - https://docs.percona.com/percona-xtrabackup/8.4/
 category: data
 package-manager:
   brew: percona-xtrabackup

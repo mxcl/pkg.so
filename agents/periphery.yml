@@ -8,23 +8,83 @@ config-file-location:
     - .periphery.yml
 credentials-file-location: null
 history:
-  - >
-    Periphery is a Swift static-analysis tool built for the Xcode ecosystem, where
-    unused declarations are hard to identify reliably from compiler warnings alone. The
-    project presents itself as a scanner for unused Swift code and models the problem
-    around Xcode projects, Swift Package Manager packages, schemes, and build settings.
-  - >
-    Its adoption has been mostly practitioner-driven inside iOS and macOS codebases:
-    teams run `periphery scan`, store options in `.periphery.yml`, and often wire the
-    command into cleanup tasks or CI so dead view controllers, models, protocols, and
-    helper APIs do not accumulate. Homebrew distribution gives it a low-friction CLI
-    install path alongside other Swift developer tools.
-  - >
-    Periphery's ecosystem role is narrow but useful: it complements the Swift compiler
-    and Xcode index by building enough project context to flag symbols that appear
-    reachable to the compiler but are unused by the application. That makes it a
-    maintenance tool rather than a formatter or linter, aimed at reducing long-lived
-    codebase entropy.
+  adoption-history:
+    - >
+      Periphery was adopted in iOS, macOS, and Swift package maintenance as a focused
+      way to detect declarations that compile but are no longer reachable. Its support
+      for Xcode, Swift Package Manager, Bazel, local command-line use, and continuous
+      integration made it practical across several Swift build workflows.
+    - >
+      Official Homebrew support was added in 2019. In December 2024 the project moved
+      from its custom Homebrew tap into Homebrew's main formula collection. The upstream
+      repository was archived and made read-only on 12 August 2026.
+  package-nerd-significance:
+    - >
+      Periphery fills a narrow gap between compiler diagnostics and general linting: it
+      builds or consumes an index store, constructs a declaration-reference graph, and
+      searches that graph for unused code across project targets.
+    - >
+      Its archived status is operationally important to package users. Existing releases
+      remain useful, but adopters should account for the absence of ongoing upstream
+      maintenance when new Swift, Xcode, or project-file formats appear.
+  project-history:
+    - >
+      Periphery was developed as an open-source Swift static-analysis tool centered on
+      Xcode and Swift Package Manager projects. Its changelog identifies version 1.3.0
+      in February 2019 as the first open-source release.
+    - >
+      The scanner evolved from syntax-oriented analysis toward index-store-based
+      whole-project analysis, adding configuration persistence, CI reuse of existing
+      builds, Bazel support, and handling for newer Swift and Xcode constructs.
+    - >
+      The last documented release before archival was in the 3.8 series in July 2026.
+      The official GitHub repository was archived the following month.
+  related-projects:
+    - >
+      SwiftLint enforces Swift style and conventions, while SwiftFormat rewrites Swift
+      source into a consistent format. Both address different code-quality concerns from
+      Periphery's unused-code reachability analysis.
+  sources:
+    - https://github.com/peripheryapp/periphery#readme
+    - https://github.com/peripheryapp/periphery/blob/master/CHANGELOG.md
+  summary:
+    - >
+      Periphery is an archived open-source command-line analyzer that identifies unused
+      declarations in Swift projects by combining build index data with source analysis.
+  timeline:
+    - '2019: Version 1.3.0 is identified as the first open-source release.'
+    - '2019: Official Homebrew installation support is added.'
+    - '2021: Guided setup gains support for saving `.periphery.yml`.'
+    - "2024: Periphery moves from its custom tap into Homebrew's main formula collection."
+    - '2026: Version 3.8.0 is released in July.'
+    - '2026: The upstream repository is archived on 12 August.'
+  usage:
+    - >
+      Run `periphery scan --setup` for guided initial configuration, then persist
+      established options in `.periphery.yml` at the project root and use `periphery
+      scan` for repeatable analysis.
+    - >
+      Periphery builds projects to generate an index store, or CI can reuse a previous
+      build with `--skip-build` and `--index-store-path`. All relevant targets must be
+      built to reduce false positives; standalone frameworks may require
+      `--retain-public`.
+related-packages:
+  - id: brew:swiftlint
+    reason: >
+      Run SwiftLint alongside Periphery to enforce documented Swift style and convention
+      rules while Periphery concentrates on unused declarations.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/peripheryapp/periphery#readme
+      - https://github.com/realm/SwiftLint#readme
+  - id: brew:swiftformat
+    reason: >
+      Add SwiftFormat when the same Swift quality workflow should automatically format
+      source in addition to reporting unused code.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/peripheryapp/periphery#readme
+      - https://github.com/nicklockwood/SwiftFormat#readme
 tags:
   - cli
   - static-analysis
@@ -53,10 +113,8 @@ provenance:
       Official GitHub repository README contains installation, usage, configuration,
       analysis, Xcode integration, CI, platforms, and troubleshooting documentation.
   history-sources:
-    - https://github.com/peripheryapp/periphery
-    - https://github.com/peripheryapp/periphery/blob/master/README.md
+    - https://github.com/peripheryapp/periphery#readme
     - https://github.com/peripheryapp/periphery/blob/master/CHANGELOG.md
-    - https://formulae.brew.sh/formula/periphery
   repo-sources:
     - >
       source_facts.repo is already populated with
@@ -71,6 +129,6 @@ category-path:
   - static-analysis
 display-name-confidence: high
 docs-confidence: high
-history-confidence: medium
+history-confidence: high
 repo-confidence: high
 tags-confidence: high

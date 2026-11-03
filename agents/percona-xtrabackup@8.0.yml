@@ -13,24 +13,79 @@ credentials-file-location:
   unix:
     - ~/.my.cnf
 history:
-  - >
-    Percona XtraBackup grew out of the MySQL/InnoDB operations world as a free
-    hot-backup tool for InnoDB and Percona's XtraDB storage engine. Percona positioned
-    it as a way to take physical backups of running MySQL-family servers without the
-    blocking behavior and restore costs associated with logical dumps, filling a gap
-    left by Oracle's proprietary MySQL Enterprise Backup.
-  - >
-    The 8.0 package line tracks the MySQL 8.0-era server family. Its documentation
-    describes it as an open source backup utility for MySQL-based servers that can
-    perform full, incremental, compressed, encrypted, streamed, and cloud-targeted
-    backups; the Homebrew formula exposes the operational toolchain around that
-    workflow, including `xtrabackup`, `xbstream`, `xbcrypt`, and `xbcloud`.
-  - >
-    In practice, DBAs use XtraBackup for production backup schedules, replica seeding,
-    point-in-time recovery pipelines paired with binary logs, and moving large datasets
-    between MySQL-compatible systems. Its ecosystem role is strongest in Percona Server,
-    MySQL, and MariaDB deployments where physical backup speed, low downtime, and
-    scriptable restore procedures matter more than schema-level portability.
+  adoption-history:
+    - >
+      The 8.0 branch was adopted by operators moving to MySQL 8.0 because that server
+      generation changed its data dictionary, redo logs, and undo logs in ways
+      incompatible with earlier XtraBackup releases.
+    - >
+      It remains relevant for retained MySQL 8.0 and Percona Server for MySQL 8.0
+      installations. The official 8.0 documentation is now read-only following the
+      server line's end of life, while post-EOL release notes may still be published.
+  package-nerd-significance:
+    - >
+      The versioned formula exposes an important compatibility boundary: physical backup
+      software must understand the target server's on-disk structures. Keeping `@8.0`
+      distinct prevents an automatic move to the 8.4 tool for an incompatible 8.0
+      server.
+    - >
+      Its continued packaging supports restoration and maintenance of older estates, but
+      users must consult the supported-version and server-version checks rather than
+      assuming all 8.0 combinations are interchangeable.
+  project-history:
+    - >
+      Percona XtraBackup began as an open-source InnoDB hot-backup utility in 2009.
+      XtraBackup 8.0 was developed for the substantial storage and dictionary changes
+      introduced by MySQL 8.0 and succeeded the older 2.4 generation.
+    - >
+      A separate 8.4 generation later appeared for MySQL 8.4 LTS. This made XtraBackup
+      8.0 a deliberately retained compatibility branch rather than the package for
+      current 8.4 servers.
+  related-projects:
+    - >
+      The unversioned Percona XtraBackup formula represents the newer 8.4-compatible
+      generation. Percona Server for MySQL and MySQL 8.0 installations are the principal
+      targets of the 8.0 branch.
+  sources:
+    - https://docs.percona.com/percona-xtrabackup/8.0/
+    - https://docs.percona.com/percona-xtrabackup/8.0/server-backup-version-comparison.html
+    - https://docs.percona.com/percona-xtrabackup/8.0/supported-versions.html
+    - https://www.percona.com/blog/xtrabackup-1-0/
+  summary:
+    - >
+      Percona XtraBackup 8.0 is the retained generation of Percona's physical hot-backup
+      utility for supported MySQL 8.0 and Percona Server for MySQL 8.0 deployments.
+  timeline:
+    - '2009: XtraBackup 1.0 is released.'
+    - '2018: The XtraBackup 8.0 line appears for the MySQL 8.0 generation.'
+    - '2024: A separate 8.4 generation begins, leaving 8.0 as a compatibility-specific branch.'
+  usage:
+    - >
+      Operators use `xtrabackup` to create full or incremental physical backups, prepare
+      them by applying redo, and restore the resulting data directory. Streaming,
+      compression, encryption, and object-storage workflows are also available.
+    - >
+      Version compatibility must be checked against the source server before backup and
+      again when planning restoration. XtraBackup 8.0 does not back up pre-8.0 database
+      formats.
+related-packages:
+  - id: brew:percona-xtrabackup
+    reason: >
+      Choose the unversioned formula for MySQL 8.4-era servers; retain `@8.0` when the
+      documented compatibility rules require the MySQL 8.0 branch.
+    rel: alternative
+    sources:
+      - https://docs.percona.com/percona-xtrabackup/8.0/supported-versions.html
+      - https://docs.percona.com/percona-xtrabackup/8.4/
+  - id: brew:percona-toolkit
+    reason: >
+      Pair XtraBackup's physical backup workflow with Percona Toolkit when the same
+      MySQL 8.0 estate needs query analysis, consistency checks, replication
+      diagnostics, or online schema changes.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.percona.com/percona-xtrabackup/8.0/
+      - https://docs.percona.com/percona-toolkit/
 tags:
   - backup
   - cli
@@ -47,8 +102,9 @@ provenance:
     - Official Percona XtraBackup 8.0 docs list default option files
   history-sources:
     - https://docs.percona.com/percona-xtrabackup/8.0/
-    - https://github.com/percona/percona-xtrabackup
-    - https://formulae.brew.sh/formula/percona-xtrabackup@8.0
+    - https://docs.percona.com/percona-xtrabackup/8.0/server-backup-version-comparison.html
+    - https://docs.percona.com/percona-xtrabackup/8.0/supported-versions.html
+    - https://www.percona.com/blog/xtrabackup-1-0/
   repo-sources:
     - 'Official Percona XtraBackup repository: https://github.com/percona/percona-xtrabackup'
   tags-sources:
