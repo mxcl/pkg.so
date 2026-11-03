@@ -11,33 +11,73 @@ credentials-file-location:
   unix: ~/.piknik.toml
   windows: piknik.toml
 history:
-  - >
-    Piknik is a small Go command-line tool by Frank Denis for copying arbitrary data
-    through a networked clipboard. Its upstream README frames the problem as copy/paste
-    between arbitrary hosts: URLs, code snippets, documents, and files can move between
-    machines without SSH, including hosts behind NAT or on different networks.
-  - >
-    The design is pipe-friendly and Unix-shaped. Users put standard input into the
-    shared clipboard with copy-style commands and retrieve it from another host,
-    including file-transfer patterns such as redirecting a binary file or piping a tar
-    stream through Piknik. To cross firewalls and NAT, data transits via a TCP staging
-    server, but the README states that content is end-to-end encrypted so the server
-    cannot read the clipboard contents.
-  - >
-    Piknik's configuration history is security-centered rather than feature-platform
-    centered. Setup revolves around `piknik -genkeys`, separate server and client
-    sections in `piknik.toml`, and a default config path of `~/.piknik.toml` on
-    Unix-like systems. Its ChangeLog shows the 0.1 release as the initial public
-    release, then protocol changes, precompiled binaries, password-derived key
-    generation for temporary setups, connection and timeout limits, TTL support for
-    clipboard age, and compatibility cleanup across the 0.x line.
-  - >
-    In the package ecosystem, Piknik fills the gap between local clipboards, ad hoc
-    netcat pipelines, and SSH/scp. It is useful when operators or developers need a
-    temporary cross-machine paste buffer or one-shot file transfer without setting up
-    accounts, tunnels, or shared storage. Package-manager entries in Homebrew, Alpine,
-    and Nix reflect that role as a compact networking utility rather than a broad
-    application platform.
+  adoption-history:
+    - >
+      The official project documents binaries for macOS, Linux, Windows, DragonFly BSD,
+      NetBSD, and FreeBSD, while the supplied package mappings record distribution
+      through Homebrew, Alpine, and Nix.
+  package-nerd-significance:
+    - >
+      Piknik turns shell standard input and output into an encrypted clipboard shared by
+      separately networked machines. Its small Go binary, self-hostable relay,
+      pipe-friendly interface, and explicit split between server and client key material
+      appeal to users who prefer composable Unix tools over account-based file-sharing
+      services.
+  project-history:
+    - >
+      Frank Denis created Piknik as a network clipboard capable of transferring text or
+      binary data between hosts without SSH or a direct inbound path. Its design uses a
+      TCP staging server while keeping clipboard contents end-to-end encrypted and
+      signed.
+    - >
+      The project later added real-time push/pull streaming, allowing a sender to stream
+      authenticated data to waiting receivers rather than storing one clipboard object.
+  related-projects:
+    - >
+      croc and Magic Wormhole address the neighboring task of encrypted ad hoc transfer
+      between computers, but use invitation-code-oriented transfer workflows rather than
+      Piknik's reusable shared clipboard configuration.
+  sources:
+    - https://github.com/jedisct1/piknik#readme
+    - source_facts.package-manager
+  summary:
+    - >
+      Piknik is a cross-platform command-line network clipboard and streaming-transfer
+      tool that relays end-to-end encrypted data through a staging server.
+  timeline:
+    - >
+      Initial design: Added encrypted copy, paste, and move operations backed by a
+      staging server.
+    - >
+      Later development: Added authenticated real-time push/pull streaming and optional
+      content identifiers.
+  usage:
+    - >
+      Generate fresh keys with `piknik -genkeys`, place only the server section on the
+      staging host and the client section on client machines, and protect the
+      configuration file because it contains secret keys. Run `piknik -server` on the
+      reachable relay, then pipe data into `piknik -copy` and retrieve it with `piknik
+      -paste` or `piknik -move`. Push/pull commands provide live streaming.
+related-packages:
+  - id: brew:croc
+    reason: >
+      Choose croc for resumable, invitation-code-based file and folder transfers with
+      direct connections and relay fallback; choose Piknik for a reusable, self-hosted
+      encrypted clipboard that naturally accepts shell pipelines.
+    rel: alternative
+    sources:
+      - https://github.com/jedisct1/piknik#readme
+      - https://github.com/schollz/croc#readme
+  - id: brew:magic-wormhole
+    reason: >
+      Choose Magic Wormhole for one-time human-readable codes and direct-or-relayed
+      file, directory, or text transfer; choose Piknik when configured hosts should
+      repeatedly share clipboard or streaming data through the same staging server.
+    rel: alternative
+    sources:
+      - https://github.com/jedisct1/piknik#readme
+      - https://magic-wormhole.readthedocs.io/en/latest/introduction.html
+      - https://magic-wormhole.readthedocs.io/en/latest/file-transfer-protocol.html
 category: networking
 package-manager:
   apk: piknik
