@@ -6,32 +6,64 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PoCL, the Portable Computing Language project, began as an open-source effort to
-    provide a portable OpenCL implementation rather than another vendor-specific
-    runtime. Its older project materials describe the use of Clang as the OpenCL C
-    frontend and LLVM as the kernel compiler and portability layer, making LLVM backend
-    support the main path for bringing OpenCL execution to new targets.
-  - >
-    By the mid-2010s, PoCL had become research infrastructure as well as a practical
-    runtime. The 2016 paper "pocl: A Performance-Portable OpenCL Implementation"
-    presents it as an implementation aimed at both platform portability and performance
-    portability, addressing the fragmentation caused by multiple proprietary OpenCL
-    implementations with different optimization behavior.
-  - >
-    PoCL's adoption has been strongest among OpenCL developers, compiler researchers,
-    distributions, and hardware projects that need a conformant or adaptable OpenCL
-    stack for CPUs, accelerators, or experimental targets. The project later broadened
-    beyond CPU execution to include targets such as Level Zero devices and remote
-    execution, while keeping its central role as a layered OpenCL implementation that
-    can integrate diverse devices under one platform.
-  - >
-    Practitioners use PoCL to run OpenCL programs where a vendor runtime is unavailable,
-    to test OpenCL conformance and portability, to bring OpenCL to research hardware
-    through LLVM, or to provide a CPU fallback for OpenCL-based applications. Homebrew
-    packages it as the pocl formula, while the upstream site, documentation, and GitHub
-    repository remain the authoritative sources for supported targets, build options,
-    and runtime configuration.
+  adoption-history:
+    - >
+      PoCL is used by OpenCL developers, compiler researchers, Linux distributions, and
+      hardware projects that need a portable or adaptable OpenCL runtime. Upstream
+      documents packaged availability and support spanning CPUs, Level Zero devices,
+      CUDA, Vulkan, OpenASIP, and remote execution.
+  package-nerd-significance:
+    - >
+      PoCL gives package managers an open OpenCL implementation that can serve as a CPU
+      fallback or bring OpenCL to targets without a suitable vendor runtime. Its
+      interaction with ICD loaders, LLVM compatibility, and optional device backends
+      makes it an important component of heterogeneous-computing dependency graphs.
+  project-history:
+    - >
+      PoCL was created to provide a portable, performance-oriented implementation of
+      OpenCL rather than tying applications to one hardware vendor. Its architecture
+      uses Clang and LLVM to compile kernels and provides a driver framework for
+      different device types.
+    - >
+      The project broadened from its CPU-oriented foundation to support accelerator and
+      remote-execution backends. Its CPU and Level Zero drivers passed the official
+      OpenCL 3.0 conformance tests in January 2025.
+  related-projects:
+    - OpenCL
+    - LLVM
+    - Clang
+    - Khronos OpenCL ICD Loader
+    - Level Zero
+  sources:
+    - https://github.com/pocl/pocl
+    - https://portablecl.org/
+    - https://portablecl.org/docs/html/index.html
+  summary:
+    - >
+      PoCL, the Portable Computing Language, is an MIT-licensed implementation of the
+      OpenCL standard designed for portability across CPUs, accelerators, and research
+      hardware.
+  timeline:
+    - '2017: PoCL 1.0 was released.'
+    - '2019: Upstream documented a framework for custom hardware accelerators.'
+    - '2025: The CPU and Level Zero drivers passed official OpenCL 3.0 conformance testing.'
+  usage:
+    - >
+      Developers use PoCL to run and test OpenCL applications, provide a CPU
+      implementation where no vendor runtime is available, experiment with new device
+      backends, or supply an OpenCL runtime for higher-level systems such as SYCL. Build
+      and runtime behavior depends on the selected LLVM release, device drivers, and
+      system ICD loader.
+related-packages:
+  - id: brew:opencl-icd-loader
+    reason: >
+      Use the Khronos OpenCL ICD Loader alongside PoCL when applications need a
+      vendor-neutral loader that discovers PoCL and other installed OpenCL
+      implementations at runtime.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/pocl/pocl
+      - https://github.com/KhronosGroup/OpenCL-ICD-Loader
 tags:
   - cli
   - compiler
@@ -60,11 +92,9 @@ provenance:
   docs-sources:
     - Official portablecl.org navigation links to the PoCL documentation at /docs/html/.
   history-sources:
-    - https://portablecl.org/
     - https://github.com/pocl/pocl
-    - https://pocl.sourceforge.net/
-    - https://arxiv.org/abs/1611.07083
-    - https://portablecl.org/docs/html
+    - https://portablecl.org/
+    - https://portablecl.org/docs/html/index.html
   repo-sources:
     - source_facts.repo is already populated, so repo was returned as null per instruction.
   tags-sources:
