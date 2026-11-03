@@ -7,24 +7,81 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Homebrew Portable Ruby is a Homebrew distribution detail rather than a separate Ruby
-    language implementation. It packages Ruby so that Homebrew can install and run a
-    known Ruby from an arbitrary filesystem location, avoiding dependence on the
-    operating system's bundled Ruby or on a user-managed Ruby version.
-  - >
-    The project grew out of Homebrew's need to make brew itself more self-contained
-    across macOS versions and Linuxbrew/Homebrew-on-Linux environments. The former
-    Homebrew portable-ruby tap described its purpose as formulae and tools for building
-    Ruby versions that can run from anywhere on the filesystem; that work later moved
-    into Homebrew/brew and Homebrew/homebrew-core while preserving the same role.
-  - >
-    Practitioners usually encounter portable-ruby indirectly: brew downloads or uses it
-    during Homebrew installation, update, or execution when the system Ruby is absent,
-    too old, or unsuitable. As a Homebrew formula, it is distributed as bottles for
-    supported platforms, while the language documentation, source repository, and
-    license are Ruby's. The package therefore sits at the boundary between language
-    runtime packaging and package-manager bootstrapping.
+  adoption-history:
+    - >
+      Portable Ruby is primarily Homebrew infrastructure. Homebrew's runtime-selection
+      code installs the vendored build when a suitable system Ruby is unavailable, while
+      the official formula supplies relocatable bottles for supported macOS and Linux
+      architectures.
+    - >
+      The former dedicated tap was eventually archived after its formulae and build
+      tooling moved into Homebrew/brew and Homebrew/homebrew-core. The packaging concept
+      continued even though its repository home changed.
+  package-nerd-significance:
+    - >
+      Portable Ruby is an example of a package manager packaging its own implementation
+      language to reduce dependence on host operating-system runtimes. Relocatability
+      and conservative compatibility matter more here than presenting another
+      general-purpose Ruby installation to users.
+    - >
+      This bootstrapping pattern lets Homebrew run consistently across machines whose
+      system Ruby versions, library layouts, or availability differ.
+  project-history:
+    - >
+      Ruby itself was created by Yukihiro Matsumoto in 1993 as an object-oriented
+      scripting language. Homebrew later created Portable Ruby builds that could be
+      installed and executed from different filesystem locations.
+    - >
+      The dedicated homebrew-portable-ruby tap contained formulae and tools for building
+      those relocatable runtimes. Its official README now marks the tap deprecated and
+      explains that the work moved into Homebrew's main brew and homebrew-core
+      repositories.
+  related-projects:
+    - Ruby is the upstream language and interpreter packaged by Portable Ruby.
+    - >
+      Homebrew/brew consumes Portable Ruby as a vendored runtime when the host does not
+      provide a suitable interpreter.
+    - >
+      Bootsnap is bundled by the formula to accelerate Ruby loading and
+      compilation-cache workflows.
+  sources:
+    - https://github.com/Homebrew/brew/blob/main/Library/Homebrew/utils/ruby.sh
+    - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/p/portable-ruby.rb
+    - https://github.com/Homebrew/homebrew-portable-ruby
+    - https://www.ruby-lang.org/en/documentation/faq/1/
+  summary:
+    - >
+      Homebrew Portable Ruby is a relocatable build of the Ruby runtime maintained for
+      Homebrew's own bootstrapping and execution needs. It is based on upstream Ruby but
+      packaged with portability-oriented build choices and a controlled set of gems.
+  timeline:
+    - '1993: Yukihiro Matsumoto begins Ruby.'
+    - >
+      Portable Ruby era: Homebrew creates relocatable Ruby builds for package-manager
+      bootstrapping.
+    - >
+      2025: The dedicated homebrew-portable-ruby repository is archived after the work
+      moves into Homebrew/brew and homebrew-core.
+  usage:
+    - >
+      Homebrew automatically selects its vendored Portable Ruby when the system lacks a
+      suitable interpreter. Users can also install the keg-only formula, but it is
+      principally infrastructure for Homebrew rather than a Ruby version manager or
+      application-specific environment.
+    - >
+      The formula provides the Ruby interpreter and standard Ruby tooling, while
+      including Bootsnap for faster loading and cache precompilation.
+related-packages:
+  - id: brew:ruby
+    reason: >
+      Choose the regular Ruby formula for a general-purpose, user-facing Ruby
+      installation; Portable Ruby is a relocatable, keg-only build primarily maintained
+      for Homebrew's own runtime needs.
+    rel: alternative
+    sources:
+      - https://formulae.brew.sh/formula/portable-ruby
+      - https://formulae.brew.sh/formula/ruby
+      - https://github.com/Homebrew/homebrew-portable-ruby
 tags:
   - cli
   - object-oriented
@@ -54,12 +111,10 @@ provenance:
       Official Ruby documentation is hosted at docs.ruby-lang.org; ruby-lang.org links
       official documentation resources.
   history-sources:
+    - https://github.com/Homebrew/brew/blob/main/Library/Homebrew/utils/ruby.sh
+    - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/p/portable-ruby.rb
     - https://github.com/Homebrew/homebrew-portable-ruby
-    - https://formulae.brew.sh/formula/portable-ruby
-    - https://www.ruby-lang.org/
-    - https://github.com/ruby/ruby
-    - source_facts.description
-    - source_facts.package-manager
+    - https://www.ruby-lang.org/en/documentation/faq/1/
   repo-sources:
     - >
       source_facts.repo is empty; source_facts.homepage points to Ruby, and the official

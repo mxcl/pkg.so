@@ -4,35 +4,112 @@ homepage: https://porter.sh
 repo: https://github.com/getporter/porter
 docs:
   - https://porter.sh/docs
-config-file-location: null
+config-file-location:
+  unix:
+    - ./porter.yaml
+    - ~/.porter/config.json
+    - ~/.porter/config.toml
+    - ~/.porter/config.yaml
+    - ~/.porter/config.hcl
 credentials-file-location: null
 history:
-  - >
-    Porter was created by Jeremy Rickard and Carolyn Van Slyck in the first wave of
-    Cloud Native Application Bundles tooling. CNAB was announced in 2018 by Microsoft,
-    Docker, HashiCorp, Bitnami, and other collaborators as a cloud-agnostic format for
-    packaging distributed applications, their deployment logic, and their lifecycle
-    operations.
-  - >
-    Porter became the opinionated authoring and execution tool for CNAB bundles.
-    Microsoft reintroduced Porter in 2019 alongside CNAB Core 1.0 Final Draft work and
-    mixins for Terraform and Kubernetes, positioning it as a way to combine application
-    artifacts, client tools, configuration, and deployment steps into a distributable
-    installer.
-  - >
-    The project moved from vendor-led experimentation toward neutral open-source
-    governance when Porter was accepted into the CNCF Sandbox in September 2020. The
-    maintainers framed that move as a way to keep CNAB tooling community-led,
-    vendor-neutral, and accessible to practitioners who needed bundle creation without
-    hand-writing low-level CNAB metadata.
-  - >
-    Practitioners use Porter to author porter.yaml manifests, compose mixins for tools
-    such as Helm, Terraform, Docker, Kubernetes, or shell commands, and publish bundles
-    that can be installed, upgraded, invoked, and uninstalled with a single CLI
-    workflow. In the cloud-native ecosystem it sits between package managers, deployment
-    tools, and release automation: not a replacement for Kubernetes or Terraform, but a
-    wrapper that packages those tools and their operational choreography into a
-    versioned bundle.
+  adoption-history:
+    - >
+      Porter was accepted into the CNCF Sandbox in September 2020. Its maintainers
+      described the move as a way to strengthen vendor-neutral governance and encourage
+      broader participation in Porter and the CNAB ecosystem.
+    - >
+      Adoption centers on teams that need to package deployment choreography rather than
+      only application files. Porter-authored mixins connect bundles to tools such as
+      Docker, Helm, Kubernetes, Terraform, cloud CLIs, and ordinary shell commands.
+  package-nerd-significance:
+    - >
+      Porter applies package-manager ideas to distributed applications whose
+      installation spans registries, clusters, cloud resources, and infrastructure
+      tools. A bundle can carry artifacts, required clients, parameters, credential
+      declarations, and lifecycle logic behind consistent install, upgrade, invoke, and
+      uninstall operations.
+    - >
+      For package enthusiasts, its mixin system is especially notable: existing
+      imperative tools become composable building blocks inside a versioned installer
+      rather than requiring every bundle author to rebuild their behavior.
+  project-history:
+    - >
+      Jeremy Rickard and Carolyn Van Slyck created Porter during the early Cloud Native
+      Application Bundles effort. Porter developed as an opinionated authoring and
+      execution tool that shields users from much of the low-level CNAB representation.
+    - >
+      Porter's manifest and mixin model let authors describe bundle metadata,
+      parameters, credentials, outputs, and lifecycle steps in `porter.yaml`. The
+      resulting bundle packages the tools and logic required to perform those
+      operations.
+  related-projects:
+    - CNAB defines the bundle specifications Porter implements.
+    - >
+      Docker supplies both an OCI-oriented execution environment and an officially
+      documented Porter mixin.
+    - >
+      Helm and Kubernetes have official Porter mixins for chart actions and Kubernetes
+      manifest management.
+  sources:
+    - https://github.com/getporter/porter
+    - https://porter.sh/blog/cncf/
+    - https://porter.sh/cnab/
+    - https://porter.sh/docs/bundle/manifest/
+    - https://porter.sh/docs/introduction/concepts-and-components/intro-mixins/
+  summary:
+    - >
+      Porter is a CNAB authoring and execution tool that packages application artifacts,
+      required client tools, configuration, and deployment logic into distributable
+      installers.
+    - >
+      It occupies the space between package management and deployment automation: Porter
+      does not replace tools such as Helm, Docker, or Kubernetes, but composes them
+      through mixins and gives their combined workflow a portable bundle lifecycle.
+  timeline:
+    - '2018: Porter is created during the first wave of CNAB tooling.'
+    - '2020-09: Porter is accepted into the CNCF Sandbox.'
+    - >
+      Porter 1.x era: The project standardizes its manifest, mixin, plugin,
+      credential-set, and parameter-set workflows.
+  usage:
+    - >
+      Bundle authors define `porter.yaml`, select mixins, and describe install, upgrade,
+      uninstall, and custom actions. They then build and publish the bundle to an
+      OCI-compatible registry.
+    - >
+      Operators use Porter to install or invoke bundles with parameter and credential
+      sets. Porter resolves credentials at execution time and injects them as files or
+      environment variables without recording the secret values in installation history.
+related-packages:
+  - id: brew:helm
+    reason: >
+      Use Helm with Porter when a bundle needs to install or manage Kubernetes charts;
+      Porter's documented Helm mixin embeds the Helm client and executes chart actions
+      from `porter.yaml`.
+    rel: adjacent_workflow
+    sources:
+      - https://porter.sh/docs/introduction/concepts-and-components/mixins-vs-plugins/
+      - https://porter.sh/docs/bundle/manifest/
+      - https://helm.sh/docs/
+  - id: brew:kubernetes-cli
+    reason: >
+      Use kubectl with Porter for bundles that apply and manage Kubernetes manifests;
+      Porter's official Kubernetes mixin wraps kubectl and can extract resource metadata
+      as bundle outputs.
+    rel: adjacent_workflow
+    sources:
+      - https://porter.sh/mixins/kubernetes/
+      - https://kubernetes.io/docs/reference/kubectl/
+  - id: brew:docker
+    reason: >
+      Use Docker with Porter when bundle actions must build, pull, push, run, or remove
+      containers; Porter's official Docker mixin provides those CLI operations inside
+      bundle workflows.
+    rel: adjacent_workflow
+    sources:
+      - https://porter.sh/mixins/docker/
+      - https://docs.docker.com/reference/cli/docker/
 category: developer-tools
 package-manager:
   brew: porter

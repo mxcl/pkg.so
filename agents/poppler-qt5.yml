@@ -6,30 +6,60 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Poppler is a freedesktop.org PDF rendering library derived from the Xpdf code base.
-    The project began in 2005 under Kristian Hogsberg with the practical goals of making
-    PDF rendering available as a shared library, centralizing maintenance, and
-    integrating PDF support with desktop operating-system facilities instead of copying
-    Xpdf-derived code into many applications.
-  - >
-    The library became a core part of the free-desktop PDF stack because PDF rendering
-    is both difficult and security-sensitive. Poppler provides the rendering engine and
-    utility layer used by applications and distributions, with downstream users
-    including desktop PDF viewers, graphics tools, print and scan workflows, office
-    software, and document-processing tools.
-  - >
-    The poppler-qt5 package is not an independent upstream project. It is a packaging
-    flavor for Poppler's Qt 5 binding/API, split so Qt 5 applications can link against
-    the matching Poppler interface while distributions also ship the common command-line
-    tools such as pdfinfo, pdftotext, pdftoppm, pdftocairo, pdfimages, pdfseparate,
-    pdfunite, and pdfsig.
-  - >
-    Practitioners use this package in two overlapping ways: application developers link
-    Qt 5 desktop software against the Poppler Qt API for rendering, page inspection,
-    text extraction, and annotation-related features; shell users and automation scripts
-    use the bundled utilities for metadata inspection, conversion, extraction,
-    splitting, merging, signature inspection, and PDF-to-image or PDF-to-text workflows.
+  adoption-history:
+    - >
+      Poppler became shared infrastructure for Unix-like desktop document software by
+      offering reusable rendering APIs alongside small command-line utilities. The Qt 5
+      package lets applications from the Qt 5 generation consume that common PDF engine
+      without adopting a different toolkit ABI.
+  package-nerd-significance:
+    - >
+      The package exemplifies how distributions split one upstream library by toolkit
+      ABI. Package maintainers can provide Qt 5 and Qt 6 bindings in parallel while
+      sharing Poppler's rendering core and utility suite.
+  project-history:
+    - >
+      Poppler emerged in 2005 from the Xpdf 3.0 code base. Its early releases added GLib
+      and Qt wrappers, making the renderer usable as a shared desktop library rather
+      than only through an Xpdf-style application.
+    - >
+      The release archive records the first Qt wrapper in 2005 and the addition of Xpdf
+      command-line tools in 2006. Later releases maintained distinct Qt frontends, with
+      Qt 5 and Qt 6 APIs documented and released from the same upstream tree.
+  related-projects:
+    - >
+      Poppler's other official frontends are its C++, GLib, and Qt 6 APIs. The Qt 6
+      binding is the corresponding interface for applications built with Qt 6.
+  sources:
+    - https://poppler.freedesktop.org/
+    - https://poppler.freedesktop.org/api/qt5/
+    - https://poppler.freedesktop.org/releases/
+  summary:
+    - >
+      Poppler Qt5 is the Qt 5 binding for Poppler, the freedesktop.org PDF rendering
+      library derived from Xpdf. It exposes Poppler documents and pages through
+      Qt-compatible types and is packaged with the wider Poppler utility ecosystem.
+  timeline:
+    - "2005: Poppler's first releases establish the Xpdf-derived rendering library."
+    - '2005: The release archive records the first Qt wrapper.'
+    - '2006: Poppler adds command-line tools inherited from Xpdf.'
+    - '2021: Release notes document Qt 5 and Qt 6 frontends together.'
+  usage:
+    - >
+      Qt 5 developers use libpoppler-qt5 to load and render PDF files inside desktop
+      applications. Package users also commonly employ Poppler utilities for PDF
+      metadata inspection, text or image extraction, conversion, splitting, merging, and
+      signature inspection.
+related-packages:
+  - id: brew:poppler-qt6
+    reason: >
+      Choose Poppler Qt6 when the consuming application uses Qt 6; it exposes the same
+      Poppler PDF engine through the newer Qt-major-version interface.
+    rel: alternative
+    sources:
+      - https://poppler.freedesktop.org/
+      - https://poppler.freedesktop.org/api/qt5/
+      - https://poppler.freedesktop.org/api/qt6/
 tags:
   - cli
   - freedesktop
@@ -46,11 +76,8 @@ provenance:
     - Official Poppler homepage lists generated Qt5 API documentation.
   history-sources:
     - https://poppler.freedesktop.org/
-    - https://poppler.freedesktop.org/api/qt5
-    - https://gitlab.freedesktop.org/poppler/poppler
-    - >
-      https://archive.fosdem.org/2025/events/attachments/fosdem-2025-6000-poppler-the-pdf-rendering-library/slides/237896/poppler_ip0QkUw.pdf
-    - https://formulae.brew.sh/formula/poppler-qt5
+    - https://poppler.freedesktop.org/api/qt5/
+    - https://poppler.freedesktop.org/releases/
   repo-sources:
     - source_facts.repo is empty; official Poppler homepage links the GitLab repository.
   tags-sources:

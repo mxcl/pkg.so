@@ -3,27 +3,70 @@ display-name: Portal
 repo: null
 docs:
   - https://github.com/SpatiumPortae/portal#readme
-config-file-location: null
+config-file-location:
+  unix:
+    - ~/.config/portal/config.yml
 credentials-file-location: null
 history:
-  - >
-    Portal is a Go command-line file-transfer utility from the SpatiumPortae project.
-    Its public repository presents it as a quick way to move files from one computer to
-    another, with peer-to-peer transfer, encryption, and relay support making it fit the
-    same practitioner niche as code-based one-off transfer tools.
-  - >
-    The project entered the file-transfer ecosystem after Magic Wormhole had already
-    popularized short shared codes for secure ad hoc transfers. In a public discussion,
-    Portal's author described it as heavily inspired by Magic Wormhole, but with a
-    different protocol, default compression, and an origin as a university
-    networking-course project motivated by transfer speed and direct-connection problems
-    behind NAT.
-  - >
-    Practitioners use Portal when they want a single CLI for sending a file or directory
-    without setting up accounts, SSH access, object storage, or a long-lived sync
-    service. Its package-manager presence in Homebrew, Nix, Scoop, and winget reflects
-    that cross-platform command-line niche: it is installed as a small end-user tool
-    rather than as an infrastructure daemon.
+  adoption-history:
+    - >
+      Portal's official installation instructions cover Homebrew, Scoop, WinGet, Arch's
+      user repository, and direct installation. Its v1.2.3 release specifically marked
+      its move into Homebrew/core and availability through the Snap Store.
+  package-nerd-significance:
+    - >
+      Portal belongs to the package-manager-friendly class of one-shot transfer tools: a
+      user can install one CLI on each endpoint and exchange data without arranging
+      accounts, SSH keys, shared storage, or a persistent synchronization service.
+    - >
+      Its built-in relay command also lets operators replace the public rendezvous
+      service while continuing to use the same client binary.
+  project-history:
+    - >
+      Portal was developed as a Go command-line utility for sending files and
+      directories between computers. Its design combines a short temporary password,
+      password-authenticated key exchange, end-to-end encryption, direct transfer where
+      possible, and an encrypted relay fallback.
+    - >
+      The project explicitly credits Magic Wormhole as a major inspiration, while
+      documenting its own connection protocol, compression, terminal interface, and
+      self-hostable relay.
+  related-projects:
+    - >
+      Magic Wormhole is the acknowledged conceptual inspiration and offers a related
+      short-code, encrypted transfer workflow.
+  sources:
+    - https://github.com/SpatiumPortae/portal#readme
+    - https://github.com/SpatiumPortae/portal/releases
+    - https://github.com/SpatiumPortae/portal/tags
+  summary:
+    - >
+      Portal is a cross-platform command-line tool for transferring files and folders
+      between computers using a temporary human-readable password. It attempts a direct
+      connection and falls back to a relay while keeping transferred content end-to-end
+      encrypted.
+  timeline:
+    - 'Early project: Portal begins as a Go-based command-line transfer utility.'
+    - '2023: The v1.2.3 release announces availability in Homebrew/core and the Snap Store.'
+  usage:
+    - >
+      The sender runs `portal send` with one or more files or folders and communicates
+      the generated temporary password to the recipient over a secure channel. The
+      recipient runs `portal receive` with that password.
+    - >
+      Users can override the relay, enable verbose logging, choose a terminal-interface
+      style, or run `portal serve` to host a relay. Persistent defaults live in the YAML
+      configuration file.
+related-packages:
+  - id: brew:magic-wormhole
+    reason: >
+      Choose Magic Wormhole when you want the established Wormhole protocol and its
+      Python library ecosystem; Portal offers its own protocol with direct-transfer
+      detection, compression, and a built-in self-hostable relay.
+    rel: alternative
+    sources:
+      - https://github.com/SpatiumPortae/portal#readme
+      - https://magic-wormhole.readthedocs.io/en/latest/
 tags:
   - cli
   - encryption
@@ -49,13 +92,9 @@ provenance:
       Official repository README documents installation, sending, receiving,
       configuration, and relay hosting.
   history-sources:
-    - https://github.com/SpatiumPortae/portal
-    - >
-      https://www.reddit.com/r/golang/comments/11xl48w/portal_a_cli_file_transfer_utility_from_any/
-    - https://github.com/magic-wormhole/magic-wormhole
-    - source_facts.description
-    - source_facts.package-manager
-    - source_facts.executables
+    - https://github.com/SpatiumPortae/portal#readme
+    - https://github.com/SpatiumPortae/portal/releases
+    - https://github.com/SpatiumPortae/portal/tags
   repo-sources:
     - source_facts.repo already supplied; not re-evaluated per instruction.
   tags-sources:
