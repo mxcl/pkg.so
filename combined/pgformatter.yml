@@ -5,39 +5,83 @@ repo: https://github.com/darold/pgFormatter
 docs:
   - https://github.com/darold/pgFormatter#readme
   - https://sqlformat.darold.net/
-config-file-location: null
+config-file-location:
+  unix:
+    - ./.pg_format
+    - ~/.pg_format
+    - $XDG_CONFIG_HOME/pg_format/pg_format.conf
+  windows:
+    - ./.pg_format
+    - '%USERPROFILE%\.pg_format'
 credentials-file-location: null
 history:
-  - >
-    pgFormatter is Gilles Darold's PostgreSQL SQL and PL/pgSQL beautifier, distributed
-    under the PostgreSQL license. GitHub records the repository creation date as
-    December 22, 2012, and the README copyright line covers 2012-2026. The README
-    credits pgFormatter as original work by Gilles Darold with major refactoring by
-    Hubert 'depesz' Lubaczewski, and notes that it embeds a modified SQL::Beautify Perl
-    module.
-  - >
-    The project grew into the PostgreSQL ecosystem's dedicated SQL formatter rather than
-    a generic SQL pretty-printer. It supports SQL-92 through SQL:2011 keywords plus
-    PostgreSQL-specific keywords, can format SQL queries and PL/pgSQL code, and runs as
-    the `pg_format` console program or as a CGI formatter. Its online demo at
-    sqlformat.darold.net reinforced that dual identity: a CLI for automation and a web
-    UI/API for quick formatting.
-  - >
-    Practitioners use pgFormatter in editors, CI, pre-commit hooks, and schema/query
-    maintenance workflows. The CLI reads files or stdin, writes to stdout or `--output`,
-    supports in-place formatting, keyword/function/type case controls, wrap limits,
-    indentation choices, anonymization of literals, placeholder regexes for untouched
-    snippets, and config files under `.pg_format`, `$HOME/.pg_format`, or XDG config
-    paths. The README also documents Vim integration, a Node.js wrapper, Atom support, a
-    VS Code extension, Docker use, and a pre-commit hook example.
-  - >
-    Adoption is visible through PostgreSQL community release announcements and OS
-    packaging. The PostgreSQL news site announced pgFormatter 5.5 in 2023 as a free tool
-    for formatting SQL and PL/pgSQL, available as CLI or CGI, and Homebrew packages
-    versioned releases. In package-history terms, pgFormatter fills the same role for
-    PostgreSQL SQL style that `black`, `gofmt`, or `prettier` fill in language
-    ecosystems: a repeatable formatter teams can agree on, with enough PostgreSQL
-    grammar knowledge to be practical.
+  adoption-history:
+    - >
+      pgFormatter is packaged by Homebrew, Debian, Ubuntu, MacPorts, Nix, and Arch Linux
+      according to source_facts.package-manager. Its repository also supplies a
+      pre-commit hook definition and documents editor, container, and automation
+      workflows.
+  package-nerd-significance:
+    - >
+      pgFormatter fills for PostgreSQL SQL a role analogous to established language
+      formatters: it makes formatting repeatable in editors, hooks, scripts, and CI
+      while understanding PostgreSQL-specific SQL and PL/pgSQL constructs.
+    - >
+      Its combination of a Perl CLI, CGI interface, online formatter, stdin/stdout
+      operation, in-place editing, and persistent configuration makes it especially
+      composable in Unix-oriented development environments.
+  project-history:
+    - >
+      Gilles Darold created pgFormatter as a PostgreSQL SQL and PL/pgSQL beautifier;
+      official source copyright begins in 2012. The project incorporates a modified
+      SQL::Beautify module and credits substantial later refactoring by Hubert
+      Lubaczewski.
+    - >
+      The project evolved beyond basic pretty-printing to support multiple SQL
+      standards, PostgreSQL-specific syntax, configurable casing and indentation,
+      anonymization, placeholders, editor integrations, a JSON-capable CGI interface,
+      and automated hook workflows.
+  related-projects:
+    - >
+      The repository includes a native pre-commit hook that invokes `pg_format
+      --inplace`, allowing formatting to run automatically in Git workflows.
+  sources:
+    - >
+      Official CLI source and copyright:
+      https://github.com/darold/pgFormatter/blob/master/lib/pgFormatter/CLI.pm
+    - 'Official README: https://github.com/darold/pgFormatter#readme'
+    - >
+      Official hook definition:
+      https://github.com/darold/pgFormatter/blob/master/.pre-commit-hooks.yaml
+    - 'Package adoption: source_facts.package-manager'
+  summary:
+    - >
+      pgFormatter is Gilles Darold's formatter for PostgreSQL SQL and PL/pgSQL, usable
+      as the `pg_format` console program or as a CGI and online formatter.
+  timeline:
+    - "2012: Official source copyright begins for Gilles Darold's pgFormatter."
+    - '2018: PostgreSQL community news recorded the pgFormatter 3.0 release.'
+    - >
+      2020s: The project added broader PostgreSQL syntax support, XDG configuration
+      discovery, and native pre-commit integration.
+  usage:
+    - >
+      Users format one or more files or stdin with `pg_format`, write to stdout or a
+      selected output, or update files in place. Persistent options can be stored in a
+      project-local, home-directory, or XDG configuration file.
+    - >
+      Common workflows include editor format commands, pre-commit hooks, CI checks,
+      Docker pipelines, anonymizing literals before sharing SQL, and the official
+      web/CGI formatter.
+related-packages:
+  - id: brew:pre-commit
+    reason: >
+      Use pre-commit to run pgFormatter automatically before commits; pgFormatter
+      publishes an official hook that executes `pg_format --inplace`.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/darold/pgFormatter/blob/master/.pre-commit-hooks.yaml
+      - https://pre-commit.com/
 category: developer-tools
 package-manager:
   brew: pgformatter
