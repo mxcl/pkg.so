@@ -6,26 +6,91 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    pngcrush is one of the older command-line utilities in the PNG optimization
-    toolchain. It was created by Glenn Randers-Pehrson and distributed through the PNG
-    and MNG Tools project on SourceForge, with a long-running C codebase aimed at
-    reducing PNG file size without changing image pixels. Its core idea is deliberately
-    mechanical: try combinations of PNG filtering and zlib compression parameters, then
-    keep the smallest valid output.
-  - >
-    The tool became part of the standard lossless PNG optimizer set alongside OptiPNG
-    and later workflow-oriented image minifiers. Its niche is not perceptual compression
-    or palette reduction; it works on PNG structure, IDAT compression, and ancillary
-    chunks. That made it useful in packaging, documentation, web asset pipelines, and
-    release engineering where byte-for-byte visual preservation mattered more than
-    speed.
-  - >
-    Practitioners use pngcrush from scripts, makefiles, and batch image-processing jobs
-    to strip or rewrite metadata, tune compression trials, and produce smaller PNG
-    artifacts for distribution. Its presence in Homebrew, Debian, Fedora, Arch, Alpine,
-    MacPorts, Nix, Scoop, Ubuntu, and openSUSE packaging reflects its role as a portable
-    Unix-style executable rather than an application framework.
+  adoption-history:
+    - >
+      pngcrush became part of the classic Unix PNG-optimization toolkit and has been
+      packaged across numerous Linux, BSD, macOS, and Windows-oriented package
+      collections. Its portability and scriptable interface make it suitable for build,
+      publishing, and asset pipelines.
+    - >
+      Its continued maintenance has followed libpng and zlib closely, incorporating new
+      chunks, parser fixes, architecture optimizations, and changes needed to build
+      against different library generations.
+  package-nerd-significance:
+    - >
+      pngcrush exposes the search space behind lossless PNG compression: filters,
+      Deflate levels, strategies, chunk handling, and optional brute-force trials. It
+      appeals to package and release engineers who need deterministic pixel preservation
+      and detailed control over the output datastream.
+    - >
+      The project also illustrates the maintenance burden of long-lived native image
+      tools, including bundled-versus-system libraries, format extensions, security
+      fixes, and architecture-specific optimization.
+  project-history:
+    - >
+      Glenn Randers-Pehrson created pngcrush as a command-line PNG optimizer in the PNG
+      and MNG Tools project. Its central design repeatedly compresses image data using
+      different PNG filters and zlib settings, retaining the smallest valid result.
+    - >
+      The early 1.x line moved from registration-gated distribution to an open-source
+      license and expanded from recompression into chunk editing, metadata operations,
+      recovery of some malformed files, color reductions, and platform portability.
+  related-projects:
+    - >
+      OptiPNG was inspired by pngcrush and explores a similar lossless
+      filter-and-compression search space with a different in-memory design and preset
+      model.
+    - >
+      libpng and zlib are the core PNG and Deflate implementations maintained alongside
+      or used by pngcrush.
+    - >
+      pngnq's official workflow recommends pngcrush as a second-stage lossless
+      compressor after palette quantization.
+  sources:
+    - https://optipng.sourceforge.net/pngtech/optipng.html
+    - https://pmt.sourceforge.io/
+    - https://pmt.sourceforge.io/pngcrush/
+    - https://pmt.sourceforge.io/pngcrush/ChangeLog.html
+  summary:
+    - >
+      Pngcrush is a command-line optimizer that losslessly reduces PNG files by trying
+      combinations of PNG filters and zlib compression settings; it can also remove,
+      preserve, or add ancillary chunks.
+  timeline:
+    - "Early 1.x era: pngcrush began as Glenn Randers-Pehrson's PNG recompression utility."
+    - 'Version 1.2.0: Registration was removed and the project adopted an open-source license.'
+    - 'Version 1.4.5: Recovery and color-analysis capabilities expanded.'
+    - 'Version 1.7.0: Limited animated-PNG chunk preservation was added.'
+    - >
+      Version 1.8: Performance controls and additional architecture optimizations were
+      introduced.
+  usage:
+    - >
+      Users run pngcrush on an input and output PNG, optionally selecting a compression
+      method or a wider search. The default workflow preserves image pixels while
+      seeking a smaller IDAT stream.
+    - >
+      Additional options can remove unwanted ancillary chunks, add or rewrite metadata,
+      repair certain CRC and structural errors, preserve timestamps, or overwrite
+      through a temporary output file.
+related-packages:
+  - id: brew:optipng
+    reason: >
+      Choose OptiPNG for another lossless filter-and-Deflate search that performs trials
+      in memory and offers a more granular range of optimization presets.
+    rel: alternative
+    sources:
+      - https://pmt.sourceforge.io/pngcrush/
+      - https://optipng.sourceforge.net/pngtech/optipng.html
+  - id: brew:pngnq
+    reason: >
+      Use pngnq first to reduce an RGBA image to a compact indexed palette, then run
+      pngcrush for the additional lossless compression step recommended by pngnq's
+      author.
+    rel: adjacent_workflow
+    sources:
+      - https://pngnq.sourceforge.net/
+      - https://pmt.sourceforge.io/pngcrush/
 tags:
   - cli
   - image-optimization
@@ -52,13 +117,10 @@ provenance:
       Official pngcrush page is the main documentation surface and includes usage
       purpose, source links, build notes, and operational details.
   history-sources:
+    - https://optipng.sourceforge.net/pngtech/optipng.html
+    - https://pmt.sourceforge.io/
     - https://pmt.sourceforge.io/pngcrush/
-    - https://en.wikipedia.org/wiki/Pngcrush
-    - https://linuxcommandlibrary.com/man/pngcrush
-    - https://sourceforge.net/p/pmt/news/2015/02/pngcrush-1784-released/
-    - source_facts.package-manager
-    - source_facts.executables
-    - source_facts.tags
+    - https://pmt.sourceforge.io/pngcrush/ChangeLog.html
   repo-sources:
     - >
       Official pngcrush page states source can be cloned from git.code.sf.net/p/pmt/code

@@ -8,28 +8,76 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PnetCDF, or Parallel netCDF, was started by Northwestern University and Argonne
-    National Laboratory to give scientific applications parallel access to classic
-    netCDF-style data. The project site says development began in 2001 independently of
-    Unidata's NetCDF project, while an Argonne chapter describes the 2002 motivation:
-    climate and simulation codes already used serial netCDF, but large parallel jobs
-    either wrote one file per process or funneled output through a master process.
-  - >
-    The library's ecosystem role is deliberately narrow and important: it keeps the
-    familiar array-oriented netCDF data model, but implements high-performance
-    collective and independent I/O through MPI-IO. Its APIs use the ncmpi_ prefix
-    because the implementation is tightly coupled to MPI, and the project supports
-    classic netCDF formats such as CDF-1, CDF-2, and CDF-5 rather than the HDF5-backed
-    netCDF-4 format.
-  - >
-    Adoption followed HPC application needs rather than end-user desktop use. PnetCDF
-    became a standard facility library for simulations that write structured scientific
-    output, and Unidata's NetCDF C library gained support for using PnetCDF underneath
-    classic-format parallel I/O. Practitioners link applications against the library,
-    use pnetcdf-config during builds, and use utilities such as ncmpidump, ncmpigen,
-    ncmpidiff, cdfdiff, ncoffsets, and ncvalidator to inspect, generate, compare, and
-    validate files in MPI-oriented workflows.
+  adoption-history:
+    - >
+      PnetCDF was designed with netCDF-like APIs to ease adoption by existing scientific
+      applications. NetCDF-C later gained the ability to dispatch classic-format
+      parallel I/O through PnetCDF, allowing programs using the netCDF parallel API to
+      select PnetCDF for CDF-1, CDF-2, and CDF-5 data.
+    - >
+      The project has received continuing US Department of Energy support and is used by
+      scientific and climate-computing projects such as E3SM-related I/O software, PIO,
+      and WRF.
+  package-nerd-significance:
+    - >
+      PnetCDF is a classic HPC packaging concern: an MPI-dependent library whose ABI,
+      compiler wrappers, MPI implementation, and filesystem behavior matter to
+      downstream scientific applications. It preserves the traditional netCDF formats
+      while exposing collective, independent, and nonblocking MPI-I/O operations.
+  project-history:
+    - >
+      Northwestern University and Argonne National Laboratory started PnetCDF in 2001
+      independently of Unidata's netCDF implementation. Its goal was a high-performance
+      parallel library for classic netCDF formats, with APIs modeled on netCDF but
+      prefixed `ncmpi_` because of their close coupling to MPI.
+    - >
+      The source repository moved from Argonne's Subversion service to GitHub in 2018.
+      Development subsequently expanded format support to CDF-5 and added nonblocking
+      APIs, utilities, performance tuning facilities, and language interfaces.
+  related-projects:
+    - >
+      Unidata netCDF defines the compatible classic data formats and can dispatch
+      parallel classic-file operations through PnetCDF.
+    - MPI and MPI-IO provide PnetCDF's process coordination and parallel I/O substrate.
+    - >
+      Parallel HDF5 serves a neighboring role for HDF5-backed data and is the other
+      backend discussed in netCDF parallel-I/O documentation.
+  sources:
+    - https://github.com/Parallel-NetCDF/PnetCDF
+    - https://parallel-netcdf.github.io/
+    - https://parallel-netcdf.github.io/wiki/Documentation.html
+    - https://parallel-netcdf.github.io/wiki/PnetcdfAndNetcdf4.html
+  summary:
+    - >
+      PnetCDF is a high-performance parallel I/O library for reading and writing classic
+      netCDF CDF-1, CDF-2, and CDF-5 files from MPI applications.
+  timeline:
+    - '2001: Northwestern University and Argonne National Laboratory started the project.'
+    - >
+      2003: The project presented its design and performance work at the Supercomputing
+      conference.
+    - '2018-06-01: Source development migrated from Argonne Subversion to GitHub.'
+    - '2024: The associated PnetCDF-Python package reached its first public release.'
+  usage:
+    - >
+      Applications link against PnetCDF and use its `ncmpi_` C or Fortran interfaces for
+      collective, independent, and nonblocking access to shared netCDF files. Developers
+      use `pnetcdf-config` for build flags and utilities such as `ncmpidump`,
+      `ncmpigen`, `ncmpidiff`, `ncoffsets`, and `ncvalidator` for inspection and
+      validation.
+    - >
+      PnetCDF requires an MPI implementation with MPI-IO support. A parallel filesystem
+      is not mandatory, but appropriate file striping and collective access patterns can
+      substantially improve performance.
+related-packages:
+  - id: brew:netcdf
+    reason: >
+      Install netCDF-C alongside PnetCDF when an application uses the standard netCDF
+      parallel API, which can dispatch classic-format parallel I/O through PnetCDF.
+    rel: adjacent_workflow
+    sources:
+      - https://parallel-netcdf.github.io/wiki/PnetcdfAndNetcdf4.html
+      - https://docs.unidata.ucar.edu/netcdf-c/current/
 category: science
 package-manager:
   brew: pnetcdf
