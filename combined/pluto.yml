@@ -8,31 +8,84 @@ config-file-location:
   unix: deprecated-versions.yaml
 credentials-file-location: null
 history:
-  - >
-    This package is Fairwinds' Kubernetes tool Pluto, not the Julia notebook project.
-    FairwindsOps created the GitHub repository on 2020-03-24, shortly after Kubernetes
-    1.16 made API deprecations a major upgrade issue. The README frames Pluto as a
-    utility for finding deprecated Kubernetes apiVersions in code repositories and Helm
-    releases.
-  - >
-    Pluto's origin problem is Kubernetes API conversion: asking the API server for an
-    object can return a newer apiVersion even when the object was originally applied
-    with a deprecated one. Pluto therefore scans places where the old apiVersion may
-    still be visible: static manifests, Helm charts, Helm 2 and Helm 3 releases, and
-    cluster annotations such as last-applied-configuration.
-  - >
-    Its ecosystem role is cluster-upgrade hygiene. Operators run commands such as
-    detect-files in CI or locally before a Kubernetes upgrade, add the GitHub Action to
-    workflows, or use it with Fairwinds' broader Kubernetes toolchain. Pluto
-    distinguishes deprecated from removed API versions and recommends replacement
-    versions, turning Kubernetes deprecation policy into a report that can block or
-    guide remediation.
-  - >
-    The release stream shows continuing maintenance around Kubernetes version data,
-    supply-chain packaging, and container distribution. v5.23.0 updated the versions
-    list for Kubernetes 1.33-1.35; v5.24.0 moved images from quay.io/fairwinds/pluto to
-    us-docker.pkg.dev/fairwinds-ops/oss/pluto, made tags immutable, and documented
-    signed images.
+  adoption-history:
+    - >
+      Pluto grew around the operational problem exposed by Kubernetes API removals: an
+      API server can convert stored objects to a newer representation, making a simple
+      live query insufficient to reveal the version originally deployed.
+    - >
+      The project supports static manifests, Helm charts, and live Helm releases, and
+      documents use as a local CLI and as a GitHub Action. Machine-readable output and
+      meaningful exit codes make it suitable for upgrade-readiness checks in CI.
+  package-nerd-significance:
+    - >
+      Pluto packages Kubernetes deprecation knowledge into a repeatable scanner, turning
+      release-note research into a command that can gate upgrades or repository changes.
+    - >
+      Its appeal to cluster-tooling users is coverage across both source-controlled
+      infrastructure and Helm release state, plus explicit distinctions between
+      deprecated, removed, and unavailable replacement APIs.
+  project-history:
+    - >
+      Pluto was originally designed around deprecations associated with Kubernetes 1.16.
+      As further removals accumulated, it developed a version database, configurable
+      target versions, multiple component support, and an additional-versions mechanism
+      for custom checks.
+    - >
+      The project expanded from file and Helm detection into broader cluster scanning,
+      structured output, CI-specific exit behavior, environment-variable configuration,
+      and signed release artifacts and container images.
+  related-projects:
+    - >
+      Helm is a first-class Pluto workflow because Pluto can inspect both chart files
+      and manifests retained in live Helm 2 and Helm 3 releases.
+    - >
+      Kube No Trouble, packaged as kubent, addresses the same upgrade-readiness problem
+      using collectors for files, kubectl annotations, and Helm release data.
+  sources:
+    - https://github.com/FairwindsOps/pluto#readme
+    - https://pluto.docs.fairwinds.com/advanced/
+    - https://pluto.docs.fairwinds.com/contributing/guide/
+    - https://pluto.docs.fairwinds.com/faq/
+  summary:
+    - >
+      Pluto is a Kubernetes upgrade-readiness CLI that detects deprecated or removed API
+      versions in manifests, Helm charts, live releases, and cluster resources.
+  timeline:
+    - >
+      Kubernetes 1.16 cycle: Pluto's original design focused on the unusually large set
+      of API deprecations and removals around that release.
+    - >
+      Later development: Target-version selection, custom version checks, structured
+      output, and CI exit codes broadened Pluto into a reusable upgrade gate.
+  usage:
+    - >
+      Users run file detection against infrastructure repositories or scan Helm and
+      cluster state before upgrading Kubernetes. They can target a prospective
+      Kubernetes version and request text, wide, JSON, YAML, CSV, Markdown, or
+      custom-column output.
+    - >
+      For CI, Pluto returns distinct exit codes for deprecated APIs, removed APIs, and
+      unavailable replacements. Users can add organization-specific checks through an
+      additional versions file supplied by flag or environment variable.
+related-packages:
+  - id: brew:kubent
+    reason: >
+      kubent is the closest alternative for pre-upgrade deprecated-API checks,
+      emphasizing collectors for live clusters, kubectl annotations, Helm data, and
+      individual manifest files.
+    rel: alternative
+    sources:
+      - https://github.com/FairwindsOps/pluto#readme
+      - https://github.com/doitintl/kube-no-trouble
+  - id: brew:helm
+    reason: >
+      Pluto directly scans local Helm charts and manifests stored in live Helm releases,
+      making it a focused pre-upgrade check for Helm-managed workloads.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/FairwindsOps/pluto#readme
+      - https://helm.sh/docs/
 category: cloud-infrastructure
 package-manager:
   brew: pluto

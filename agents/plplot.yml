@@ -6,38 +6,89 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PLplot is one of the long-running scientific plotting libraries from the pre-Git
-    era. Its manual says Sze Tan at the University of Auckland originally developed it
-    in Fortran-77, with concepts influenced by Tim Pearson's PGPLOT but not code-derived
-    from it. Tan's own account places the start at the beginning of 1986, when he needed
-    an IBM PC graphics demonstration and designed a backend that only required a driver
-    to draw a line or dot.
-  - >
-    The C version began on the Commodore Amiga with Tony Richardson. Geoffrey Furnish
-    and Maurice Lebrun expanded it in the 1990s, and the project was registered on
-    SourceForge on 2000-02-23, after which development moved to a wider distributed
-    team. Project release notes for 5.16.0 state that PLplot had been continuously
-    developed since 1986; the Homebrew formula packages 5.15.0.
-  - >
-    Architecturally, PLplot is a core C library with separate language bindings and
-    dynamically loaded device drivers. The documented bindings include Ada, C, C++, D,
-    Fortran, Java, Lisp, Lua, OCaml, Octave, Perl/PDL, Python, and Tcl/Tk. The manual
-    describes output drivers for file formats such as CGM, GIF, JPEG, PBM, PDF, PNG,
-    PostScript, SVG, and Xfig, plus interactive platforms including GDI, GTK+, PyQt, Qt,
-    Tcl/Tk, wxWidgets, and X.
-  - >
-    The plotting vocabulary is aimed at scientific programs rather than ad hoc chart
-    images: x-y, semilog, log-log, contour, 3D surface, mesh, bar, and pie plots, with
-    multiple graphs per page and multi-page output where supported. The Unicode and
-    complex text-layout support made PLplot more useful for internationalized labels
-    than many older plotting packages.
-  - >
-    Its adoption path is mostly through compiled and scientific-language ecosystems that
-    need an embeddable plotting library. Distribution packaging by Debian, Ubuntu,
-    Fedora, openSUSE, MacPorts, Homebrew, and others kept it available for C, Fortran,
-    Python, Tcl/Tk, and Octave users who wanted a portable plotting backend without
-    depending on a desktop plotting application.
+  adoption-history:
+    - >
+      PLplot's portability and language bindings broadened it beyond a single C plotting
+      API. Official project material documents interfaces for languages including C,
+      C++, Fortran, Python, Tcl/Tk, OCaml, Ada, D, and Perl, plus multiple display and
+      file drivers.
+    - >
+      The official download page records binary packaging by major Linux distributions
+      and macOS package systems, while Windows users have historically built it from
+      source. This reflects its long-standing role as an embeddable scientific library
+      rather than a single desktop application.
+  package-nerd-significance:
+    - >
+      PLplot is a classic compiled scientific-library package with a wide dependency and
+      feature surface: CMake options select language bindings, GUI toolkits, output
+      drivers, and documentation components.
+    - >
+      Its many bindings and drivers make packaging choices visible to downstream users.
+      A distribution may expose only part of PLplot's potential depending on which
+      compilers and optional graphics libraries were enabled.
+  project-history:
+    - >
+      The project's documentation copyright record reaches back to 1994 and names
+      Maurice J. LeBrun and Geoffrey Furnish among its early contributors. Later
+      documentation credits show sustained development by a larger international group
+      through the 2000s and 2010s.
+    - >
+      PLplot historically supported C and Fortran, then expanded into C++, Tcl, Python,
+      and other language interfaces. The project later standardized its cross-platform
+      build around CMake and maintained its source, releases, issue tracking, and wiki
+      through SourceForge.
+  related-projects:
+    - >
+      PLplot overlaps with gnuplot as a scientific-plotting option, but PLplot is
+      primarily an application library exposed through many language bindings.
+    - >
+      GNU Plotutils' libplot is another C/C++ plotting library, with a stronger
+      connection to classic Unix graph, plot, and spline filters.
+  sources:
+    - https://plplot.sourceforge.net/credits.php.html
+    - https://plplot.sourceforge.net/docbook-manual/plplot-html-5.15.0/
+    - https://plplot.sourceforge.net/documentation.php
+    - https://plplot.sourceforge.net/downloads.php
+    - https://sourceforge.net/p/plplot/wiki/Home/
+  summary:
+    - >
+      PLplot is a cross-platform scientific plotting library with numerous
+      programming-language bindings and output drivers for interactive displays and
+      publication-oriented file formats.
+  timeline:
+    - "1994: The official documentation's copyright history begins with early PLplot authors."
+    - >
+      2000s: The project expanded its documentation and language-binding work across a
+      larger contributor group.
+    - >
+      2010s: CMake-based cross-platform builds, SourceForge-hosted Git development, and
+      broad language and driver coverage defined the modern project.
+  usage:
+    - >
+      Developers embed PLplot through a supported language binding, select an output
+      device or interactive driver, and call its plotting API to construct scientific
+      charts.
+    - >
+      Packagers and source builders use CMake options to enable the desired compilers,
+      bindings, GUI stacks, drivers, examples, tests, and generated documentation.
+related-packages:
+  - id: brew:gnuplot
+    reason: >
+      Choose gnuplot for an interactive command-driven plotting program and scripting
+      language; choose PLplot when an application needs an embeddable plotting API with
+      multiple language bindings.
+    rel: alternative
+    sources:
+      - https://plplot.sourceforge.net/documentation.php
+      - https://www.gnuplot.info/documentation.html
+  - id: brew:plotutils
+    reason: >
+      Choose GNU Plotutils for classic Unix plotting filters and the C/C++ libplot API;
+      choose PLplot for broader language-binding and cross-platform driver coverage.
+    rel: alternative
+    sources:
+      - https://sourceforge.net/p/plplot/wiki/Home/
+      - https://www.gnu.org/software/plotutils/
 tags:
   - cli
   - cross-platform
@@ -66,13 +117,11 @@ provenance:
   docs-sources:
     - Official PLplot documentation page.
   history-sources:
-    - >
-      https://plplot.sourceforge.net/docbook-manual/plplot-html-5.15.0/plplot-plotting-library.html
-    - https://plplot.sourceforge.net/docbook-manual/plplot-html-5.15.0/features.html
-    - https://github.com/PLplot/PLplot/raw/master/README
-    - https://github.com/PLplot/PLplot/raw/master/README.release
-    - https://sourceforge.net/p/plplot/news/
-    - https://formulae.brew.sh/formula/plplot
+    - https://plplot.sourceforge.net/credits.php.html
+    - https://plplot.sourceforge.net/docbook-manual/plplot-html-5.15.0/
+    - https://plplot.sourceforge.net/documentation.php
+    - https://plplot.sourceforge.net/downloads.php
+    - https://sourceforge.net/p/plplot/wiki/Home/
   repo-sources:
     - >
       Official PLplot documentation page links to browse the project Git repository on
@@ -87,6 +136,6 @@ category-path:
   - plotting
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high
