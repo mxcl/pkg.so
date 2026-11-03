@@ -5,33 +5,71 @@ repo: https://github.com/planck-repl/planck
 docs:
   - https://planck-repl.org/guide-all.html
   - https://planck-repl.org/repl.html
-config-file-location: null
+config-file-location:
+  unix: ./deps.edn
 credentials-file-location: null
 history:
-  - >
-    Planck is a stand-alone ClojureScript REPL for macOS and Linux based on
-    JavaScriptCore. It emerged in the period after self-hosted/bootstrapped
-    ClojureScript became practical: David Nolen's 2015 ClojureScript year-in-review
-    singled out Mike Fikes's Planck as a fast-starting standalone REPL installable with
-    Homebrew.
-  - >
-    Planck's niche was interactive ClojureScript without a browser or JVM-centered
-    workflow. The official introduction describes it as launching instantly, providing a
-    full-featured REPL for experimenting with and learning ClojureScript, and serving as
-    a ClojureScript scripting environment that can replace shell scripts for some
-    automation tasks.
-  - >
-    The tool adapted familiar Clojure conveniences to a JavaScriptCore host: the README
-    documents ported `clojure.core` and `clojure.java.io`-style functions under Planck
-    namespaces, shell integration, and launch commands through `planck` or `plk`. The
-    `plk` wrapper integrates with the Clojure CLI to support `deps.edn` and
-    classpath-affecting options.
-  - >
-    Planck occupied the same ecosystem neighborhood as Lumo, another standalone
-    ClojureScript REPL, but with different host choices: Planck used JavaScriptCore
-    while Lumo used V8/Node. In practice it was used for quick REPL sessions,
-    ClojureScript one-liners, and small scripts where JVM Clojure startup or
-    browser-connected REPL setup was heavier than needed.
+  adoption-history:
+    - >
+      Planck targeted developers who wanted an instantly starting ClojureScript
+      environment without a JVM or Node.js dependency. Its official guide documents
+      Homebrew and Ubuntu installation and positions it as both an interactive learning
+      environment and a scripting alternative to Bash.
+  package-nerd-significance:
+    - >
+      Planck packages a self-hosted ClojureScript runtime, JavaScriptCore integration,
+      REPL tooling, and bundled libraries into a native command-line environment. The
+      `plk` wrapper also bridges it to Clojure CLI dependency resolution through
+      `deps.edn`.
+  project-history:
+    - >
+      Planck was created as a standalone ClojureScript REPL for macOS and Linux, using
+      JavaScriptCore as its execution engine. The official repository records a
+      copyright period beginning in 2015.
+  related-projects:
+    - >
+      Planck runs ClojureScript and its `plk` launcher delegates dependency and
+      classpath handling to the Clojure CLI. The official guide also contrasts it with
+      compiler-oriented ClojureScript workflows and other standalone REPL
+      implementations.
+  sources:
+    - https://github.com/planck-repl/planck
+    - https://planck-repl.org/guide-all.html
+    - https://planck-repl.org/repl.html
+  summary:
+    - >
+      Planck is a native, standalone ClojureScript REPL and scripting runtime for macOS
+      and Linux. It emphasizes fast startup and requires neither the JVM nor Node.js.
+  timeline:
+    - '2015: The copyright period recorded by the official repository begins.'
+    - 'Later development: The `plk` wrapper added Clojure CLI and `deps.edn` integration.'
+  usage:
+    - >
+      Run `planck` or `plk` to start an interactive REPL, evaluate expressions from the
+      command line, or execute ClojureScript files. When launched through `plk`, a
+      `deps.edn` in the launch directory can supply source paths, dependency JARs, and
+      aliases.
+    - >
+      The REPL preserves recent input in `~/.planck_history`; optional compilation
+      caching can be enabled separately for scripts and namespaces.
+related-packages:
+  - id: brew:clojurescript
+    reason: >
+      Use the ClojureScript compiler toolchain when producing JavaScript for browsers or
+      other targets; Planck is a standalone REPL and explicitly is not a general
+      deployment compiler.
+    rel: adjacent_workflow
+    sources:
+      - https://planck-repl.org/guide-all.html
+      - https://clojurescript.org/reference/documentation
+  - id: brew:clojure
+    reason: >
+      Install the Clojure CLI alongside Planck when using the `plk` launcher, which
+      delegates `deps.edn`, dependency, and classpath handling to `clojure`.
+    rel: adjacent_workflow
+    sources:
+      - https://planck-repl.org/guide-all.html
+      - https://clojure.org/reference/clojure_cli
 category: language-runtime
 package-manager:
   brew: planck

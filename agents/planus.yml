@@ -6,26 +6,71 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Planus is a Rust-centered alternative implementation of the FlatBuffers toolchain.
-    The project describes itself as an alternative compiler for FlatBuffers, the
-    cross-platform serialization format, and its basic workflow mirrors `flatc`: install
-    the CLI, write or reuse an `.fbs` schema, then generate Rust code with `planus rust
-    -o <output_path.rs> <input_file.fbs>`.
-  - >
-    The first public Planus 0.1 announcement appeared in the Rust community as a
-    beta-quality alternative FlatBuffers implementation written in Rust by Tethys
-    Svensson and Kristoffer Gronlund. That announcement positioned the project around
-    better developer experience, easier backend extensibility, and a stronger security
-    focus than the upstream implementation, while noting that the first release had only
-    a Rust backend and lacked some FlatBuffers features.
-  - >
-    Its ecosystem role remains niche but clear: it serves Rust developers who want
-    FlatBuffers schema compilation plus companion tooling such as `planus view` for
-    inspecting serialized buffers, `planus format` for `.fbs` files, `planus check` for
-    schema validation, and `planus dot` for graph output. Because public adoption
-    history is sparse, the reliable history is mostly project self-description and
-    launch-context evidence rather than broad ecosystem milestones.
+  adoption-history:
+    - >
+      Planus remains a focused alternative implementation rather than a full replacement
+      for every FlatBuffers workflow. Its official documentation describes support for
+      most of the base schema language while explicitly listing unsupported features and
+      limiting generated bindings to Rust.
+  package-nerd-significance:
+    - >
+      Planus is notable to serialization-tooling users because it treats FlatBuffers
+      compatibility as an opportunity to improve diagnostics, generated Rust APIs,
+      safety, and developer tooling rather than reproducing the official API exactly.
+  project-history:
+    - >
+      Planus was established as an alternative FlatBuffers compiler implemented in Rust.
+      The project prioritizes clear errors, idiomatic generated code, safety, modular
+      compiler stages, and binary-format compatibility while explicitly declining full
+      feature and API parity.
+  related-projects:
+    - >
+      Planus consumes FlatBuffers `.fbs` schemas and targets binary compatibility with
+      the official FlatBuffers format. Its `dot` command can also export schema
+      relationships for Graphviz-compatible tooling.
+  sources:
+    - https://flatbuffers.dev/flatc/
+    - https://github.com/planus-org/planus
+  summary:
+    - >
+      Planus is a Rust-based alternative compiler and developer-tool suite for
+      FlatBuffers schemas. It generates Rust bindings and also provides schema checking,
+      formatting, visualization, and binary inspection commands.
+  timeline:
+    - >
+      Project origin: Planus began as a Rust implementation of a FlatBuffers compiler
+      with an emphasis on safety and developer experience.
+    - >
+      Current documented scope: Rust is the supported code-generation target, with most
+      of the base schema language implemented.
+  usage:
+    - >
+      Run `planus rust -o <output.rs> <schema.fbs>` to generate Rust bindings.
+      Additional commands format or validate schemas, produce DOT graphs, and inspect
+      serialized buffers through a terminal UI.
+    - >
+      Planus aims for FlatBuffers binary compatibility but not API compatibility, so
+      generated Planus code is not a drop-in replacement for APIs produced by the
+      official compiler.
+related-packages:
+  - id: brew:flatbuffers
+    reason: >
+      Choose the official FlatBuffers `flatc` compiler when you need its broader
+      language-generator and schema-feature support; choose Planus for Rust-focused
+      output, diagnostics, safety goals, and extra schema tools.
+    rel: alternative
+    sources:
+      - https://github.com/planus-org/planus
+      - https://flatbuffers.dev/flatc/
+  - id: brew:flatcc
+    reason: >
+      Choose flatcc when the required target is C and a portable C compiler/runtime is
+      desirable; Planus currently generates Rust bindings instead.
+    rel: alternative
+    sources:
+      - https://github.com/planus-org/planus
+      - https://flatbuffers.dev/languages/c/
+      - https://github.com/dvidelabs/flatcc
 tags:
   - cli
   - compiler
@@ -54,10 +99,8 @@ provenance:
       The official GitHub repository README is the best available documentation surface
       for Planus.
   history-sources:
+    - https://flatbuffers.dev/flatc/
     - https://github.com/planus-org/planus
-    - >
-      https://www.reddit.com/r/rust/comments/rs62hk/announcing_planus_01_an_alternative_flatbuffers/
-    - https://flatbuffers.dev/languages/rust/
   repo-sources:
     - source_facts.repo is already populated, so repo was not re-determined per instruction.
   tags-sources:
@@ -70,6 +113,6 @@ category-path:
   - serialization
 display-name-confidence: high
 docs-confidence: medium
-history-confidence: low
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high

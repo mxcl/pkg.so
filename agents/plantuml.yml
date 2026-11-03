@@ -8,28 +8,86 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PlantUML began in 2009 as Arnaud Roques's attempt to make software diagrams live
-    with the text of documentation rather than in a separate mouse-driven drawing tool.
-    In interviews, Roques traced the idea to frustration with maintaining Rational Rose
-    diagrams, inspiration from Javadoc and UMLGraph, and the discovery of
-    WebSequenceDiagrams; the first implementation split a Java image generator from a
-    Microsoft Word macro before the project was published on SourceForge.
-  - >
-    Its adoption came from treating diagrams as source: developers could keep sequence,
-    class, activity, state, use-case, component, and later non-UML diagrams in
-    version-controlled text files, then render them during documentation or build
-    workflows. SourceForge named PlantUML a July 2019 Community Choice Project of the
-    Month, and Roques described the core value as replacing manual diagram editing with
-    a simple textual language that can be integrated into wikis, forums, editors, IDEs,
-    and build tools.
-  - >
-    In practice, PlantUML is used as a CLI or library-backed renderer in documentation
-    pipelines: users write `.puml`-style text, PlantUML delegates layout where needed,
-    and outputs images such as PNG or SVG. Its ecosystem role overlaps with Mermaid and
-    other diagrams-as-code tools, but PlantUML's package history is strongly tied to UML
-    breadth, long-term syntax compatibility, and broad editor/plugin integration rather
-    than being only a web-native Markdown feature.
+  adoption-history:
+    - >
+      PlantUML spread through diagram-as-code workflows: diagram definitions can be
+      versioned with documentation and rendered through the CLI, editors, IDEs, wikis,
+      Git hosting, and build pipelines. The official quick-start page describes
+      integrations accumulated since 2009.
+  package-nerd-significance:
+    - >
+      PlantUML is a long-lived diagram-as-code package with a small textual interface
+      and a wide integration surface. Packagers must coordinate its Java runtime and,
+      for several diagram types, Graphviz layout support, although newer internal layout
+      options can reduce that dependency.
+  project-history:
+    - >
+      The official project documentation dates PlantUML's integration history to 2009.
+      It developed from a textual UML renderer into a broader diagramming system
+      supporting UML and non-UML diagram families, multiple output formats,
+      preprocessing, themes, and several layout engines.
+  related-projects:
+    - >
+      Graphviz is PlantUML's default layout engine and remains necessary for several
+      diagram families. PlantUML also occupies the same diagram-as-code space as D2 and
+      Mermaid, while emphasizing its own textual language and broad UML coverage.
+  sources:
+    - https://plantuml.com/
+    - https://plantuml.com/command-line
+    - https://plantuml.com/dot
+    - https://plantuml.com/graphviz-dot
+    - https://plantuml.com/starting
+  summary:
+    - >
+      PlantUML turns textual descriptions into UML and other diagrams. It is commonly
+      used from the command line or embedded in documentation and development tools so
+      diagrams can be maintained as source.
+  timeline:
+    - >
+      2009: PlantUML's official documentation dates the beginning of its integration
+      history to this year.
+    - >
+      2021: PlantUML introduced the experimental Java-based Smetana layout option for
+      supported diagram types.
+    - >
+      2020s: Official integrations span major IDEs, editors, Git platforms, and
+      documentation systems.
+  usage:
+    - >
+      Write a diagram between directives such as `@startuml` and `@enduml`, then invoke
+      PlantUML on the source file to generate an image such as PNG or SVG.
+    - >
+      A configuration file can be supplied explicitly with `-config`; PlantUML does not
+      document a single default configuration-file location. Graphviz is used by default
+      for several UML diagram families.
+related-packages:
+  - id: brew:graphviz
+    reason: >
+      Install Graphviz when rendering PlantUML diagram families that use the `dot`
+      layout engine, or use PlantUML's documented internal layout alternatives where
+      supported.
+    rel: adjacent_workflow
+    sources:
+      - https://plantuml.com/graphviz-dot
+      - https://graphviz.org/documentation/
+  - id: brew:d2
+    reason: >
+      Choose D2 as an alternative when you want a modern architecture-focused diagram
+      language and standalone multi-format CLI; choose PlantUML for its extensive UML
+      syntax and mature integration ecosystem.
+    rel: alternative
+    sources:
+      - https://d2lang.com/
+      - https://plantuml.com/
+  - id: brew:mermaid-cli
+    reason: >
+      Choose mermaid-cli when documentation already uses Mermaid syntax or
+      browser-oriented rendering; choose PlantUML when its UML-focused language and
+      integrations better fit the workflow.
+    rel: alternative
+    sources:
+      - https://mermaid.js.org/config/mermaidCLI
+      - https://plantuml.com/
 tags:
   - cli
   - diagrams
@@ -57,10 +115,11 @@ provenance:
       Official PlantUML documentation includes the Quick Start, guide, and language
       reference guide on plantuml.com/pdf.plantuml.net.
   history-sources:
-    - https://modeling-languages.com/interview-plantuml/
-    - https://sourceforge.net/blog/july-2019-community-choice-project-month-plantuml/
     - https://plantuml.com/
-    - https://en.wikipedia.org/wiki/PlantUML
+    - https://plantuml.com/command-line
+    - https://plantuml.com/dot
+    - https://plantuml.com/graphviz-dot
+    - https://plantuml.com/starting
   repo-sources:
     - source_facts.repo is already populated, so repo was not re-determined per instruction.
   tags-sources:
