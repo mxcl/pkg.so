@@ -7,40 +7,59 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PlutoBook is a newer C++ paged-media renderer from the PlutoPrint organization. The
-    GitHub repository was created on 2024-05-02, and its README describes a
-    self-contained HTML/XML plus CSS layout engine that renders pages to bitmap images
-    or PDF documents without embedding Chromium, WebKit, or Gecko.
-  - >
-    The project's lineage is the practical pain of HTML-to-PDF rendering: many teams use
-    headless browsers for invoices, reports, tickets, books, and snapshots, but those
-    engines are heavy for static print output. PlutoBook instead builds a dedicated
-    renderer around Cairo output, FreeType/Fontconfig font handling, HarfBuzz/ICU text
-    shaping, libcurl resource fetching, and a C/C++ API. The separate PlutoPrint Python
-    package is built on top of PlutoBook and exposes the same idea to Python users.
-  - >
-    Feature work has centered on print-grade CSS and SVG coverage. The README lists
-    HTML5, XHTML, SVG, common image formats, most CSS 3 and parts of CSS 4, paged media,
-    flexbox, tables, custom properties, logical properties, media queries, international
-    text layout, emoji, and PDF/image/Cairo-family outputs. Releases show rapid
-    iteration: v0.13.0 added repeating table headers/footers and relicensed the project
-    under MPL-2.0; v0.16.0 improved locale, quotes, font fallback, pagination, and
-    memory use; v0.18.0 added CSS logical properties and several SVG text features.
-  - >
-    Practitioners use PlutoBook either as a library embedded in a C or C++ application,
-    as a rendering backend under wrappers such as PlutoPrint, or through the
-    Homebrew-provided command-line tools html2pdf and html2png. Documented use cases
-    include page-level previews, selective page export, full-document bitmap rendering,
-    email-client HTML rendering, print preview in editors, backend report generation,
-    invoices, compliance documents, and lightweight e-book or document viewers.
-  - >
-    Distribution is still young but already package-oriented. The Homebrew formula
-    packages v0.18.0 with cairo, fontconfig, freetype, harfbuzz, ICU, jpeg-turbo,
-    libidn2, and webp dependencies, while the README also points to Meson/Ninja source
-    builds and Repology packaging status. That places PlutoBook in the niche between
-    browser automation and PDF libraries: heavier than a pure PDF drawing API, but
-    smaller and more predictable than a general browser engine for static paged output.
+  adoption-history:
+    - >
+      PlutoBook entered Homebrew in September 2025, giving macOS and Linux users
+      packaged access to its library and html2pdf/html2png utilities. The project also
+      serves as the rendering engine beneath the PlutoPrint Python and Node.js bindings.
+  package-nerd-significance:
+    - >
+      PlutoBook offers a packageable HTML-to-PDF engine that does not embed Chromium,
+      WebKit, or Gecko. This makes it noteworthy for systems where a dedicated C/C++
+      rendering library and small command-line converters are preferable to browser
+      automation.
+  project-history:
+    - >
+      PlutoBook is a C and C++ paged-media rendering engine maintained by the PlutoPrint
+      organization. It implements its own HTML, XML, CSS, SVG, font, and page-layout
+      machinery and renders to PDF, bitmaps, or other Cairo-supported surfaces.
+    - >
+      The first documented release was published in August 2025. Subsequent development
+      rapidly expanded CSS, SVG, international-text, table, flexbox, and paged-media
+      support; the project moved to MPL-2.0 in January 2026.
+  related-projects:
+    - >
+      PlutoPrint is the official Python library and CLI built on PlutoBook. The same
+      organization also maintains a Node.js binding and a samples repository.
+  sources:
+    - https://github.com/plutoprint/node-plutoprint
+    - https://github.com/plutoprint/plutobook#readme
+    - https://github.com/plutoprint/plutobook/blob/main/CHANGELOG.md
+    - https://github.com/plutoprint/plutoprint
+  summary:
+    - >
+      PlutoBook is a lightweight C/C++ library and command-line toolkit for laying out
+      HTML or XML as paged documents and exporting PDF or bitmap output.
+  timeline:
+    - '2025-08-12: First documented release.'
+    - '2025-08-19: html2png was added alongside expanded html2pdf options.'
+    - '2025-09-09: PlutoBook became available through Homebrew.'
+    - '2026-01-14: The project relicensed under MPL-2.0.'
+  usage:
+    - >
+      Developers embed the C or C++ API to load HTML, XML, files, or URLs and render
+      complete documents or individual pages. Package users can also invoke html2pdf or
+      html2png for direct conversions, previews, reports, invoices, and other static
+      print workflows.
+related-packages:
+  - id: brew:plutoprint
+    reason: >
+      Choose PlutoPrint when you want PlutoBook's rendering engine through a
+      higher-level Python API or a single plutoprint conversion command.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/plutoprint/plutobook#readme
+      - https://plutoprint.readthedocs.io/en/latest/
 category: media
 package-manager:
   brew: plutobook

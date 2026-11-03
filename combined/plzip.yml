@@ -51,6 +51,32 @@ history:
       test integrity, list members, or select an explicit output. It divides compression
       input into independently compressed members and can decompress multiple members
       concurrently; the available parallelism depends on file size and member structure.
+related-packages:
+  - id: brew:lzip
+    reason: >
+      Choose lzip for the reference single-threaded implementation and slightly better
+      compression ratio; choose Plzip for much faster processing of large files on
+      multicore machines.
+    rel: alternative
+    sources:
+      - https://www.nongnu.org/lzip/
+      - https://www.nongnu.org/lzip/manual/plzip_manual.html
+  - id: brew:tarlz
+    reason: >
+      Use Tarlz when creating or manipulating tar.lz archives because it preserves
+      tar-to-lzip member alignment for safer and faster parallel archive operations.
+    rel: adjacent_workflow
+    sources:
+      - https://www.nongnu.org/lzip/
+      - https://www.nongnu.org/lzip/manual/tarlz_manual.html
+  - id: brew:lziprecover
+    reason: >
+      Use Lziprecover alongside Plzip to repair, merge, inspect, or salvage damaged .lz
+      files produced by any lzip-family compressor.
+    rel: adjacent_workflow
+    sources:
+      - https://www.nongnu.org/lzip/manual/plzip_manual.html
+      - https://www.nongnu.org/lzip/manual/lziprecover_manual.html
 category: system
 package-manager:
   apk: plzip

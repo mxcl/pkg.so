@@ -7,27 +7,61 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PlutoPrint is a Python package and command-line tool from the PlutoPrint project for
-    rendering HTML or XML into PDFs and bitmap images. Its README positions it as a
-    lightweight wrapper around PlutoBook, a paged-media rendering engine, and documents
-    the package as installable with `pip install plutoprint` or through Homebrew. The
-    project emerged in the crowded HTML-to-PDF space as an alternative to browser-heavy
-    workflows, with the author describing the motivation as a need for simpler PDF and
-    image generation from HTML.
-  - >
-    Adoption is package-manager led rather than framework-led: practitioners encounter
-    PlutoPrint as a Python library, a `plutoprint` CLI, and a Homebrew formula. Its
-    ecosystem role is narrow but practical: it sits between template-generated HTML and
-    final PDF or PNG output for invoices, reports, tickets, visual snapshots, and other
-    paged-media artifacts where a full browser automation stack is more machinery than
-    the job needs.
-  - >
-    In day-to-day use, developers either call the CLI with an input HTML file and an
-    output PDF path, or use the Python API to create a `Book`, load a URL or file, and
-    write pages to PDF. The project also exposes lower-level rendering controls through
-    PlutoBook-backed canvases, making it useful for scripted document generation while
-    still being packaged as a normal Python/Homebrew tool.
+  adoption-history:
+    - >
+      PlutoPrint is distributed through PyPI and Homebrew. Prebuilt packages made the
+      PlutoBook-backed renderer usable on common Windows, Linux, and macOS targets
+      without requiring every user to compile its native dependencies.
+    - >
+      Homebrew availability arrived in September 2025, complementing the normal Python
+      installation route and exposing the plutoprint executable as a
+      package-manager-managed CLI.
+  package-nerd-significance:
+    - >
+      PlutoPrint packages a native paged-media renderer behind an approachable Python
+      interface and CLI. It is useful to package users who want deterministic
+      HTML-to-PDF or HTML-to-image work without shipping a full headless browser stack.
+  project-history:
+    - >
+      PlutoPrint began as a Python binding and command-line frontend for the PlutoBook
+      rendering engine. Its first documented release appeared in May 2025, followed by
+      dedicated Read the Docs documentation in June 2025.
+    - >
+      Later releases added prebuilt platform binaries, broader network controls, page
+      and canvas operations, and tracked PlutoBook's expanding CSS, SVG, and paged-media
+      support.
+  related-projects:
+    - >
+      PlutoBook is PlutoPrint's native rendering engine. The official project also
+      publishes samples demonstrating invoices, tickets, and other generated documents.
+  sources:
+    - https://github.com/plutoprint/plutoprint
+    - https://github.com/plutoprint/plutoprint-samples
+    - https://plutoprint.readthedocs.io/en/latest/
+    - https://plutoprint.readthedocs.io/en/stable/changelog.html
+  summary:
+    - >
+      PlutoPrint is a Python library and command-line program for generating PDF and
+      image output from HTML or XML using PlutoBook.
+  timeline:
+    - '2025-05-24: First documented release.'
+    - '2025-06-23: Official Read the Docs support was added.'
+    - '2025-08-14: Prebuilt Linux and Windows binaries were documented.'
+    - '2025-09-09: PlutoPrint became available through Homebrew.'
+  usage:
+    - >
+      CLI users run plutoprint with an HTML input, an output path, and optional page or
+      network settings. Python users create a Book, load HTML or a URL, then export
+      PDFs, PNGs, page ranges, or custom canvas renderings.
+related-packages:
+  - id: brew:plutobook
+    reason: >
+      Use PlutoBook directly when embedding the native C/C++ rendering engine or when
+      the lower-level html2pdf and html2png tools are sufficient.
+    rel: adjacent_workflow
+    sources:
+      - https://plutoprint.readthedocs.io/en/latest/
+      - https://github.com/plutoprint/plutobook#readme
 category: developer-tools
 package-manager:
   brew: plutoprint
