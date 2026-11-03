@@ -3,28 +3,89 @@ display-name: Percona Server for MySQL 8.0
 repo: https://github.com/percona/percona-server
 docs:
   - https://docs.percona.com/percona-server/8.0
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  unix:
+    - /etc/my.cnf
+    - /etc/mysql/my.cnf
+    - $SYSCONFDIR/my.cnf
+    - $MYSQL_HOME/my.cnf
+    - ~/.my.cnf
+    - $DATADIR/mysqld-auto.cnf
+credentials-file-location:
+  unix:
+    - ~/.mylogin.cnf
+    - ~/.my.cnf
 history:
-  - >
-    Percona Server for MySQL 8.0 is the 8.0-series packaging of Percona's enhanced,
-    MySQL-compatible server. The 8.0 documentation describes the same core contract as
-    the broader product: a freely available, fully compatible, enhanced, open-source
-    drop-in replacement for MySQL with added performance, availability, backup,
-    visibility, and instrumentation features.
-  - >
-    The 8.0 line reached Percona GA with Percona Server for MySQL 8.0.13-3 on December
-    21, 2018. That release merged MySQL 8.0.13 changes and bug fixes, and Percona
-    described the line as including all MySQL 8.0 Community Edition features plus
-    enterprise-grade features developed by Percona.
-  - >
-    For operators, the 8.0 package exists because database major versions are
-    infrastructure boundaries. It preserves the MySQL 8.0 client/server toolchain and
-    upgrade path while letting shops choose Percona's server build for production
-    workloads, compatibility with Percona XtraBackup 8.0, and Percona-specific
-    observability or operational features. The Homebrew formula exposes the familiar
-    MySQL commands (`mysql`, `mysqld`, `mysqldump`, `mysqladmin`) alongside Percona
-    helper commands such as `ps-admin`.
+  adoption-history:
+    - >
+      Percona's MySQL-compatible design gave existing MySQL users a migration path that
+      retained familiar clients, SQL behavior, and administrative conventions while
+      adding Percona features. The versioned Homebrew formula preserves the 8.0 series
+      for software that has not moved to the newer 8.4 LTS line.
+  package-nerd-significance:
+    - >
+      The versioned package is significant as a compatibility pin: it lets operators
+      retain the mature 8.0 behavior and ecosystem independently of the unversioned
+      Percona Server formula. Package users must still plan upgrades because server data
+      formats and authentication behavior make database major-series changes more
+      consequential than ordinary CLI upgrades.
+  project-history:
+    - >
+      Percona was founded in 2006 by Peter Zaitsev and Vadim Tkachenko around MySQL
+      support and performance work. Its official timeline records Percona MySQL and
+      XtraDB in 2008 and Percona Server for MySQL in 2010.
+    - >
+      Percona Server 8.0 followed the MySQL 8.0 series while supplying Percona-developed
+      observability, performance, backup, security, and operational enhancements. The
+      versioned package exists to retain that release family as the broader product
+      moves forward.
+  related-projects:
+    - >
+      MySQL 8.0 is the corresponding upstream series and the natural baseline for
+      compatibility decisions.
+    - >
+      Percona Toolkit provides administration and diagnostic commands for MySQL-family
+      servers.
+  sources:
+    - https://docs.percona.com/percona-server/8.0/
+    - https://docs.percona.com/percona-server/8.0/ps-versions-comparison.html
+    - https://www.percona.com/about/
+  summary:
+    - >
+      Percona Server for MySQL 8.0 is the version-pinned 8.0 series of Percona's
+      enhanced, MySQL-compatible relational database server.
+  timeline:
+    - '2006: Percona was founded around MySQL support and performance work.'
+    - '2010: Percona Server for MySQL launched.'
+    - 'MySQL 8.0 era: Percona maintained a corresponding enhanced 8.0 server line.'
+    - >
+      Versioned-package era: Homebrew retained the 8.0 line separately from the current
+      unversioned formula.
+  usage:
+    - >
+      Users run it as a MySQL-compatible production SQL server when applications,
+      connectors, authentication behavior, operational policy, or upgrade sequencing
+      still require the 8.0 family. Standard MySQL clients, option files, dump tools,
+      and administration practices apply.
+related-packages:
+  - id: brew:mysql@8.0
+    reason: >
+      Choose MySQL 8.0 for Oracle's corresponding upstream series; choose Percona Server
+      8.0 when MySQL compatibility plus Percona's additional server features are
+      required.
+    rel: alternative
+    sources:
+      - https://docs.percona.com/percona-server/8.0/ps-versions-comparison.html
+      - https://dev.mysql.com/doc/refman/8.0/en/
+  - id: brew:percona-toolkit
+    reason: >
+      Use Percona Toolkit alongside Percona Server 8.0 for documented query analysis,
+      online schema changes, replication checks, and other MySQL administration
+      workflows.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.percona.com/percona-toolkit/
+      - https://docs.percona.com/percona-server/8.0/
 tags:
   - cli
   - database
@@ -40,11 +101,9 @@ provenance:
   docs-sources:
     - 'Official Percona Server 8.0 documentation: https://docs.percona.com/percona-server/8.0'
   history-sources:
-    - https://docs.percona.com/percona-server/8.0/index.html
-    - https://docs.percona.com/percona-server/8.0/release-notes/Percona-Server-8.0.13-3.html
-    - https://docs.percona.com/percona-server/8.0/release-notes/release-notes_index.html
-    - https://docs.percona.com/percona-server/8.0/quickstart-overview.html
-    - https://formulae.brew.sh/formula/percona-server@8.0
+    - https://docs.percona.com/percona-server/8.0/
+    - https://docs.percona.com/percona-server/8.0/ps-versions-comparison.html
+    - https://www.percona.com/about/
   repo-sources:
     - 'Official Percona Server repository: https://github.com/percona/percona-server'
   tags-sources:

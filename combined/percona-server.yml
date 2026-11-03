@@ -4,36 +4,88 @@ homepage: https://www.percona.com
 repo: https://github.com/percona/percona-server
 docs:
   - https://docs.percona.com/percona-server/8.4
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  unix:
+    - /etc/my.cnf
+    - /etc/mysql/my.cnf
+    - $SYSCONFDIR/my.cnf
+    - $MYSQL_HOME/my.cnf
+    - ~/.my.cnf
+    - $DATADIR/mysqld-auto.cnf
+credentials-file-location:
+  unix:
+    - ~/.mylogin.cnf
+    - ~/.my.cnf
 history:
-  - >
-    Percona Server for MySQL is Percona's open-source MySQL-compatible server
-    distribution. Percona documents it as a freely available, fully compatible, enhanced
-    drop-in replacement for MySQL, aimed at better performance, scalability,
-    availability, backup integration, and instrumentation while keeping close to
-    upstream MySQL behavior.
-  - >
-    The product's lineage is tied to Percona's work on XtraDB, an enhanced version of
-    the InnoDB storage engine designed to scale better on modern hardware while
-    remaining backward-compatible enough to serve as a drop-in InnoDB replacement. Early
-    XtraDB releases, such as the January 2010 1.0.6-9 announcement, were based on the
-    InnoDB plugin and MySQL 5.1-era code, showing the original focus on storage-engine
-    performance and observability.
-  - >
-    Over time Percona Server became less a separate database culture than an
-    operationally conservative MySQL variant: it tracks MySQL Community Edition release
-    lines and adds Percona-developed enterprise-grade features. The 8.4.0-1 release
-    notes from August 28, 2024 state that the 8.4 release included the features and bug
-    fixes from MySQL 8.4 Community Edition plus Percona features, continuing the same
-    compatibility model used in the 8.0 line.
-  - >
-    Practitioners use Percona Server either as a direct replacement for Oracle MySQL
-    Community Edition or as the server component inside broader Percona stacks. Typical
-    usage is boring on purpose: install the matching Percona repository package, stop
-    MySQL, install/start `mysqld`, keep using standard MySQL clients and tools, then opt
-    into Percona-specific features such as enhanced instrumentation, audit/security
-    features, backup locks, and integration with Percona XtraBackup.
+  adoption-history:
+    - >
+      Percona states that thousands of enterprises use Percona Server for MySQL for
+      demanding workloads. Its drop-in compatibility with MySQL and availability through
+      Percona repositories and third-party package managers provide a relatively direct
+      adoption path for existing MySQL operators.
+  package-nerd-significance:
+    - >
+      Percona Server matters to database package users because it tracks an upstream
+      MySQL release line while adding instrumentation, performance, backup, security,
+      and operational features. Its compatibility makes the package choice an explicit
+      tradeoff between upstream MySQL and a vendor-maintained enhanced build.
+  project-history:
+    - >
+      Percona was founded in 2006 by Peter Zaitsev and Vadim Tkachenko around MySQL
+      support and performance work. The company's official timeline records Percona
+      MySQL and the XtraDB storage engine in 2008 and the launch of Percona Server for
+      MySQL in 2010.
+    - >
+      The server evolved as a MySQL-compatible distribution with additional performance,
+      scalability, observability, backup, authentication, encryption, and operational
+      features. The unversioned package follows the current 8.4 LTS documentation line.
+  related-projects:
+    - >
+      Oracle MySQL Community Edition is the upstream-compatible baseline against which
+      Percona publishes a feature comparison.
+    - >
+      Percona Toolkit supplies administrative and diagnostic commands for MySQL-family
+      servers, while Percona XtraBackup and Percona Monitoring and Management address
+      backup and observability workflows.
+  sources:
+    - https://docs.percona.com/percona-server/8.4/feature-comparison.html
+    - https://docs.percona.com/percona-server/8.4/index.html
+    - https://www.percona.com/about/
+  summary:
+    - >
+      Percona Server for MySQL is Percona's enhanced, open-source, drop-in-compatible
+      distribution of MySQL Server, aimed at production workloads needing additional
+      performance, scalability, instrumentation, and operational features.
+  timeline:
+    - '2006: Peter Zaitsev and Vadim Tkachenko founded Percona around MySQL support.'
+    - '2008: Percona MySQL and the XtraDB storage engine launched.'
+    - '2010: Percona Server for MySQL launched.'
+    - '2024: Percona Server for MySQL 8.4 began its LTS release line.'
+  usage:
+    - >
+      Operators use it as a MySQL-compatible transactional SQL server and administer it
+      with standard MySQL clients and option files. Common reasons to select it include
+      enhanced visibility, thread-pool and backup-related capabilities, MyRocks support,
+      and enterprise-oriented security features.
+related-packages:
+  - id: brew:mysql@8.4
+    reason: >
+      Choose MySQL 8.4 for Oracle's upstream LTS distribution; choose Percona Server 8.4
+      when MySQL compatibility plus Percona's additional instrumentation and operational
+      features are required.
+    rel: alternative
+    sources:
+      - https://docs.percona.com/percona-server/8.4/feature-comparison.html
+      - https://dev.mysql.com/doc/refman/8.4/en/
+  - id: brew:percona-toolkit
+    reason: >
+      Use Percona Toolkit alongside the server for documented MySQL administration,
+      query analysis, schema-change, replication, and diagnostic tasks that are awkward
+      to perform manually.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.percona.com/percona-toolkit/
+      - https://docs.percona.com/percona-server/8.4/index.html
 category: data
 package-manager:
   apk: ldb

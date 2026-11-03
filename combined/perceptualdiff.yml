@@ -7,25 +7,69 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PerceptualDiff grew out of Hector Yee's perceptual image-difference work, including
-    the 2004 paper "A perceptual metric for production testing." The program's own
-    sources credit Yee for the initial code and metric, with later contributors adding
-    image I/O, packaging, and maintenance. Its copyright history in the maintained
-    GitHub fork spans Yee's 2006-2011 code and later 2011-2016 maintenance by Steven
-    Myint and Jeff Terrace.
-  - >
-    The project's early SourceForge news shows the tool moving from 0.9b in June 2006 to
-    a 1.0 release in December 2006, then into renderer QA usage: the 1.0.1 announcement
-    notes adoption by the Cairo graphics project for testing the Cairo renderer. Version
-    1.0.2 changed file I/O to FreeImage to support more formats, while 1.1 added options
-    requested by Google's O3D team.
-  - >
-    PerceptualDiff's niche is regression testing for renderers and image-producing
-    software where byte-for-byte or pixel-by-pixel comparison is too strict.
-    Practitioners run `perceptualdiff image1 image2` in CI or test harnesses to ignore
-    imperceptible numeric noise while failing visible rendering changes; the maintained
-    fork also exposes a small C++ library API around the Yee comparison metric.
+  adoption-history:
+    - >
+      PerceptualDiff has been packaged for Homebrew, Debian, Ubuntu, and Fedora-family
+      systems, making the standalone comparator available in development and
+      automated-testing environments without embedding its library.
+  package-nerd-significance:
+    - >
+      The package represents an early generation of perceptual image-diff tools: instead
+      of requiring byte-for-byte equality, it models whether image differences should be
+      visible to a human observer. That makes it useful for render testing and visual
+      regression checks where small numerical differences are expected.
+  project-history:
+    - >
+      Hector Yee originated PerceptualDiff and published the initial 1.0 distribution.
+      Later maintainers and contributors replaced the original PNG I/O with FreeImage,
+      added OpenMP parallelism, expanded command-line controls, added alpha-channel
+      comparison, and exposed the comparison engine as a library.
+    - >
+      The official version history traces the project from the initial distribution
+      through the 1.x command-line improvements and the 2.x library interface.
+  related-projects:
+    - >
+      Modern image-diff tools such as odiff address the same automated visual-comparison
+      task with different algorithms and implementation priorities.
+    - >
+      ImageMagick's compare command provides image differencing within a much broader
+      image-processing suite.
+  sources:
+    - https://github.com/myint/perceptualdiff
+    - https://pdiff.sourceforge.net/
+  summary:
+    - >
+      PerceptualDiff is a command-line program and C++ library that compares two images
+      using a perceptually based image metric.
+  timeline:
+    - 'Initial release: Version 1.0 established the perceptual comparison utility.'
+    - '1.0.2: Image loading and saving moved to FreeImage.'
+    - '1.1.2: OpenMP parallel processing was added.'
+    - '2.0: The comparison engine became usable as a library.'
+    - '2.1: Library callers gained direct access to comparison statistics.'
+  usage:
+    - >
+      Users pass two images to the CLI and tune field of view, gamma, luminance, color
+      contribution, downsampling, scaling, and ignored-pixel thresholds. It can also
+      write a difference image or be linked as a C++ library.
+related-packages:
+  - id: brew:odiff
+    reason: >
+      Choose odiff for a modern SIMD-optimized comparator with Node.js bindings and
+      visual-regression integrations; choose PerceptualDiff when its
+      human-vision-oriented metric and luminance controls fit the test.
+    rel: alternative
+    sources:
+      - https://github.com/dmtrKovalenko/odiff
+      - https://github.com/myint/perceptualdiff
+  - id: brew:imagemagick
+    reason: >
+      Choose ImageMagick when image comparison must be combined with conversion,
+      compositing, or other processing in the same general-purpose suite.
+    rel: alternative
+    sources:
+      - https://imagemagick.org/script/compare.php
+      - https://github.com/myint/perceptualdiff
 category: media
 package-manager:
   brew: perceptualdiff
