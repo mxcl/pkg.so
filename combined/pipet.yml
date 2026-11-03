@@ -7,29 +7,69 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Pipet is a small Go-based command-line scraper by bjesus, with the public GitHub
-    repository created on 2024-08-31. Its README frames it as a hacker-oriented
-    "swiss-army" scraper rather than as a crawler framework: a `.pipet` file combines a
-    resource line, selectors, and optional pagination or processing rules.
-  - >
-    The tool's lineage is Unix-shell scraping rather than browser automation platforms.
-    Pipet delegates fetching to copied `curl` commands or to Playwright for pages that
-    need client-side JavaScript, then extracts HTML with CSS selectors, JSON with GJSON
-    syntax, and optional post-processing through normal Unix pipes such as `jq`, `wc`,
-    or `htmlq`.
-  - >
-    Adoption is visible but narrow. GitHub API metadata reported 4,697 stars and 214
-    forks on 2026-07-02, while Homebrew's formula API reported 281 install-on-request
-    events over its 365-day analytics window. Its packaging in Homebrew and Nix makes it
-    convenient for shell users who want repeatable scraping recipes without writing a
-    bespoke script.
-  - >
-    Practitioners use Pipet for quick monitors and extractors: tracking shipment pages,
-    concert-ticket availability, stock-price changes, Hacker News listings, weather
-    APIs, or repository stats. Its ecosystem role is the thin layer between `curl`/`jq`
-    one-liners and heavier scraping stacks, with saved recipe files and change
-    notifications as the durable bits.
+  adoption-history:
+    - >
+      Pipet is distributed through Homebrew and Nix in the supplied authoritative
+      package facts; the official README also documents Arch Linux packaging.
+  package-nerd-significance:
+    - >
+      Pipet packages scraping as a small Unix-composable DSL rather than a full crawler
+      framework. Its ability to combine curl or Playwright acquisition, structured
+      selectors, templates, JSON output, shell pipelines, and change monitoring makes it
+      attractive for compact terminal automations.
+  project-history:
+    - >
+      Pipet was developed as a command-line web scraper for extracting data from online
+      resources. Its design supports three acquisition and parsing modes: HTML parsing,
+      JSON parsing, and client-side JavaScript evaluation.
+    - >
+      The project builds deliberately on existing command-line tools. Pipet files
+      describe resources and selectors, while Unix pipelines can extend individual
+      extraction steps with utilities such as htmlq.
+  related-projects:
+    - curl is a primary resource-fetching mechanism in Pipet files.
+    - Playwright provides browser-driven acquisition when client-side JavaScript must execute.
+    - htmlq is documented as a pipeline-friendly companion for additional HTML selection.
+  sources:
+    - https://github.com/bjesus/pipet#readme
+    - source_facts.package-manager
+  summary:
+    - >
+      Pipet is a terminal-oriented web-scraping and data-extraction tool built around
+      declarative `.pipet` files and Unix composition.
+  timeline:
+    - >
+      Project era: Introduced a compact scraping format supporting HTML, JSON, and
+      browser-rendered resources.
+    - >
+      Current documented workflow: Supports JSON and template output, pagination,
+      periodic reruns, and commands triggered by changed results.
+  usage:
+    - >
+      Create a `.pipet` text file containing a curl or Playwright resource followed by
+      selectors, then pass its path to `pipet`.
+    - >
+      Use `--json` for structured output, a matching `.tpl` file for template rendering,
+      or Unix pipes inside queries for further processing.
+    - Use `--interval` with `--on-change` for lightweight monitoring of changing online data.
+related-packages:
+  - id: brew:htmlq
+    reason: >
+      Pipet's official README demonstrates piping extracted HTML through htmlq when a
+      query needs additional CSS-based attribute extraction.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/bjesus/pipet#readme
+      - https://github.com/mgdm/htmlq#readme
+  - id: brew:scrapy
+    reason: >
+      Choose Scrapy instead when the job needs a full Python crawling framework with
+      scheduling, middleware, spiders, and item pipelines rather than Pipet's compact
+      file-and-pipeline workflow.
+    rel: alternative
+    sources:
+      - https://github.com/bjesus/pipet#readme
+      - https://docs.scrapy.org/en/latest/intro/overview.html
 category: developer-tools
 package-manager:
   brew: pipet

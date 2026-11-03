@@ -7,27 +7,69 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    pit is a small C command-line project manager by Michael Dvorkin. The GitHub
-    repository was created on 2010-06-21, and the README says the author wrote it
-    because he wanted a command-line task tracker integrated with Git and missed plain C
-    after years of Ruby and JavaScript programming.
-  - >
-    The tool belongs to an older wave of local, single-binary developer workflow
-    utilities. Its README emphasizes a single executable, tested on Mac OS Leopard,
-    Ubuntu, and RedHat Linux, with commands for initializing a database, managing
-    projects, tasks, notes, and viewing a chronological activity log.
-  - >
-    pit's Git integration is a commit-message hook workflow: branches named with a task
-    number trigger a prompt during commit, append the task number to the commit message,
-    update task status, and create a task note. That makes pit closer to a local issue
-    notebook tied to Git habits than to hosted project management.
-  - >
-    Adoption evidence is thin. GitHub API metadata reported 317 stars and 12 forks on
-    2026-07-02, the repository had 53 commits, and Homebrew's formula API reported 17
-    install-on-request events over its 365-day analytics window. The package is
-    historically interesting as a tiny Git-era task tracker, but it is not a broad
-    ecosystem fixture.
+  adoption-history:
+    - >
+      Pit is available as a Homebrew package. Its official documentation also describes
+      source compilation on macOS and Linux systems.
+    - >
+      The project remained a focused command-line utility rather than developing into a
+      hosted collaboration service or a broad project-management platform.
+  package-nerd-significance:
+    - >
+      Pit is an example of the small, single-binary Unix project managers that keep task
+      state local and connect it directly to source-control habits.
+    - >
+      Its Git commit hook is the distinctive packaging-era idea: branch names and commit
+      messages can drive task status and notes without requiring a web service.
+  project-history:
+    - >
+      Pit was written in C as a command-line project manager after its author wanted a
+      task tracker integrated with Git and a return to a small native executable.
+    - >
+      Its data model organizes projects, tasks, and notes with flexible attributes. It
+      also maintains a current project, task, or note to reduce repetitive command
+      arguments.
+    - >
+      The bundled Git commit-message hook connects task-numbered branches with commits,
+      prompting for status changes and recording commit text as task notes.
+  related-projects:
+    - >
+      Git is Pit's documented integration point: a bundled commit hook updates task
+      state and annotates commits based on task numbers in branch names.
+  sources:
+    - https://github.com/michaeldv/pit#readme
+    - source_facts.package-manager
+  summary:
+    - >
+      Pit is a local command-line project and task manager written in C, with a Git
+      commit-hook workflow.
+  timeline:
+    - >
+      2010: The official sample session demonstrates the early Pit data model and
+      command workflow.
+    - 'Initial documented release: The README identifies the command as version 0.1.0.'
+    - 'Project lifecycle: Distributed as a small native executable with Homebrew packaging.'
+  usage:
+    - >
+      Run `pit init` to create the local Pit database, then use the `project`, `task`,
+      and `note` commands to manage its hierarchy.
+    - >
+      Copy the bundled `tools/commit-msg` script into a repository's `.git/hooks`
+      directory to connect task-numbered branches and commits with Pit status updates
+      and notes.
+    - >
+      The default database is `~/.pit`; `PITFILE` selects another database path. This is
+      application data, not a settings or credentials file.
+related-packages:
+  - id: brew:git
+    reason: >
+      Git is Pit's explicit companion: Pit's bundled commit-msg hook uses task numbers
+      in branch names to update task status, append the task number to commits, and
+      create task notes.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/michaeldv/pit#readme
+      - https://git-scm.com/docs/githooks
 category: developer-tools
 package-manager:
   brew: pit

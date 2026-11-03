@@ -14,39 +14,113 @@ config-file-location:
     - /usr/share/pipewire/pipewire.conf.d/
 credentials-file-location: null
 history:
-  - >
-    PipeWire is a Linux multimedia server and user-space API whose public history grew
-    out of Red Hat desktop work by Wim Taymans, one of the original GStreamer
-    developers. Fedora Magazine's 2021 interview traces the project back to PulseVideo,
-    a 2015 experiment by William Manley for routing V4L2 camera video to other
-    processes, and to Wayland screen-capture requirements for portals and sandboxed
-    desktop apps.
-  - >
-    The project changed shape between 2016 and 2020. Taymans described moving away from
-    GStreamer and DBus toward a lower-level, Wayland-like protocol, choosing the
-    PipeWire name in early 2017, building a JACK-like audio graph by the end of 2018,
-    and reaching the first 0.3 series in early 2020 after re-architecting the scheduler
-    and mixing model with feedback from Linux pro-audio contributors.
-  - >
-    PipeWire's decisive adoption milestone was Fedora 34. Fedora's change proposal
-    targeted Fedora 34 to route PulseAudio and JACK audio through PipeWire by default,
-    with PulseAudio compatibility, a JACK client-library replacement, and an ALSA plugin
-    so existing applications could keep working. The proposal explicitly described
-    PipeWire as the successor to both PulseAudio and JACK for Fedora's desktop audio
-    stack.
-  - >
-    Technically, PipeWire is a graph-based processing framework for audio, video, and
-    MIDI. Its docs describe nodes, ports, and links in a media graph; compatibility
-    layers let PulseAudio, JACK, ALSA, GStreamer, V4L2, libcamera, and
-    browser/screen-sharing workflows meet on the same routing infrastructure.
-    WirePlumber emerged as the policy/session-management layer for device discovery,
-    linking, and routing decisions.
-  - >
-    For package users, the Homebrew formula is mostly a developer or dependency package
-    rather than the main adoption path, because PipeWire is normally installed by Linux
-    distributions as part of the desktop stack. Homebrew's formula API reported 605
-    install-on-request events but 18,397 total installs over its 365-day analytics
-    window, consistent with a library/daemon pulled in by multimedia tooling.
+  adoption-history:
+    - >
+      PipeWire was designed to support existing PulseAudio, JACK, ALSA, and GStreamer
+      applications while providing a security model suitable for sandboxed software such
+      as Flatpak applications. That compatibility strategy positioned it as a migration
+      layer as well as a new multimedia architecture.
+    - >
+      Its packaging across major Linux ecosystems reflects its role as shared desktop
+      infrastructure. WirePlumber commonly supplies the session and policy management
+      that turns the underlying PipeWire graph into a practical desktop audio and video
+      system.
+  package-nerd-significance:
+    - >
+      PipeWire is central to the modern Linux multimedia transition because one graph
+      can serve ordinary desktop audio, professional low-latency JACK workflows, and
+      video-device sharing while preserving compatibility with established application
+      APIs.
+    - >
+      For package maintainers and system integrators, PipeWire is a stack rather than
+      just a daemon: compatibility servers, client libraries, plugins, command-line
+      inspection tools, and a session manager must work together. This makes package
+      splits and replacement relationships especially important.
+  project-history:
+    - >
+      PipeWire was created by Wim Taymans, a Red Hat engineer and co-creator of
+      GStreamer, to improve Linux audio and video handling.
+    - >
+      The project combined a low-latency graph-based processing engine with a
+      multiprocess design and per-object permissions. Its original goals included secure
+      access to multimedia devices from containerized applications and support for
+      workloads previously served separately by PulseAudio and JACK.
+    - >
+      PipeWire separates media transport from policy. The server manages the processing
+      graph, while a session manager—typically WirePlumber—discovers devices, applies
+      policy, and links nodes.
+  related-projects:
+    - WirePlumber is the commonly used session and policy manager for PipeWire.
+    - >
+      PulseAudio is an established desktop sound-server model whose client protocol and
+      common use cases PipeWire supports.
+    - >
+      JACK is the established professional low-latency audio system whose client
+      applications can be redirected through PipeWire.
+    - GStreamer shares PipeWire's multimedia ecosystem and has native integration with it.
+  sources:
+    - https://docs.pipewire.org/
+    - https://docs.pipewire.org/page_daemon.html
+    - https://docs.pipewire.org/page_overview.html
+    - https://pipewire.org/
+  summary:
+    - >
+      PipeWire is a low-level, graph-based Linux multimedia framework for audio, video,
+      and MIDI, designed for low latency, application compatibility, and sandbox-aware
+      device access.
+  timeline:
+    - >
+      Project origin: Wim Taymans created PipeWire within the freedesktop.org and Red
+      Hat multimedia ecosystem.
+    - >
+      Early design era: Secure video-device sharing and Flatpak integration were primary
+      goals.
+    - >
+      Desktop adoption era: PulseAudio and JACK compatibility made PipeWire suitable as
+      shared Linux audio infrastructure.
+    - >
+      Current architecture: PipeWire commonly operates with WirePlumber as its session
+      and policy manager.
+  usage:
+    - >
+      Desktop users usually run one PipeWire daemon per user, with applications
+      connecting through native PipeWire or compatibility interfaces.
+    - >
+      Use tools such as `pw-cli`, `pw-dump`, `pw-link`, `pw-top`, `pw-play`, and
+      `pw-record` to inspect, connect, monitor, play, or capture graph resources.
+    - >
+      Place local overrides in the appropriate `pipewire.conf.d` directory instead of
+      editing distribution-owned configuration files; `pw-config` can show the paths and
+      merged configuration.
+related-packages:
+  - id: brew:wireplumber
+    reason: >
+      WirePlumber is PipeWire's documented session and policy manager, handling device
+      discovery, profiles, routing, and graph-linking decisions around the PipeWire
+      daemon.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.pipewire.org/page_config.html
+      - https://pipewire.pages.freedesktop.org/wireplumber/
+  - id: brew:pulseaudio
+    reason: >
+      Choose PulseAudio for a traditional desktop sound-server deployment; choose
+      PipeWire when one graph must also cover JACK-style low latency, video, and
+      sandboxed-device workflows while retaining PulseAudio compatibility.
+    rel: alternative
+    sources:
+      - https://pipewire.org/
+      - https://www.freedesktop.org/wiki/Software/PulseAudio/About/
+  - id: brew:jack
+    reason: >
+      Choose JACK as the dedicated professional-audio graph, or PipeWire when JACK
+      applications must coexist with desktop audio through PipeWire's documented JACK
+      compatibility layer.
+    rel: alternative
+    sources:
+      - https://pipewire.org/
+      - https://docs.pipewire.org/page_overview.html
+      - https://jackaudio.org/faq/
 tags:
   - api
   - audio
@@ -78,13 +152,10 @@ provenance:
       Dedicated official documentation domain is docs.pipewire.org;
       source_facts.homepage is the official project site.
   history-sources:
-    - https://pipewire.org/
+    - https://docs.pipewire.org/
+    - https://docs.pipewire.org/page_daemon.html
     - https://docs.pipewire.org/page_overview.html
-    - https://fedoramagazine.org/pipewire-the-new-audio-and-video-daemon-in-fedora-linux-34/
-    - https://fedoraproject.org/wiki/Changes/DefaultPipeWire
-    - https://gitlab.freedesktop.org/pipewire/pipewire
-    - https://api.github.com/repos/PipeWire/pipewire
-    - https://formulae.brew.sh/api/formula/pipewire.json
+    - https://pipewire.org/
   repo-sources:
     - >
       source_facts.repo already contains
