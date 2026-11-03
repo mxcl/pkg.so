@@ -6,28 +6,73 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Pomsky is a small language and compiler for writing regular expressions in a more
-    structured syntax and compiling them to regex dialects. The project is developed in
-    the Rust ecosystem and distributed as a command-line tool, with upstream
-    documentation describing the language, supported features, and compiler behavior.
-  - >
-    Its origin is tied to a recurring pain point in developer tooling: complex regular
-    expressions are terse, punctuation-heavy, and difficult to maintain. Pomsky
-    addresses that by offering named constructs, readable grouping, Unicode-aware
-    features, and a compile step that emits conventional regular expressions for use in
-    existing runtimes.
-  - >
-    Adoption is niche but clear: practitioners use `pomsky` when regexes are important
-    enough to deserve source form, review, and repeatable generation. It fits build
-    scripts, documentation examples, and developer workflows where a readable regex
-    source can be compiled into the target engine's syntax rather than handwritten
-    directly.
-  - >
-    The package's distribution through Homebrew, Nix, and Scoop reflects its role as a
-    developer CLI rather than a runtime dependency. In the broader ecosystem it sits
-    near regex linters, transpilers, and DSLs: it does not replace regex engines, but
-    gives teams a maintainable authoring layer above them.
+  adoption-history:
+    - >
+      The original Rulex announcement attracted substantial developer attention and
+      feedback, which influenced syntax, diagnostics, fuzz testing, and tooling. The
+      project subsequently gained an online playground, editor support, and distribution
+      through several package ecosystems.
+  package-nerd-significance:
+    - >
+      Pomsky is interesting to package collectors because it is a compiler-like CLI for
+      a tiny domain-specific language rather than another regex engine. Its output is
+      ordinary regular-expression syntax that can be embedded in existing programs and
+      APIs.
+    - >
+      It also makes regex-engine differences explicit: users select a target flavor,
+      while Pomsky reports unsupported constructs or polyfills some features. Built-in
+      expression tests use PCRE2, giving the package a concrete bridge between language
+      tooling and a conventional regex implementation.
+  project-history:
+    - >
+      Ludwig Stecher began the project in February 2022 under the name Rulex and
+      released its first version the following month. It was conceived as a readable
+      language compiled to regular expressions.
+    - >
+      The project was renamed Pomsky in 2022 following a trademark complaint. Its
+      documentation and playground were rebuilt, and subsequent development added
+      variables, ranges, tests, Unicode features, diagnostics, optimization, and
+      integrations.
+  related-projects:
+    - >
+      PCRE2 is used by Pomsky's CLI to execute built-in expression tests. Pomsky remains
+      a transpiler rather than a regex engine, so the generated expression is ultimately
+      consumed by an engine such as PCRE2, JavaScript, Java, Python, Rust, Ruby, or
+      .NET.
+  sources:
+    - https://pomsky-lang.org/
+    - https://pomsky-lang.org/blog/introducing-pomsky/
+    - https://pomsky-lang.org/docs/get-started/quick-reference/
+    - https://pomsky-lang.org/docs/reference/constructs/tests/
+  summary:
+    - >
+      Pomsky is a portable language for writing readable, maintainable regular
+      expressions. Its CLI transpiles Pomsky syntax into conventional expressions for
+      multiple regex flavors.
+  timeline:
+    - '2022-02: Development begins under the name Rulex.'
+    - '2022-03: The first Rulex release is published.'
+    - >
+      2022-07: The renamed Pomsky project is publicly introduced with a dedicated
+      website and playground.
+  usage:
+    - >
+      Write a Pomsky expression using quoted strings, variables, readable repetition and
+      assertion syntax, then compile it with the `pomsky` CLI for the intended regex
+      flavor. Embed the resulting ordinary regex in the target application or language.
+    - >
+      Use built-in `test` blocks to document accepted and rejected strings. The CLI can
+      execute these tests through PCRE2, with the documented caveat that the target
+      engine may differ from PCRE2 in supported behavior.
+related-packages:
+  - id: brew:pcre2
+    reason: >
+      Install PCRE2 when using Pomsky's built-in `test` blocks: the Pomsky CLI compiles
+      a second PCRE2 pattern and runs the declared examples against that engine.
+    rel: adjacent_workflow
+    sources:
+      - https://pomsky-lang.org/docs/reference/constructs/tests/
+      - https://www.pcre.org/current/doc/html/
 tags:
   - cli
   - compiler
@@ -58,9 +103,9 @@ provenance:
     - 'Official Pomsky documentation page: https://pomsky-lang.org/docs/.'
   history-sources:
     - https://pomsky-lang.org/
-    - https://pomsky-lang.org/docs
-    - https://github.com/pomsky-lang/pomsky
-    - https://formulae.brew.sh/formula/pomsky
+    - https://pomsky-lang.org/blog/introducing-pomsky/
+    - https://pomsky-lang.org/docs/get-started/quick-reference/
+    - https://pomsky-lang.org/docs/reference/constructs/tests/
   repo-sources:
     - >
       source_facts.repo already provides https://github.com/pomsky-lang/pomsky, so repo
@@ -76,6 +121,6 @@ category-path:
   - regular-expressions
 display-name-confidence: high
 docs-confidence: high
-history-confidence: medium
+history-confidence: high
 repo-confidence: high
 tags-confidence: high

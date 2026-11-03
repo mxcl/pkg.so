@@ -9,30 +9,90 @@ config-file-location:
 credentials-file-location:
   unix: config.yaml
 history:
-  - >
-    Pomerium emerged from the identity-aware proxy and zero-trust access-control
-    movement that followed Google's BeyondCorp model. Rather than placing applications
-    behind a network VPN, Pomerium puts an authenticating reverse proxy in front of
-    services and makes access decisions from identity, route policy, and request
-    context.
-  - >
-    The project is open-source under Apache-2.0 and is developed around the `pomerium`
-    server binary plus configuration in YAML. Its adoption history sits between
-    infrastructure security and application delivery: teams use it to expose internal
-    web apps, developer tools, and services through identity providers such as
-    OIDC-compatible systems while keeping policy close to the proxy.
-  - >
-    In the ecosystem, Pomerium overlaps with reverse proxies, ingress controllers,
-    service meshes, and commercial zero-trust network access products, but its packaging
-    makes it approachable as an operator-managed component. Homebrew and Nix packaging
-    support local evaluation and developer use, while the upstream documentation covers
-    production deployment patterns for self-hosted access gateways.
-  - >
-    Practitioners commonly deploy Pomerium as a front door for internal applications,
-    configure routes and identity-provider settings in `config.yaml`, and use it to
-    replace or reduce VPN access for browser-based tools. Its role is therefore both
-    security middleware and infrastructure glue: it binds identity, authorization
-    policy, TLS, and reverse proxying into one deployable service.
+  adoption-history:
+    - >
+      Pomerium's official history records its founding in 2019, followed by investment
+      and broad operational adoption. The project expanded from an open-source proxy
+      into Core, managed-control-plane, and self-hosted enterprise deployment models
+      while retaining Core as the shared data-plane engine.
+  package-nerd-significance:
+    - >
+      Pomerium packages authentication, authorization, proxying, and session data
+      services into a deployable identity-aware gateway. It brings BeyondCorp-style
+      per-request policy enforcement to self-hosted infrastructure without requiring a
+      traditional network VPN.
+    - >
+      For operators and packagers, it is notable for supporting a compact all-in-one
+      binary as well as split services, containers, Kubernetes, and operating-system
+      packages. The same declarative configuration can describe identity-provider
+      integration, routes, policy, certificates, and storage.
+  project-history:
+    - >
+      Founder Bobby Allen wrote the original Pomerium code in 2019 to rethink
+      application access control for networks that could no longer be treated as
+      trusted.
+    - >
+      The open-source project evolved into Pomerium Core, the self-managed server and
+      data plane. Managed and enterprise control planes were subsequently built around
+      Core for organizations wanting centralized operations, governance, or hosted
+      management.
+  related-projects:
+    - >
+      OAuth2 Proxy is a narrower authentication reverse proxy and static-file server,
+      useful when validating users through OAuth providers is sufficient without
+      Pomerium's broader context-aware policy model.
+    - >
+      Cloudflare Access with `cloudflared` offers identity-aware access through
+      Cloudflare's managed network and is a deployment-model alternative to operating
+      Pomerium Core yourself.
+  sources:
+    - https://www.pomerium.com/about/
+    - https://www.pomerium.com/core
+    - https://www.pomerium.com/docs
+    - https://www.pomerium.com/docs/internals/configuration
+  summary:
+    - >
+      Pomerium is an open-source identity- and context-aware access proxy that
+      authenticates users, evaluates policy, and proxies approved requests to internal
+      applications and services.
+  timeline:
+    - '2019: Pomerium is founded and the original access-proxy code is written.'
+    - >
+      2020s: The project expands into Core, managed Zero, and self-hosted Enterprise
+      deployment models.
+  usage:
+    - >
+      Configure an identity provider, secrets, and protected routes in `config.yaml` or
+      environment variables, then run the all-in-one service for the simplest
+      deployment. Larger or security-constrained installations can split proxy,
+      authenticate, authorize, and databroker responsibilities.
+    - >
+      Place Pomerium in front of internal applications and define identity- and
+      context-aware route policy. Users authenticate through the configured identity
+      provider, after which Pomerium authorizes each request before forwarding it
+      upstream.
+related-packages:
+  - id: brew:oauth2_proxy
+    reason: >
+      Choose OAuth2 Proxy for a narrower reverse-proxy authentication layer backed by
+      OAuth providers; choose Pomerium when you need continuous context-aware
+      authorization and route policy in addition to sign-in.
+    rel: alternative
+    sources:
+      - https://www.pomerium.com/docs
+      - https://oauth2-proxy.github.io/oauth2-proxy/
+      - https://oauth2-proxy.github.io/oauth2-proxy/configuration/overview/
+  - id: brew:cloudflared
+    reason: >
+      Choose cloudflared with Cloudflare Access when you prefer Cloudflare's managed
+      identity-aware edge and outbound tunnels; choose self-managed Pomerium Core when
+      you want to operate the access gateway and policy plane in your own environment.
+    rel: alternative
+    sources:
+      - https://www.pomerium.com/core
+      - https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/
+      - >
+        https://developers.cloudflare.com/cloudflare-one/setup/secure-private-apps/private-web-app/
 category: security
 package-manager:
   brew: pomerium

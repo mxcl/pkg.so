@@ -6,24 +6,76 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Polypolish was created by Ryan Wick and collaborators for a specific problem in
-    microbial genome assembly: polishing long-read assemblies with short-read evidence
-    without overcorrecting biologically real variation. The project accompanies a 2022
-    Bioinformatics paper that describes the method and places it among genome-polishing
-    tools used after long-read assembly.
-  - >
-    Its origin reflects a shift in genomics practice. Long-read assemblers made complete
-    bacterial genomes easier to produce, but residual small errors still mattered for
-    annotation, comparative genomics, and downstream variant interpretation. Polypolish
-    takes aligned short reads and attempts conservative correction of those errors,
-    complementing assemblers and other polishers rather than replacing them.
-  - >
-    Practitioners use `polypolish` as a command-line step in assembly pipelines:
-    assemble with long reads, align short reads to the assembly, and run Polypolish to
-    improve the consensus. The upstream wiki documents workflow details, while Homebrew
-    packaging makes the executable easy to install on macOS-oriented bioinformatics
-    workstations.
+  adoption-history:
+    - >
+      Polypolish was introduced and benchmarked in a peer-reviewed 2022 software paper
+      focused on long-read bacterial assemblies. The official documentation also
+      supports installation through standalone binaries, source builds, and Bioconda,
+      fitting established bioinformatics packaging workflows.
+  package-nerd-significance:
+    - >
+      Polypolish is notable because a focused Rust command-line program addresses a
+      subtle scientific failure mode: conventional best-hit alignment can leave
+      repeat-region errors without usable read coverage.
+    - >
+      It is also a good example of a composable bioinformatics package. Polypolish does
+      not perform read alignment itself; it consumes deliberately generated all-per-read
+      SAM alignments, making the exact upstream command and flags scientifically
+      important.
+  project-history:
+    - >
+      Ryan Wick and Kathryn Holt developed Polypolish to correct residual errors in
+      long-read assemblies, especially errors hidden in repeated sequence. Their primary
+      paper was published in PLOS Computational Biology in January 2022.
+    - >
+      The project adopted a conservative polishing strategy: it changes a locus only
+      when the short-read evidence strongly supports one unambiguous alternative. Later
+      work added filtering and an extra-careful mode for low-depth data.
+  related-projects:
+    - >
+      BWA-MEM is the principal aligner in the official quick-start workflow; its `-a`
+      option supplies the all-possible-location SAM alignments that make repeat-aware
+      polishing possible.
+    - >
+      Other short-read polishers use different algorithms and can be applied in
+      combination with Polypolish, although only catalog entries with a strong
+      documented relationship are recommended separately.
+  sources:
+    - https://github.com/rrwick/Polypolish
+    - https://github.com/rrwick/Polypolish/wiki
+    - https://github.com/rrwick/Polypolish/wiki/How-to-run-Polypolish
+    - https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1009802
+  summary:
+    - >
+      Polypolish is a conservative short-read polishing program for long-read genome
+      assemblies. It uses alignments that place each read at all possible locations so
+      that it can repair errors in repetitive regions missed by conventional best-hit
+      workflows.
+  timeline:
+    - '2022: The primary Polypolish software paper is published in PLOS Computational Biology.'
+    - >
+      2020s: Filtering, careful-mode, compatibility, and reporting improvements expand
+      the command-line workflow.
+  usage:
+    - >
+      Index the draft assembly with BWA, align each mate file separately with `bwa mem
+      -a`, optionally filter the paired alignments, and pass the assembly plus SAM files
+      to `polypolish polish`. Redirect standard output to the polished FASTA file.
+    - >
+      Use `--careful` for low-depth data when avoiding introduced changes is more
+      important than correcting repeat regions. The official project also recommends
+      combining polishers with different algorithms when pursuing maximum assembly
+      accuracy.
+related-packages:
+  - id: brew:bwa
+    reason: >
+      Use BWA-MEM immediately before Polypolish with the documented `-a` flag and
+      separate mate alignments to create the all-location SAM input required for
+      repeat-aware polishing.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/rrwick/Polypolish/wiki/How-to-run-Polypolish
+      - https://github.com/lh3/bwa
 tags:
   - bioinformatics
   - cli
@@ -57,8 +109,8 @@ provenance:
   history-sources:
     - https://github.com/rrwick/Polypolish
     - https://github.com/rrwick/Polypolish/wiki
-    - https://academic.oup.com/bioinformatics/article/38/13/3388/6588012
-    - https://formulae.brew.sh/formula/polypolish
+    - https://github.com/rrwick/Polypolish/wiki/How-to-run-Polypolish
+    - https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1009802
   repo-sources:
     - >
       source_facts.repo already provides https://github.com/rrwick/Polypolish, so repo
