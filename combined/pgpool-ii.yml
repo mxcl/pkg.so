@@ -15,37 +15,72 @@ credentials-file-location:
     - $prefix/etc/pcp.conf
     - pool_passwd
 history:
-  - >
-    Pgpool-II is PostgreSQL middleware from the Pgpool Global Development Group. The
-    official documentation gives the project copyright span as 2003-2026, while a 2016
-    Pgpool-II history deck places the birth of pgpool in 2003 and pgpool-II in 2006.
-    That same history describes a move from the older pgFoundry/CVS era to pgpool.net
-    and git in November 2011.
-  - >
-    The project began as connection-pooling middleware and expanded into a PostgreSQL
-    cluster-management layer. The 2016 history deck summarizes that arc as an evolution
-    from connection pooling into feature-rich clustering management, with milestones
-    such as failover/failback commands, SERIAL handling, streaming-replication support,
-    query cache, watchdog, and enhanced failover.
-  - >
-    Pgpool-II sits between PostgreSQL clients and PostgreSQL servers while speaking
-    PostgreSQL's frontend/backend protocol on both sides. Applications can treat
-    Pgpool-II as the database endpoint, while PostgreSQL sees Pgpool-II as a client;
-    this is why it is used in deployments that want pooling, read/write routing, or
-    cluster behavior with minimal application changes.
-  - >
-    Operationally, Pgpool-II is used for high availability, read-query load balancing,
-    connection reuse, online recovery, queuing or rejecting excess connections,
-    watchdog-based Pgpool-II failover, and in-memory query caching. In
-    streaming-replication setups it routes writes to the primary and reads to standbys,
-    removes failed nodes from the pool, can promote a standby after primary failure, and
-    exposes a family of PCP commands for administration.
-  - >
-    Its adoption history tracks PostgreSQL's own replication features. The Pgpool-II
-    history deck explicitly notes that the project kept pace with PostgreSQL by adding
-    streaming-replication handling alongside its earlier native replication model,
-    making it a long-running choice for teams that want a single PostgreSQL-facing proxy
-    to combine pooling, load balancing, failover orchestration, and cluster visibility.
+  adoption-history:
+    - >
+      Pgpool-II expanded from a personal connection pooler into a group-maintained
+      PostgreSQL middleware project offering pooling, load balancing, failover,
+      recovery, replication modes, and high availability through Watchdog.
+  package-nerd-significance:
+    - >
+      Pgpool-II is notable in PostgreSQL packaging because one daemon combines roles
+      often split across a lightweight pooler, read proxy, failover controller, and
+      cluster-management layer. Its large set of PCP administration commands also makes
+      it an operational toolkit rather than only a transparent proxy.
+  project-history:
+    - >
+      Tatsuo Ishii began Pgpool as a personal connection-pooling project, publishing its
+      first version in 2003. Pgpool 1.0 added native replication in 2004, and 2.0 added
+      load balancing and PostgreSQL protocol v3 support. Automated failover and
+      primary/standby support followed in 2005.
+    - >
+      In 2006 the software became Pgpool-II. That transition removed earlier limits,
+      introduced features including parallel-query mode and Pgpool Control Protocol
+      commands, and moved ownership from a personal project to the Pgpool Development
+      Group.
+  related-projects:
+    - >
+      PostgreSQL supplies the backend servers and wire protocol that Pgpool-II pools and
+      proxies.
+    - >
+      PgBouncer addresses the narrower connection-pooling problem with a deliberately
+      lightweight design, while Pgpool-II additionally covers load balancing, failover,
+      recovery, and Pgpool-II node coordination.
+  sources:
+    - https://www.pgpool.net/docs/latest/en/html/configuring-pcp-conf.html
+    - https://www.pgpool.net/docs/latest/en/html/configuring-pgpool.html
+    - https://www.pgpool.net/docs/latest/en/html/history.html
+    - https://www.pgpool.net/docs/latest/en/html/intro-whatis.html
+  summary:
+    - >
+      Pgpool-II is middleware placed between PostgreSQL clients and a pool of PostgreSQL
+      servers. It can reuse backend connections, distribute reads, coordinate failover
+      and recovery, and present the PostgreSQL protocol transparently to applications.
+  timeline:
+    - '2003: Tatsuo Ishii published the first Pgpool version.'
+    - >
+      2004: Pgpool added native replication, load balancing, and PostgreSQL protocol v3
+      support.
+    - '2005: Automated failover and primary/standby support were added.'
+    - '2006: Pgpool became the group-maintained Pgpool-II project.'
+  usage:
+    - >
+      Operators select a clustering mode, define backend nodes and authentication in
+      `pgpool.conf`, optionally enable `pool_hba.conf`, and point applications at
+      Pgpool-II as though it were a PostgreSQL server.
+    - >
+      `pcp.conf` authenticates the administrative PCP interface. Client or backend
+      passwords may be held in `pool_passwd`, whose relative default is resolved from
+      the directory containing the main configuration file.
+related-packages:
+  - id: brew:pgbouncer
+    reason: >
+      Choose PgBouncer when you need a smaller PostgreSQL connection pooler without
+      Pgpool-II's integrated load-balancing, recovery, failover, and Watchdog
+      cluster-management scope.
+    rel: alternative
+    sources:
+      - https://www.pgbouncer.org/features.html
+      - https://www.pgpool.net/docs/latest/en/html/intro-whatis.html
 category: developer-tools
 package-manager:
   apk: pgpool

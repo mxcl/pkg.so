@@ -8,37 +8,79 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PGroonga is a PostgreSQL extension that adds an index access method backed by
-    Groonga, the embeddable full-text search engine also used in projects such as
-    Mroonga. The PGroonga project released 1.0.0 on October 29, 2015, describing it as
-    the first major release and as a way to make PostgreSQL fast for full-text search
-    across languages.
-  - >
-    The extension exists because PostgreSQL's built-in text search and contrib search
-    modules have language and indexing tradeoffs. PGroonga's own comparison with
-    textsearch and pg_trgm emphasizes support for language-independent search by
-    default, especially for text that is not naturally separated into alphabetic words,
-    such as Japanese, Chinese, and Korean.
-  - >
-    PGroonga's practical model is deliberately PostgreSQL-native: install the extension,
-    create an index with USING pgroonga, and query through operators or even LIKE
-    patterns that can use the index. PostgreSQL.org release announcements describe usage
-    as creating a PGroonga index on a column and filtering in WHERE, with LIKE
-    acceleration available for applications that already issue LIKE queries.
-  - >
-    In the ecosystem, PGroonga occupies the multilingual full-text-search slot for
-    PostgreSQL users who want search inside the database rather than a separate
-    Elasticsearch/Solr-style service. Supabase documentation presents it as a hosted
-    Postgres extension for multilingual full text search, and the PGroonga documentation
-    frames the benefit as zero-ETL search against all languages by indexing PostgreSQL
-    data directly.
-  - >
-    The project has continued through major branches such as 3.x and 4.x while tracking
-    PostgreSQL planner and version changes. Release notes for PGroonga 4.0.4 describe
-    PostgreSQL 18 ordered-index-scan support, showing the extension's role as a
-    PostgreSQL indexing subsystem rather than only a wrapper around an external search
-    engine.
+  adoption-history:
+    - >
+      PGroonga was packaged across Linux distributions and Windows as its supported
+      PostgreSQL and Groonga matrix grew. Its news archive records continuing platform
+      additions, PostgreSQL-major support, replication work, and production-oriented
+      maintenance.
+    - >
+      The extension's principal adoption niche is fast multilingual full-text search
+      inside PostgreSQL, especially where built-in indexing and tokenization are
+      insufficient for Japanese and other language-independent search requirements.
+  package-nerd-significance:
+    - >
+      PGroonga is an unusual cross-ecosystem package: a PostgreSQL extension that embeds
+      the Groonga search engine as an index access method. It gives SQL users Groonga's
+      multilingual search without operating a separate search service.
+    - >
+      It is also valuable to extension packagers because compatibility spans PostgreSQL,
+      Groonga, operating-system packages, replication behavior, and extension upgrade
+      SQL—not merely one executable.
+  project-history:
+    - >
+      PGroonga's first release was published on January 29, 2015, followed by version
+      1.0.0 on October 29, 2015. Early releases rapidly added data-type support,
+      customizable tokenizers and normalizers, Windows packages, highlighting, snippets,
+      and JSONB indexing.
+    - >
+      Version 2.0.0 arrived on August 17, 2017. It introduced PostgreSQL
+      logical-replication support and moved functions, operators, and operator classes
+      toward `pgroonga_`-prefixed names in the current schema while retaining backward
+      compatibility with the original API.
+  related-projects:
+    - Groonga supplies the underlying full-text search engine and indexing capabilities.
+    - >
+      PostgreSQL supplies the extension system, SQL interface, and index-access
+      framework through which PGroonga operates.
+  sources:
+    - https://groonga.org/related-projects.html
+    - https://pgroonga.github.io/
+    - https://pgroonga.github.io/news/
+    - https://pgroonga.github.io/reference/
+    - https://pgroonga.github.io/tutorial/
+  summary:
+    - >
+      PGroonga is a PostgreSQL extension that uses Groonga as an index, adding fast
+      multilingual full-text search along with regular-expression, similarity, array,
+      JSON, equality, and range-search capabilities.
+  timeline:
+    - '2015: The first PGroonga release was published on January 29.'
+    - '2015: PGroonga 1.0.0 was released on October 29.'
+    - >
+      2017: PGroonga 2.0.0 added logical-replication support and introduced the current
+      prefixed API.
+    - '2025: PGroonga 4.0.0 removed the long-deprecated version 1 API.'
+  usage:
+    - >
+      After installing the extension files, a database administrator runs `CREATE
+      EXTENSION pgroonga` and creates indexes with `CREATE INDEX ... USING pgroonga`.
+      Applications then query through PGroonga operators and functions while remaining
+      inside PostgreSQL SQL.
+    - >
+      PGroonga uses PostgreSQL extension settings and SQL objects rather than a
+      standalone user configuration or credentials file. Optional behavior is controlled
+      through PostgreSQL parameters, index options, and SQL.
+related-packages:
+  - id: brew:groonga
+    reason: >
+      Groonga is the search engine embedded by PGroonga, so install or study it when
+      working on the native search layer, tokenizers, or PGroonga's underlying indexing
+      behavior.
+    rel: adjacent_workflow
+    sources:
+      - https://pgroonga.github.io/
+      - https://groonga.org/related-projects.html
 category: data
 package-manager:
   brew: pgroonga
