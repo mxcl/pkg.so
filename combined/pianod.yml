@@ -5,8 +5,18 @@ repo: null
 docs:
   - https://deviousfish.com/Pianod/Documentation/pianod.html
   - https://deviousfish.com/Pianod2/index.html
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  unix:
+    - $XDG_CONFIG_HOME/pianod2/startscript
+    - ~/.config/pianod2/startscript
+    - $(sysconfdir)/pianod2/startscript
+    - ./pianod2/startscript
+credentials-file-location:
+  unix:
+    - $XDG_CONFIG_HOME/pianod2/passwd
+    - ~/.config/pianod2/passwd
+    - $(sysconfdir)/pianod2/passwd
+    - ./pianod2/passwd
 history:
   adoption-history:
     - >
@@ -48,6 +58,26 @@ history:
       Users run the player as a daemon and control it with the included piano shell
       client, netcat, telnet, WebSockets, or HTTP-based clients. pianod2 offers
       traditional line-oriented commands as well as JSON requests.
+related-packages:
+  - id: brew:pianobar
+    reason: >
+      Choose pianobar for direct interactive Pandora playback in one terminal; choose
+      pianod when playback must remain in a daemon and be controlled by scripts or
+      remote clients.
+    rel: alternative
+    sources:
+      - https://deviousfish.com/pianod/
+      - https://6xq.net/pianobar/
+  - id: brew:mpd
+    reason: >
+      Choose Music Player Daemon for the mature client ecosystem and local music
+      database, while pianod is oriented toward Pandora and its successor's mixed
+      streaming-and-local sources.
+    rel: alternative
+    sources:
+      - https://deviousfish.com/pianod/
+      - https://www.musicpd.org/
+      - https://mpd.readthedocs.io/en/stable/user.html
 category: media
 package-manager:
   brew: pianod

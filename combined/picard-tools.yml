@@ -8,34 +8,84 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Picard Tools is Broad Institute's Java toolkit for manipulating high-throughput
-    sequencing files, especially SAM, BAM, CRAM, and VCF. The public GitHub repository
-    for `broadinstitute/picard` was created in March 2014, but the tooling fits into the
-    older Broad/GATK ecosystem of Java command-line genomics utilities. Picard is
-    implemented on top of HTSJDK, the Java library used for reading and writing the HTS
-    file formats defined by the hts-specs project.
-  - >
-    The package became a standard part of next-generation sequencing preprocessing
-    because it bundled many small, format-aware operations into one jar: read-group
-    editing, duplicate marking, file conversion, interval-list handling, validation, and
-    QC metrics. Broad's own documentation treats Picard tools as first-class entries in
-    the GATK tool index, and the March 2015 GATK workshop material included mapping,
-    processing, and duplicate marking with Picard.
-  - >
-    Its best-known workflow role is duplicate marking. `MarkDuplicates` identifies
-    duplicate reads in SAM/BAM data, emits a marked output file and metrics file, and
-    handles PCR and optical duplicate concepts used by downstream variant-calling
-    workflows. Later duplicate-marking tools frequently benchmark against Picard:
-    SAMBLASTER compared speed and memory against PICARD in 2014, and FastDup described
-    Picard MarkDuplicates as a widely recognized gold-standard baseline in 2025.
-  - >
-    Practitioners usually run Picard as `java -jar picard.jar ToolName OPTION=value`, or
-    through package-manager wrappers that expose a `picard` command. In pipelines it is
-    often called between alignment and variant calling, where strict SAM/BAM/CRAM
-    validation, read-group metadata, coordinate sorting assumptions, duplicate flags,
-    metrics files, and interval-list conversions matter more than having a single
-    monolithic workflow engine.
+  adoption-history:
+    - >
+      Picard became a standard component of next-generation sequencing preprocessing
+      because it groups many format-aware operations into one toolkit: read-group
+      editing, sorting, conversion, duplicate marking, validation, interval handling,
+      and sequencing QC metrics.
+    - >
+      The Broad Institute's GATK 4 project explicitly brings together established tools
+      from the GATK and Picard codebases. Picard is also broadly distributed through
+      scientific and general-purpose package ecosystems, making its command semantics
+      common in reproducible genomics pipelines.
+  package-nerd-significance:
+    - >
+      Picard is package-nerd significant because it combines a large family of narrowly
+      scoped scientific commands in one Java artifact. Pipeline maintainers care about
+      its Java runtime, HTSJDK compatibility, strict format validation, reference and
+      index assumptions, metrics outputs, and behavior changes that can affect
+      reproducibility.
+    - >
+      Its best-known command, MarkDuplicates, made Picard a standard reference point for
+      duplicate-marking implementations. The package often sits between an aligner and
+      downstream variant calling, where metadata and file-format correctness are part of
+      the scientific record.
+  project-history:
+    - >
+      Picard Tools is the Broad Institute's Java toolkit for manipulating
+      high-throughput sequencing formats including SAM, BAM, CRAM, and VCF. The current
+      public repository was established in 2014, while the toolkit belongs to the older
+      Broad sequencing-analysis ecosystem.
+    - >
+      Picard is implemented on HTSJDK, the Java library for accessing common sequencing
+      formats. Its tools later became closely integrated with GATK; GATK 4 describes its
+      mission as bringing together established GATK and Picard tools under a streamlined
+      framework.
+  related-projects:
+    - HTSJDK supplies Picard's Java format-access layer.
+    - GATK incorporates established Picard tools into a broader variant-discovery toolkit.
+    - The hts-specs project defines the SAM, BAM, CRAM, and VCF formats that Picard processes.
+  sources:
+    - https://broadinstitute.github.io/picard/
+    - https://broadinstitute.github.io/picard/command-line-overview.html
+    - https://github.com/broadinstitute/gatk
+    - https://github.com/broadinstitute/picard
+  summary:
+    - >
+      Picard Tools is the Broad Institute's Java command-line toolkit for manipulating,
+      validating, converting, and collecting metrics from high-throughput sequencing
+      data.
+  timeline:
+    - '2014: The current broadinstitute/picard public repository was established.'
+    - >
+      2019: The official repository documented Picard Toolkit as its recommended
+      software citation.
+    - 'GATK 4 era: Established Picard tools were incorporated into the unified GATK framework.'
+    - '2020s: Picard continued evolving with HTSJDK, Java, BAM, CRAM, and cloud-I/O changes.'
+  usage:
+    - >
+      Practitioners invoke individual tools through the Picard jar or a
+      package-manager-provided picard wrapper. Common pipeline steps include adding read
+      groups, sorting alignments, marking duplicates, validating SAM/BAM files,
+      converting formats, manipulating interval lists, and producing library or
+      sequencing metrics.
+    - >
+      Picard is most often scripted between alignment and variant analysis. It has no
+      general per-user configuration or credential file; behavior is supplied through
+      command options, JVM arguments, input data, references, and environment-specific
+      cloud authentication when applicable.
+related-packages:
+  - id: brew:samtools
+    reason: >
+      Choose SAMtools for fast C-based inspection, conversion, sorting, indexing, and
+      streaming of SAM/BAM/CRAM files; choose Picard when Broad-style Java tools,
+      duplicate marking, validation, and detailed sequencing metrics are central to the
+      workflow.
+    rel: alternative
+    sources:
+      - https://broadinstitute.github.io/picard/command-line-overview.html
+      - https://www.htslib.org/doc/samtools.html
 category: science
 package-manager:
   apk: picard

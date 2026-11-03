@@ -8,37 +8,57 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PhysicsFS is Ryan C. Gordon's portable C file-I/O abstraction for games and
-    game-like applications. Its download archive begins with `physfs-0.1.0` on
-    2001-08-01, and the official homepage says the design was partly inspired by Quake
-    3's file subsystem: one write directory, a read search path, and archives treated
-    like transparent directories.
-  - >
-    The library's main idea is a virtual filesystem assembled from directories and
-    archives. Applications mount ZIP, 7z, ISO, GRP, PAK, HOG, MVL, WAD, VDF, SLB, and
-    native filesystem sources into a single hierarchy, then read files without caring
-    which archive supplied them. Writes are restricted to the configured write
-    directory, and `.` / `..` path elements and symlink traversal are constrained for
-    safety.
-  - >
-    PhysicsFS became a familiar small dependency in open-source game packaging because
-    it solves asset lookup, mod overlays, CD-ROM/data-directory search paths, save-file
-    placement, and cross-platform path handling without pulling in a whole engine. Its
-    homepage notes portable C, direct embedding through a handful of C files and a
-    header, and wide platform coverage from Unix-like systems and Windows to mobile,
-    console, Emscripten, and legacy platforms.
-  - >
-    The major release history is conservative. PhysicsFS 2.0 added archive mounting at
-    arbitrary points in the search tree; PhysicsFS 3.0.0 was announced in 2017 as a new
-    major release that remained source- and binary-compatible with 1.0 and 2.0 users;
-    PhysicsFS 3.2.0 in 2022 opened another stable branch while keeping API/ABI
-    compatibility back to PhysicsFS 1.0.
-  - >
-    In practice, users rarely run the bundled `test_physfs` outside packaging checks.
-    The package matters as a library: game engines, media frameworks, and applications
-    link it so user data, shipped assets, patches, and mod archives can be presented as
-    one predictable filesystem across platforms.
+  adoption-history:
+    - >
+      PhysicsFS became a broadly packaged dependency for games and multimedia
+      applications. Its official homepage highlights portable C, straightforward
+      embedding, extensive platform support, and distribution through operating-system
+      package managers.
+  package-nerd-significance:
+    - >
+      PhysicsFS is a characteristic game-development dependency: small, portable,
+      ABI-sensitive, and usually encountered transitively rather than invoked directly.
+      It gives packagers a common abstraction for asset archives, mods, patches, save
+      data, and platform-specific paths without requiring a complete game engine.
+  project-history:
+    - >
+      Ryan C. Gordon created PhysicsFS as a portable file-I/O abstraction intended
+      primarily for games. Its design was partly inspired by Quake III's filesystem:
+      applications define one protected write directory and a search path composed of
+      directories and archives that appear as a single hierarchy.
+    - >
+      The official download archive begins with PhysicsFS 0.1.0 in August 2001. Version
+      1.0.0 followed in 2004, 2.0.0 in 2009, and 3.0.0 in 2017. The project
+      progressively added formats including 7z, ISO, VDF, SLB, GRP, PAK, HOG, MVL, WAD,
+      and native directories.
+  related-projects:
+    - >
+      PhysicsFS was inspired in part by Quake III's filesystem design. It is commonly
+      embedded by games, engines, and multimedia applications that need
+      archive-transparent asset access.
+  sources:
+    - https://icculus.org/physfs/
+    - https://icculus.org/physfs/docs/html/
+    - https://icculus.org/physfs/downloads/
+  summary:
+    - >
+      PhysicsFS is a portable C library that exposes directories and several archive
+      formats through one virtual filesystem, with writes confined to an
+      application-selected directory.
+  timeline:
+    - '2001: PhysicsFS 0.1.0 appeared in the official download archive.'
+    - '2004: PhysicsFS 1.0.0 was released.'
+    - '2009: PhysicsFS 2.0.0 introduced the next major API generation.'
+    - '2017: PhysicsFS 3.0.0 added another stable major series.'
+    - '2019: PhysicsFS 3.0.2 was published on the official site.'
+  usage:
+    - >
+      Developers mount asset directories or archives into a search path and use the
+      PhysicsFS API to read them through a uniform hierarchy. Applications separately
+      select a write directory for saves, configuration, generated data, or other
+      mutable files. The installed test_physfs executable is principally a diagnostic
+      tool; the package's normal role is as a linked or embedded library.
+related-packages: []
 category: developer-tools
 package-manager:
   apk: physfs
