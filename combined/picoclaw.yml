@@ -10,25 +10,68 @@ config-file-location:
 credentials-file-location:
   unix: ~/.picoclaw/.security.yml
 history:
-  - >
-    PicoClaw is a Sipeed-initiated open-source personal AI assistant written in Go. The
-    README describes it as an independent project, not a fork of OpenClaw or NanoBot,
-    while also saying it was inspired by NanoBot and rebuilt from scratch in Go through
-    a self-bootstrapping migration process. The GitHub repository was created in
-    February 2026.
-  - >
-    The project is positioned around extreme deployment constraints: a single binary,
-    low memory use, fast startup, and support for inexpensive Raspberry Pi, RISC-V, ARM,
-    Android, Docker, and cloud targets. The official site presents it as a self-hosted
-    assistant that connects to external LLM providers while keeping configuration and
-    conversation state local.
-  - >
-    Practitioners use the `picoclaw` CLI to initialize a workspace, run an agent
-    session, manage authentication, start a gateway service, manage cron-like scheduled
-    tasks, configure MCP servers, and select models. Its ecosystem role is early but
-    clear: it packages agent, bot gateway, scheduling, provider configuration, and
-    embedded-device deployment into a small Go binary rather than a Python or TypeScript
-    service stack.
+  adoption-history:
+    - >
+      PicoClaw quickly expanded from a terminal assistant into a multi-channel agent
+      supporting desktop launchers, messaging integrations, Docker, Android, and small
+      Linux boards.
+    - >
+      The project targets inexpensive and resource-constrained machines, including ARM
+      and RISC-V systems, while retaining conventional desktop and server deployment
+      options.
+  package-nerd-significance:
+    - >
+      PicoClaw is interesting to package enthusiasts because it compresses a
+      personal-agent stack into a portable Go binary with low runtime overhead and
+      support for multiple processor architectures.
+    - >
+      Its package includes more than a chat client: it manages model providers,
+      messaging channels, workspaces, persistent memory, scheduled jobs, tools, skills,
+      and MCP servers.
+  project-history:
+    - >
+      Sipeed initiated PicoClaw as an independent open-source project written from
+      scratch in Go. The project says it was inspired by NanoBot but is not a fork of
+      NanoBot, OpenClaw, or another agent framework.
+    - >
+      The official history describes an AI-assisted, self-bootstrapping implementation
+      process followed by human review and optimization. Subsequent development added a
+      Web UI, MCP support, more messaging channels, agent orchestration, and a separated
+      security configuration.
+  related-projects:
+    - >
+      The official documentation compares PicoClaw with OpenClaw and NanoBot,
+      positioning PicoClaw around a smaller memory footprint, faster startup, and
+      inexpensive edge hardware.
+  sources:
+    - https://docs.picoclaw.io/docs/
+    - https://docs.picoclaw.io/docs/changelog/
+    - https://github.com/sipeed/picoclaw#readme
+  summary:
+    - >
+      PicoClaw is a lightweight, self-hosted personal AI assistant and agent runtime
+      implemented in Go for desktops, servers, and low-cost edge devices.
+  timeline:
+    - '2026: PicoClaw was publicly released in February.'
+    - >
+      2026: Web UI, MCP, additional messaging channels, agent orchestration, and
+      separated secret storage followed during early development.
+  usage:
+    - >
+      Run `picoclaw onboard` to create the configuration and workspace, use `picoclaw
+      agent` for one-shot or interactive conversations, and start `picoclaw gateway` to
+      connect configured chat platforms. Provider keys and channel tokens should be
+      stored in `.security.yml`.
+related-packages:
+  - id: brew:openclaw-cli
+    reason: >
+      Choose OpenClaw for its broader, more resource-intensive local-agent and gateway
+      ecosystem; choose PicoClaw when fast startup and operation on constrained edge
+      hardware are priorities.
+    rel: alternative
+    sources:
+      - https://docs.picoclaw.io/docs/
+      - https://docs.openclaw.ai/
 category: ai
 package-manager:
   brew: picoclaw

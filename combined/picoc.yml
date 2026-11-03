@@ -7,30 +7,48 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PicoC is Zik Saleeba's very small C interpreter for scripting. The README says it
-    was originally written as the script language for a UAV's onboard flight system,
-    then generalized for robotic, embedded, and non-embedded applications. Its copyright
-    notice covers 2009-2011, and the project originally lived on Google Code before the
-    maintained project moved to GitLab.
-  - >
-    The design is intentionally constrained: the core C source is described as roughly
-    3,500 lines, not a complete ISO C implementation, but enough of the language to be
-    useful as an embeddable interpreter. The README says compiled PicoC takes only a few
-    kilobytes of code space, uses little data space, is easy to port, and is
-    feature-frozen to preserve its small size.
-  - >
-    PicoC's ecosystem role is less a general developer workstation language and more an
-    embeddable scripting engine. Porting centers on `platform.h`, platform support
-    files, and a custom library of host functions exposed to user programs. That model
-    lets a product or embedded system offer C-like scripts while deciding exactly which
-    I/O routines and host APIs scripts may call.
-  - >
-    Evidence of adoption appears in operating-system and product packaging. FreeBSD
-    added a `lang/picoc` port on September 3, 2010, and Homebrew/Nix distribute the
-    `picoc` executable. Loxone's Custom Script Programming documentation states that its
-    custom scripting uses PicoC, while warning users that the full C specification is
-    not implemented and that scripts run interpreted in separate tasks.
+  adoption-history:
+    - >
+      The official README records testing on x86, PowerPC, ARM, UltraSPARC, PA-RISC, and
+      Blackfin systems and describes the interpreter as straightforward to port to
+      additional targets.
+    - >
+      PicoC remained useful beyond its original UAV setting as a small scripting engine
+      for robotic, embedded, and conventional host applications.
+  package-nerd-significance:
+    - >
+      PicoC is notable as a deliberately incomplete but readable C interpreter whose
+      core was kept to roughly 3,500 lines. Its small code and data footprint make it
+      useful where a conventional compiler toolchain or larger scripting runtime is
+      unsuitable.
+    - >
+      The feature freeze is part of its packaging identity: maintainers receive a
+      compact, stable interpreter rather than a project pursuing full ISO C conformance.
+  project-history:
+    - >
+      Zik Saleeba originally wrote PicoC as the scripting language for a UAV's onboard
+      flight system. It was later generalized for robotic, embedded, and non-embedded
+      use.
+    - >
+      By the repository's 2011 README revision, PicoC was feature-frozen so that future
+      development would not undermine its intentionally small footprint.
+  related-projects:
+    - >
+      PicoC implements an essential subset of C rather than the complete ISO C language
+      and can be embedded with platform-specific I/O and library functions.
+  sources:
+    - https://gitlab.com/zsaleeba/picoc/-/blob/master/README
+  summary:
+    - PicoC is a very small C interpreter designed for scripting and embedded use.
+  timeline:
+    - "2009: PicoC's documented copyright period began."
+    - '2011: The project README described PicoC as feature-frozen.'
+  usage:
+    - >
+      Run small C programs as scripts, or port the interpreter by selecting a platform
+      in `platform.h`, implementing host I/O routines, and exposing the desired native
+      library functions.
+related-packages: []
 category: language-runtime
 package-manager:
   brew: picoc
