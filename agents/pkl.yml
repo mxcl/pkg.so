@@ -10,32 +10,65 @@ config-file-location:
     - ~/.pkl/settings.pkl
 credentials-file-location: null
 history:
-  - >
-    Pkl is Apple's configuration-as-code language, introduced as an open source first
-    release on February 1, 2024. The project positions Pkl between static data formats
-    such as JSON, YAML, and property lists and general-purpose programming languages:
-    configuration is written in a statically typed, object-oriented language and
-    rendered into formats that existing systems already consume.
-  - >
-    The language's lineage is explicit in Apple's project description: Pkl is a
-    special-purpose configuration language with validation and tooling, able to generate
-    JSON, YAML, XML, property lists, Java properties, textproto, and related outputs, or
-    to be embedded directly into application runtimes. That makes the `pkl` CLI both a
-    renderer for checked configuration and a REPL/test runner for interactive module
-    development.
-  - >
-    Adoption has been built around an Apple-maintained toolchain rather than a single
-    binary alone. The main repository links to a wider ecosystem of bindings and
-    integrations, including Go and Swift bindings with code generation, JVM examples,
-    Kubernetes templates, Spring Boot integration, an LSP server, editor support for
-    JetBrains IDEs, VS Code, Neovim, and shared packages in pkl-pantry.
-  - >
-    Practitioners use Pkl in two main modes: as a command-line generator that evaluates
-    `.pkl` modules into checked JSON/YAML/etc. for deployment systems, and as an
-    embedded configuration language through runtime bindings. The CLI is distributed as
-    native macOS, Linux, Alpine Linux, and Windows executables plus a Java executable;
-    package distribution includes Homebrew and winget entries in the input package
-    metadata.
+  adoption-history:
+    - >
+      Pkl launched with an Apple-maintained ecosystem that includes a CLI, language
+      bindings, code generators, editor integrations, shared packages, and a language
+      server. The supplied package facts record distribution through Homebrew, MacPorts,
+      Nix, and Windows Package Manager.
+  package-nerd-significance:
+    - >
+      Pkl occupies the niche between static serialization formats and general-purpose
+      configuration DSLs. Package users get a native CLI that can validate, test,
+      resolve dependencies, package modules, and render typed configuration into formats
+      already consumed by deployment systems.
+  project-history:
+    - >
+      Apple's Pkl team announced the first open-source release on February 1, 2024. The
+      project was presented as an embeddable configuration language intended to address
+      repetition, weak validation, and poor tooling in large JSON, YAML, and
+      property-list configurations.
+    - >
+      The project subsequently expanded its tooling through the Pkl Evolution proposal
+      process, runtime bindings, editor integrations, a package ecosystem, formatting
+      support, and a dedicated Language Server.
+  related-projects:
+    - >
+      The official ecosystem includes pkl-lsp for editor tooling, pkl-intellij,
+      pkl-neovim, pkl-vscode, runtime bindings, code generators, and the pkl-pantry
+      collection of reusable packages.
+  sources:
+    - https://pkl-lang.org/blog/introducing-pkl.html
+    - https://pkl-lang.org/main/current/index.html
+    - https://pkl-lang.org/main/current/pkl-cli/index.html
+    - https://pkl-lang.org/main/current/tools.html
+  summary:
+    - >
+      Pkl, pronounced “Pickle,” is an embeddable configuration language from Apple with
+      data templating, validation, and rendering support. This package supplies its
+      command-line evaluator and development tools.
+  timeline:
+    - "2024: Apple announced Pkl's first open-source release."
+    - '2024: The Pkl Evolution process and broader editor-tooling ecosystem were introduced.'
+    - '2024: The Pkl Language Server was released.'
+  usage:
+    - >
+      Users run `pkl eval` to render modules, `pkl test` for configuration tests, `pkl
+      repl` for interactive work, and project commands to resolve or package
+      dependencies. Projects use `PklProject` and generated `PklProject.deps.json`
+      files, while CLI-wide settings may be placed in the documented per-user settings
+      file.
+related-packages:
+  - id: brew:pkl-lsp
+    reason: >
+      Add the official Pkl Language Server when editing Pkl in an LSP-capable editor; it
+      supplies diagnostics, completion, navigation, project synchronization, and
+      package-download workflows around code evaluated by the Pkl CLI.
+    rel: adjacent_workflow
+    sources:
+      - https://pkl-lang.org/main/current/tools.html
+      - https://pkl-lang.org/lsp/current/index.html
+      - https://pkl-lang.org/lsp/current/integration.html
 tags:
   - cli
   - configuration
@@ -61,12 +94,9 @@ provenance:
     - Official Pkl documentation is hosted under pkl-lang.org/main/current.
   history-sources:
     - https://pkl-lang.org/blog/introducing-pkl.html
-    - https://opensource.apple.com/projects/pkl/
-    - https://github.com/apple/pkl
+    - https://pkl-lang.org/main/current/index.html
     - https://pkl-lang.org/main/current/pkl-cli/index.html
-    - https://github.com/apple/pkl-go
-    - https://github.com/apple/pkl-swift
-    - source_facts.package-manager
+    - https://pkl-lang.org/main/current/tools.html
   repo-sources:
     - source_facts.repo is already populated, so repo was not re-determined per instruction.
   tags-sources:

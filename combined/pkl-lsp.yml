@@ -8,33 +8,66 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    pkl-lsp belongs to Apple's Pkl ecosystem. Pkl's first open-source release was
-    announced on February 1, 2024 as a programming language for producing configuration,
-    designed to sit between static formats such as JSON/YAML/property lists and full
-    general-purpose-language DSLs. Apple describes Pkl as an embedded configuration
-    language with validation and tooling, able to generate JSON, YAML, and other static
-    formats or run inside application runtimes.
-  - >
-    The language-server project followed the editor-tooling plan laid out in the Pkl
-    launch material. The launch post emphasized editor feedback, validation, navigation,
-    and autocompletion, and later notes on that page record that the Pkl Language Server
-    was released on October 10, 2024 to enable richer support for the VS Code and Neovim
-    plugins.
-  - >
-    pkl-lsp implements the server side of the Language Server Protocol for Pkl and is
-    intentionally low-level. The integration docs say it is meant to be bundled into
-    editor plugins, published through Maven Central and GitHub releases, and run as a
-    Java jar; Maven Central identifies the artifact as org.pkl-lang:pkl-lsp and
-    describes it as the CLI for the Pkl Language Server.
-  - >
-    Practitioners usually do not run pkl-lsp as a standalone daily tool. Editor
-    integrations launch it to provide Pkl-specific completion, typechecking,
-    go-to-definition, quick fixes, formatting-related behavior, package download
-    requests, and project syncing. The Neovim plugin documentation shows the operational
-    model: install the plugin, install or download pkl-lsp, then configure the editor to
-    start either java -jar /path/to/pkl-lsp.jar or the Homebrew-provided pkl-lsp
-    executable.
+  adoption-history:
+    - >
+      The server enables a shared editor-tooling implementation for Pkl clients.
+      Official Pkl tooling lists integrations for VS Code and Neovim, while the supplied
+      package facts record Homebrew and Nix distribution.
+    - >
+      Its integration contract is deliberately editor-oriented: clients launch or bundle
+      the server, exchange standard LSP messages, and may implement Pkl-specific
+      requests for package downloads, file contents, project synchronization, and
+      actionable notifications.
+  package-nerd-significance:
+    - >
+      pkl-lsp separates Pkl language intelligence from any one editor, giving package
+      maintainers and plugin authors a reusable server with a documented protocol and
+      release cycle. It also demonstrates the common packaging boundary between a
+      language runtime, an LSP server, and editor-specific clients.
+  project-history:
+    - >
+      Pkl's February 2024 launch material stated that Language Server Protocol support
+      was planned alongside the initial IntelliJ tooling.
+    - >
+      The pkl-lsp changelog records its initial release in October 2024. The
+      accompanying update to Pkl's launch announcement noted that the server enabled
+      richer support for the VS Code and Neovim plugins.
+  related-projects:
+    - >
+      pkl-lsp is part of the Pkl ecosystem and relies on the Pkl CLI for workflows such
+      as project synchronization and package downloading. Editor plugins act as its
+      clients.
+  sources:
+    - https://pkl-lang.org/blog/introducing-pkl.html
+    - https://pkl-lang.org/lsp/current/CHANGELOG.html
+    - https://pkl-lang.org/lsp/current/index.html
+    - https://pkl-lang.org/lsp/current/integration.html
+  summary:
+    - >
+      Pkl Language Server is the official Language Server Protocol implementation for
+      Pkl, intended to be integrated into editor plugins rather than used as a
+      standalone authoring interface.
+  timeline:
+    - '2024: Pkl launched with Language Server Protocol support on its tooling roadmap.'
+    - '2024: pkl-lsp made its initial public release.'
+    - '2024: The server enabled richer VS Code and Neovim support.'
+  usage:
+    - >
+      Editor integrations start pkl-lsp and use it for Pkl diagnostics, completion,
+      navigation, quick fixes, formatting-related behavior, package downloads, and
+      project synchronization. Client configuration can provide `pkl.cli.path`;
+      otherwise the server searches `PATH`, so there is no official standalone
+      configuration-file location.
+related-packages:
+  - id: brew:pkl
+    reason: >
+      Install the Pkl CLI alongside the language server because pkl-lsp uses it for
+      project synchronization and package downloading, locating `pkl` on `PATH` or
+      through the editor's `pkl.cli.path` setting.
+    rel: adjacent_workflow
+    sources:
+      - https://pkl-lang.org/lsp/current/integration.html
+      - https://pkl-lang.org/main/current/pkl-cli/index.html
 category: developer-tools
 package-manager:
   brew: pkl-lsp
