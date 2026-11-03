@@ -1,37 +1,91 @@
 id: brew:pocketbase
 display-name: PocketBase
 homepage: https://pocketbase.io/
-repo: null
+repo: https://ganigeorgiev.com/pocketbase/pocketbase
 docs:
   - https://pocketbase.io/docs
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PocketBase was introduced publicly in 2022 as a small open-source Go backend by
-    Georgi Ganev. In the launch discussion, the author described it as a project built
-    over the preceding months, initially created as the backend for Presentator v3, and
-    positioned it as a lightweight Firebase/Supabase alternative that compiles to a
-    single portable binary.
-  - >
-    The project found adoption because it combined several common backend chores in one
-    deployable artifact: SQLite storage, realtime subscriptions, authentication, file
-    handling, an admin UI, and a REST-like API. That made it attractive to solo
-    developers, prototypes, internal tools, offline-friendly apps, and small services
-    where operating a separate database, auth service, storage service, and admin panel
-    would be more work than the application needs.
-  - >
-    PocketBase's ecosystem role is deliberately hybrid. It can be run as a standalone
-    backend downloaded as a small executable, or used as a Go framework for custom
-    routes, hooks, migrations, and embedded application logic. Practitioners commonly
-    start it as a ready-made backend for frontend apps, then extend it with Go or
-    JavaScript hooks when business logic outgrows configuration.
-  - >
-    Packaging and distribution reinforce the single-binary model: the official docs lead
-    with downloading a prebuilt executable, the GitHub repository is the source and
-    release hub, SDKs let clients speak to the API from frontend and mobile code, and
-    package managers such as Homebrew provide a familiar installation path for local
-    development and deployment scripts.
+  adoption-history:
+    - >
+      PocketBase found a niche among prototypes, internal tools, mobile and web
+      applications, and self-hosted projects that wanted backend services without
+      assembling and operating several daemons.
+    - >
+      Its embedded SQLite database, administration dashboard, client SDKs and
+      single-executable distribution lower setup costs. The official FAQ describes it as
+      suitable for small and midsize applications that can scale vertically on one
+      server.
+  package-nerd-significance:
+    - >
+      PocketBase combines a realtime database, authentication, file storage, REST-style
+      APIs and an administration UI in one portable executable. That compact operational
+      footprint is unusual among backend-as-a-service systems.
+    - >
+      It is both an application and a Go framework: users can run the stock binary,
+      extend it with JavaScript hooks or import PocketBase into a custom Go executable.
+  project-history:
+    - >
+      Gani Georgiev created PocketBase to support self-contained applications that could
+      run on one server without installing separate database and backend services. Its
+      design grew out of needs encountered in the Presentator project.
+    - >
+      The project expanded its original SQLite, authentication, file and realtime
+      feature set with JavaScript and Go extensibility, migrations, SDKs, backups and
+      production hardening while remaining pre-1.0.
+    - >
+      In October 2026 the maintainer archived the GitHub organization and moved active
+      development to a self-hosted source-control service at ganigeorgiev.com. New
+      development and releases now occur there rather than on an official GitHub mirror.
+  related-projects:
+    - >
+      The official JavaScript and Dart SDKs connect client applications to PocketBase.
+      The FAQ contrasts PocketBase's embedded, self-hosted model with service stacks
+      such as Firebase and Supabase.
+  sources:
+    - https://github.com/pocketbase/pocketbase/discussions/7873
+    - https://pocketbase.io/docs/
+    - https://pocketbase.io/docs/going-to-production/
+    - https://pocketbase.io/faq/
+  summary:
+    - >
+      PocketBase is a self-hosted backend in one executable, combining embedded SQLite,
+      authentication, file storage, realtime subscriptions, APIs and an administration
+      dashboard.
+  timeline:
+    - '2022: PocketBase began public development as a single-binary backend.'
+    - '2026: The official source repository moved from GitHub to ganigeorgiev.com.'
+  usage:
+    - >
+      Developers start the server with pocketbase serve, define collections through the
+      dashboard or migrations, and consume its Web APIs and realtime subscriptions from
+      browser, mobile or server applications.
+    - >
+      Runtime state lives in pb_data by default, while generated schema migrations live
+      in pb_migrations and JavaScript hooks commonly live in pb_hooks. These are data
+      and source directories rather than a documented standalone configuration or
+      credentials file.
+related-packages:
+  - id: brew:supabase
+    reason: >
+      Supabase CLI is an alternative backend-development workflow built around a local
+      multi-service PostgreSQL stack; choose it when you need PostgreSQL and Supabase's
+      broader hosted or self-hosted platform instead of PocketBase's embedded single
+      binary.
+    rel: alternative
+    sources:
+      - https://pocketbase.io/faq/
+      - https://supabase.com/docs/guides/local-development/cli/getting-started
+  - id: brew:firebase-cli
+    reason: >
+      Firebase CLI is an alternative for projects using Google's managed backend,
+      emulator and deployment services; choose it when hosted scaling and Firebase
+      integrations matter more than PocketBase's self-contained server.
+    rel: alternative
+    sources:
+      - https://pocketbase.io/faq/
+      - https://firebase.google.com/docs/cli
 category: developer-tools
 package-manager:
   brew: pocketbase

@@ -30,30 +30,81 @@ credentials-file-location:
   windows:
     - ~/AppData/Local/pnpm/config/auth.ini
 history:
-  - >
-    pnpm grew out of the mid-2010s search for faster and more space-efficient
-    alternatives to npm's traditional nested or flattened installs. Zoltan Kochan's pnpm
-    1.0 announcement records the project's initial commit by Rico Sta. Cruz on
-    2016-01-27, links the design lineage to Alexander Gugel's ied, and frames the
-    2017-06-28 1.0 release as a package manager that uses a content-addressable store
-    rather than copying every dependency into every project.
-  - >
-    Its adoption followed a practical pain point in JavaScript development: large
-    dependency graphs made installs slow, disk-heavy, and sometimes semantically leaky.
-    pnpm's hard-link/symlink layout let multiple projects share package contents while
-    still presenting each project with an isolated dependency tree, and its strictness
-    helped expose undeclared dependency use that npm-style hoisting could hide. The
-    project became one of the main Node.js package-manager choices alongside npm and
-    Yarn, especially in monorepos where workspace installs, lockfile determinism, and CI
-    cache behavior matter.
-  - >
-    Practitioners use pnpm as a drop-in npm-compatible workflow for installing packages,
-    running scripts, managing workspaces, and publishing packages, while accepting
-    pnpm's stricter node_modules layout as part of the build contract. Its packaging
-    reflects that broad adoption: the input record lists distribution through Homebrew,
-    Chocolatey, Scoop, winget, apk, dnf, pacman, MacPorts, Nix, and zypper, with
-    Homebrew carrying this package as the pnpm 9 formula for projects pinned to the 9.x
-    line.
+  adoption-history:
+    - >
+      pnpm gained a distinct place alongside npm and Yarn by offering npm-registry
+      compatibility with a content-addressable store and a non-flat dependency layout.
+      Its built-in workspace support made it particularly useful for JavaScript and
+      TypeScript monorepositories.
+    - >
+      The official workspace documentation records adoption by projects including Vite,
+      Vue, Prisma, Next.js, Nuxt, Astro and Turborepo. This demonstrates use beyond
+      pnpm's original disk-efficiency niche.
+  package-nerd-significance:
+    - >
+      pnpm challenged the convention that every project needs independent physical
+      copies of its dependency files. Its shared store and linked node_modules layout
+      reduce duplication while preventing packages from silently importing undeclared
+      dependencies.
+    - >
+      The versioned pnpm 9 formula is useful for reproducing projects standardized on
+      that major line, but pnpm's current security policy marks 9.x and older
+      unsupported. Maintainers should therefore treat it as a compatibility package
+      rather than a current secure default.
+  project-history:
+    - >
+      pnpm was developed as an alternative Node.js package manager centered on a
+      content-addressable store, hard links or copy-on-write clones, and a symlinked
+      dependency graph.
+    - >
+      pnpm 9.0.0 was released on April 16, 2024. The major release dropped Node.js 16
+      support and changed workspace-linking and dependency-hoisting defaults.
+  related-projects:
+    - >
+      npm provides the registry and package-manifest conventions pnpm interoperates
+      with; Yarn is its other principal independent package-manager alternative;
+      Corepack can select and launch a project-pinned pnpm release.
+  sources:
+    - https://github.com/orgs/pnpm/discussions/7932
+    - https://github.com/pnpm/pnpm/security
+    - https://pnpm.io/motivation
+    - https://pnpm.io/workspaces
+  summary:
+    - >
+      pnpm 9 is a versioned major line of pnpm, a Node.js package manager that installs
+      registry packages through a shared content-addressable store and supports
+      multi-package workspaces.
+  timeline:
+    - '2024: pnpm 9.0.0 was released.'
+    - '2026: The pnpm security policy listed 9.x and older as unsupported.'
+  usage:
+    - >
+      Developers use pnpm 9 to install and update npm-registry dependencies, execute
+      package scripts, maintain pnpm-lock.yaml files and manage monorepos declared by
+      pnpm-workspace.yaml.
+    - >
+      Project and registry settings in pnpm 9 commonly live in pnpm-workspace.yaml,
+      package.json and .npmrc files. Registry tokens may be held in project, user or
+      pnpm-global npm-compatible configuration files.
+related-packages:
+  - id: brew:corepack
+    reason: >
+      Corepack can install and launch the pnpm release declared by a project's
+      packageManager field, making it useful for reproducing pnpm 9 projects without a
+      separate global pnpm selection workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://pnpm.io/10.x/installation#using-corepack
+      - https://nodejs.org/api/corepack.html
+  - id: brew:yarn
+    reason: >
+      Yarn is an alternative npm-registry package manager with workspaces and its own
+      Plug'n'Play option; choose it when a repository standardizes on Yarn's lockfile
+      and dependency model.
+    rel: alternative
+    sources:
+      - https://pnpm.io/feature-comparison
+      - https://yarnpkg.com/
 tags:
   - cli
   - javascript
@@ -71,10 +122,10 @@ provenance:
       official pnpm docs, config docs, and authentication settings docs; versioned 9.x
       docs were not available from the current site
   history-sources:
-    - https://medium.com/pnpm/pnpm-version-1-is-out-935a07af914
-    - https://pnpm.io/
-    - https://github.com/pnpm/pnpm
-    - https://formulae.brew.sh/formula/pnpm@9
+    - https://github.com/orgs/pnpm/discussions/7932
+    - https://github.com/pnpm/pnpm/security
+    - https://pnpm.io/motivation
+    - https://pnpm.io/workspaces
   repo-sources:
     - official pnpm docs navbar links to https://github.com/pnpm/pnpm
   tags-sources:

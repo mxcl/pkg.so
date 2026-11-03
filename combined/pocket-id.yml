@@ -5,28 +5,87 @@ repo: https://github.com/pocket-id/pocket-id
 docs:
   - https://pocket-id.org/docs
   - https://pocket-id.org/api-reference
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  unix: ./.env
+credentials-file-location:
+  unix: ./.env
 history:
-  - >
-    Pocket ID appeared in the self-hosting identity space as a deliberately small OpenID
-    Connect provider centered on passkeys. Its documentation presents the project as a
-    simple OIDC provider for passwordless authentication, positioned against heavier
-    self-hosted identity systems such as Keycloak and ORY Hydra for deployments that
-    need SSO without a large identity-management stack.
-  - >
-    The project's adoption has been driven by the convergence of WebAuthn/passkeys and
-    self-hosted service dashboards. Rather than providing every enterprise IAM feature,
-    Pocket ID focuses on acting as an OAuth 2.0 and OpenID Connect provider that
-    applications can delegate login to. The public site and repository emphasize ease of
-    use, passkey sign-in, client configuration, and API documentation, which fits
-    homelab, small-team, and service-operator use cases.
-  - >
-    Practitioners use Pocket ID by running the service, registering OIDC clients for
-    apps behind a reverse proxy or native OIDC integration, and letting users
-    authenticate with passkeys instead of passwords. Packaging through Homebrew
-    complements its container-oriented and source distribution story by giving macOS
-    users a local install path for testing or operating the service.
+  adoption-history:
+    - >
+      Pocket ID is positioned for small teams, startups and homelabs that want an OpenID
+      Connect provider without operating a broader enterprise identity suite. Its
+      documentation includes client examples and authentication-proxy workflows for
+      applications with and without native OIDC support.
+    - >
+      Distribution as a single binary and container, together with built-in SQLite and
+      documented Homebrew and NixOS installation methods, made it approachable in
+      self-hosted package and homelab workflows.
+  package-nerd-significance:
+    - >
+      Pocket ID occupies a deliberately narrow niche: a compact, self-hosted identity
+      provider centered on passkeys and OIDC. It is attractive when Keycloak or
+      Authentik would add more operational surface than a deployment needs.
+    - >
+      The combination of a single executable, SQLite defaults, environment-file
+      configuration and standard OIDC discovery makes it easy to compose with packaged
+      reverse proxies and self-hosted applications.
+  project-history:
+    - >
+      Pocket ID began as an open-source, passkey-focused identity provider and
+      subsequently added formal OAuth 2.0 and OpenID Connect capabilities, API
+      automation, broader database support and deployment tooling.
+    - >
+      The project progressed through pre-1.0 and 1.x releases to Pocket ID 2.0 in
+      January 2026. Version 2 made the encryption key mandatory, moved signing keys into
+      the database and introduced explicit database locking.
+  related-projects:
+    - >
+      OIDC-compatible applications can use Pocket ID directly. Authentication proxies
+      can extend it to applications without OIDC support, while Caddy, nginx and Traefik
+      are documented HTTPS front ends.
+  sources:
+    - https://pocket-id.org/changelog
+    - https://pocket-id.org/docs/introduction
+    - https://pocket-id.org/docs/setup/installation
+    - https://pocket-id.org/docs/setup/major-releases/migrate-v2
+  summary:
+    - >
+      Pocket ID is a self-hosted OpenID Connect Certified and OAuth 2.0 identity
+      provider that uses passwordless authentication, primarily passkeys.
+  timeline:
+    - >
+      2026: Pocket ID 2.0 was released with a new encryption-key requirement and
+      database-locking behavior.
+    - >
+      2026: The 2.x line continued expanding OIDC, provisioning and administrative
+      capabilities.
+  usage:
+    - >
+      Operators configure Pocket ID through environment variables or a .env file, supply
+      APP_URL and ENCRYPTION_KEY, create OIDC clients and connect relying-party
+      applications through the discovery endpoint.
+    - >
+      Passkeys require HTTPS outside localhost. Pocket ID therefore commonly runs behind
+      a reverse proxy, while its data directory stores the default SQLite database and
+      uploaded assets.
+related-packages:
+  - id: brew:caddy
+    reason: >
+      Pocket ID's official reverse-proxy guide provides a Caddy configuration that
+      terminates the HTTPS required by passkeys and forwards traffic to Pocket ID on
+      port 1411.
+    rel: adjacent_workflow
+    sources:
+      - https://pocket-id.org/docs/setup/reverse-proxy
+      - https://caddyserver.com/docs/quick-starts/reverse-proxy
+  - id: brew:nginx
+    reason: >
+      Pocket ID documents an nginx HTTPS proxy configuration, including the larger
+      response-header buffers needed to avoid 502 errors.
+    rel: adjacent_workflow
+    sources:
+      - https://pocket-id.org/docs/setup/reverse-proxy
+      - https://nginx.org/en/docs/http/ngx_http_proxy_module.html
 category: security
 package-manager:
   apk: pocket-id
