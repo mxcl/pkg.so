@@ -30,25 +30,91 @@ credentials-file-location:
   windows:
     - ~/AppData/Local/pnpm/config/auth.ini
 history:
-  - >
-    pnpm@10 is Homebrew's versioned formula for the pnpm 10 major line, not a separate
-    package-manager project. It inherits pnpm's history as a disk-efficient JavaScript
-    package manager built around a content-addressable store, strict dependency
-    visibility, workspace support, and command compatibility with npm registry
-    workflows.
-  - >
-    The pnpm 10 line is historically notable because it made supply-chain security a
-    more visible default in the package manager. The v10 release discussion describes
-    dependency lifecycle scripts as disabled during installation by default unless
-    explicitly allowed, a breaking change aimed at reducing the risk of install-time
-    code execution from dependencies.
-  - >
-    Practitioners choose a versioned pnpm@10 package when they need the pnpm 10 behavior
-    set pinned at the system-package level, for example in CI images, developer
-    workstations, or repositories that have not moved to a later major line. Its use is
-    otherwise the same as pnpm: install dependencies, manage workspaces, run package
-    scripts, operate against pnpm-lock.yaml, and use .npmrc or pnpm-specific
-    configuration for registry and workspace behavior.
+  adoption-history:
+    - >
+      pnpm 10 belongs to the same broadly adopted pnpm project, which the official
+      repository says has been used in production by teams of all sizes since 2016. The
+      versioned Homebrew formula serves projects that intentionally remain on the 10.x
+      compatibility line.
+  package-nerd-significance:
+    - >
+      The 10.x line is significant for making dependency lifecycle-script approval a
+      prominent supply-chain control. For maintainers, the versioned formula also
+      provides a stable compatibility boundary while newer pnpm majors change runtime
+      requirements and configuration behavior.
+  project-history:
+    - >
+      pnpm 10 is a major-version-pinned distribution of pnpm rather than a separate
+      project. It inherits pnpm's content-addressable store, strict dependency layout,
+      deterministic lockfile, workspace support, and npm-registry interoperability.
+    - >
+      During the 10.x cycle, the project strengthened controls over dependency build
+      scripts and continued moving project settings into `pnpm-workspace.yaml`, while
+      registry and authentication settings remained compatible with `.npmrc`-style
+      configuration.
+  related-projects:
+    - Corepack can select a pnpm version recorded in a project's package metadata.
+    - ni detects pnpm lockfiles and invokes the corresponding pnpm commands.
+    - Yarn and Bun provide alternative JavaScript dependency-management workflows.
+  sources:
+    - https://github.com/pnpm/pnpm
+    - https://pnpm.io/10.x
+    - https://pnpm.io/10.x/cli/config
+    - https://pnpm.io/10.x/npmrc
+  summary:
+    - >
+      pnpm 10 is the version-10 release line of the disk-efficient JavaScript package
+      manager, packaged separately by Homebrew for compatibility-sensitive users.
+  timeline:
+    - '2016: The pnpm project entered its documented production-adoption period.'
+    - '2025: The pnpm 10 major line began.'
+    - >
+      10.x era: Explicit approval of dependency build scripts became a defining
+      supply-chain feature.
+    - >
+      2026: The 10.x line remained available as a pinned compatibility branch after pnpm
+      11 appeared.
+  usage:
+    - >
+      Use the versioned formula where a project or CI environment requires pnpm 10
+      semantics. Normal workflows use `pnpm install`, `pnpm add`, `pnpm run`,
+      `pnpm-lock.yaml`, and `pnpm-workspace.yaml`; version 10 keeps global INI
+      configuration in the documented `rc` location and reads registry credentials from
+      `.npmrc`-compatible settings.
+related-packages:
+  - id: brew:corepack
+    reason: >
+      Use Corepack with pnpm 10 when a project pins that package-manager line and you
+      want Corepack to select and cache the declared version.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/nodejs/corepack#readme
+      - https://pnpm.io/10.x/installation
+  - id: brew:ni
+    reason: >
+      Use ni when moving among repositories with different package managers; it detects
+      pnpm lockfiles and translates its shorthand into pnpm commands.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/antfu-collective/ni#readme
+  - id: brew:bun
+    reason: >
+      Choose Bun when you want an integrated runtime and a Node-compatible installer
+      that can migrate from a pnpm lockfile rather than remaining on pnpm 10.
+    rel: alternative
+    sources:
+      - https://bun.com/docs/pm/cli/install
+      - https://bun.com/package-manager
+      - https://pnpm.io/10.x
+  - id: brew:yarn
+    reason: >
+      Choose Yarn when its Plug'n'Play and zero-install workflows suit the project
+      better than pnpm's content-addressable, linked dependency layout.
+    rel: alternative
+    sources:
+      - https://yarnpkg.com/
+      - https://pnpm.io/10.x
+      - https://github.com/pnpm/pnpm
 tags:
   - cli
   - javascript
@@ -64,15 +130,10 @@ provenance:
   docs-sources:
     - official pnpm 10.x docs, config docs, and authentication settings docs
   history-sources:
+    - https://github.com/pnpm/pnpm
     - https://pnpm.io/10.x
-    - https://github.com/orgs/pnpm/discussions/8945
-    - https://pnpm.io/motivation
-    - https://github.com/pnpm/pnpm/blob/main/README.md
-    - source_facts.package-manager
-    - source_facts.config-file-location
-    - source_facts.credentials-file-location
-    - source_facts.executables
-    - source_facts.tags
+    - https://pnpm.io/10.x/cli/config
+    - https://pnpm.io/10.x/npmrc
   repo-sources:
     - official pnpm docs navbar links to https://github.com/pnpm/pnpm
   tags-sources:
