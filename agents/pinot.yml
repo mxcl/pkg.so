@@ -6,42 +6,79 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Apache Pinot began at LinkedIn in 2013 as a real-time analytics datastore for
-    user-facing and business-facing products. LinkedIn's 2015 open-source announcement
-    said the system had already been running internally for more than two years, storing
-    hundreds of billions of records, ingesting over a billion records per day, and
-    backing more than 25 customer/member analytics products plus more than 30 internal
-    products.
-  - >
-    The early use cases explain Pinot's shape. LinkedIn cited products such as Who
-    Viewed My Profile, Who Viewed My Posts, job-posting analytics, advertising
-    analytics, and an A/B testing platform with hundreds of parallel experiments. The
-    requirements were millisecond-scale response, near-real-time freshness, high
-    availability, and thousands of queries per second, so Pinot used columnar storage,
-    Kafka for real-time ingest, Hadoop as a source of truth, a SQL-like query interface,
-    and Apache Helix for cluster coordination.
-  - >
-    Pinot moved from a LinkedIn system to an Apache project over the next several years:
-    open-sourced in 2015, accepted into the Apache Incubator in October 2018, and
-    announced as an Apache top-level project on 2021-08-02. The Apache announcement
-    described it as distributed Big Data analytics infrastructure for scalable real-time
-    analytics at high throughput and low latency, and listed production users including
-    LinkedIn, Uber, Stripe, Walmart, DoorDash, Weibo, WePay, and others.
-  - >
-    In the broader data ecosystem, Pinot sits in the real-time OLAP / user-facing
-    analytics niche rather than the offline warehouse niche. Its documentation describes
-    ingestion from streaming and batch sources with data queryable in under a second,
-    and the project site emphasizes sub-second queries, high concurrency, real-time
-    streaming ingestion, upserts, joins, pluggable indexes, horizontal scaling,
-    multitenancy, SQL, and REST access.
-  - >
-    Practitioners use Pinot by defining schemas and tables, loading batch data,
-    connecting streaming sources such as Kafka, and querying through SQL, APIs, or the
-    web console. The package exposes operational and quick-start commands for
-    controllers, brokers, servers, minions, ingestion demos, query runners, and tools,
-    matching Pinot's identity as a cluster service that developers first try locally and
-    then deploy into event-driven analytics systems.
+  adoption-history:
+    - >
+      After LinkedIn open-sourced Pinot, contributors and production users expanded
+      beyond its founding company. Apache records identify adoption by organizations
+      including Uber, Stripe, Walmart, DoorDash, and other operators of user-facing
+      analytics systems.
+  package-nerd-significance:
+    - >
+      Pinot is prominent among real-time OLAP systems because it combines streaming and
+      batch ingestion with distributed, column-oriented storage designed for low-latency
+      queries at high concurrency. It is frequently evaluated for operational and
+      product-facing analytics rather than offline data warehousing alone.
+  project-history:
+    - >
+      Pinot was created at LinkedIn in 2013 to power interactive analytics such as Who
+      Viewed My Profile. LinkedIn open-sourced it in 2015. The project entered the
+      Apache Incubator in October 2018, broadened its contributor community, and became
+      an Apache top-level project in July 2021.
+  related-projects:
+    - Apache Kafka
+    - Apache Superset
+    - Presto and Trino
+    - Prometheus
+    - Grafana
+  sources:
+    - https://docs.pinot.apache.org/start-here
+    - https://incubator.apache.org/projects/pinot.html
+    - https://news.apache.org/foundation/entry/the-apache-software-foundation-announces76
+    - https://pinot.apache.org/blog/2023/09/19/Annoucing-Apache-Pinot-1-0/
+  summary:
+    - >
+      Apache Pinot is a distributed real-time OLAP datastore built for low-latency,
+      high-throughput analytics over streaming and batch data.
+  timeline:
+    - '2013: Pinot was created at LinkedIn.'
+    - '2015: LinkedIn open-sourced Pinot.'
+    - '2018: Pinot entered the Apache Incubator.'
+    - '2021: Pinot graduated as an Apache top-level project.'
+    - '2023: The community announced Apache Pinot 1.0.'
+  usage:
+    - >
+      Operators deploy controllers, brokers, servers, and optional minions as a Pinot
+      cluster; define schemas and table configurations; ingest batch files or streams
+      such as Kafka topics; and query data through Pinot SQL or supported query-engine
+      and BI integrations.
+related-packages:
+  - id: brew:kafka
+    reason: >
+      Pinot can consume Kafka topics directly into real-time tables, making Kafka a
+      documented upstream event stream for low-latency analytics.
+    rel: adjacent_workflow
+    sources:
+      - >
+        https://docs.pinot.apache.org/build-with-pinot/ingestion/stream-ingestion/import-from-apache-kafka
+      - https://kafka.apache.org/documentation/
+  - id: brew:prometheus
+    reason: >
+      Pinot documents exposing its component metrics for Prometheus to scrape, giving
+      operators a supported monitoring path for controllers, brokers, and servers.
+    rel: adjacent_workflow
+    sources:
+      - >
+        https://docs.pinot.apache.org/operate-pinot/monitoring/monitor-pinot-using-prometheus-and-grafana
+      - https://prometheus.io/docs/introduction/overview/
+  - id: brew:grafana
+    reason: >
+      Pinot's monitoring guide uses Grafana dashboards over Prometheus-collected Pinot
+      metrics for operational visualization.
+    rel: adjacent_workflow
+    sources:
+      - >
+        https://docs.pinot.apache.org/operate-pinot/monitoring/monitor-pinot-using-prometheus-and-grafana
+      - https://grafana.com/docs/grafana/latest/datasources/prometheus/
 tags:
   - analytics
   - apache
@@ -70,13 +107,10 @@ provenance:
   docs-sources:
     - Official Apache Pinot documentation is hosted at docs.pinot.apache.org
   history-sources:
-    - >
-      https://engineering.linkedin.com/pinot/open-sourcing-pinot-scaling-wall-real-time-analytics
+    - https://docs.pinot.apache.org/start-here
+    - https://incubator.apache.org/projects/pinot.html
     - https://news.apache.org/foundation/entry/the-apache-software-foundation-announces76
-    - https://pinot.apache.org/
-    - https://docs.pinot.apache.org/start-here/getting-started
-    - source_facts.executables
-    - source_facts.package-manager
+    - https://pinot.apache.org/blog/2023/09/19/Annoucing-Apache-Pinot-1-0/
   repo-sources:
     - >
       Official Apache Pinot GitHub repository and docs identify
