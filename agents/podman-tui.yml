@@ -3,25 +3,68 @@ display-name: Podman TUI
 repo: null
 docs:
   - https://github.com/containers/podman-tui#readme
-config-file-location: null
+config-file-location:
+  unix:
+    - ~/.config/podman-tui/podman-tui.json
 credentials-file-location: null
 history:
-  - >
-    podman-tui is a terminal interface built around the Podman ecosystem rather than a
-    general container engine. Its upstream README presents it as a TUI for a Podman
-    environment, using the Podman Go bindings to communicate with local Podman or remote
-    Podman machines over SSH.
-  - >
-    The project fits a later stage of Podman adoption: once Podman became common enough
-    for day-to-day container management, users wanted dashboard-like inspection and
-    operations without launching a desktop application. Its package availability through
-    Homebrew, apk, dnf, Nix, and Scoop places it in the same cross-platform tooling
-    layer as Podman itself.
-  - >
-    Practitioners use podman-tui for quick interactive inspection of containers, images,
-    pods, and related resources from a terminal session. It is especially useful on
-    servers, remote development boxes, and SSH-driven workflows where a full graphical
-    Podman Desktop session is unnecessary.
+  adoption-history:
+    - >
+      Podman TUI fills a focused niche for terminal users who want an interactive view
+      of Podman without launching a graphical desktop application. Official installation
+      instructions cover numerous Linux distributions, Homebrew and Nix on macOS, and
+      WinGet on Windows.
+  package-nerd-significance:
+    - >
+      The project offers a keyboard-driven dashboard suitable for servers, remote
+      development machines, and SSH sessions while relying on Podman's documented
+      service and connection model.
+  project-history:
+    - >
+      Podman TUI was developed in Go as a terminal interface for local and remote Podman
+      environments. It uses Podman's Go bindings and can communicate with a Podman
+      machine over SSH.
+    - >
+      The project expanded from basic resource inspection into management screens for
+      system information, pods, containers, volumes, images, networks, and secrets, with
+      compatibility lines corresponding to Podman major releases.
+  related-projects:
+    - >
+      Podman supplies the API, resources, service socket, and remote connections managed
+      by the interface. Podman Desktop provides a graphical alternative for desktop
+      users.
+  sources:
+    - https://github.com/containers/podman-tui
+    - https://github.com/containers/podman-tui/blob/main/docs/install.md
+  summary:
+    - >
+      Podman TUI is an interactive terminal interface for managing local or remote
+      Podman environments.
+  timeline:
+    - >
+      Early development: Podman TUI established a terminal dashboard using Podman's Go
+      bindings.
+    - >
+      Later development: The interface added broader resource-management screens and
+      remote Podman-machine support.
+    - >
+      Cross-platform packaging: Official instructions document Linux, macOS, and Windows
+      installation paths.
+  usage:
+    - >
+      Users start Podman's service socket, launch podman-tui, and navigate
+      keyboard-driven screens for system information, pods, containers, volumes, images,
+      networks, and secrets. Remote connections can be defined in podman-tui.json or
+      obtained from Podman's connection configuration.
+related-packages:
+  - id: brew:podman
+    reason: >
+      Podman provides the service socket, API, remote connections, and container
+      resources that Podman TUI displays and manages.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/containers/podman-tui
+      - https://docs.podman.io/en/latest/markdown/podman-system-service.1.html
 tags:
   - cli
   - containers
@@ -49,9 +92,7 @@ provenance:
     - Official containers/podman-tui repository README is the primary documentation surface.
   history-sources:
     - https://github.com/containers/podman-tui
-    - https://formulae.brew.sh/formula/podman-tui
-    - source_facts.package-manager
-    - source_facts.description
+    - https://github.com/containers/podman-tui/blob/main/docs/install.md
   repo-sources:
     - source_facts.repo is already populated, so repo was returned as null per instruction.
   tags-sources:
@@ -65,6 +106,6 @@ category-path:
   - terminal-ui
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high
