@@ -11,25 +11,83 @@ config-file-location:
     - .user.ini
 credentials-file-location: null
 history:
-  - >
-    `php@8.2` packages the PHP 8.2 branch as a parallel-installable runtime for
-    applications that target that minor release. Like other versioned PHP formulae, it
-    is less about a separate project history than about preserving a specific
-    language/runtime contract while the unversioned `php` formula advances.
-  - >
-    PHP 8.2.0 was released on 8 Dec 2022. The release announcement emphasized readonly
-    classes, standalone `null`, `false`, and `true` types, deprecated dynamic
-    properties, and performance improvements; PHP's history page also identifies
-    Disjunctive Normal Form types as part of the 8.2 series. In practice, 8.2 continued
-    PHP 8's type-system cleanup while giving library authors better tools for immutable
-    value objects and more precise signatures.
-  - >
-    PHP.net's support table lists PHP 8.2 with active support ending on 31 Dec 2024 and
-    security support ending on 31 Dec 2026. Homebrew's `php@8.2` formula is keg-only and
-    lists stable version 8.2.31, so it is designed to coexist with other PHP branches
-    instead of owning the default `php` command unconditionally. Developers use it for
-    production parity, CI jobs, extension builds with `phpize`, and web runtimes through
-    `php-fpm` or Apache module configuration tied to the 8.2 prefix.
+  adoption-history:
+    - >
+      PHP 8.2 continued PHP 8's type-system evolution with readonly classes, standalone
+      true, false, and null types, and Disjunctive Normal Form types. Deprecation of
+      dynamic properties also encouraged applications and frameworks to declare their
+      object models more explicitly.
+    - >
+      The branch became a compatibility target for applications and libraries migrating
+      from PHP 7 or earlier PHP 8 releases. A versioned formula preserves that target
+      for testing, production parity, and extension builds.
+  package-nerd-significance:
+    - >
+      Homebrew distributes PHP 8.2 as a keg-only versioned formula so it can coexist
+      with other PHP branches. Package maintainers care about the branch because
+      Composer constraints, extension ABIs, framework support matrices, and CI jobs
+      commonly target PHP minor lines.
+  project-history:
+    - >
+      PHP began with Rasmus Lerdorf's CGI tools in 1994 and was released publicly in
+      1995. Parser rewrites produced PHP 3 and the Zend Engine lineage, followed by the
+      performance-oriented PHP 7 engine and the modern PHP 8 series.
+    - PHP 8.2.0 was released on 8 December 2022.
+  related-projects:
+    - >
+      Composer supplies PHP project dependency management. PHPStan, Psalm, and other
+      analyzers use PHP's increasingly expressive native and PHPDoc type systems.
+  sources:
+    - https://formulae.brew.sh/formula/php@8.2
+    - https://www.php.net/manual/en/history.php.php
+    - https://www.php.net/releases/
+    - https://www.php.net/releases/8.2/en.php
+  summary:
+    - >
+      PHP 8.2 is a branch-pinned PHP runtime for applications, extensions, and build
+      pipelines that target the PHP 8.2 language and ABI contract.
+  timeline:
+    - '1994: The first PHP CGI tools were created.'
+    - '1995: PHP Tools source was released publicly.'
+    - '1998: PHP 3.0 established the modern language project.'
+    - '2000: PHP 4.0 introduced the Zend Engine.'
+    - '2015: PHP 7.0 introduced Zend Engine 3.'
+    - '2020: PHP 8.0 began the PHP 8 series.'
+    - '2022: PHP 8.2.0 was released.'
+  usage:
+    - >
+      The formula supplies php for command-line execution, php-fpm and php-cgi for web
+      serving, phpdbg for debugging, phpize and php-config for native-extension builds,
+      PEAR/PECL tooling, and PHAR commands.
+    - >
+      PHP loads php.ini according to its build and SAPI search order; .user.ini can
+      provide per-directory settings for CGI/FastCGI deployments. The php --ini command
+      identifies the effective configuration.
+related-packages:
+  - id: brew:php
+    reason: >
+      Choose the unversioned Homebrew PHP formula when the application can track
+      Homebrew's current default PHP branch rather than remaining on PHP 8.2.
+    rel: alternative
+    sources:
+      - https://formulae.brew.sh/formula/php
+      - https://formulae.brew.sh/formula/php@8.2
+  - id: brew:composer
+    reason: >
+      Composer runs on PHP and resolves the library dependencies and PHP constraints
+      declared by a project.
+    rel: adjacent_workflow
+    sources:
+      - https://getcomposer.org/doc/00-intro.md
+      - https://www.php.net/manual/en/intro-whatis.php
+  - id: brew:phpstan
+    reason: >
+      PHPStan analyzes PHP source and dependency types, making it a practical quality
+      gate for projects targeting this runtime branch.
+    rel: adjacent_workflow
+    sources:
+      - https://phpstan.org/user-guide/getting-started
+      - https://www.php.net/releases/8.2/en.php
 tags:
   - cli
   - php
@@ -46,14 +104,10 @@ provenance:
   docs-sources:
     - official PHP documentation and manual
   history-sources:
+    - https://formulae.brew.sh/formula/php@8.2
     - https://www.php.net/manual/en/history.php.php
-    - https://www.php.net/releases/index.php
+    - https://www.php.net/releases/
     - https://www.php.net/releases/8.2/en.php
-    - https://www.php.net/supported-versions.php
-    - https://formulae.brew.sh/formula/php%408.2
-    - source_facts.executables
-    - source_facts.config-file-location
-    - source_facts.package-manager
   repo-sources:
     - official php.net Git Access page points to https://github.com/php/php-src
   tags-sources:

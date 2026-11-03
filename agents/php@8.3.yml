@@ -11,33 +11,86 @@ config-file-location:
     - .user.ini
 credentials-file-location: null
 history:
-  - >
-    PHP 8.3 is a versioned branch of PHP, a language that began as Rasmus Lerdorf's
-    C-based CGI tools for a personal homepage in 1994 and was released publicly in June
-    1995. PHP/FI grew through form handling, database access, and embedded HTML syntax;
-    PHP 3 followed a 1997 parser rewrite by Andi Gutmans and Zeev Suraski, PHP 4
-    introduced the Zend Engine in 2000, PHP 5 brought Zend Engine 2 and a stronger
-    object model in 2004, PHP 7 delivered the Zend Engine 3 performance era in 2015, and
-    PHP 8.0 added major type-system and syntax features in 2020.
-  - >
-    The PHP project records PHP 8.3 as released on 23 Nov 2023. It sits in the PHP 8
-    line after enums, fibers, readonly classes, DNF types, and other PHP 8.x language
-    work, and its headline changes include typed class constants, dynamic class-constant
-    fetch, the #[Override] attribute, deep cloning of readonly properties,
-    json_validate(), and additions to the Random extension.
-  - >
-    The lifecycle matters for package managers because many applications pin a minor PHP
-    branch for framework compatibility and extension ABI stability. PHP's support table
-    records PHP 8.3 as past active support and in the project's security-only support
-    phase, following PHP's two years of active support plus two years of critical
-    security support policy.
-  - >
-    As a Homebrew formula, php@8.3 is the pinned runtime used when an application, CI
-    matrix, local web stack, or extension build needs PHP 8.3 rather than the
-    unversioned php formula. The executable set covers the normal PHP workflows: php for
-    CLI and Composer scripts, php-fpm and php-cgi for web serving, phpdbg for debugging,
-    phpize and php-config for extension builds, PEAR/PECL for legacy package and
-    extension channels, and phar for archive packaging.
+  adoption-history:
+    - >
+      PHP 8.3 added typed class constants, dynamic class-constant fetches, the Override
+      attribute, readonly-property cloning changes, json_validate(), and additions to
+      the Random extension. These refinements made the branch an incremental adoption
+      target for PHP 8 applications rather than a compatibility break comparable to a
+      major release.
+    - >
+      Applications commonly pin a PHP minor branch while frameworks, Composer
+      dependencies, native extensions, deployment images, and CI matrices are validated
+      together. Homebrew's versioned package supports that workflow beside other
+      installed branches.
+  package-nerd-significance:
+    - >
+      PHP 8.3 is packaged as a keg-only formula, which avoids claiming the default php
+      command automatically. This parallel-install model matters to maintainers testing
+      Composer constraints and native-extension ABIs across several PHP branches.
+  project-history:
+    - >
+      PHP originated with Rasmus Lerdorf's CGI tools in 1994. PHP 3 established the
+      modern project, PHP 4 began the Zend Engine era, PHP 7 delivered a substantial
+      engine-performance rewrite, and PHP 8 introduced a new generation of language and
+      type-system features.
+    - PHP 8.3.0 was released on 23 November 2023.
+  related-projects:
+    - >
+      Composer manages application dependencies and runtime constraints. Static
+      analyzers such as PHPStan consume native PHP types and the richer PHPDoc
+      conventions widely used in modern PHP projects.
+  sources:
+    - https://formulae.brew.sh/formula/php@8.3
+    - https://www.php.net/manual/en/history.php.php
+    - https://www.php.net/releases/
+    - https://www.php.net/releases/8.3/en.php
+  summary:
+    - >
+      PHP 8.3 is a parallel-installable PHP runtime branch for applications and
+      extensions that require the PHP 8.3 language behavior and ABI.
+  timeline:
+    - '1994: The original PHP CGI tools were created.'
+    - '1995: PHP Tools source was released publicly.'
+    - '1998: PHP 3.0 established the modern PHP project.'
+    - '2000: PHP 4.0 introduced the Zend Engine.'
+    - '2015: PHP 7.0 introduced Zend Engine 3.'
+    - '2020: PHP 8.0 began the PHP 8 series.'
+    - '2023: PHP 8.3.0 was released.'
+  usage:
+    - >
+      Developers use the formula for CLI applications and Composer scripts, local
+      CGI/FPM web stacks, debugger sessions, CI compatibility jobs, and native-extension
+      compilation through phpize and php-config.
+    - >
+      Configuration comes from php.ini files selected by PHP's build- and SAPI-dependent
+      search process. CGI/FastCGI deployments can also use .user.ini files for
+      per-directory settings.
+related-packages:
+  - id: brew:php
+    reason: >
+      Use the unversioned Homebrew PHP formula when branch pinning is unnecessary and
+      the application can follow the current default runtime.
+    rel: alternative
+    sources:
+      - https://formulae.brew.sh/formula/php
+      - https://formulae.brew.sh/formula/php@8.3
+  - id: brew:composer
+    reason: >
+      Composer uses PHP to resolve, lock, and install the packages and PHP-version
+      constraints declared by an application.
+    rel: adjacent_workflow
+    sources:
+      - https://getcomposer.org/doc/00-intro.md
+      - https://www.php.net/manual/en/intro-whatis.php
+  - id: brew:phpstan
+    reason: >
+      PHPStan checks PHP code and dependency types without executing the application,
+      complementing runtime and test coverage.
+    rel: adjacent_workflow
+    sources:
+      - https://phpstan.org/user-guide/getting-started
+      - https://www.php.net/releases/8.3/en.php
 tags:
   - cli
   - php
@@ -54,10 +107,10 @@ provenance:
   docs-sources:
     - official PHP documentation and manual
   history-sources:
-    - https://www.php.net/manual/en/history.php.php
-    - https://www.php.net/releases/8.3/en.php
-    - https://www.php.net/supported-versions.php
     - https://formulae.brew.sh/formula/php@8.3
+    - https://www.php.net/manual/en/history.php.php
+    - https://www.php.net/releases/
+    - https://www.php.net/releases/8.3/en.php
   repo-sources:
     - official php.net Git Access page points to https://github.com/php/php-src
   tags-sources:

@@ -12,29 +12,85 @@ config-file-location:
     - .user.ini
 credentials-file-location: null
 history:
-  - >
-    PHP 8.4 is a versioned branch of PHP, whose lineage runs from Rasmus Lerdorf's 1994
-    CGI tools and 1995 public PHP Tools release through PHP/FI, the Gutmans-Suraski PHP
-    3 parser rewrite, the Zend Engine era of PHP 4 and PHP 5, the PHP 7 performance
-    rewrite, and the PHP 8 series of type-system, syntax, and runtime improvements.
-  - >
-    The PHP project records PHP 8.4 as released on 21 Nov 2024. Its release announcement
-    positions it as a major language update with property hooks, asymmetric property
-    visibility, an updated DOM API, performance improvements, bug fixes, and cleanup.
-    Property hooks are especially important for application and library authors because
-    computed or guarded properties can be expressed in the language in ways IDEs and
-    static analyzers can understand.
-  - >
-    PHP's support table lists PHP 8.4 as the active branch in the PHP 8 line, followed
-    by a later security-only phase. That gives packagers and framework maintainers a
-    branch-specific basis for dependency constraints, CI matrices, and deprecation
-    planning.
-  - >
-    The Homebrew php@8.4 formula is the branch-specific runtime for developers who need
-    PHP 8.4 while keeping other branches installed side by side. Its executables cover
-    CLI use, FPM/CGI web serving, debugging, extension compilation with
-    phpize/php-config, PEAR/PECL workflows, and PHAR packaging, making the formula a
-    practical local runtime as well as a target for reproducible test jobs.
+  adoption-history:
+    - >
+      PHP 8.4 introduced property hooks, asymmetric property visibility, an updated DOM
+      API, and other language and performance work. Property hooks were particularly
+      notable because computed and guarded properties became visible to IDEs and static
+      analyzers as native language constructs.
+    - >
+      The versioned Homebrew package provides a stable branch target while the
+      unversioned PHP formula proceeds to newer minor series. Projects use that
+      separation for production parity, framework certification, extension builds, and
+      multi-version CI.
+  package-nerd-significance:
+    - >
+      The keg-only packaging model permits PHP 8.4 to live alongside other PHP branches.
+      For package maintainers, that means Composer constraints, extension ABI
+      compatibility, deprecations, and framework support can be tested without
+      continually replacing the workstation's only PHP installation.
+  project-history:
+    - >
+      PHP began with Rasmus Lerdorf's personal CGI tools in 1994 and a public source
+      release in 1995. PHP 3 established the collaborative language project, PHP 4
+      introduced the Zend Engine, PHP 7 delivered major runtime-performance
+      improvements, and PHP 8 expanded the type system and modern language syntax.
+    - PHP 8.4.0 was released on 21 November 2024.
+  related-projects:
+    - >
+      Composer manages PHP project dependencies. IDEs and analyzers benefit directly
+      from PHP 8.4's native modeling of properties and other language constructs.
+  sources:
+    - https://formulae.brew.sh/formula/php@8.4
+    - https://www.php.net/manual/en/history.php.php
+    - https://www.php.net/releases/
+    - https://www.php.net/releases/8.4/en.php
+  summary:
+    - >
+      PHP 8.4 is a version-pinned distribution of PHP for applications, extensions, and
+      CI jobs targeting the PHP 8.4 language and ABI.
+  timeline:
+    - '1994: The first PHP CGI tools were created.'
+    - '1995: PHP Tools source was released publicly.'
+    - '1998: PHP 3.0 established the modern PHP project.'
+    - '2000: PHP 4.0 introduced the Zend Engine.'
+    - '2015: PHP 7.0 introduced Zend Engine 3.'
+    - '2020: PHP 8.0 began the PHP 8 series.'
+    - '2024: PHP 8.4.0 was released.'
+  usage:
+    - >
+      The installed command set covers CLI execution, CGI/FPM web serving, phpdbg
+      debugging, PEAR/PECL workflows, PHAR archives, and native-extension builds using
+      phpize and php-config.
+    - >
+      PHP reads php.ini according to the compiled and SAPI-specific search order.
+      CGI/FastCGI installations may additionally apply .user.ini settings in application
+      directories.
+related-packages:
+  - id: brew:php
+    reason: >
+      Choose the unversioned Homebrew PHP formula when the project can use Homebrew's
+      current default branch instead of retaining PHP 8.4.
+    rel: alternative
+    sources:
+      - https://formulae.brew.sh/formula/php
+      - https://formulae.brew.sh/formula/php@8.4
+  - id: brew:composer
+    reason: >
+      Composer runs on PHP and manages the packages and runtime constraints declared by
+      PHP applications.
+    rel: adjacent_workflow
+    sources:
+      - https://getcomposer.org/doc/00-intro.md
+      - https://www.php.net/manual/en/intro-whatis.php
+  - id: brew:phpstan
+    reason: >
+      PHPStan complements the runtime by statically checking PHP's native types, PHPDoc
+      types, and application calls before execution.
+    rel: adjacent_workflow
+    sources:
+      - https://phpstan.org/user-guide/getting-started
+      - https://www.php.net/releases/8.4/en.php
 category: language-runtime
 package-manager:
   apk: php84

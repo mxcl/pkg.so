@@ -12,26 +12,80 @@ config-file-location:
     - .user.ini
 credentials-file-location: null
 history:
-  - >
-    `php@8.1` packages the PHP 8.1 branch for projects that need that runtime line
-    instead of Homebrew's unversioned `php` formula. It inherits the PHP/FI-to-Zend
-    lineage of the main PHP package, but the versioned formula matters because PHP
-    applications, extensions, and CI matrices often pin a minor branch while frameworks
-    and dependencies catch up to language changes.
-  - >
-    PHP 8.1.0 was released on 25 Nov 2021. Its release announcement highlighted
-    enumerations, readonly properties, first-class callable syntax, fibers, intersection
-    types, and performance improvements. Those features made 8.1 an important adoption
-    target for typed domain models, async/coroutine libraries built around fibers, and
-    codebases replacing class-constant enum patterns with native enums.
-  - >
-    Homebrew's `php@8.1` formula is marked deprecated and keg-only, with stable version
-    8.1.34 listed on the formula page. The package still exposes the same operational
-    surface as PHP itself: `php` for CLI execution, `php-fpm` and `php-cgi` for web
-    runtimes, `phpize` and `php-config` for native extensions, PEAR/PECL tooling, and
-    PHAR commands. Its practical role is compatibility: reproducing older production
-    stacks, running legacy test suites, or building extensions against the exact 8.1 ABI
-    while newer PHP branches are installed beside it.
+  adoption-history:
+    - >
+      PHP 8.1 introduced native enumerations, fibers, readonly properties, intersection
+      types, and first-class callable syntax. Versioned packages let applications retain
+      that language and extension ABI contract while the default PHP package advances.
+  package-nerd-significance:
+    - >
+      The Homebrew formula is keg-only, allowing PHP 8.1 to coexist with other PHP
+      branches. This is useful for reproducing older deployment environments,
+      maintaining legacy applications, and testing packages against an exact minor line.
+  project-history:
+    - >
+      PHP began with Rasmus Lerdorf's CGI tools in 1994 and was released publicly in
+      1995. PHP 3 established the modern language project, PHP 4 introduced the Zend
+      Engine, PHP 5 expanded the object model, PHP 7 delivered major engine-performance
+      work, and PHP 8 began the current language series.
+    - PHP 8.1.0 was released on 25 November 2021 as the second PHP 8 minor series.
+  related-projects:
+    - >
+      Composer is PHP's project dependency manager; PHPStan and PHPantom are
+      representative static-analysis and editor-intelligence tools that run against PHP
+      projects.
+  sources:
+    - https://formulae.brew.sh/formula/php@8.1
+    - https://www.php.net/manual/en/history.php.php
+    - https://www.php.net/releases/
+    - https://www.php.net/releases/8.1/en.php
+  summary:
+    - >
+      PHP 8.1 is a branch-pinned distribution of the PHP general-purpose scripting
+      language, retained for software that depends on the 8.1 language behavior or
+      extension ABI.
+  timeline:
+    - '1994: Rasmus Lerdorf created the first PHP CGI tools.'
+    - '1995: PHP Tools source was released publicly.'
+    - '1998: PHP 3.0 established the modern PHP project.'
+    - '2000: PHP 4.0 introduced the Zend Engine.'
+    - '2015: PHP 7.0 introduced Zend Engine 3.'
+    - '2020: PHP 8.0 began the PHP 8 series.'
+    - '2021: PHP 8.1.0 was released.'
+  usage:
+    - >
+      The package provides the PHP CLI plus CGI, FPM, debugger, PHAR, PEAR/PECL, phpize,
+      and php-config tooling. Typical uses include CLI scripts, Composer tasks, local
+      web runtimes, CI compatibility jobs, and native-extension builds.
+    - >
+      PHP reads system and SAPI-specific php.ini files at startup. Web-server
+      configurations may additionally use per-directory .user.ini files; php --ini
+      reports the active search path and loaded configuration.
+related-packages:
+  - id: brew:php
+    reason: >
+      Choose the unversioned Homebrew PHP formula when a project can follow Homebrew's
+      current default branch instead of pinning the PHP 8.1 runtime line.
+    rel: alternative
+    sources:
+      - https://formulae.brew.sh/formula/php
+      - https://formulae.brew.sh/formula/php@8.1
+  - id: brew:composer
+    reason: >
+      Composer uses a PHP runtime to resolve and install each project's declared PHP
+      library dependencies.
+    rel: adjacent_workflow
+    sources:
+      - https://getcomposer.org/doc/00-intro.md
+      - https://www.php.net/manual/en/intro-whatis.php
+  - id: brew:phpstan
+    reason: >
+      PHPStan runs static analysis over PHP applications and is normally invoked
+      alongside the branch of PHP targeted by the project.
+    rel: adjacent_workflow
+    sources:
+      - https://phpstan.org/user-guide/getting-started
+      - https://www.php.net/manual/en/intro-whatis.php
 category: language-runtime
 package-manager:
   apk: php81

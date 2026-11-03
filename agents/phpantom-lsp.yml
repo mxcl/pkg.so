@@ -4,30 +4,115 @@ repo: null
 docs:
   - https://github.com/AJenbo/phpantom_lsp/tree/main/docs
   - https://github.com/AJenbo/phpantom_lsp
-config-file-location: null
+config-file-location:
+  unix:
+    - ./.phpantom.toml
+    - $XDG_CONFIG_HOME/phpantom_lsp/.phpantom.toml
+    - ~/.config/phpantom_lsp/.phpantom.toml
+  windows:
+    - .\.phpantom.toml
+    - '%APPDATA%\phpantom_lsp\.phpantom.toml'
 credentials-file-location: null
 history:
-  - >
-    PHPantom LSP is a Rust implementation of the Language Server Protocol for PHP. The
-    public GitHub repository metadata records the PHPantom-dev/phpantom_lsp repository
-    as created on 11 Feb 2026, and the project describes itself as a fast, lightweight
-    PHP language server focused on deep type intelligence rather than a long indexing
-    phase.
-  - >
-    Its lineage is explicitly tied to the PHP static-analysis and editor-tooling
-    ecosystem. The README credits Mago for PHP parsing, PHPStan and Psalm for shaping
-    PHP's type-annotation culture, JetBrains phpstorm-stubs for standard-library type
-    information embedded in the binary, and Phpactor for test and benchmark fixtures.
-    That places PHPantom in the same practical space as Intelephense, Phpactor, PHP
-    Tools, and PhpStorm, with emphasis on Rust performance and PHPStan-style types.
-  - >
-    Practitioners use it by pointing an LSP-capable editor at the phpantom_lsp binary.
-    The setup documentation lists Homebrew, Cargo, prebuilt binaries, Zed, Neovim, VS
-    Code/Cursor, and PhpStorm paths, and the README describes Composer/PSR-4 awareness,
-    Laravel and Drupal support, Blade handling, PHPDoc completion, array-shape
-    inference, generics, and PHPStan annotations. The CLI documentation also frames
-    PHPantom as usable for batch analysis and automated fixes, so it can cross from
-    editor feedback into CI-style checks.
+  adoption-history:
+    - >
+      The project describes itself as actively developed, with its core editing features
+      used daily on production codebases. Its documented installation and editor routes
+      include Homebrew, Cargo, Nix, winget, Zed, Neovim, VS Code-compatible editors, and
+      PhpStorm.
+    - >
+      PHPantom enters an established PHP tooling culture rather than creating a new
+      protocol or type notation. It consumes Composer autoload metadata, understands
+      PHPStan-style annotations, embeds PHP standard-library stubs, and can surface
+      results from external PHP quality tools.
+  package-nerd-significance:
+    - >
+      PHPantom packages deep PHP type intelligence and editor protocol support as a Rust
+      binary. That offers a different distribution and startup profile from PHP language
+      servers implemented in PHP or bundled into full IDEs.
+    - >
+      Its combination of LSP operation and headless analysis is useful to package
+      maintainers because one binary can serve interactive editor requests and CI-style
+      diagnostics. The optional configuration is schema-backed and can be shared
+      globally or committed per project.
+  project-history:
+    - >
+      PHPantom LSP is a Rust implementation of the Language Server Protocol for PHP,
+      developed under the PHPantom-dev organization. Its stated focus is responsive
+      background indexing and deep type intelligence for PHPDoc generics, array shapes,
+      framework code, navigation, diagnostics, and refactoring.
+    - >
+      The project acknowledges and interoperates with the wider PHP tooling ecosystem:
+      Composer supplies project and autoload structure, JetBrains stubs supply
+      standard-library information, and PHPStan, Mago, PHPCS, and PHPMD can be executed
+      as external diagnostic tools.
+  related-projects:
+    - >
+      The official comparison places PHPantom alongside Intelephense, PHP Tools,
+      Phpactor, and PhpStorm. Its documented external-analyzer workflow connects it
+      directly to PHPStan and Mago, while Composer metadata guides workspace discovery.
+  sources:
+    - https://github.com/PHPantom-dev/phpantom_lsp
+    - https://github.com/PHPantom-dev/phpantom_lsp/blob/main/docs/ARCHITECTURE.md
+    - https://github.com/PHPantom-dev/phpantom_lsp/blob/main/docs/configuration.md
+    - https://raw.githubusercontent.com/PHPantom-dev/phpantom_lsp/main/README.md
+  summary:
+    - >
+      PHPantom LSP is a fast PHP language server written in Rust, providing editor
+      navigation, completion, diagnostics, type intelligence, refactoring, and optional
+      headless project analysis.
+  timeline:
+    - '2026: The public PHPantom LSP project appeared under the PHPantom-dev organization.'
+    - >
+      2026: Official documentation described production use, multiple editor
+      integrations, headless analysis, and external analyzer support.
+  usage:
+    - >
+      An LSP-capable editor launches phpantom_lsp for a PHP workspace. PHPantom reads
+      composer.json to discover PSR-4 roots and installed packages, falling back to
+      scanning PHP files when Composer metadata is absent.
+    - >
+      Running phpantom_lsp init creates a project .phpantom.toml. A global configuration
+      can be generated with init --global; the project file is merged over global
+      defaults.
+    - >
+      The analyze subcommand runs native diagnostics without an editor. Workspace
+      diagnostics can also invoke configured PHPStan, PHPCS, PHPMD, or Mago tools and
+      report their findings through the language server.
+related-packages:
+  - id: cask:phpstorm
+    reason: >
+      PhpStorm is the full commercial IDE alternative when built-in PHP tooling and a
+      complete JetBrains development environment are preferred over a standalone LSP
+      server.
+    rel: alternative
+    sources:
+      - https://github.com/PHPantom-dev/phpantom_lsp
+      - https://www.jetbrains.com/phpstorm/
+  - id: brew:phpstan
+    reason: >
+      PHPantom can run PHPStan in-server and convert its static-analysis reports into
+      editor diagnostics and quick fixes.
+    rel: adjacent_workflow
+    sources:
+      - https://raw.githubusercontent.com/PHPantom-dev/phpantom_lsp/main/README.md
+      - https://phpstan.org/user-guide/getting-started
+  - id: brew:mago
+    reason: >
+      PHPantom documents Mago as an external analyzer whose reports can be surfaced
+      through the language server and workspace diagnostics.
+    rel: adjacent_workflow
+    sources:
+      - https://raw.githubusercontent.com/PHPantom-dev/phpantom_lsp/main/README.md
+      - https://mago.carthage.software/latest/en/
+  - id: brew:composer
+    reason: >
+      PHPantom reads composer.json and Composer's installed-package metadata to discover
+      autoload roots, vendor classes, and project structure.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/PHPantom-dev/phpantom_lsp/blob/main/docs/configuration.md
+      - https://getcomposer.org/doc/01-basic-usage.md
 tags:
   - cli
   - editor-tooling
@@ -54,11 +139,10 @@ provenance:
   docs-sources:
     - Official repository README and docs directory are the available documentation surfaces.
   history-sources:
-    - https://api.github.com/repos/PHPantom-dev/phpantom_lsp
+    - https://github.com/PHPantom-dev/phpantom_lsp
+    - https://github.com/PHPantom-dev/phpantom_lsp/blob/main/docs/ARCHITECTURE.md
+    - https://github.com/PHPantom-dev/phpantom_lsp/blob/main/docs/configuration.md
     - https://raw.githubusercontent.com/PHPantom-dev/phpantom_lsp/main/README.md
-    - https://raw.githubusercontent.com/PHPantom-dev/phpantom_lsp/main/docs/SETUP.md
-    - https://raw.githubusercontent.com/PHPantom-dev/phpantom_lsp/main/docs/CLI.md
-    - https://formulae.brew.sh/formula/phpantom-lsp
   repo-sources:
     - >
       source_facts.repo already supplies https://github.com/AJenbo/phpantom_lsp; repo
