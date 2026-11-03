@@ -15,47 +15,72 @@ credentials-file-location:
   windows:
     - '%APPDATA%\.purple\accounts.xml'
 history:
-  - >
-    Pidgin descends from Gaim, a GTK-based Linux client for AOL Instant Messenger that
-    grew into a multi-protocol instant messaging client. The project's own developer
-    documentation describes Pidgin as a graphical IM program for Jabber/GoogleTalk, IRC,
-    and other networks on Windows and Unix-like systems, written in C with GLib and
-    GTK+.
-  - >
-    The 2007 rename is the hinge point in the project's public history. Contemporary
-    reporting and the historical record describe Gaim becoming Pidgin after legal
-    pressure from AOL over AIM-related naming; the related library and text UI names
-    also changed, with libgaim becoming libpurple and gaim-text becoming Finch. Pidgin
-    2.0.0 followed on May 3, 2007, turning the rename into the new package identity that
-    distributions adopted.
-  - >
-    Pidgin's architecture is package-nerd interesting because the application is only
-    one front end over libpurple. The developer wiki says libpurple is the core IM
-    library; Pidgin is the GTK+ frontend, Finch is the ncurses frontend, and Adium used
-    libpurple from Cocoa. That split let protocol code, account management, logging,
-    plugins, and network support be reused across graphical, terminal, and third-party
-    clients.
-  - >
-    Adoption was helped by the fragmentation of instant messaging in the 2000s: users
-    wanted one client for XMPP/Jabber, IRC, AIM/ICQ, MSN, Yahoo-era networks, and later
-    protocol plugins. The project's plugin documentation distinguishes core libpurple
-    plugins from Pidgin/GTK+ and Finch/GNT plugins, which gave both users and downstream
-    packagers a way to add protocol support, notifications, formatting, scripting
-    loaders, and privacy features without forking the main client.
-  - >
-    The long 2.x branch became a maintenance-heavy compatibility line. The official
-    changelog shows releases through 2.14.14 on January 23, 2025, with fixes spanning
-    IRC, XMPP, Windows installers, certificates, fuzzing fallout, build-system
-    modernization, and compiler compatibility. That history reflects Pidgin's role after
-    the proprietary IM-network era: less a fashionable new chat app, more a durable
-    libpurple-based toolkit and desktop client kept alive for XMPP, IRC, legacy
-    networks, and plugin-driven workflows.
-  - >
-    Package users run `pidgin` for the GTK interface or `finch` for terminal chat, with
-    configuration and account data stored under `.purple` on desktop systems. The
-    Homebrew package in this shard exposes both executables, while Linux distributions
-    often package Finch/libpurple pieces separately so terminal users, plugin
-    developers, and graphical users can install only the parts they need.
+  adoption-history:
+    - >
+      Pidgin gained relevance when users commonly maintained accounts on several
+      incompatible chat networks. Its multi-protocol design and plugin system let one
+      client cover XMPP, IRC, and numerous contemporary messaging services.
+    - >
+      The separation of libpurple from its user interfaces extended the project's reach:
+      Pidgin supplied the GTK interface, Finch supplied a terminal interface, and
+      third-party applications such as Adium reused libpurple's protocol support.
+  package-nerd-significance:
+    - >
+      Pidgin is notable to package maintainers as a long-lived desktop application that
+      also delivers the reusable libpurple core and the Finch terminal client. Its
+      history captures the packaging challenges of protocol plugins, GUI dependencies,
+      account-data migration, and maintaining compatibility with changing proprietary
+      chat services.
+  project-history:
+    - >
+      Mark Spencer created the project in November 1998 as GAIM, initially a GTK client
+      for AOL Instant Messenger's TOC protocol.
+    - >
+      Following a legal settlement concerning its AIM-related name, the project renamed
+      GAIM to Pidgin, libgaim to libpurple, and gaim-text to Finch. Pidgin 2.0.0
+      formalized those identities and completed the core/UI split in May 2007.
+    - >
+      The project moved its primary source repository to the Instant Messaging Freedom
+      infrastructure in 2020 while shifting new-feature development toward Pidgin 3 and
+      retaining the 2.x line for maintenance.
+  related-projects:
+    - libpurple is Pidgin's reusable protocol and account-management core.
+    - Finch is the ncurses-based terminal interface built on libpurple.
+    - >
+      Adium is a native macOS messaging client that uses libpurple for much of its
+      protocol support.
+  sources:
+    - https://developer.pidgin.im/
+    - https://developer.pidgin.im/wiki/ConfigurationFiles.html
+    - https://developer.pidgin.im/wiki/FullChangeLog
+    - https://history.pidgin.im/beginning/
+    - https://lists.pidgin.im/cabal/2007-April/000782.html
+    - https://www.pidgin.im/posts/2020-06-2.14.0-released/
+  summary:
+    - >
+      Pidgin is an open-source, multi-protocol chat client for Windows and Unix-like
+      systems. It combines a GTK graphical interface with libpurple and is distributed
+      alongside the Finch terminal client.
+  timeline:
+    - '1998-11: Mark Spencer created the project as GAIM.'
+    - '2007-04: The project announced the Pidgin, libpurple, and Finch names.'
+    - '2007-05-03: Pidgin 2.0.0 completed the public rename and core/UI split.'
+    - '2020: The primary repository moved to keep.imfreedom.org.'
+  usage:
+    - >
+      Users configure multiple chat-network accounts in one client, join conversations
+      such as XMPP chats and IRC channels, transfer files, and extend functionality
+      through plugins. Account details and optionally stored passwords reside in
+      `accounts.xml` under the `.purple` configuration directory.
+related-packages:
+  - id: cask:adium
+    reason: >
+      Choose Adium for a native macOS chat client; Pidgin's own installation guide
+      recommends it on macOS and notes that it reuses libpurple protocol support.
+    rel: alternative
+    sources:
+      - https://www.pidgin.im/download/
+      - https://www.adium.im/
 tags:
   - chat
   - cli
@@ -86,13 +111,11 @@ provenance:
     - Official developer documentation site is https://developer.pidgin.im/.
   history-sources:
     - https://developer.pidgin.im/
-    - https://developer.pidgin.im/wiki/WhatIsLibpurple
-    - https://developer.pidgin.im/wiki/Scripting%20and%20Plugins.html
-    - https://www.pidgin.im/ChangeLog
-    - https://www.wired.com/2007/04/aol-forces-gaim-name-change/
-    - https://www.wired.com/2007/05/pidgin-puts-the-smiley-back-in-instant-messaging/
-    - source_facts.config-file-location
-    - source_facts.executables
+    - https://developer.pidgin.im/wiki/ConfigurationFiles.html
+    - https://developer.pidgin.im/wiki/FullChangeLog
+    - https://history.pidgin.im/beginning/
+    - https://lists.pidgin.im/cabal/2007-April/000782.html
+    - https://www.pidgin.im/posts/2020-06-2.14.0-released/
   repo-sources:
     - >
       Official GitHub mirror page https://github.com/pidgin/pidgin states the source

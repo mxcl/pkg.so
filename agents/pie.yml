@@ -7,25 +7,69 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PIE, the PHP Installer for Extensions, belongs to the PHP ecosystem's long-running
-    extension distribution lineage. It was introduced by The PHP Foundation in a
-    November 19, 2024 pre-release announcement as a modern alternative to PECL, with
-    development commissioned by the Sovereign Tech Agency. The PECL site subsequently
-    describes PECL as deprecated and points extension publishers toward PIE.
-  - >
-    PIE deliberately borrows from Composer-era PHP packaging. The official repository
-    describes it as the official installer for PHP extensions, distributed as a PHAR
-    like Composer, but targeting PHP Modules and Zend Extensions installed into a PHP
-    runtime rather than library dependencies installed into an application. The PHP
-    Foundation announcement also emphasizes Packagist distribution, making extensions
-    look more like first-class packages in ordinary PHP dependency workflows.
-  - >
-    In practice, PIE is used by PHP developers and image builders to install, update,
-    and enable native extensions with Composer-like package names and version
-    constraints. Its role is not to replace Composer for PHP libraries; it fills the
-    lower-level extension gap that PECL historically occupied, with a packaging model
-    intended to fit the post-Composer PHP toolchain.
+  adoption-history:
+    - >
+      PHP's official manual now recommends PIE in place of the deprecated PECL
+      installer. PIE-compatible extensions are published through Packagist, aligning
+      native-extension discovery with familiar PHP package workflows.
+  package-nerd-significance:
+    - >
+      PIE modernizes an unusually difficult package-management boundary: installing
+      compiled PHP modules into a selected PHP runtime. It applies Composer-style
+      package identities and constraints while retaining the platform-specific build,
+      binary-selection, and `php.ini` enablement work required by native extensions.
+  project-history:
+    - >
+      The PHP Foundation announced PIE's pre-release on November 19, 2024. Development
+      was commissioned by the Sovereign Tech Agency to provide a modern alternative to
+      PECL and make extensions first-class PHP ecosystem packages.
+    - >
+      PIE was designed as a PHAR-distributed tool resembling Composer, but its
+      installation target is PHP Modules and Zend Extensions rather than a project's PHP
+      library dependencies.
+  related-projects:
+    - PECL is the deprecated extension installer that PIE replaces.
+    - >
+      Composer inspired PIE's package-oriented workflow and remains the dependency
+      manager for PHP libraries.
+    - Packagist provides the extension repository PIE searches for compatible packages.
+  sources:
+    - https://github.com/php/pie
+    - https://github.com/php/pie/blob/1.5.x/docs/usage.md
+    - https://thephp.foundation/blog/2024/11/19/pie-pre-release/
+    - https://www.php.net/manual/en/install.pecl.php
+    - https://www.php.net/manual/en/install.pie.intro.php
+  summary:
+    - >
+      PIE, the PHP Installer for Extensions, is PHP's official installer for third-party
+      native extensions and the recommended successor to PECL.
+  timeline:
+    - "2024-11-19: The PHP Foundation announced PIE's pre-release."
+    - '2020s: PHP documentation deprecated PECL in favor of PIE.'
+  usage:
+    - >
+      Developers use commands such as `pie install vendor/extension` to locate an
+      extension through Packagist, obtain source or a Windows binary, build when
+      necessary, install it into the selected PHP runtime, and enable it through the
+      appropriate PHP INI mechanism. PIE also supports downloading, building,
+      inspecting, and selecting extensions for alternate PHP installations.
+related-packages:
+  - id: brew:composer
+    reason: >
+      Use Composer alongside PIE for PHP library dependencies; PIE explicitly adopts a
+      Composer-like workflow while handling native PHP and Zend extensions instead.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/php/pie
+      - https://getcomposer.org/
+  - id: brew:php
+    reason: >
+      PIE runs under PHP and installs extensions into a selected PHP runtime, so the PHP
+      package supplies the interpreter and extension environment it manages.
+    rel: adjacent_workflow
+    sources:
+      - https://www.php.net/manual/en/install.pie.intro.php
+      - https://www.php.net/
 tags:
   - cli
   - extensions
@@ -59,8 +103,10 @@ provenance:
       documentation surface.
   history-sources:
     - https://github.com/php/pie
+    - https://github.com/php/pie/blob/1.5.x/docs/usage.md
     - https://thephp.foundation/blog/2024/11/19/pie-pre-release/
-    - https://pecl.php.net/
+    - https://www.php.net/manual/en/install.pecl.php
+    - https://www.php.net/manual/en/install.pie.intro.php
   repo-sources:
     - >
       source_facts.repo is already populated with https://github.com/php/pie, so repo is
@@ -76,6 +122,6 @@ category-path:
   - php
 display-name-confidence: high
 docs-confidence: high
-history-confidence: medium
+history-confidence: high
 repo-confidence: high
 tags-confidence: high

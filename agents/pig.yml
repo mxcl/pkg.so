@@ -4,39 +4,91 @@ repo: https://svn.apache.org/repos/asf/pig
 docs:
   - https://pig.apache.org/docs/latest
   - https://pig.apache.org/
-config-file-location: null
+config-file-location:
+  unix:
+    - ${PIG_CONF_DIR}/pig.properties
+    - ${PIG_HOME}/conf/pig.properties
 credentials-file-location: null
 history:
-  - >
-    Apache Pig originated in the Hadoop MapReduce era as a higher-level data analysis
-    system from Yahoo Research. The 2008 SIGMOD Pig Latin paper describes Pig as an
-    Apache-incubator project used by Yahoo programmers for data analysis, compiling Pig
-    Latin programs into ensembles of Hadoop MapReduce jobs. Its problem statement was
-    the painful amount of custom Java required for large-scale log, crawl, and
-    clickstream analysis.
-  - >
-    The Apache Incubator accepted Pig in October 2007. Apache's release history records
-    Pig 0.1.0 on September 11, 2008 as the first Incubator release and Pig 0.1.1 on
-    December 5, 2008 as the first release as a Hadoop subproject; the Incubator status
-    page records graduation as a Hadoop subproject on October 22, 2008. That path placed
-    Pig alongside early Hadoop ecosystem tools such as Hive: a way to make distributed
-    data processing accessible without hand-authoring MapReduce jobs.
-  - >
-    Pig's core abstraction is Pig Latin, a dataflow/query algebra for transformations
-    such as loading, filtering, joining, grouping, merging, and applying functions over
-    records. Apache's own description stresses that Pig programs are structured for
-    parallelization, optimization by the system, and extensibility through user-defined
-    functions. Practitioners typically used Pig scripts for ETL, ad hoc analysis, and
-    pipeline glue where explicit step-by-step dataflow was preferable to raw Java
-    MapReduce or a purely declarative SQL layer.
-  - >
-    The release line tracks Hadoop's changing execution engines. Pig 0.13.0 in 2014
-    added pluggable execution engines; Pig 0.14.0 added Pig on Tez and ORC storage work;
-    Pig 0.16.0 in 2016 stabilized Pig on Tez; Pig 0.17.0 in 2017 introduced Pig on
-    Spark; and Pig 0.18.0 in 2025 added support for Hadoop 3, Tez 0.10, Hive 3, Spark 3,
-    HBase 2, and Python 3. That history mirrors Pig's role as a high-level scripting
-    layer that followed the Hadoop stack from classic MapReduce toward DAG and
-    Spark-based execution.
+  adoption-history:
+    - >
+      Pig gained early production adoption inside Yahoo and then entered the Apache
+      Incubator in 2007. It graduated as a Hadoop subproject in October 2008, placing it
+      among the formative tools of the Hadoop ecosystem.
+    - >
+      Apache's historical project material records extensive use for Hadoop jobs at
+      Yahoo and adoption by other data-intensive organizations. Later releases added
+      execution support beyond classic MapReduce, including Tez and Spark.
+  package-nerd-significance:
+    - >
+      Pig represents the Hadoop era's effort to replace verbose, hand-written Java
+      MapReduce jobs with a concise dataflow language. For package maintainers it is a
+      characteristic big-data package: a Java tool whose behavior depends on
+      Hadoop-compatible engines, cluster configuration, UDF libraries, and a substantial
+      surrounding ecosystem.
+  project-history:
+    - >
+      Pig began as a Yahoo research project in May 2006, combining ideas from parallel
+      databases and distributed computing. Its first internal release was a front end to
+      Hadoop MapReduce, and the language evolved through production feedback.
+    - >
+      The project entered the Apache Incubator in October 2007. Its first Incubator
+      release appeared in September 2008, and it graduated as a Hadoop subproject the
+      following month.
+    - >
+      Pig later evolved from a MapReduce-only abstraction into a pluggable dataflow
+      layer with support for execution through Tez and Spark while preserving Pig Latin
+      and its UDF model.
+  related-projects:
+    - >
+      Apache Hadoop supplies the distributed storage and MapReduce environment
+      historically used to execute Pig programs.
+    - Apache Tez provides a DAG execution backend supported by Pig.
+    - Apache Spark is another execution engine supported by later Pig releases.
+    - Piggy Bank is the project's contributed collection of user-defined functions.
+  sources:
+    - https://cwiki.apache.org/confluence/spaces/INCUBATOR/pages/110694309/PigProposal
+    - https://incubator.apache.org/projects/pig.html
+    - https://pig.apache.org/
+    - https://pig.apache.org/docs/latest/start.html
+    - https://pig.apache.org/releases.html
+  summary:
+    - >
+      Apache Pig is a high-level platform for transforming and analyzing large datasets.
+      Pig Latin programs describe dataflows that Pig compiles for execution through
+      Hadoop-oriented distributed engines or a local JVM.
+  timeline:
+    - '2006-05: Pig began as a Yahoo research project.'
+    - '2007-10: Pig entered the Apache Incubator.'
+    - '2008-09-11: Apache released Pig 0.1.0 from the Incubator.'
+    - '2008-10-22: Pig graduated as a Hadoop subproject.'
+    - '2014: Pig introduced pluggable execution engines and initial Tez support.'
+    - '2017: Pig added Spark execution support.'
+  usage:
+    - >
+      Practitioners write Pig Latin scripts for ETL, joins, filtering, grouping, and ad
+      hoc analysis, extending them with user-defined functions when necessary. Pig can
+      run locally for development or submit distributed work to MapReduce, Tez, or
+      Spark. Its standard `pig.properties` file lives under the installation's `conf`
+      directory, while `PIG_CONF_DIR` can select an alternate configuration directory.
+related-packages:
+  - id: brew:hadoop
+    reason: >
+      Use Hadoop with Pig when running Pig Latin against HDFS and the MapReduce
+      execution engine documented by the Pig project.
+    rel: adjacent_workflow
+    sources:
+      - https://pig.apache.org/
+      - https://pig.apache.org/docs/latest/start.html
+      - https://hadoop.apache.org/
+  - id: brew:apache-spark
+    reason: >
+      Use Apache Spark as a supported execution backend for Pig workloads when a
+      Spark-based data-processing environment is preferred over classic MapReduce.
+    rel: adjacent_workflow
+    sources:
+      - https://pig.apache.org/releases.html
+      - https://spark.apache.org/
 tags:
   - big-data
   - cli
@@ -66,11 +118,11 @@ provenance:
     - Official Apache Pig site links documentation from https://pig.apache.org/.
     - Official documentation is published under https://pig.apache.org/docs/latest/.
   history-sources:
-    - https://pig.apache.org/
-    - https://pig.apache.org/about.html
-    - https://pig.apache.org/releases.html
+    - https://cwiki.apache.org/confluence/spaces/INCUBATOR/pages/110694309/PigProposal
     - https://incubator.apache.org/projects/pig.html
-    - https://infolab.stanford.edu/~olston/publications/sigmod08.pdf
+    - https://pig.apache.org/
+    - https://pig.apache.org/docs/latest/start.html
+    - https://pig.apache.org/releases.html
   repo-sources:
     - >
       Official Apache Pig version-control page
