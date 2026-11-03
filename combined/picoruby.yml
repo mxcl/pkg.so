@@ -8,32 +8,74 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PicoRuby comes from the embedded-Ruby lineage around mruby and mruby/c. The project
-    README calls it an alternative mruby implementation, and its dependency list names
-    mruby, mruby/c, a PicoRuby compiler mirror, estalloc, and littlefs. Its copyright
-    notices start at 2020 for HASUMI Hitoshi and Monstarlab, with support from the Ruby
-    Association Grant Program in 2020 and 2021.
-  - >
-    The original pitch was Ruby for one-chip microcontrollers rather than a desktop Ruby
-    replacement. The official site describes PicoRuby as the smallest Ruby
-    implementation for one-chip microcontrollers, while the README documents reference
-    targets such as Raspberry Pi Pico and Pico 2 W boards and RAM profiles for the
-    PicoRuby and FemtoRuby artifacts.
-  - >
-    The project has had naming and VM lineage changes that matter to users reading older
-    examples. In the 4.x line, the README says the mruby VM artifact is called PicoRuby
-    and the mruby/c VM artifact is called FemtoRuby; it also notes that PicoRuby had
-    been MicroRuby and FemtoRuby had been PicoRuby. The 3.4.2 release notes describe
-    that release as the last PicoRuby release using the mruby/c VM before the project
-    moved the PicoRuby name to the mruby VM line.
-  - >
-    PicoRuby's ecosystem role is less a single CLI than a small Ruby platform for
-    embedded products. The README lists R2P2, R2P2-ESP32, PicoRuby.wasm, and PRK
-    Firmware as consumers. Homebrew exposes command-line pieces such as `picoruby`,
-    `picorbc`, and `r2p2`, while embedded users build or flash firmware artifacts and
-    write Ruby code for constrained boards rather than installing a general-purpose
-    server runtime.
+  adoption-history:
+    - >
+      PicoRuby has been used as the runtime foundation for R2P2 on Raspberry Pi Pico
+      boards, an ESP32 port, a WebAssembly runtime, and PRK keyboard firmware. Homebrew
+      also packages its host-side interpreter, compiler, and R2P2 executable.
+    - >
+      Development received support from the Ruby Association Grant Program in 2020 and
+      2021. The official project organization describes the work as mentored by Ruby
+      creator Yukihiro Matsumoto.
+  package-nerd-significance:
+    - >
+      PicoRuby brings a Ruby interpreter and bytecode workflow into memory ranges
+      associated with one-chip microcontrollers. It gives package users a host-side
+      compiler and interpreter while serving firmware builders who want Ruby syntax,
+      peripheral APIs, and an interactive shell on constrained boards.
+    - >
+      Its evolving names matter when reading older packages and examples: in the 4.x
+      line, the mruby-based artifact took the PicoRuby name, while the earlier
+      mruby/c-based PicoRuby lineage became FemtoRuby.
+  project-history:
+    - >
+      HASUMI Hitoshi and contributors began PicoRuby around 2020 as an alternative mruby
+      implementation for one-chip microcontrollers. It depends on a small C-library
+      surface and targets boards including Raspberry Pi Pico and Pico 2 W.
+    - >
+      The project combines an mruby-compatible bytecode compiler, a host interpreter,
+      and R2P2 components for embedded use. From version 4.x, the actively developed
+      mruby-VM artifact formerly called MicroRuby became PicoRuby, while the mruby/c-VM
+      artifact formerly called PicoRuby became FemtoRuby.
+  related-projects:
+    - >
+      PicoRuby builds on the embedded-Ruby lineage of mruby and mruby/c. Its official
+      README also identifies R2P2, R2P2-ESP32, PicoRuby.wasm, and PRK Firmware as
+      consumers.
+  sources:
+    - https://github.com/picoruby
+    - https://github.com/picoruby/picoruby
+    - https://picoruby.org/
+    - source_facts.package-manager
+  summary:
+    - >
+      PicoRuby is a small Ruby implementation and embedded platform intended for
+      one-chip microcontrollers, with host tools for compiling and executing compatible
+      Ruby code.
+  timeline:
+    - >
+      2020: PicoRuby copyright history begins and Ruby Association Grant Program support
+      starts.
+    - '2021: A second year of Ruby Association Grant Program support is acknowledged.'
+    - >
+      Version 4.x: The mruby-based MicroRuby artifact becomes PicoRuby, while the
+      earlier mruby/c-based PicoRuby artifact becomes FemtoRuby.
+  usage:
+    - >
+      Host users run `picoruby` to execute Ruby source, compile Ruby to mruby-compatible
+      bytecode with the compiler, or use the `r2p2` executable. Embedded users select a
+      board build configuration and build firmware containing the runtime and desired
+      peripheral-facing gems.
+related-packages:
+  - id: brew:mruby
+    reason: >
+      Choose mruby for the established lightweight, embeddable Ruby runtime and C API;
+      choose PicoRuby when one-chip microcontrollers, R2P2, or PicoRuby's board-oriented
+      runtime components are the focus.
+    rel: alternative
+    sources:
+      - https://github.com/picoruby/picoruby#readme
+      - https://mruby.org/about/
 category: language-runtime
 package-manager:
   brew: picoruby

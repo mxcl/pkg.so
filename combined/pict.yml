@@ -8,37 +8,63 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PICT, the Pairwise Independent Combinatorial Testing tool, is Microsoft's
-    command-line generator for compact combinatorial test suites. Its documentation is
-    credited to jacekcz@microsoft.com and frames the central idea as replacing an
-    exhaustive Cartesian product of parameter values with coverage of all value pairs,
-    or higher-order combinations when requested.
-  - >
-    The tool's model-file workflow made it portable across testing domains: users write
-    plain-text parameter definitions, optional sub-models, and constraints, then run
-    `pict model` to produce tab-separated test rows on standard output. The
-    documentation covers pairwise defaults, higher-order `/o:N` generation,
-    seeded/randomized runs, constraints, invariants, aliases, negative testing, and
-    sub-models for controlling expensive configuration dimensions.
-  - >
-    PICT became part of Microsoft's broader test tooling story through TAEF. Microsoft
-    Learn documents a `pict:` data source for TAEF tests, where native or managed test
-    metadata points at a PICT model file and TAEF invokes the test once for each
-    generated row. That integration explains why PICT is both a standalone CLI and a
-    building block inside larger Windows-driver and API test suites.
-  - >
-    The GitHub repository was created on October 16, 2015 under Microsoft and later
-    releases kept the historical Windows executable while making the code easier to
-    consume outside Visual Studio. The v3.7.4 release on March 31, 2022 added
-    CMake-based building and stricter compiler settings on Unix-like platforms, which
-    helped package managers ship it as a normal cross-platform CLI.
-  - >
-    Package users typically keep `.txt` model files beside tests or requirements,
-    generate a smaller table of test inputs, review or seed it for reproducibility, and
-    feed the rows into a test harness. Its ecosystem role is similar to `jq` or
-    `shellcheck` for a narrower crowd: a small, scriptable executable that encodes a
-    testing technique practitioners would rather not reimplement.
+  adoption-history:
+    - >
+      PICT became usable both as a standalone generator and as a data source in
+      Microsoft's TAEF testing framework. TAEF can execute a test once for each
+      generated PICT row and cache generation results.
+    - >
+      The addition of a CMake build and stricter Unix compiler settings in the 3.7.4
+      release improved its fit as a conventional cross-platform command-line package,
+      including Homebrew distribution.
+  package-nerd-significance:
+    - >
+      PICT packages a specialized testing technique into a small, scriptable executable.
+      It lets test engineers keep durable plain-text models beside source code and
+      generate compact tabular test inputs without embedding a combinatorial algorithm
+      in every test harness.
+  project-history:
+    - >
+      Microsoft developed PICT—the Pairwise Independent Combinatorial Testing tool—to
+      generate compact test suites from finite parameter models. Its default goal is
+      coverage of every pair of parameter values, with higher-order coverage available
+      when required.
+    - >
+      The model language grew beyond basic parameter lists to include constraints,
+      sub-models, aliases, negative values, weighting, seeded rows, randomization, and
+      reproducible best-of-N generation. Output remains tab-separated text suitable for
+      piping into other test systems.
+  related-projects:
+    - >
+      Microsoft's TAEF framework officially supports PICT model files as a data-driven
+      test source, linking the standalone generator with Windows driver and API test
+      suites.
+  sources:
+    - https://github.com/microsoft/pict
+    - https://github.com/microsoft/pict/blob/main/doc/pict.md
+    - https://github.com/microsoft/pict/releases/tag/v3.7.4
+    - >
+      https://learn.microsoft.com/en-us/windows-hardware/drivers/taef/te-exe-command-line-parameters
+    - source_facts.package-manager
+  summary:
+    - >
+      PICT is Microsoft's command-line generator for compact pairwise and higher-order
+      combinatorial test suites.
+  timeline:
+    - '2015: The public Microsoft PICT repository was established on GitHub.'
+    - >
+      2022: Release 3.7.4 added CMake-based builds and stricter compiler settings on
+      Unix-like platforms.
+    - >
+      Later development: Reproducible best-of-N generation and parallel seed trials
+      expanded suite-generation controls.
+  usage:
+    - >
+      Users describe parameters, permitted values, optional sub-models, and constraints
+      in a plain-text model file, then run `pict model.txt`. PICT writes tab-separated
+      test rows to standard output; options control combination order, seeding,
+      randomization, separators, statistics, and generation parallelism.
+related-packages: []
 category: developer-tools
 package-manager:
   brew: pict
