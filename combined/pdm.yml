@@ -29,35 +29,105 @@ credentials-file-location:
   macos: ~/Library/Application Support/pdm/config.toml
   windows: '%USERPROFILE%\AppData\Local\pdm\pdm\config.toml'
 history:
-  - >
-    PDM emerged from Frost Ming's work in the Python packaging ecosystem after
-    maintaining Pipenv and joining PyPA in 2020. In a 2021 introduction, Ming framed PDM
-    around PEP 582's local package directory idea: instead of making a virtual
-    environment the center of every project, PDM could install dependencies into a
-    project-local package directory while still supporting conventional virtualenv
-    workflows.
-  - >
-    The project positioned itself as a next-generation Python package manager and
-    workflow tool rather than only an installer. Its README says it was originally built
-    for personal use and explicitly compares itself with Pipenv, Poetry, and Hatch: PDM
-    reads standardized project metadata from pyproject.toml, writes lock files, supports
-    plugins, and does not require users to adopt a single build backend.
-  - >
-    PDM's identity tracked the modernization of Python packaging standards. Its
-    documentation highlights a PEP 517 build backend, PEP 621 project metadata, a
-    dependency resolver, scripts, plugin support, Python installation via
-    python-build-standalone, and an opt-in pnpm-like centralized installation cache. PDM
-    2.0.0 was released on 2022-07-15, after a beta series that bumped the lockfile
-    format and improved site-wide configuration, while PEP 582 became an opt-in mode
-    rather than the only path.
-  - >
-    Practitioners use PDM as a project-level command line workflow: `pdm new`
-    initializes a pyproject.toml project, `pdm add` resolves and locks dependencies into
-    pdm.lock, and build/publish commands cover library distribution. Its packaging
-    footprint broadened through Homebrew, Debian, Nix, pipx, uv tool installation,
-    Scoop, and standalone release assets, making it a bridge between Python's
-    standards-led packaging world and the ergonomic expectations set by tools such as
-    Poetry and npm.
+  adoption-history:
+    - >
+      PDM gained adoption as Python packaging moved toward `pyproject.toml`,
+      standardized build interfaces, declarative metadata, and lockfile-based workflows.
+      The supplied mappings record packages in Homebrew, Debian, and Nix.
+    - >
+      Its continued support for both virtual environments and the PEP 582
+      `__pypackages__` layout helped distinguish it early on. After PEP 582 was
+      rejected, PDM retained that mode as an opt-in feature while making conventional
+      virtual environments the recommended default.
+  package-nerd-significance:
+    - >
+      PDM is significant in Python package-manager culture because it combined
+      standards-oriented project metadata, dependency resolution, locking, environment
+      management, script execution, building, and publishing in one CLI.
+    - >
+      Its history captures a transitional period in Python packaging: enthusiasm for PEP
+      582, consolidation around `pyproject.toml`, greater use of reproducible lockfiles,
+      and later cooperation with high-performance tooling such as uv.
+  project-history:
+    - >
+      PDM was created around support for PEP 582's project-local `__pypackages__`
+      layout. The project expanded beyond that origin into a full Python project and
+      dependency manager supporting current packaging standards.
+    - >
+      The 0.12 release line in late 2020 improved `pdm run`, exporting, Windows PEP 582
+      integration, and lockfile metadata. Version 1.0 followed in January 2021. Later
+      development made virtual environments the default, broadened dependency groups,
+      publishing, workspaces, interpreter management, and lock strategies, and
+      introduced experimental use of uv as a resolver and installer.
+  related-projects:
+    - >
+      PEP 582 supplied PDM's original project-local package-layout idea, although the
+      proposal was later rejected.
+    - PDM can use uv experimentally as its resolver and installer.
+    - >
+      Python packaging standards such as PEP 517, PEP 518, and PEP 621 underpin its
+      build and project-metadata workflows.
+  sources:
+    - https://pdm-project.org/latest/
+    - https://pdm-project.org/latest/dev/changelog/
+    - https://pdm-project.org/latest/usage/lockfile/
+    - https://pdm-project.org/latest/usage/pep582/
+    - https://pdm-project.org/latest/usage/uv/
+    - https://pdm-project.org/latest/usage/venv/
+    - source_facts.package-manager
+  summary:
+    - >
+      PDM is a Python package and project manager that manages dependencies, lockfiles,
+      environments, scripts, builds, and publishing through modern Python packaging
+      standards.
+  timeline:
+    - >
+      2020: The 0.12 release line expanded scripts, exporting, PEP 582 integration, and
+      lockfile handling.
+    - '2021-01-05: PDM 1.0.0 was released.'
+    - >
+      2023: Virtual environments were established as the recommended mode after PEP
+      582's rejection.
+    - '2025: PDM documented experimental uv-backed resolution and installation.'
+  usage:
+    - >
+      A typical workflow begins with `pdm new` or `pdm init`, adds dependencies with
+      `pdm add`, records exact resolutions in `pdm.lock`, installs or synchronizes an
+      environment with `pdm install` or `pdm sync`, and runs project commands with `pdm
+      run`.
+    - >
+      Library maintainers can build and upload distributions with PDM's build and
+      publish commands. Teams generally commit `pdm.lock` when they want development and
+      CI to reproduce the same resolution.
+related-packages:
+  - id: brew:uv
+    reason: >
+      Choose uv for a Rust-based all-in-one tool that also manages Python installations
+      and emphasizes speed; PDM remains attractive for its mature PDM workflow and can
+      optionally use uv as its resolver and installer.
+    rel: alternative
+    sources:
+      - https://docs.astral.sh/uv/
+      - https://pdm-project.org/latest/usage/uv/
+  - id: brew:poetry
+    reason: >
+      Choose Poetry when you want its established Poetry-specific project, lock, build,
+      publish, and plugin workflow; choose PDM for a standards-forward manager with
+      retained PEP 582 support and configurable environment modes.
+    rel: alternative
+    sources:
+      - https://python-poetry.org/docs/
+      - https://pdm-project.org/latest/
+      - https://pdm-project.org/latest/usage/pep582/
+  - id: brew:hatch
+    reason: >
+      Choose Hatch when environment matrices, Hatchling builds, and plugin-driven
+      project automation are central; choose PDM when dependency resolution, locking,
+      and environment synchronization are the primary workflow.
+    rel: alternative
+    sources:
+      - https://hatch.pypa.io/latest/
+      - https://pdm-project.org/latest/usage/lockfile/
 category: developer-tools
 package-manager:
   brew: pdm
