@@ -4,40 +4,112 @@ repo: null
 docs:
   - https://github.com/twitter/pelikan/tree/master/docs
   - https://github.com/twitter/pelikan#readme
-config-file-location: null
+config-file-location:
+  unix:
+    - config/segcache.toml
 credentials-file-location: null
 history:
-  - >
-    Pelikan is Twitter's cache-service framework, created from the operational lessons
-    of running large fleets of in-memory caches. The GitHub repository was created on
-    2015-09-20, and GitHub releases show a 0.1.0 release on 2016-04-05 followed by 0.1.1
-    and 0.1.2 in May 2016.
-  - >
-    Its lineage runs through Twitter's earlier cache stack. Twemcache was Twitter's
-    heavily modified fork of Memcached 1.4.4 for large-scale production use, and the
-    Twemcache repository labels that project retired while directing users to Pelikan
-    for Twitter's later caching work. Pelikan's 2019 design write-up says Twitter had
-    been maintaining Twemcache and Redis stacks, and that Pelikan was built to reduce
-    unpredictable performance, debugging difficulty, and maintenance burden by
-    consolidating cache services into a modular framework.
-  - >
-    The project documentation describes Pelikan as a framework for developing fast,
-    reliable, modular cache services. It factors common cache-server machinery into
-    reusable modules so different binaries can share low-level components while varying
-    storage engines, protocols, metrics, logging, and configuration.
-  - >
-    Adoption history is tied to Twitter-scale requirements more than broad
-    developer-tool popularity. A Pelikan benchmark article describes more than 400
-    Twitter cache clusters running tens of thousands of instances across thousands of
-    hosts, with workloads varying by data type, access pattern, object size, connection
-    count, and throughput; the same article frames Pelikan around tail-latency
-    predictability and Memcached-compatible testing.
-  - >
-    Practitioners use Pelikan either as ready-made cache services or as a base for
-    cache-service research and development. The repository documents products such as
-    `pelikan_segcache_rs`, `pelikan_pingserver_rs`, and a Momento proxy, while the
-    Homebrew formula exposes executables including `pelikan_pingserver`,
-    `pelikan_slimcache`, and `pelikan_twemcache`.
+  adoption-history:
+    - >
+      Pelikan's adoption story is tied to Twitter-scale cache operations rather than
+      desktop popularity. Its design reflects experience running varied production cache
+      workloads with stringent throughput, latency, observability, and reliability
+      requirements.
+    - >
+      The project also became a research and benchmarking platform. The current Rust
+      implementation includes Segcache, whose design and evaluation were published at
+      NSDI 2021, while official Twitter workload traces describe production Twemcache
+      and Pelikan clusters.
+  package-nerd-significance:
+    - >
+      Pelikan shows how a production organization can consolidate multiple cache
+      services around reusable modules while still shipping distinct protocol and
+      storage products.
+    - >
+      Its transition from a C framework to a Rust codebase is particularly interesting
+      to systems package maintainers: the legacy implementations remain as reference
+      material, while current services emphasize memory efficiency, predictable latency,
+      and operational instrumentation.
+  project-history:
+    - >
+      Twitter created Pelikan from operational experience with several cache services.
+      Its framework separated common low-level machinery into reusable modules so
+      protocols, storage engines, metrics, logging, and configuration could be composed
+      into different binaries.
+    - >
+      Pelikan followed Twitter's earlier Twemcache work. The archived Twemcache
+      repository describes that heavily modified Memcached fork as unmaintained and
+      directs users to Pelikan for Twitter's newer caching work.
+    - >
+      The project was later rewritten from C in Rust. The official site describes the
+      current Pelikan as a Rust cache framework, while the repository retains the
+      original C implementation under `legacy` for reference and does not recommend it
+      for production deployment.
+  related-projects:
+    - >
+      Twemcache is Pelikan's retired Twitter predecessor and directs users to Pelikan as
+      the newer caching project.
+    - >
+      Memcached supplies the client protocol used by Pelikan's Segcache service,
+      allowing existing Memcached clients to connect.
+    - >
+      Momento Proxy is a Pelikan product that lets applications use Momento through a
+      Memcache-compatible cache interface.
+  sources:
+    - https://github.com/pelikan-io/cache-trace
+    - https://github.com/twitter/pelikan#readme
+    - https://github.com/twitter/twemcache#readme
+    - https://pelikan.io/
+  summary:
+    - >
+      Pelikan is a Rust framework and collection of production-oriented cache services
+      derived from Twitter's experience operating large cache fleets.
+  timeline:
+    - >
+      2015: Pelikan's framework approach was presented publicly in the Strange Loop talk
+      linked by the official site.
+    - >
+      2016: Early Pelikan articles documented its server-first design and separation of
+      concerns.
+    - >
+      2019: The project published its rationale for consolidating cache-service
+      infrastructure.
+    - >
+      2021: Segcache's design and evaluation were published at NSDI, and the Twemcache
+      repository was archived in favor of Pelikan.
+    - >
+      Rust era: Pelikan was rewritten from C, with the earlier implementation retained
+      under `legacy`.
+  usage:
+    - >
+      Run a service such as `pelikan_segcache_rs` with defaults or pass a TOML
+      configuration pathname such as `config/segcache.toml`. Existing Memcached clients
+      or a simple telnet session can exercise the data port.
+    - >
+      Use the separate administration port for statistics and non-data commands.
+      Configuration is file-first and controls server, worker, storage, logging, command
+      logging, socket, and TLS modules.
+related-packages:
+  - id: brew:memcached
+    reason: >
+      Choose Memcached for the mature, deliberately simple standalone distributed
+      memory-cache daemon; choose Pelikan when Segcache's memory efficiency, modular
+      framework, and production-oriented observability are more important while
+      retaining Memcached-client compatibility.
+    rel: alternative
+    sources:
+      - https://github.com/twitter/pelikan#readme
+      - https://docs.memcached.org/
+      - https://memcached.org/
+  - id: brew:libmemcached
+    reason: >
+      Use libMemcached as a C/C++ client and command-line toolkit for Pelikan's
+      Memcached-compatible Segcache endpoint; Pelikan's official usage guide says
+      existing Memcached clients can connect to it.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/twitter/pelikan#readme
+      - https://libmemcached.org/
 tags:
   - c
   - cache
@@ -69,13 +141,10 @@ provenance:
       Official README says current documentation material is under the repository docs
       directory.
   history-sources:
-    - https://github.com/twitter/pelikan
-    - https://api.github.com/repos/twitter/pelikan
-    - https://api.github.com/repos/twitter/pelikan/releases
-    - https://pelikan.io/blog/why-pelikan/
-    - https://pelikan.io/blog/benchmark-adq/
-    - https://github.com/twitter/twemcache
-    - https://formulae.brew.sh/formula/pelikan
+    - https://github.com/pelikan-io/cache-trace
+    - https://github.com/twitter/pelikan#readme
+    - https://github.com/twitter/twemcache#readme
+    - https://pelikan.io/
   repo-sources:
     - source_facts.repo is already populated, so repo was intentionally not re-determined.
   tags-sources:

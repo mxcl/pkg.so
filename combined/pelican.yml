@@ -10,47 +10,93 @@ config-file-location:
     - publishconf.py
 credentials-file-location: null
 history:
-  - >
-    Pelican is a Python static site generator that grew out of Alexis Métaireau's desire
-    to leave WordPress while continuing to write posts in markup from his editor. In a
-    December 2010 history note, Métaireau described Pelican as parsing Markdown or
-    reStructuredText files into an HTML folder and explained the name as an anagram of
-    the French word `calepin`, meaning notebook.
-  - >
-    The early implementation was deliberately small: Métaireau wrote that the first
-    usable Pelican was about 200 lines, with roughly ten functions and one class. As it
-    gained settings, Atom feeds, multiple themes, and multiple markup formats, the
-    single-file script was split into the architecture package nerds still recognize:
-    readers extract metadata and content, generators build site objects, and writers
-    emit HTML and feeds.
-  - >
-    Pelican's release history starts with 1.1 on 2010-08-19 and moved rapidly through
-    the 2.x line in late 2010 before settling into a longer-running Python package. The
-    public GitHub repository was created on 2010-10-16, and the documentation records
-    continued releases through 4.12.0 on 2026-04-20. The project is distributed on PyPI
-    and packaged by Homebrew, Debian, Fedora, Arch, and Ubuntu-family systems.
-  - >
-    Adoption followed the broader move from server-rendered blog engines toward static
-    publishing workflows. A notable public deployment came on 2013-03-01, when
-    kernel.org announced that it had switched to Pelican to statically render site
-    content, simplifying mirroring and distribution. That use case matches Pelican's
-    strength: content lives in text files, output is static, and deployment can be
-    handled by ordinary web servers, version control, or hosting services.
-  - >
-    Pelican's ecosystem role is the Pythonic counterpart to static generators such as
-    Jekyll, Hugo, and Nikola: it uses Jinja2 themes, supports articles and pages,
-    produces Atom/RSS feeds, handles multilingual publishing and syntax highlighting,
-    and can be extended with plugins. The `pelican-import` tool converts Blogger,
-    Dotclear, Medium, Tumblr, WordPress, and RSS/Atom exports into reStructuredText or
-    Markdown, making migration from hosted or database-backed blog systems part of the
-    package story.
-  - >
-    Practitioners usually start with `pelican-quickstart`, keep content under a source
-    tree, configure builds with `pelicanconf.py` and `publishconf.py`, render locally
-    with the `pelican` CLI, and publish the generated output directory. The extra
-    commands packaged with it, including `pelican-import`, `pelican-themes`, and
-    `pelican-plugins`, reflect a mature static-site workflow rather than a single binary
-    converter.
+  adoption-history:
+    - >
+      Pelican became part of the Python static-publishing ecosystem and is distributed
+      through PyPI and several operating-system package managers. The supplied package
+      facts identify Homebrew, Debian, Ubuntu, Fedora, and Arch packages.
+    - >
+      A notable public deployment occurred in March 2013, when kernel.org announced that
+      it had switched to Pelican for static rendering in order to simplify mirroring and
+      distribution.
+  package-nerd-significance:
+    - >
+      Pelican is the Pythonic branch of static-site-generator culture: text content,
+      Jinja2 themes, Python plugins, reproducible static output, and no database or
+      server-side application required at deployment time.
+    - >
+      Its bundled commands cover project creation, generation, migration, theme
+      management, and plugin inspection, making the package a complete publishing
+      workflow rather than a single format converter.
+  project-history:
+    - >
+      Alexis Métaireau created Pelican in 2010 after wanting to leave WordPress while
+      continuing to write with an editor in Markdown or reStructuredText. The name is an
+      anagram of the French word `calepin`, meaning notebook.
+    - >
+      The first usable implementation was about 200 lines. As settings, feeds, multiple
+      themes, and markup formats accumulated, the original single-file program was split
+      into readers, generators, writers, and content objects.
+    - >
+      The documented release history begins with the first working version on
+      2010-08-19. Later development added Python 3 support, a separate plugin ecosystem,
+      richer importing, multilingual publishing, caching, and deployment automation.
+  related-projects:
+    - Jinja2 supplies Pelican's theme-template model.
+    - >
+      Pelican Plugins is the official extension ecosystem, while Pelican Themes provides
+      reusable presentation layers.
+    - >
+      Hugo and Zola are single-binary static-site generators commonly considered for the
+      same publishing task.
+  sources:
+    - https://docs.getpelican.com/en/latest/
+    - https://docs.getpelican.com/en/latest/changelog.html
+    - https://docs.getpelican.com/en/latest/report.html
+    - https://github.com/getpelican/pelican
+    - https://www.kernel.org/pelican.html
+  summary:
+    - >
+      Pelican is a Python static site generator that turns Markdown, reStructuredText,
+      or HTML content into deployable static sites using Jinja2 themes and an extensible
+      plugin system.
+  timeline:
+    - "2010-08-19: Pelican's first working release was published."
+    - >
+      2010-12: Original author Alexis Métaireau documented Pelican's motivation and
+      early architecture.
+    - >
+      2013-03-01: kernel.org announced its switch to Pelican for statically rendered
+      site content.
+    - '2013-04: Pelican added Python 3 support and moved plugins toward a separate repository.'
+  usage:
+    - >
+      Start a site with `pelican-quickstart`, write content in the generated content
+      tree, run `pelican` to build the output directory, and use `pelican --listen` for
+      local preview.
+    - >
+      Keep general settings in `pelicanconf.py` and publication-specific settings in
+      `publishconf.py`; use `pelican-import`, themes, and plugins for migration and
+      customization.
+related-packages:
+  - id: brew:hugo
+    reason: >
+      Choose Hugo when you prefer a fast Go-based single binary with an integrated asset
+      pipeline and Hugo Modules; choose Pelican for Python, Jinja2, reStructuredText,
+      and Python-plugin workflows.
+    rel: alternative
+    sources:
+      - https://docs.getpelican.com/en/latest/
+      - https://gohugo.io/documentation/
+  - id: brew:zola
+    reason: >
+      Choose Zola for a Rust single binary with Tera templates and built-in Sass,
+      search, and image processing; its official overview explicitly places it alongside
+      Pelican and other static-site generators.
+    rel: alternative
+    sources:
+      - https://docs.getpelican.com/en/latest/
+      - https://www.getzola.org/documentation/getting-started/overview/
 category: developer-tools
 package-manager:
   brew: pelican
