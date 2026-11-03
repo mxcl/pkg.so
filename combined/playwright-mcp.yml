@@ -8,34 +8,92 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Playwright MCP is Microsoft's Model Context Protocol server for Playwright. It takes
-    the same browser automation substrate used by Playwright tests and exposes it
-    through MCP tools so LLM clients can navigate pages, click and type, inspect page
-    structure, manage tabs, capture screenshots, inspect network activity, and preserve
-    browser state through a standard agent-tool interface.
-  - >
-    The project belongs to the AI-agent phase of Playwright's history. The Playwright
-    home page groups MCP with testing and CLI automation, describing it as browser
-    control through structured accessibility snapshots. The GitHub README makes the
-    design choice explicit: LLMs interact with pages through accessibility snapshots
-    rather than screenshots or visually tuned models, which gives agents roles, names,
-    and element references instead of only pixels.
-  - >
-    Its ecosystem role is different from the standalone CLI. The Playwright MCP README
-    says MCP is useful for specialized agentic loops that need persistent state, rich
-    introspection, and iterative reasoning over page structure, while the CLI is better
-    suited to token-efficient high-throughput coding-agent workflows. That distinction
-    matters in packaging: `playwright-mcp` is installed as a server behind clients such
-    as VS Code, Cursor, Windsurf, Claude Desktop, Claude Code, Codex, and other MCP
-    clients rather than as a conventional test runner.
-  - >
-    In practice, users add `@playwright/mcp` to an MCP client configuration, often via
-    `npx`, and then ask an assistant to interact with a page. The server can run headed
-    or headless, choose browsers such as Chrome, Firefox, WebKit, or Edge, use
-    persistent or isolated profiles, load storage state, and expose lower-level
-    capabilities such as network mocking or arbitrary Playwright code execution when
-    explicitly enabled for trusted clients.
+  adoption-history:
+    - >
+      Official setup guidance documents Playwright MCP with VS Code, Cursor, Claude
+      Code, Claude Desktop, Codex, and other MCP clients. A standard command-based
+      server definition makes it portable across clients supporting local MCP servers.
+    - >
+      The project adopted accessibility snapshots as its primary agent interface,
+      avoiding a mandatory vision model while still offering screenshots and optional
+      capabilities for storage, testing, network inspection, PDF handling, and developer
+      tools.
+  package-nerd-significance:
+    - >
+      Playwright MCP is a prominent example of browser automation being repackaged as an
+      MCP server rather than only as a test library. Package users care about the
+      boundary between the server, the MCP client's configuration, browser binaries,
+      persisted profiles, and optional secret or storage-state files.
+    - >
+      Its capability system is also packaging-relevant: deployments can limit exposed
+      tool schemas to reduce context cost and constrain the server to the functions
+      required by a workflow.
+  project-history:
+    - >
+      Microsoft created the dedicated playwright-mcp repository in March 2025 as the
+      official Playwright server for the Model Context Protocol. It builds on
+      Playwright's cross-browser automation and presents browser operations as
+      structured tools for language-model agents.
+    - >
+      The official project subsequently expanded beyond core navigation and interaction
+      to cover configurable capabilities, isolated or persistent browser profiles, HTTP
+      transport, network and storage tools, screenshots, code execution, and
+      browser-extension attachment.
+  related-projects:
+    - Playwright supplies the underlying browser automation.
+    - >
+      Playwright CLI offers an official shell-command and skills-oriented interface to
+      related agent automation workflows.
+    - >
+      The Model Context Protocol defines the client-server integration used to expose
+      the browser tools.
+  sources:
+    - https://api.github.com/repos/microsoft/playwright-mcp
+    - https://github.com/microsoft/playwright-mcp
+    - https://playwright.dev/mcp/capabilities
+    - https://playwright.dev/mcp/configuration/options
+    - https://playwright.dev/mcp/introduction
+  summary:
+    - >
+      Playwright MCP is Microsoft's official Model Context Protocol server for giving AI
+      agents structured control of web browsers through Playwright.
+  timeline:
+    - '2025: Microsoft created the dedicated playwright-mcp repository.'
+    - >
+      2025 onward: The project shipped frequent official releases as MCP client
+      integrations and browser capabilities expanded.
+  usage:
+    - >
+      Configure an MCP client to launch `playwright-mcp` or the equivalent package
+      command, then ask the client to navigate and interact with pages. The server
+      returns accessibility-tree snapshots with stable references for subsequent tool
+      calls.
+    - >
+      Advanced settings may be supplied through a user-chosen configuration file,
+      environment variables, or command-line arguments. Secret dotenv files and
+      storage-state files are also explicitly user-selected, so the project does not
+      define one universal credentials-file location.
+related-packages:
+  - id: brew:playwright-cli
+    reason: >
+      Choose Playwright CLI for token-efficient shell commands and installable
+      coding-agent skills; choose Playwright MCP when the client should discover and
+      invoke persistent browser tools through the MCP protocol.
+    rel: alternative
+    sources:
+      - https://github.com/microsoft/playwright-mcp#readme
+      - https://playwright.dev/agent-cli/introduction
+      - https://playwright.dev/mcp/introduction
+  - id: brew:chrome-devtools-mcp
+    reason: >
+      Choose Chrome DevTools MCP for Chrome-specific DevTools inspection and performance
+      analysis; choose Playwright MCP for accessibility-snapshot automation across
+      Chromium, Firefox, and WebKit.
+    rel: alternative
+    sources:
+      - https://developer.chrome.com/docs/devtools/agents
+      - https://github.com/ChromeDevTools/chrome-devtools-mcp#readme
+      - https://playwright.dev/mcp/introduction
 category: ai
 package-manager:
   brew: playwright-mcp

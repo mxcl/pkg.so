@@ -4,36 +4,83 @@ homepage: https://playwright.dev
 repo: https://github.com/microsoft/playwright-cli
 docs:
   - https://playwright.dev/docs/intro
-config-file-location: null
+config-file-location:
+  unix:
+    - ~/.playwright/cli.config.json
+    - ./.playwright/cli.config.json
 credentials-file-location: null
 history:
-  - >
-    Playwright CLI sits on top of Playwright, Microsoft's browser automation project for
-    Chromium, Firefox, and WebKit. Playwright reached v1.0.0 on May 6, 2020, and the
-    core Playwright command line became the normal entry point for running tests,
-    opening the Inspector, generating code, debugging, and installing browser engines
-    through commands such as `npx playwright test`, `npx playwright codegen`, and `npx
-    playwright --help`.
-  - >
-    The standalone `playwright-cli` package is the agent-oriented branch of that
-    lineage. Microsoft describes it as a command-line interface into Playwright for
-    coding agents, contrasting it with Playwright MCP: the CLI avoids loading large tool
-    schemas and accessibility trees into model context, exposes concise commands, and
-    can install skills for agents such as Claude Code and GitHub Copilot.
-  - >
-    Its adoption story is tied less to human record-and-playback testing and more to
-    AI-assisted browser work. The official Playwright site presents Playwright as
-    automation for testing, scripting, and AI agents, while the CLI docs emphasize
-    token-efficient browser control, sessions, headed or headless operation, snapshots
-    saved to disk, visual monitoring dashboards, screenshots, PDFs, network inspection,
-    storage-state commands, and locator generation.
-  - >
-    For package users, `playwright-cli` is a shell tool rather than a test runner
-    dependency. A practitioner can open or attach to a browser, navigate, snapshot the
-    accessibility tree, click by element ref or locator, type, upload files, inspect
-    console/network output, save state, run snippets of Playwright code, and capture
-    traces or video. That makes it useful as glue between an LLM or terminal workflow
-    and Playwright's mature browser-control engine.
+  adoption-history:
+    - >
+      Playwright CLI extends Playwright from test-runner and library workflows into
+      browser automation designed specifically for coding agents. Official installation
+      supports a global command, use through a project's existing Playwright dependency,
+      and optional agent skills.
+    - >
+      Its documentation emphasizes token-efficient accessibility snapshots, persistent
+      named sessions, and a dashboard for observing or taking over agent-driven browser
+      sessions.
+  package-nerd-significance:
+    - >
+      Playwright CLI represents the packaging of browser automation as an agent-facing
+      command-line primitive. It is notable for combining a conventional executable,
+      workspace-local configuration, installable agent skills, and stateful browser
+      daemons while remaining usable through an existing Playwright dependency.
+  project-history:
+    - >
+      Microsoft developed Playwright as cross-browser automation software for Chromium,
+      Firefox, and WebKit. The dedicated Playwright CLI later adapted that foundation to
+      coding-agent workflows with compact commands, structured page snapshots, code
+      generation, screenshots, tracing, storage management, and session control.
+    - >
+      The CLI and Playwright MCP share browser-automation foundations but expose
+      different interfaces: the CLI favors shell commands and skills, while MCP exposes
+      structured protocol tools and persistent agent integration.
+  related-projects:
+    - Playwright is the underlying browser-automation project.
+    - >
+      Playwright MCP exposes related automation capabilities through the Model Context
+      Protocol and is the closest official alternative interface.
+  sources:
+    - https://github.com/microsoft/playwright-cli
+    - https://github.com/microsoft/playwright-mcp
+    - https://playwright.dev/agent-cli/commands/storage
+    - https://playwright.dev/agent-cli/configuration
+    - https://playwright.dev/agent-cli/installation
+    - https://playwright.dev/agent-cli/introduction
+  summary:
+    - >
+      Playwright CLI is Microsoft's command-line browser-automation interface for coding
+      agents. It exposes navigation, interaction, inspection, screenshots, recording,
+      storage, tracing, and code-generation workflows through token-conscious commands
+      and accessibility snapshots.
+  timeline:
+    - '2020: Microsoft publicly introduced Playwright-based cross-browser automation.'
+    - >
+      2026: Playwright's dedicated Agent CLI documentation describes workspace
+      initialization, agent skills, named sessions, configuration, and an interactive
+      dashboard.
+  usage:
+    - >
+      Initialize a workspace with `playwright-cli install`, open a page, and use
+      snapshot references with commands such as `click`, `fill`, `screenshot`, and
+      `generate-locator`. Named sessions allow multiple independent browser instances.
+    - >
+      The CLI automatically reads global and workspace configuration files.
+      Authentication state can be saved to a user-chosen JSON file with `state-save` and
+      restored with `state-load`; official documentation warns that these files contain
+      live authentication tokens and must not be committed.
+related-packages:
+  - id: brew:playwright-mcp
+    reason: >
+      Choose Playwright MCP when an agent needs persistent structured browser tools
+      through an MCP client; choose Playwright CLI for shell-oriented, skill-driven
+      automation optimized for coding-agent command workflows.
+    rel: alternative
+    sources:
+      - https://github.com/microsoft/playwright-mcp#readme
+      - https://playwright.dev/agent-cli/introduction
+      - https://playwright.dev/mcp/introduction
 category: developer-tools
 package-manager:
   brew: playwright-cli
