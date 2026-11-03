@@ -19,47 +19,89 @@ credentials-file-location:
     - ~/.config/pypoetry/auth.toml
     - $XDG_CONFIG_HOME/pypoetry/auth.toml
 history:
-  - >
-    Poetry was created by Sébastien Eustace to simplify Python dependency management and
-    packaging around a single project file. It arrived during the post-PEP 518 shift
-    toward `pyproject.toml`, when the Python community was standardizing build-system
-    metadata and looking for alternatives to scattered `setup.py`, `requirements.txt`,
-    `pip`, `virtualenv`, and publishing workflows.
-  - >
-    The tool's core idea was to combine package metadata, dependency declarations,
-    virtual environment management, dependency resolution, locking, building, and
-    publishing behind one CLI. Its `pyproject.toml` model and `poetry.lock` file gave
-    Python developers a workflow closer to lockfile-oriented package managers in other
-    language ecosystems, while still producing Python packages for PyPI-compatible
-    distribution.
-  - >
-    Adoption accelerated because Poetry addressed several persistent packaging pain
-    points at once: reproducible installs, editable development workflows, dependency
-    groups, project initialization, and publishing commands. It became common in
-    application repositories, internal libraries, and open source Python packages that
-    wanted predictable installs without maintaining hand-written requirements files as
-    the primary source of truth.
-  - >
-    In the packaging ecosystem, Poetry became one of the most recognizable tools built
-    around `pyproject.toml`. It influenced expectations for Python project ergonomics
-    even among teams that later chose alternatives, and it helped normalize lockfiles
-    and declarative project metadata in everyday Python work. Package-manager coverage
-    in Homebrew, apk, Debian/Ubuntu, dnf, MacPorts, Nix, pacman, and Scoop reflects that
-    broad developer-tool status.
-  - >
-    Practitioners use Poetry through commands such as `poetry new`, `poetry init`,
-    `poetry add`, `poetry install`, `poetry update`, `poetry run`, `poetry build`, and
-    `poetry publish`. In a typical workflow, developers declare dependencies in
-    `pyproject.toml`, commit `poetry.lock` for repeatable installs, let Poetry create or
-    select a virtual environment, and run commands inside that environment without
-    activating it manually.
-  - >
-    Poetry also developed an operational footprint around authentication and package
-    indexes. The package metadata for this batch records `auth.toml` locations under
-    user configuration directories on Unix and macOS, matching its role as a tool that
-    may publish to registries or install from private indexes. That made Poetry not only
-    a local dependency resolver but also a bridge between source repositories, Python
-    package indexes, and release automation.
+  adoption-history:
+    - >
+      Poetry became a prominent pyproject.toml-centered workflow by combining dependency
+      resolution, lock files, isolated environments, package building, and publishing
+      behind one command-line interface. It is packaged by Homebrew and many Linux,
+      macOS, Windows, and declarative package ecosystems.
+    - >
+      Its installation documentation recommends pipx as one supported way to isolate
+      Poetry itself, while project environments and dependencies remain managed by
+      Poetry.
+  package-nerd-significance:
+    - >
+      Poetry helped popularize an integrated, lockfile-oriented alternative to
+      assembling pip, virtualenv, build, and upload tools separately. Packaging
+      enthusiasts care about its resolver behavior, lock-file compatibility, PEP
+      adoption, build backend, repository authentication, and the boundary between the
+      Poetry application and poetry-core.
+  project-history:
+    - >
+      Poetry was authored by Sébastien Eustace as an integrated Python
+      dependency-management and packaging tool. Its early releases established
+      declarative project metadata, dependency resolution, virtual-environment
+      management, building, and publishing.
+    - >
+      The 1.0 release formalized the workflow in 2019. During the following 1.1
+      development cycle, core packaging functionality was extracted into poetry-core,
+      allowing the build backend to operate independently of the full Poetry
+      application. Later releases moved features such as export and shell into plugins
+      and expanded standards-based pyproject.toml support.
+  related-projects:
+    - >
+      poetry-core is Poetry's independently usable PEP 517 build backend and core
+      metadata library.
+    - >
+      pipx is an officially documented way to install and maintain the Poetry CLI in an
+      isolated environment.
+    - >
+      uv overlaps with Poetry's project, environment, lockfile, build, and publishing
+      workflow while also managing Python installations and standalone tools.
+  sources:
+    - https://github.com/python-poetry/poetry/blob/main/pyproject.toml
+    - https://python-poetry.org/blog/announcing-poetry-1-0-0.html
+    - https://python-poetry.org/docs/
+    - https://python-poetry.org/history/
+  summary:
+    - >
+      Poetry is an integrated Python project manager covering dependency declaration and
+      resolution, lock files, virtual environments, building, and publishing.
+  timeline:
+    - '2018: The official history records the early 0.9 release line.'
+    - '2019: Poetry 1.0.0 was released.'
+    - '2020: Core build functionality was extracted into poetry-core during 1.1 development.'
+    - '2022: Poetry 1.2 separated export functionality into a plugin.'
+    - '2024: Poetry 1.8 added non-package mode and lazy wheel metadata retrieval.'
+  usage:
+    - >
+      A typical workflow initializes or opens a pyproject.toml project, adds
+      dependencies, commits poetry.lock, and uses poetry install or poetry sync to
+      reproduce the environment. Poetry can also build distributions and publish them to
+      PyPI or configured private repositories.
+    - >
+      Global application settings live in config.toml, project-local overrides in
+      poetry.toml, and project metadata in pyproject.toml. Repository credentials
+      normally use the system keyring; when keyring storage is unavailable or disabled,
+      Poetry falls back to auth.toml.
+related-packages:
+  - id: brew:uv
+    reason: >
+      uv is an alternative project manager with lockfiles, environments, building, and
+      publishing, and is a strong choice when Python-version and tool management or a
+      broader high-performance workflow is preferred.
+    rel: alternative
+    sources:
+      - https://python-poetry.org/docs/
+      - https://docs.astral.sh/uv/
+  - id: brew:pipx
+    reason: >
+      Poetry's official installation guide recommends pipx to install the Poetry CLI in
+      an isolated environment and manage its upgrades and removal.
+    rel: adjacent_workflow
+    sources:
+      - https://python-poetry.org/docs/
+      - https://pipx.pypa.io/stable/
 category: developer-tools
 package-manager:
   apk: poetry

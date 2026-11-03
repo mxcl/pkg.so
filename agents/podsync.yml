@@ -10,23 +10,72 @@ credentials-file-location:
   unix:
     - config.toml
 history:
-  - >
-    Podsync emerged from a common media-consumption need: turning video channels and
-    playlists into audio podcast feeds. Its upstream project describes it as a simple
-    free service for listening to YouTube or Vimeo channels, playlists, or user videos
-    in podcast format, implemented as a Go service with a TOML configuration file.
-  - >
-    The project belongs to the self-hosted media and RSS tooling ecosystem rather than
-    to traditional podcast production software. It wraps the workflow of fetching source
-    media, maintaining feed and episode metadata, and serving generated RSS/media files
-    so that podcast clients can subscribe to video-origin content through ordinary
-    podcast mechanisms.
-  - >
-    Adoption is narrower than the container and Python packaging tools in this batch,
-    but its Homebrew formula and upstream Docker-oriented documentation made it
-    reachable for developers and self-hosters. Practitioners use it for personal media
-    libraries, commute listening, archival feeds, or turning selected channels and
-    playlists into private podcast subscriptions.
+  adoption-history:
+    - >
+      Podsync supports local binaries, Docker, Docker Compose, ARM systems, and several
+      operating systems. Its official repository publishes release binaries and
+      container images, making it practical for self-hosters who do not want to build
+      the Go service themselves.
+  package-nerd-significance:
+    - >
+      Podsync joins web-video downloading and podcast infrastructure: it turns channel
+      or playlist updates into ordinary RSS enclosures that podcast clients can
+      download, resume, synchronize, and play offline. Its explicit yt-dlp and FFmpeg
+      dependencies make the media-processing pipeline visible and replaceable.
+  project-history:
+    - >
+      Podsync was developed as a self-hosted Go service for consuming YouTube and Vimeo
+      content through podcast applications. Its scope grew to include scheduled updates,
+      filters, feed customization, cleanup policies, OPML export, hooks, and multiple
+      storage arrangements.
+    - >
+      Later releases replaced youtube-dl with yt-dlp and expanded container-based
+      deployment, while retaining TOML configuration and API-token support.
+  related-projects:
+    - >
+      yt-dlp performs the underlying media extraction and download work, while FFmpeg
+      supplies audio/video conversion capabilities required by Podsync's feed-generation
+      workflow.
+  sources:
+    - https://github.com/mxpv/podsync#readme
+    - https://github.com/mxpv/podsync/blob/main/config.toml.example
+    - https://github.com/mxpv/podsync/releases
+  summary:
+    - >
+      Podsync is a self-hosted service that converts supported video channels, users,
+      and playlists into podcast feeds.
+  timeline:
+    - >
+      Early project: Podsync established a Go service and TOML-based feed configuration
+      for YouTube and Vimeo.
+    - >
+      Later releases: Container deployment, filtering, cleanup, hooks, and additional
+      feed customization were added.
+    - 'Downloader transition: The project replaced youtube-dl with yt-dlp.'
+  usage:
+    - >
+      Users define feeds and API tokens in a chosen config.toml file or provide
+      supported tokens through PODSYNC_* environment variables, then run the service
+      periodically or continuously. Generated feeds can be subscribed to in ordinary
+      podcast applications.
+related-packages:
+  - id: brew:yt-dlp
+    reason: >
+      Podsync explicitly uses yt-dlp as its media downloader, so installing it alongside
+      a local Podsync binary supplies the extraction component for channel and playlist
+      content.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/mxpv/podsync#readme
+      - https://github.com/yt-dlp/yt-dlp#readme
+  - id: brew:ffmpeg
+    reason: >
+      Podsync lists FFmpeg as a local-binary dependency and uses media conversion in
+      producing audio or video podcast enclosures.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/mxpv/podsync#readme
+      - https://ffmpeg.org/about.html
 tags:
   - cli
   - media
@@ -59,11 +108,9 @@ provenance:
       No dedicated docs site found; official GitHub README contains installation,
       configuration, and usage documentation.
   history-sources:
-    - https://github.com/mxpv/podsync
+    - https://github.com/mxpv/podsync#readme
     - https://github.com/mxpv/podsync/blob/main/config.toml.example
-    - https://formulae.brew.sh/formula/podsync
-    - source_facts.config-file-location
-    - source_facts.description
+    - https://github.com/mxpv/podsync/releases
   repo-sources:
     - >
       source_facts.repo is already set to https://github.com/mxpv/podsync, so repo

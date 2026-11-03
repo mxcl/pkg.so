@@ -4,32 +4,61 @@ homepage: https://jemarch.net/poke
 repo: https://git.savannah.gnu.org/git/poke.git
 docs:
   - https://www.jemarch.net/poke-4.3-manual
-config-file-location: null
+config-file-location:
+  unix:
+    - ~/.pokerc
+    - $XDG_CONFIG_HOME/poke/pokerc.conf
+    - ~/.config/poke/pokerc.conf
 credentials-file-location: null
 history:
-  - >
-    GNU poke grew out of Jose E. Marchesi's effort to build a general-purpose editor for
-    structured binary data. Project material traces the design back to work begun in
-    2017, with an early public version in September 2019, and the GNU 1.0 announcement
-    in February 2021 describing it as the result of three years of work, 4126 commits,
-    and 19 contributors.
-  - >
-    The project positioned itself against byte-oriented hex editing by adding a
-    domain-specific language for describing binary layouts. Its model is decode,
-    compute, and encode: users define typed structures for a file format or data stream,
-    then inspect and modify abstract objects rather than raw offsets alone.
-  - >
-    Within the GNU and binary-tools ecosystem, poke occupies the space between a hex
-    editor, a parser generator, and an interactive programming environment. Its reusable
-    format descriptions, called pickles, are central to adoption because they let
-    practitioners share knowledge about ELF, DWARF, MP3 tags, partition tables, and
-    other structured formats.
-  - >
-    Practitioners use the `poke` REPL and companion tools to reverse engineer formats,
-    debug generated binaries, inspect object files, and script repeatable binary
-    transformations. Distribution through Homebrew, MacPorts, Nix, Arch, Debian-family
-    packages, RPM-family packages, and GNU Savannah makes it available both as a CLI
-    tool and as part of the wider GNU development-toolchain culture.
+  adoption-history:
+    - >
+      GNU poke is distributed by Homebrew and several Linux and declarative package
+      ecosystems. The project also maintains an Emacs mode and documents community
+      interfaces built around its language and runtime.
+  package-nerd-significance:
+    - >
+      Unlike a conventional hex editor, poke lets users describe binary layouts as typed
+      data structures called pickles and then inspect or update mapped values
+      interactively. That makes it attractive for file-format research, reverse
+      engineering, systems work, and executable-format exploration.
+  project-history:
+    - >
+      GNU poke grew from a multi-year effort to build an interactive editor around a
+      domain-specific language for structured binary data. The 1.0 announcement credited
+      three years of work, thousands of commits, and nineteen contributors.
+    - >
+      Subsequent development expanded the language, interactive editor, formatter,
+      daemon, protocol tooling, and independently distributed format descriptions such
+      as poke-elf and poke-dwarf.
+  related-projects:
+    - >
+      poke-elf supplies comprehensive ELF-format pickles for editing object files,
+      executables, shared libraries, and core dumps.
+    - >
+      poke-dwarf provides pickles for working with DWARF debugging information, while
+      poke-mode and poke-el integrate the language and editor with Emacs.
+  sources:
+    - https://www.jemarch.net/poke
+    - https://www.jemarch.net/poke-1.0-relnotes.html
+    - https://www.jemarch.net/poke-5.0-manual/
+  summary:
+    - >
+      GNU poke is an interactive, programmable editor for binary data that operates on
+      described structures rather than only raw bytes.
+  timeline:
+    - '2018–2021: The initial GNU poke implementation was developed over roughly three years.'
+    - "2021: GNU poke 1.0 was announced as the project's first release."
+    - >
+      Later releases: The language, editor, daemon, format pickles, and integration
+      tooling continued to expand.
+  usage:
+    - >
+      Users can open one or more files or other I/O spaces, load format pickles, map
+      typed structures at offsets, inspect values, and make controlled modifications
+      from the REPL or command files. At startup, poke reads ~/.pokerc or the XDG-based
+      poke/pokerc.conf when present.
+related-packages: []
 category: developer-tools
 package-manager:
   apk: poke
