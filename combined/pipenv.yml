@@ -11,37 +11,96 @@ config-file-location:
     - Pipfile.lock
 credentials-file-location: null
 history:
-  - >
-    Pipenv was founded by Kenneth Reitz and later maintained under the Python Packaging
-    Authority. It emerged as an application-dependency workflow tool for Python
-    developers who were juggling `pip`, `virtualenv`, `requirements.txt`, hash-pinned
-    installs, and local environment activation as separate concerns.
-  - >
-    The project popularized `Pipfile` and `Pipfile.lock` as the center of a Python
-    application environment. Its core promise is to create and manage a virtual
-    environment automatically, add or remove packages from `Pipfile` during installs and
-    uninstalls, and generate a lock file with exact resolved dependencies and hashes for
-    deterministic installs.
-  - >
-    Pipenv's adoption accelerated in the 2017-2018 Python packaging cycle. In a January
-    2018 retrospective, Reitz described Pipenv as one year old, noted that the project
-    had moved to the PyPA organization, and reported significant documentation traffic
-    and monthly installs. That same period made Pipenv a highly visible answer to
-    Python's long-running application dependency management problem, although it was
-    aimed at applications more than library publishing.
-  - >
-    Within the ecosystem, Pipenv occupies a narrower lane than Poetry or build backends:
-    it bridges system Python selection, `pip`, `virtualenv`, optional `pyenv`/`asdf`
-    integration, `.env` loading, dependency graph inspection, vulnerability checks, and
-    reproducible sync from `Pipfile.lock`. The official FAQ contrasts it with Poetry by
-    saying Pipenv focuses on straightforward application development and integration
-    with existing pip/virtualenv workflows.
-  - >
-    Practitioners use Pipenv through commands such as `pipenv install`, `pipenv lock`,
-    `pipenv sync`, `pipenv shell`, `pipenv run`, `pipenv graph`, and `pipenv
-    requirements`. In CI or deployment, the lock file is the key artifact: `sync`
-    installs from `Pipfile.lock` without changing it, while `requirements` can export a
-    requirements.txt view for tools that still expect pip's older file format.
+  adoption-history:
+    - >
+      Pipenv became prominent during the 2017–2018 Python packaging cycle and moved
+      under the Python Packaging Authority, making it a highly visible
+      application-dependency workflow.
+    - >
+      The supplied metadata records packages in Homebrew, Debian, Ubuntu, MacPorts, and
+      Nix. Official installation guidance also documents pip, pipx, and operating-system
+      package-manager installation.
+  package-nerd-significance:
+    - >
+      Pipenv popularized the pairing of a human-edited dependency manifest with a
+      deterministic, hash-bearing lock file in Python application workflows.
+    - >
+      It is historically important as an attempt to unify several familiar Python tools
+      and practices—pip, virtualenv, dependency locking, environment activation, and
+      dotenv loading—behind one project-oriented command line.
+  project-history:
+    - >
+      Kenneth Reitz founded Pipenv as a unified Python application workflow and the
+      project was later maintained under PyPA.
+    - >
+      Its core model combines automatic virtual-environment management with `Pipfile`
+      requirements and a `Pipfile.lock` containing fully resolved dependencies and
+      hashes. The project also developed support for dependency groups, private indexes,
+      scripts, environment-variable loading, and deployment checks.
+  related-projects:
+    - >
+      Pipenv builds on the roles traditionally filled by pip and virtualenv. Poetry
+      overlaps as a dependency manager but additionally targets library building and
+      publishing, while pipx is commonly used to install Pipenv itself in an isolated
+      environment.
+  sources:
+    - https://github.com/pypa/pipenv
+    - https://pipenv.pypa.io/en/stable/
+    - https://pipenv.pypa.io/en/stable/faq.html
+    - https://pipenv.pypa.io/en/stable/installation.html
+    - source_facts.package-manager
+  summary:
+    - >
+      Pipenv is a PyPA-maintained Python application dependency manager that combines
+      package installation, virtual environments, a project manifest, and deterministic
+      locking.
+  timeline:
+    - '2017: Pipenv emerged as a unified Python application dependency workflow.'
+    - >
+      2018: The project was operating under the Python Packaging Authority and had
+      become a prominent packaging tool.
+    - >
+      Later development: Pipenv expanded deployment, security, private-index,
+      dependency-group, and cross-platform workflows.
+  usage:
+    - >
+      Run `pipenv install` in a project to create or update its environment, `Pipfile`,
+      and lock file; use `pipenv run` or `pipenv shell` to execute inside the
+      environment.
+    - >
+      Use `pipenv sync` for an exact lock-file installation and deployment checks when
+      reproducibility matters.
+    - >
+      Credentials for private indexes can be supplied through environment-variable
+      expansion or a supported system keyring; the official guidance discourages
+      hard-coding secrets in project files.
+related-packages:
+  - id: brew:poetry
+    reason: >
+      Choose Poetry when library building and publishing are part of the workflow;
+      Pipenv's official comparison positions Pipenv more narrowly around straightforward
+      application development and integration with pip and virtualenv.
+    rel: alternative
+    sources:
+      - https://pipenv.pypa.io/en/stable/faq.html
+      - https://python-poetry.org/docs/
+  - id: brew:virtualenv
+    reason: >
+      Choose virtualenv when you only need isolated Python environments and want to
+      manage dependencies separately; Pipenv combines that isolation role with
+      dependency declarations and locking.
+    rel: alternative
+    sources:
+      - https://pipenv.pypa.io/en/stable/
+      - https://virtualenv.pypa.io/en/stable/
+  - id: brew:pipx
+    reason: >
+      pipx complements Pipenv by installing the Pipenv CLI in its own isolated
+      environment, a workflow explicitly documented in Pipenv's installation guide.
+    rel: adjacent_workflow
+    sources:
+      - https://pipenv.pypa.io/en/stable/installation.html
+      - https://pipx.pypa.io/stable/
 category: developer-tools
 package-manager:
   brew: pipenv
