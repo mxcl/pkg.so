@@ -13,40 +13,67 @@ config-file-location:
     - ./phpstan-baseline.neon
 credentials-file-location: null
 history:
-  - >
-    PHPStan is a static analyzer for PHP created by Ondrej Mirtes to catch bugs without
-    executing the program. The public repository metadata records phpstan/phpstan as
-    created on 4 Jan 2016, and the introductory PHPStan article published on 4 Dec 2016
-    explains the motivation: modern typed PHP had enough information in type hints,
-    PHPDoc, and reflection for a tool to play part of the compiler role that interpreted
-    PHP lacks.
-  - >
-    Early PHPStan adoption grew from that compiler-like promise: checking class, method,
-    function, property, return-type, parameter-count, variable-scope, format-string,
-    cast, and strict-comparison mistakes before production execution. The 2016 article
-    says development versions had already been used on a production codebase for more
-    than a year, and the project quickly became part of the PHP quality-tooling stack
-    alongside PHPUnit, Psalm, coding-standard tools, and framework-specific extensions.
-  - >
-    PHPStan 1.0 was released on 1 Nov 2021 after roughly six years of development, with
-    level 9 as a flagship strictness milestone for unsafe mixed usage. PHPStan 2.0
-    followed on 11 Nov 2024 with level 10 and a large upgrade guide, showing how the
-    project evolved from a promising analyzer into a versioned ecosystem that extension
-    authors and CI pipelines track carefully.
-  - >
-    Practitioners usually install it as a dev dependency with Composer using
-    phpstan/phpstan, which places the phpstan executable under vendor/bin; PHAR and
-    Docker workflows also exist. Projects configure it with phpstan.neon, choose rule
-    levels to adopt stricter checks incrementally, and often generate
-    phpstan-baseline.neon so legacy findings are suppressed while new and changed code
-    is held to a higher standard.
-  - >
-    Packagist statistics show PHPStan's role as mainstream PHP infrastructure rather
-    than a niche linter: the package has hundreds of millions of installs and tens of
-    thousands of dependents. Its broader influence is visible in the type ecosystem
-    around PHPDoc generics, array shapes, conditional types, stubs, framework
-    extensions, custom rules, and CI gates that make dynamic PHP codebases behave more
-    like compiled projects during development.
+  adoption-history:
+    - >
+      PHPStan's graduated rule levels let teams introduce analysis incrementally, while
+      baselines let established codebases enforce stricter checks on new work without
+      first repairing every historical finding. Composer installation and a library of
+      framework-specific extensions fit normal PHP project workflows.
+  package-nerd-significance:
+    - >
+      PHPStan helped make whole-program static analysis a routine PHP development
+      dependency. Package-oriented users care about its self-contained PHAR, Composer
+      distribution, NEON configuration, extension ecosystem, and explicit compatibility
+      between analyzer, PHP language, and framework versions.
+  project-history:
+    - >
+      Ondřej Mirtes first released PHPStan in 2016 as a static analyzer focused on
+      finding PHP bugs without executing the program. A dedicated documentation site
+      followed in 2020, version 1.0 marked six years of development in 2021, and version
+      2.0 expanded the rule-level model in 2024.
+  related-projects:
+    - Composer is the recommended installation path and enables PHPStan extensions.
+    - Framework and library extensions supply more precise type information and rules.
+    - PHPStan Pro provides a web interface for browsing findings, including baselined errors.
+  sources:
+    - https://phpstan.org/blog/launching-new-phpstan-website
+    - https://phpstan.org/blog/phpstan-1-0-released
+    - https://phpstan.org/blog/phpstan-2-0-released-level-10-elephpants
+    - https://phpstan.org/blog/phpstan-find-bugs-in-your-code-without-writing-tests
+  summary:
+    - >
+      PHPStan is a static analyzer for PHP that infers types and reports potential
+      defects without running the analyzed application.
+  timeline:
+    - '2016: First public release.'
+    - '2020: Dedicated PHPStan documentation website launched.'
+    - '2021: PHPStan 1.0 released after six years of development.'
+    - '2024: PHPStan 2.0 introduced level 10 and further type-system improvements.'
+  usage:
+    - >
+      Projects commonly install PHPStan as a Composer development dependency, run
+      `analyse` against source and test directories, and choose a rule level from 0
+      through 10. NEON configuration controls paths and behavior, while a generated
+      baseline can suppress existing findings during gradual adoption.
+related-packages:
+  - id: brew:psalm
+    reason: >
+      Choose Psalm when you want PHP static analysis with built-in taint analysis,
+      automated fixes, refactoring, and language-server support; PHPStan instead
+      emphasizes its rule-level and extension model.
+    rel: alternative
+    sources:
+      - https://phpstan.org/documentation
+      - https://psalm.dev/docs/
+  - id: brew:composer
+    reason: >
+      Composer installs PHPStan as a project-local development dependency and is also
+      the documented route for installing PHPStan extensions.
+    rel: adjacent_workflow
+    sources:
+      - https://phpstan.org/user-guide/getting-started
+      - https://phpstan.org/user-guide/extension-library
+      - https://getcomposer.org/doc/
 category: developer-tools
 package-manager:
   brew: phpstan

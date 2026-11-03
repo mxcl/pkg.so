@@ -10,26 +10,64 @@ config-file-location:
 credentials-file-location:
   unix: ./.phrase.yml
 history:
-  - >
-    Phrase CLI is the command-line client for Phrase Strings, Phrase's
-    software-localization platform. The public GitHub repository was created on
-    2020-04-29, is written mostly in Go, and describes the client as generated from an
-    OpenAPI specification with the Go client code generator rather than as
-    hand-maintained endpoint code.
-  - >
-    Its core role is localization file synchronization: developers initialize a project
-    with `phrase init`, store mappings in `.phrase.yml`, upload source locale files with
-    `phrase push`, and download translated targets with `phrase pull`. The official docs
-    emphasize token handling through `PHRASE_ACCESS_TOKEN`, direct flags, or
-    configuration, which makes the tool suitable for both local developer workstations
-    and CI jobs.
-  - >
-    Adoption follows the shape of a SaaS vendor CLI. Phrase documents Homebrew, direct
-    binary downloads, Docker, and `go install`; the batch package metadata also records
-    Homebrew, Nix, and Winget packaging. Because the CLI is generated from the Phrase
-    Strings API schema, its release history tracks API surface changes such as new job,
-    locale, repository-sync, and tag parameters rather than only standalone CLI
-    features.
+  adoption-history:
+    - >
+      Phrase distributes the client for Linux, macOS, and Windows, including
+      installation through Homebrew. Official CI guidance documents using the same push
+      and pull workflow in automated builds, making the CLI a bridge between source
+      repositories and the hosted Phrase Strings service.
+  package-nerd-significance:
+    - >
+      The CLI turns localization files into version-controlled build inputs and outputs.
+      Its declarative `.phrase.yml` mapping makes locale synchronization reproducible,
+      while environment-variable authentication allows CI systems to avoid committing
+      access tokens.
+  project-history:
+    - >
+      Phrase developed the open-source client as a command-line surface for the Phrase
+      Strings API. The current client is generated from Phrase's API specification and
+      combines generated endpoint commands with higher-level locale-file synchronization
+      commands.
+  related-projects:
+    - Phrase Strings supplies the hosted projects, translations, and API used by the client.
+    - >
+      Source-control and CI systems commonly run `phrase push` and `phrase pull` around
+      the translation stage of a software release.
+  sources:
+    - https://github.com/phrase/phrase-cli
+    - https://phrase.com/download/
+    - >
+      https://support.phrase.com/hc/en-us/articles/5822060164508-Continuous-Integration-Strings
+  summary:
+    - >
+      Phrase CLI is the official command-line client for the Phrase Strings API and for
+      synchronizing localization files between source trees and Phrase projects.
+  timeline:
+    - >
+      Initial client: Phrase provided a cross-platform CLI for its Strings API and
+      locale-file workflows.
+    - >
+      Current generation: The v2 client is generated from Phrase's API specification
+      while retaining `init`, `push`, and `pull` workflows.
+    - '2025: The client stopped saving an access token to its configuration file by default.'
+  usage:
+    - >
+      Running `phrase init` creates `.phrase.yml`, which maps local source and target
+      files to a Phrase project. `phrase push` uploads source locale files, while
+      `phrase pull` retrieves translated files for testing, version control, and
+      release. Authentication can come from the configuration file,
+      `PHRASE_ACCESS_TOKEN`, or command-line options.
+related-packages:
+  - id: brew:crowdin
+    reason: >
+      Choose Crowdin CLI as an alternative when your localization projects are hosted on
+      Crowdin; it likewise uses a repository configuration file to upload source content
+      and download translated files.
+    rel: alternative
+    sources:
+      - https://support.phrase.com/hc/en-us/articles/5808300599068-Using-the-CLI-Strings
+      - https://support.crowdin.com/cli-tool/
+      - https://support.crowdin.com/developer/configuration-file/
 category: developer-tools
 package-manager:
   brew: phrase-cli

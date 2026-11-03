@@ -10,37 +10,76 @@ config-file-location:
 credentials-file-location:
   unix: ~/.config/phylum/settings.yaml
 history:
-  - >
-    Phylum CLI is the Rust command-line interface to the Phylum software-supply-chain
-    analysis platform. The public repository was created on 2021-03-19, and the project
-    README and docs describe the CLI as a way to submit project package dependencies to
-    the Phylum API for analysis. The documentation footer and repository license text
-    identify Phylum, Inc. copyright beginning in 2022, while the docs banner records
-    Phylum's transition into Veracode.
-  - >
-    The normal workflow is deliberately package-manager-shaped: register or
-    authenticate, run `phylum init` in a repository, then run `phylum analyze` to submit
-    lockfiles and manifests. The CLI can also parse dependency files to JSON, inspect
-    package details, manage projects and groups, maintain exceptions, and interact with
-    package firewall logs.
-  - >
-    Phylum's ecosystem role is CI and dependency-risk gating rather than package
-    installation. The CLI and adjacent `phylum-ci` tooling analyze ecosystems including
-    npm, RubyGems, PyPI, Maven, NuGet, Go, and Cargo; GitHub Actions, pre-commit, GitLab
-    CI, Azure Pipelines, Bitbucket Pipelines, and Jenkins documentation show how the
-    same analysis enters pull-request and pipeline workflows.
-  - >
-    Distribution is intentionally small: Phylum documents a shell installer for Linux,
-    Homebrew for macOS, prebuilt binaries for Linux and macOS, and WSL for Windows use.
-    Homebrew formula metadata in this batch packages the executable as `phylum`, while
-    the official command docs expose a broad subcommand tree for authentication,
-    analysis, history, project state, extensions, firewall access, and self-update.
-  - >
-    For package-history readers, Phylum CLI sits in the post-SolarWinds wave of
-    dependency intelligence tools: it treats lockfiles and manifests as the unit of
-    security review, combines vulnerability and malware-oriented analysis with policy
-    decisions, and lets organizations fail builds or firewall package downloads before
-    risky dependencies land.
+  adoption-history:
+    - >
+      The CLI was distributed as prebuilt Linux and macOS binaries, with Homebrew
+      recommended on macOS, and supported dependency files from numerous language
+      ecosystems. Phylum was subsequently acquired by Veracode; the official
+      documentation now labels the platform legacy and records that the free Community
+      service ended in 2025.
+  package-nerd-significance:
+    - >
+      Phylum combined dependency-file analysis with package-manager interception: users
+      could submit lockfiles for remote risk analysis and prefix supported installation
+      commands with `phylum` for pre-install checks. Its sandboxed lockfile generation
+      addressed the unusual supply-chain risk that dependency resolution itself can
+      execute untrusted code.
+  project-history:
+    - >
+      Phylum, Inc. developed the open-source Rust CLI as the command-line interface to
+      its software-supply-chain analysis API. The tool grew beyond submitting dependency
+      files to include authentication, policy exceptions, package-firewall commands,
+      extensions, and protected package-manager workflows. The product later became part
+      of Veracode.
+  related-projects:
+    - The Phylum API performs the remote analysis requested by the CLI.
+    - >
+      Birdcage provides the sandbox used by Phylum's protected installation and
+      lockfile-generation workflows.
+    - >
+      Supported ecosystem package managers can be wrapped by Phylum extensions for
+      pre-install checks.
+  sources:
+    - https://docs.phylum.io/
+    - https://docs.phylum.io/cli/lockfile_generation
+    - https://docs.phylum.io/home/defend_your_workstation
+    - https://github.com/phylum-dev/cli
+  summary:
+    - >
+      Phylum CLI is an open-source client for submitting dependency manifests and
+      lockfiles to the Phylum software-supply-chain analysis service and enforcing
+      package risk checks in developer workflows.
+  timeline:
+    - '2022: The open-source CLI repository identifies Phylum, Inc. as its copyright holder.'
+    - >
+      2023: Official changelogs documented broader manifest handling, SBOM support, and
+      package-analysis workflows.
+    - '2025: Phylum ended its free Community service after becoming part of Veracode.'
+  usage:
+    - >
+      Users authenticate with `phylum auth login`, initialize a project with `phylum
+      init`, and submit dependency files using `phylum analyze`. An API key is stored in
+      `settings.yaml` or supplied through `PHYLUM_API_KEY`; ecosystem extensions can
+      wrap package-manager installations with pre-install analysis and sandboxing.
+related-packages:
+  - id: brew:osv-scanner
+    reason: >
+      Choose OSV-Scanner for local, account-free vulnerability checks against the OSV
+      database; it scans supported lockfiles and SBOMs without relying on Phylum's
+      legacy hosted platform.
+    rel: alternative
+    sources:
+      - https://docs.phylum.io/cli/commands/phylum_analyze
+      - https://google.github.io/osv-scanner/supported-languages-and-lockfiles/
+  - id: brew:snyk-cli
+    reason: >
+      Choose Snyk CLI when you need authenticated dependency, source-code, container,
+      and infrastructure-as-code scanning plus ongoing project monitoring, rather than
+      Phylum's dependency-focused legacy service.
+    rel: alternative
+    sources:
+      - https://docs.phylum.io/cli/quickstart
+      - https://docs.snyk.io/developer-tools/snyk-cli/getting-started-with-the-snyk-cli
 category: security
 package-manager:
   brew: phylum-cli

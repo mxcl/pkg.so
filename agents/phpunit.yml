@@ -10,38 +10,68 @@ config-file-location:
     - ./phpunit.xml.dist
 credentials-file-location: null
 history:
-  - >
-    PHPUnit is Sebastian Bergmann's programmer-oriented testing framework for PHP and an
-    implementation of the xUnit architecture. Bergmann's history article states that
-    initial work was committed to cvs.php.net on 27 Nov 2001 and PHPUnit 0.1 was
-    released on 6 Apr 2002, placing it among the early PHP quality tools that helped
-    normalize automated tests in PHP projects.
-  - >
-    The framework brought the xUnit pattern to PHP: test cases, fixtures, assertions,
-    suites, and a command-line runner that can be used locally or in CI. The project
-    README describes distribution both as a bundled PHAR and through Composer, and
-    Packagist identifies phpunit/phpunit as the Composer package with a very large
-    dependency footprint across the PHP ecosystem.
-  - >
-    PHPUnit's adoption history tracks PHP's shift from page-script development toward
-    framework, library, and CI-driven software engineering. It became the default
-    testing vocabulary for many PHP libraries and frameworks: tests extend TestCase,
-    assertions encode expected behavior, phpunit.xml or phpunit.xml.dist records suites
-    and runtime settings, and output formats such as JUnit XML let PHP test runs plug
-    into general CI dashboards.
-  - >
-    Major releases also mirror PHP language and ecosystem changes. PHPUnit 10, released
-    on 3 Feb 2023, was described by the project as the most significant release in its
-    history, requiring PHP 8.1 and replacing older listener/hook extension points with
-    an event system while modernizing internals. PHPUnit 11, released on 2 Feb 2024,
-    required PHP 8.2 and continued the transition from doc-comment annotations toward
-    PHP 8 attributes for metadata.
-  - >
-    In day-to-day package work, PHPUnit is less a library feature than a development
-    contract: it runs unit, integration, and regression tests; supplies assertions and
-    test doubles; integrates with code coverage tools such as PCOV or Xdebug; and gives
-    maintainers a stable CLI target for Composer scripts, release checks, and framework
-    test harnesses.
+  adoption-history:
+    - >
+      PHPUnit became the standard xUnit-style testing foundation for PHP projects and is
+      described by its maintainer as the ecosystem's most widely used testing framework.
+      Its distribution shifted from PEAR toward project-local Composer dependencies and
+      signed PHAR archives as PHP packaging conventions changed.
+  package-nerd-significance:
+    - >
+      PHPUnit tracks the evolution of PHP packaging itself: development began in PHP's
+      CVS, releases moved through PEAR and a project-hosted Subversion repository, and
+      source development later moved to GitHub. Modern users must deliberately match
+      PHPUnit and PHP generations, which makes project-local dependency management
+      especially important.
+  project-history:
+    - >
+      Sebastian Bergmann created PHPUnit in 2001. It was initially developed in PHP's
+      CVS and released through PEAR, moved to the project's Subversion server in 2006,
+      and moved to GitHub in 2009. PEAR ceased being the preferred installation
+      mechanism as Composer and signed PHAR releases became the normal choices.
+  related-projects:
+    - Composer manages PHPUnit as a project-local development dependency.
+    - PHIVE installs and cryptographically verifies PHPUnit's signed PHAR releases.
+    - PHP's command-line interpreter executes PHPUnit and the tests it runs.
+  sources:
+    - https://docs.phpunit.de/en/12.5/installation.html
+    - https://phpunit.de/announcements/end-of-life-for-pear-installation-method.html
+    - https://phpunit.de/sponsoring.html
+    - https://phpunit.de/verify.html
+  summary:
+    - >
+      PHPUnit is Sebastian Bergmann's programmer-oriented testing framework and
+      command-line test runner for PHP.
+  timeline:
+    - "2001: PHPUnit development began in PHP's CVS with releases distributed through PEAR."
+    - '2006: Development moved to svn.phpunit.de.'
+    - '2009: Development moved to GitHub.'
+    - '2012: PHPUnit 3.7 introduced installation choices beyond PEAR.'
+    - '2014: The project formally retired PEAR as its installation method.'
+  usage:
+    - >
+      Developers write test case classes and assertions, organize them into suites, and
+      invoke a project-local `phpunit` command. XML configuration defines suites and
+      runner behavior; Composer or a signed PHAR is preferred over a global
+      operating-system package.
+related-packages:
+  - id: brew:composer
+    reason: >
+      Composer is PHPUnit's documented project-local installation method and records the
+      selected test-framework release alongside the application's other development
+      dependencies.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.phpunit.de/en/12.5/installation.html
+      - https://getcomposer.org/doc/
+  - id: brew:phive
+    reason: >
+      PHIVE installs PHPUnit's PHAR and verifies its signature, making it useful when
+      you want an isolated testing executable without Composer dependency conflicts.
+    rel: adjacent_workflow
+    sources:
+      - https://phpunit.de/verify.html
+      - https://phar.io/
 tags:
   - cli
   - php
@@ -67,14 +97,10 @@ provenance:
       Official phpunit.de documentation page links to docs.phpunit.de as the dedicated
       documentation site.
   history-sources:
-    - https://thephp.cc/articles/sebastian-bergmann-on-20-years-of-php
-    - https://raw.githubusercontent.com/sebastianbergmann/phpunit/main/README.md
-    - https://phpunit.de/index.html
-    - https://phpunit.de/announcements/phpunit-10.html
-    - https://phpunit.de/announcements/phpunit-11.html
-    - https://packagist.org/packages/phpunit/phpunit
-    - https://api.github.com/repos/sebastianbergmann/phpunit
-    - https://formulae.brew.sh/formula/phpunit
+    - https://docs.phpunit.de/en/12.5/installation.html
+    - https://phpunit.de/announcements/end-of-life-for-pear-installation-method.html
+    - https://phpunit.de/sponsoring.html
+    - https://phpunit.de/verify.html
   repo-sources:
     - >
       Official PHPUnit source repository is sebastianbergmann/phpunit on GitHub;
