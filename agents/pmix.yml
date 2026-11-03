@@ -4,34 +4,87 @@ repo: null
 docs:
   - https://docs.openpmix.org/en/latest/index.html
   - https://openpmix.org/
-config-file-location: null
+config-file-location:
+  unix:
+    - ~/.pmix/mca-params.conf
+    - $prefix/etc/pmix-mca-params.conf
 credentials-file-location: null
 history:
-  - >
-    PMIx, the Process Management Interface for Exascale, grew out of the older PMI
-    interfaces used in MPI launch systems. The OpenPMIx documentation describes PMI-1
-    and PMI-2 as MPICH-era interfaces for exchanging process wire-up information, then
-    frames PMIx as the response to the scale, launch-time, and coordination needs of
-    exascale-class systems. Open MPI's own launch documentation ties that lineage to
-    ORTE, the Open Run-Time Environment, which began inside Open MPI, became a separate
-    runtime layer, and evolved into the PMIx standard and OpenPMIx reference
-    implementation.
-  - >
-    The project became an ecosystem boundary rather than just a library: it defines
-    client, tool, and server interfaces for distributed and parallel runtimes, and
-    OpenPMIx ships both client and server libraries plus examples for resource-manager
-    integration. That made it attractive to scheduler and runtime implementers because
-    MPI libraries, resource managers, debuggers, and other tools could share a portable
-    startup and coordination API instead of relying on implementation-specific launch
-    protocols.
-  - >
-    Practitioners encounter PMIx indirectly through MPI stacks and HPC resource
-    managers, and directly when building or diagnosing launch environments. The
-    command-line tools packaged with it, such as pmix_info, pquery, pctrl, pevent, and
-    palloc, reflect its role in inspecting capabilities, querying namespaces, testing
-    event paths, and controlling PMIx-aware jobs. Distribution packages across Homebrew,
-    Debian, Fedora, Nix, Arch, Ubuntu, and SUSE place it in the standard HPC software
-    supply chain rather than in a single application stack.
+  adoption-history:
+    - >
+      PMIx was designed for adoption by resource managers, launchers, schedulers, MPI
+      libraries, applications, and HPC tools. The reference implementation includes
+      client and server libraries and preserves compatibility with the older PMI-1 and
+      PMI-2 interfaces.
+    - >
+      Open MPI and PRRTE are prominent adopters. Official administration documentation
+      describes PRRTE as the PMIx reference runtime and explains that Open MPI includes
+      matched PMIx and PRRTE components or can be built against external installations.
+  package-nerd-significance:
+    - >
+      PMIx is package-nerd infrastructure because a seemingly small library package sits
+      at an ABI and runtime boundary between applications, MPI implementations,
+      launchers, resource managers, and cluster schedulers. Compatible PMIx, PRRTE, and
+      Open MPI release pairings matter when constructing HPC environments.
+  project-history:
+    - >
+      The earlier PMI interfaces from MPICH exchanged process wire-up information, but
+      exascale-scale launches exposed limitations in PMI-1 and PMI-2. PMIx extended that
+      model to support rapid startup and application-resource-manager interaction at
+      very large scale.
+    - >
+      The OpenPMIx library predates the separately maintained PMIx Standard by several
+      years. The official documentation notes that the reference library remains the
+      only implementation of the standard, so the names OpenPMIx and PMIx are commonly
+      used interchangeably.
+  related-projects:
+    - MPICH supplied the PMI-1 and PMI-2 lineage.
+    - PRRTE is the reference host environment and runtime for PMIx.
+    - Open MPI uses PMIx for runtime coordination and ships matched PMIx and PRRTE components.
+    - The PMIx Standard project specifies the portable interface implemented by OpenPMIx.
+  sources:
+    - https://docs.openpmix.org/en/latest/admin/prrte.html
+    - https://docs.openpmix.org/en/latest/history.html
+    - https://docs.openpmix.org/en/latest/index.html
+    - https://openpmix.org/
+  summary:
+    - >
+      PMIx, the Process Management Interface for Exascale, is a standalone client/server
+      library and standard-facing reference implementation for communication among HPC
+      applications, tools, launchers, resource managers, and schedulers.
+  timeline:
+    - 'PMI era: MPICH released the PMI-1 and PMI-2 interfaces.'
+    - >
+      Exascale initiative: PMIx extended PMI to address launch, wire-up, and management
+      at roughly million-process scale.
+    - 'Later: The separate PMIx Standard project followed the reference library.'
+    - 'Current ecosystem: PMIx is paired closely with PRRTE and integrated into Open MPI.'
+  usage:
+    - >
+      Application and tool developers use PMIx APIs to publish, look up, query, monitor,
+      and exchange process or job information. Host environments embed the PMIx server
+      library and provide policy, launch, and resource-management callbacks.
+    - >
+      Administrators and developers inspect the installation with `pmix_info` and tune
+      Modular Component Architecture parameters through environment variables or the
+      documented user and system parameter files.
+related-packages:
+  - id: brew:prrte
+    reason: >
+      Install a release-compatible PRRTE beside PMIx when you need its reference host
+      environment, `prterun` launcher, or persistent distributed virtual machine.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.openpmix.org/en/latest/admin/prrte.html
+      - https://docs.prrte.org/
+  - id: brew:open-mpi
+    reason: >
+      Build or run Open MPI with a matching PMIx and PRRTE stack when MPI jobs need
+      PMIx-based launch and runtime coordination.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.openpmix.org/en/latest/admin/prrte.html
+      - https://docs.open-mpi.org/
 tags:
   - cli
   - hpc
@@ -62,12 +115,10 @@ provenance:
       Official OpenPMIx documentation is hosted at docs.openpmix.org; official site
       links support, FAQ, and how-to guides.
   history-sources:
+    - https://docs.openpmix.org/en/latest/admin/prrte.html
     - https://docs.openpmix.org/en/latest/history.html
     - https://docs.openpmix.org/en/latest/index.html
-    - https://docs.open-mpi.org/en/v5.0.x/launching-apps/pmix-and-prrte.html
-    - https://pmix.org/
-    - https://github.com/openpmix/openpmix
-    - https://formulae.brew.sh/formula/pmix
+    - https://openpmix.org/
   repo-sources:
     - >
       source_facts.repo already contains https://github.com/openpmix/openpmix, so repo

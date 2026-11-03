@@ -8,35 +8,75 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PMD began in 2002 as an open-source Java source-code analyzer. In an interview, Tom
-    Copeland explained that he and David Dixon-Peugh wrote the first versions while
-    working on a DARPA contract, after a commercial tool proved too costly and
-    inflexible for finding bad coding practices across a large Java codebase. The
-    project was released on SourceForge and became one of the standard Java
-    static-analysis tools alongside FindBugs, Checkstyle, and similar utilities.
-  - >
-    The tool grew from Java rule checks into an extensible multilanguage analyzer. PMD
-    parses source into ASTs, applies built-in or custom rules, and reports problems such
-    as unused variables, empty catch blocks, unnecessary object creation,
-    overcomplicated expressions, and other maintainability issues. Its CPD companion
-    added copy/paste detection, broadening PMD's role from rule-based bug-pattern
-    detection to duplicate-code analysis across many languages.
-  - >
-    PMD's adoption history is tied to build systems, IDEs, and code-quality services.
-    Official documentation lists integrations for Maven, Gradle, Ant, CI systems, IDE
-    plugins, CodeClimate, Codacy, MegaLinter, SonarQube plugins, and other review
-    platforms. That integration surface is why many practitioners meet PMD indirectly:
-    through a build failure, a pull-request annotation, an IDE warning, or a
-    code-quality dashboard rather than by invoking the CLI by hand.
-  - >
-    PMD 7 marked a major modernization of the project. Its release notes describe a
-    revamped Java grammar, rewritten type-resolution and symbol-table internals, a
-    unified `pmd` command with subcommands such as `check` and `cpd`, full ANTLR
-    support, Kotlin and Swift support, and a renamed visual rule designer. For package
-    users, the practical shape is simple: install a distribution package or binary zip,
-    run `pmd check` against source directories with a ruleset, and tune suppressions or
-    custom rules as the codebase matures.
+  adoption-history:
+    - >
+      PMD expanded from a Java analyzer into an extensible multilanguage tool. Its
+      official documentation covers command-line use, Maven, Gradle, Ant, CI systems,
+      IDE plugins, and APIs, reflecting adoption across local development and automated
+      builds.
+  package-nerd-significance:
+    - >
+      PMD is a classic package-manager static-analysis tool: a standalone CLI backed by
+      a large Java distribution, built-in rulesets, XPath rules, custom Java rules,
+      multiple report formats, and Copy/Paste Detector functionality. It predates most
+      modern linter ecosystems and remains actively maintained.
+  project-history:
+    - >
+      PMD was created in 2002 to detect common problems in Java programs. Subsequent
+      generations added more languages, extensible rules, XPath analysis, copy-paste
+      detection, build-tool integrations, and a redesigned PMD 7 architecture.
+    - >
+      The official support lifecycle records PMD 1.0 in November 2002, major lines 2
+      through 6 between 2004 and 2017, and PMD 7 in March 2024. The project generally
+      supports only its newest major line.
+  related-projects:
+    - >
+      Checkstyle focuses on enforcing Java coding standards, while SpotBugs analyzes
+      Java bytecode; both overlap with portions of PMD's source-analysis workflow.
+    - >
+      Maven, Gradle, Ant, IDE plugins, and CI services provide documented integration
+      surfaces for PMD.
+  sources:
+    - https://docs.pmd-code.org/latest/pmd_userdocs_installation.html
+    - https://pmd.github.io/
+    - https://pmd.github.io/2024/03/22/PMD-7-is-here/
+    - https://pmd.github.io/pmd/pmd_about_support_lifecycle.html
+  summary:
+    - >
+      PMD is an extensible, multilanguage static source-code analyzer. It identifies
+      programming flaws, style problems, suspicious constructs, and duplicated code
+      through built-in or custom rules.
+  timeline:
+    - '2002: PMD was created for finding common problems in Java programs.'
+    - '2002-11-04: PMD 1.0 was released.'
+    - '2017-12-15: PMD 6.0 was released.'
+    - '2024-03-22: PMD 7.0 was released after a major architectural overhaul.'
+  usage:
+    - >
+      Users run `pmd check` with source paths, a ruleset, and an output format. Teams
+      commonly place the same rulesets in build-tool or CI configuration so local and
+      automated analysis enforce a shared policy.
+    - >
+      PMD rules can be written in Java or as XPath expressions over a language's
+      abstract syntax tree. CPD supplies a related workflow for locating duplicated
+      code.
+related-packages:
+  - id: brew:spotbugs
+    reason: >
+      Choose SpotBugs when the target is compiled Java bytecode and FindBugs-compatible
+      bug patterns; choose PMD for source-level, customizable, multilanguage rules.
+    rel: alternative
+    sources:
+      - https://pmd.github.io/
+      - https://spotbugs.github.io/
+  - id: brew:checkstyle
+    reason: >
+      Choose Checkstyle when strict Java coding-standard enforcement is the primary
+      task; PMD is broader and targets programming flaws as well as style rules.
+    rel: alternative
+    sources:
+      - https://pmd.github.io/
+      - https://checkstyle.org/
 category: developer-tools
 package-manager:
   brew: pmd

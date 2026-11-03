@@ -13,27 +13,79 @@ config-file-location:
     - /etc/xdg/pms/pms.conf
 credentials-file-location: null
 history:
-  - >
-    Practical Music Search is part of the long-running Music Player Daemon client
-    ecosystem: MPD provides the music server and database, while separate clients supply
-    the user interface. The PMS line began as a console MPD client by Kim Tore Jensen;
-    archived fork metadata for the older pms-mpd code identifies Practical Music Search
-    v0.42 with a 2006-2010 copyright, and the package's own site describes a C++ and
-    ncurses implementation aimed at power users.
-  - >
-    Its adoption niche was Unix-like, keyboard-driven music management. PMS offered a
-    Vim-like interface, configurability, and a terminal workflow for users who preferred
-    MPD's client/server model but wanted faster library searching and queue manipulation
-    than a generic GUI client. The maintained kimtore/pms repository describes the later
-    implementation as an interactive console client written in Go, while the project
-    site and package metadata preserve the ncurses-oriented identity used by downstream
-    packages.
-  - >
-    Practitioners use pms as the front end to an already configured MPD server: it
-    connects to MPD, browses or searches the music database, edits the playback queue,
-    and gives keyboard-centric control over playback. Homebrew, Debian, Ubuntu, and Nix
-    packaging keep it available as a small single-command client, with configuration
-    conventionally stored under XDG config paths such as ~/.config/pms/pms.conf.
+  adoption-history:
+    - >
+      PMS occupies a specialized place among Music Player Daemon clients: an interactive
+      terminal interface for users who prefer Vim-like navigation, fast searching,
+      selection, sorting, and queue manipulation. The official MPD client directory
+      lists it among console clients.
+  package-nerd-significance:
+    - >
+      PMS exemplifies the replaceable-client culture around MPD. The daemon owns
+      playback and the music database, while users can select a lightweight controller,
+      a scriptable CLI, or a richly configured terminal interface without changing the
+      server.
+  project-history:
+    - >
+      Practical Music Search began as a C++ MPD console client. Its official README
+      records a later rewrite in Go and says development resumed with the goal of
+      restoring features from the earlier 0.42 branch.
+    - >
+      The rewritten client retained the project's defining ideas: a Vim-like interface,
+      small-screen operation, customizable bindings and styling, and efficient search
+      and track-list manipulation.
+  related-projects:
+    - Music Player Daemon is the server PMS controls over the MPD protocol.
+    - >
+      The official MPD client directory places PMS beside terminal clients such as
+      ncmpc, ncmpcpp, and vimpc.
+  sources:
+    - https://github.com/MusicPlayerDaemon/website/blob/master/content/clients/index.md
+    - https://github.com/kimtore/pms#readme
+    - https://github.com/kimtore/pms/blob/master/doc/README.md
+  summary:
+    - >
+      Practical Music Search is an interactive, Vim-like terminal client for Music
+      Player Daemon, focused on fast library navigation, searching, selection, and queue
+      manipulation.
+  timeline:
+    - 'Earlier releases: PMS was implemented in C++.'
+    - >
+      0.42 branch: The earlier implementation accumulated features including automatic
+      queue additions and remote playlist management.
+    - 'Current master: The project was rewritten in Go and development resumed.'
+  usage:
+    - >
+      Users connect PMS to an existing MPD server and control playback, browse or search
+      the music library, select tracks, manipulate the queue, and customize keyboard
+      bindings, colors, styles, and the top bar.
+    - PMS is a client rather than a playback engine; a working MPD service is required.
+related-packages:
+  - id: brew:mpd
+    reason: >
+      PMS requires a Music Player Daemon server, which supplies the music database,
+      queue, playback engine, and network protocol that PMS controls.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/kimtore/pms#readme
+      - https://www.musicpd.org/
+  - id: brew:vimpc
+    reason: >
+      Choose vimpc as another vi-keyed MPD terminal client when its command and mapping
+      model is preferable to PMS's search-focused interface.
+    rel: alternative
+    sources:
+      - https://github.com/MusicPlayerDaemon/website/blob/master/content/clients/index.md
+      - https://github.com/boysetsfrog/vimpc#readme
+  - id: brew:ncmpcpp
+    reason: >
+      Choose ncmpcpp when you want an established, highly customizable MPD TUI with
+      features such as tag editing and visualization rather than PMS's search-centered
+      workflow.
+    rel: alternative
+    sources:
+      - https://github.com/MusicPlayerDaemon/website/blob/master/content/clients/index.md
+      - https://github.com/ncmpcpp/ncmpcpp#readme
 category: media
 package-manager:
   brew: pms
