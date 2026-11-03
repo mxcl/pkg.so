@@ -15,39 +15,94 @@ credentials-file-location:
     - ~/.cpan/CPAN/Config.pm
     - ~/.cpan/CPAN/Config_local.pm
 history:
-  - >
-    Perl was created by Larry Wall and first released in 1987 as a practical Unix
-    scripting language. It deliberately combined ideas from shell scripting, `awk`,
-    `sed`, C, and regular-expression tools, giving system administrators and programmers
-    a single language for text processing, reports, file manipulation, and glue code.
-  - >
-    Perl 5, released in the mid-1990s, became the durable line packaged by operating
-    systems and language distributions. It added the module system and object-oriented
-    facilities that made reusable libraries practical, while preserving the command-line
-    one-liner and scripting style that had made earlier Perl popular. The dual
-    Artistic/GPL licensing model also helped it travel widely through free-software
-    distributions.
-  - >
-    CPAN, the Comprehensive Perl Archive Network, turned Perl from a language into a
-    large package ecosystem. It gave authors a common place to publish modules and users
-    a common installation workflow through tools such as `cpan`, later complemented by
-    other installers and build systems. That archive became central to Perl's reputation
-    for having a module for nearly every systems, web, database, parsing, and testing
-    task.
-  - >
-    Perl's adoption surged with the growth of the web because CGI scripts made it easy
-    to connect forms, text processing, and server-side automation. It also stayed
-    important in Unix administration, bioinformatics, log processing, release
-    engineering, and legacy application maintenance. Even where newer languages
-    displaced it for greenfield web apps, Perl remained embedded in build systems,
-    packaging scripts, monitoring code, and operational glue.
-  - >
-    The Homebrew package reflects Perl's role as both runtime and toolchain. Alongside
-    `perl`, it installs developer and documentation utilities such as `perldoc`, `cpan`,
-    `prove`, `h2xs`, `xsubpp`, `pod2man`, and `corelist`. Practitioners use those tools
-    to run scripts, inspect documentation, install CPAN modules, test distributions,
-    build XS extensions, and maintain code that depends on Perl's standard library and
-    module ecosystem.
+  adoption-history:
+    - >
+      Perl became a standard Unix scripting and system-administration language and
+      expanded into web development, networking, database work, testing, and general
+      application development. Its portability across a large range of systems helped
+      make interpreters and development packages routine entries in operating-system
+      package collections.
+    - >
+      CPAN established Perl's central module-distribution culture. The core distribution
+      includes tools such as `cpan`, `perldoc`, `prove`, and numerous POD and archive
+      utilities, so installing Perl provides both the runtime and a substantial
+      language-tooling environment.
+  package-nerd-significance:
+    - >
+      Perl is foundational package-manager culture: CPAN demonstrated how a language
+      community could organize a large shared module archive, dependency installation,
+      local configuration, testing conventions, and mirrored distribution
+      infrastructure.
+    - >
+      The runtime is also an enduring systems concern. Many operating systems ship or
+      package Perl, while tools such as plenv and Perl-Build exist for users who need
+      isolated or customized interpreters instead of the system copy.
+  project-history:
+    - >
+      Larry Wall created Perl as a practical language for text processing and systems
+      work. The official release record dates Perl 1.000 to 18 December 1987; successive
+      major lines expanded regular-expression support, binary-data handling, and the
+      broader language model.
+    - >
+      Perl 5.000 arrived on 17 October 1994 and became the basis of the actively
+      maintained language represented by this package. Development is community-run by
+      the Perl 5 Porters, and the primary source repository is maintained under the Perl
+      organization on GitHub.
+  related-projects:
+    - >
+      CPAN is Perl's principal module archive and supplies the ecosystem used by the
+      bundled `cpan` client.
+    - >
+      Perl-Build compiles and installs selected Perl releases, while plenv selects among
+      installed runtimes using shims and project-local version files.
+    - >
+      Raku originated under the Perl 6 name but is now a separate language with its own
+      development team.
+  sources:
+    - https://dev.perl.org/perl5/
+    - https://github.com/Perl/perl5
+    - https://perldoc.perl.org/CPAN
+    - https://perldoc.perl.org/perl
+    - https://perldoc.perl.org/perlhist
+    - https://perldoc.perl.org/perlrun
+    - https://www.perl.org/about.html
+  summary:
+    - >
+      Perl is a mature, portable general-purpose programming language especially
+      associated with text processing, Unix automation, and the CPAN module ecosystem.
+  timeline:
+    - '1987: Perl 1.000 was released.'
+    - '1991: Perl 4.000 was released.'
+    - '1994: Perl 5.000 established the modern Perl line.'
+    - '2019: Primary Perl 5 development moved to the Perl organization on GitHub.'
+  usage:
+    - >
+      Execute a source file with `perl program.pl`, use a shebang for directly
+      executable scripts, or use `-e`/`-E` for command-line programs. `perldoc` provides
+      the installed manuals, while `cpan` configures and installs modules from CPAN.
+    - >
+      The bundled CPAN client stores user-specific settings in
+      `~/.cpan/CPAN/MyConfig.pm`; a site configuration can be supplied as
+      `CPAN/Config.pm`. These are CPAN-client settings rather than universal Perl
+      interpreter configuration files.
+related-packages:
+  - id: brew:plenv
+    reason: >
+      Use plenv alongside Perl when you need shim-based global, shell, or per-project
+      runtime selection through `.perl-version`.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/tokuhirom/plenv#readme
+      - https://github.com/Perl/perl5#readme
+  - id: brew:perl-build
+    reason: >
+      Use Perl-Build to compile a selected Perl release into a separate prefix, directly
+      or as the installer behind plenv.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/tokuhirom/Perl-Build#readme
+      - https://github.com/tokuhirom/plenv#readme
+      - https://github.com/Perl/perl5#readme
 tags:
   - cli
   - cpan
@@ -81,12 +136,13 @@ provenance:
       perl.org/docs states perldoc.perl.org contains the official documentation from the
       Perl distributions.
   history-sources:
-    - https://www.perl.org/about.html
+    - https://dev.perl.org/perl5/
+    - https://github.com/Perl/perl5
+    - https://perldoc.perl.org/CPAN
+    - https://perldoc.perl.org/perl
     - https://perldoc.perl.org/perlhist
-    - https://perldoc.perl.org/perlmod
-    - https://www.cpan.org/
-    - https://en.wikipedia.org/wiki/Perl
-    - https://formulae.brew.sh/formula/perl
+    - https://perldoc.perl.org/perlrun
+    - https://www.perl.org/about.html
   repo-sources:
     - >
       source_facts.repo is empty; dev.perl.org source page states the Perl source is

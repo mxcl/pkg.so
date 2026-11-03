@@ -7,21 +7,60 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Periscope is a small file-organization utility by Anish Athalye, distributed as the
-    `psc` command. Its pitch is conservative deduplication: organize and de-duplicate
-    files without losing data, using content-based comparison rather than trusting
-    filenames alone.
-  - >
-    The project sits in the Unix-style personal tooling tradition rather than a broad
-    ecosystem. Users point it at messy directories, let it detect duplicates and
-    organize files, and keep the workflow local and scriptable. Homebrew packaging made
-    the tool easy to install for macOS users who wanted a command-line deduper without
-    adopting a larger photo or document-management application.
-  - >
-    Because public project history beyond the author's site, README, and package
-    metadata is limited, the reliable history is mostly its authorship, purpose, and CLI
-    usage model rather than a documented adoption arc.
+  adoption-history:
+    - >
+      Periscope is distributed as the `psc` command, including through Homebrew. Its
+      shell-oriented design makes it suitable for users who want to inspect duplicate
+      placement before deleting anything.
+  package-nerd-significance:
+    - >
+      Periscope is distinctive among duplicate-file utilities because it models
+      deduplication as an interactive filesystem workflow. Its duplicate-aware analogues
+      of familiar commands let users reason about retained copies instead of immediately
+      applying an automatic cleanup policy.
+  project-history:
+    - >
+      Anish Athalye developed Periscope as a duplicate-file finder focused on safe,
+      interactive organization. The project uses an incremental scan followed by
+      commands for exploring, refreshing, and removing duplicates.
+  related-projects:
+    - duff is a narrower Unix duplicate-file finder that reports duplicate sets.
+    - Czkawka is a broader cleanup suite with command-line and graphical interfaces.
+  sources:
+    - https://github.com/anishathalye/periscope#readme
+  summary:
+    - >
+      Periscope is an interactive duplicate-file management tool designed to help users
+      understand where copies reside and remove them without losing the final copy of
+      any data.
+  timeline:
+    - >
+      Public project era: Released as the `psc` command with scan, exploration, refresh,
+      and duplicate-aware removal operations.
+  usage:
+    - >
+      Run `psc scan` over selected folders, inspect the resulting filesystem view with
+      commands such as `psc ls`, and use `psc rm` to remove a file only when another
+      copy exists. Run `psc refresh` after external deletions or another incremental
+      scan after moving or adding files.
+related-packages:
+  - id: brew:duff
+    reason: >
+      Choose duff when you want a small traditional Unix command that reports
+      duplicate-file sets rather than Periscope's interactive, duplicate-aware
+      filesystem workflow.
+    rel: alternative
+    sources:
+      - https://github.com/elmindreda/duff#readme
+      - https://github.com/anishathalye/periscope#readme
+  - id: brew:czkawka
+    reason: >
+      Choose Czkawka when you want a broader cleanup suite with CLI and GUI frontends
+      for duplicates and other unwanted-file categories.
+    rel: alternative
+    sources:
+      - https://github.com/qarmin/czkawka#readme
+      - https://github.com/anishathalye/periscope#readme
 category: system
 package-manager:
   brew: periscope
