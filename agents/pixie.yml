@@ -8,37 +8,66 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Pixie is an open-source Kubernetes observability system built around automatic
-    telemetry collection. Its GitHub repository was created on February 27, 2020, and
-    the README describes it as a tool for viewing cluster state, service maps, resource
-    usage, application traffic, flame graphs, and full-body requests.
-  - >
-    The project began at Pixie Labs and entered the wider observability market during
-    the Kubernetes/eBPF wave. New Relic announced a definitive agreement to acquire
-    Pixie Labs on December 10, 2020, describing Pixie as a Kubernetes observability
-    technology where telemetry data runs inside the cluster at the edge. New Relic later
-    open-sourced Pixie under Apache 2.0 on May 4, 2021.
-  - >
-    Pixie's governance moved into the cloud-native ecosystem in 2021. The Pixie README
-    says New Relic contributed Pixie to the Cloud Native Computing Foundation as a
-    Sandbox project in June 2021, and the CNCF project page records acceptance into the
-    Sandbox on June 22, 2021. That positioned Pixie alongside other Kubernetes-native
-    observability projects rather than as only a New Relic product feature.
-  - >
-    Technically, Pixie combines eBPF auto-telemetry, in-cluster storage/query execution,
-    and a Python-like query language called PxL. The README highlights automatic
-    collection of full-body requests, resource and network metrics, application
-    profiles, protocol traces, and database queries without manual instrumentation. Its
-    edge-compute design keeps collection, storage, and queries local to the cluster,
-    with the CLI, UI, and APIs all able to run PxL scripts.
-  - >
-    The packaged `px` CLI is the practitioner entry point. Users install Pixie into a
-    Kubernetes cluster, then use the web Live UI, CLI, or API to run scripts, inspect
-    service performance, check infrastructure health, collect logs, and debug protocols.
-    The CLI documentation shows operational commands such as `px get viziers`, `px get
-    pems`, `px collect-logs`, and `px run`, making the Homebrew package useful even when
-    the main data plane runs inside Kubernetes.
+  adoption-history:
+    - >
+      New Relic announced an agreement to acquire Pixie Labs in December 2020, then
+      released Pixie as open source in May 2021. New Relic subsequently contributed the
+      project to the Cloud Native Computing Foundation, which accepted it at Sandbox
+      maturity in June 2021.
+    - >
+      CNCF documentation records production and integration use by organizations
+      including Verizon, New Relic, and VMware. The project is positioned primarily for
+      live Kubernetes debugging rather than long-term telemetry retention.
+  package-nerd-significance:
+    - >
+      Pixie is notable in cloud-native package collections because the small `px` client
+      controls a substantial in-cluster observability system. It combines eBPF-based
+      automatic telemetry, local in-cluster storage and query execution, and the
+      Python-like PxL query language without requiring application instrumentation.
+  project-history:
+    - >
+      Pixie began at Pixie Labs as a Kubernetes-native observability system designed to
+      capture application and infrastructure telemetry automatically with eBPF.
+    - >
+      After New Relic acquired Pixie Labs, Pixie became an Apache-licensed open-source
+      project and entered CNCF governance. Its architecture retained a split between the
+      `px` client, the cloud control plane, and the in-cluster Vizier data plane.
+  related-projects:
+    - >
+      Kubernetes is Pixie's deployment target and supplies the cluster context used by
+      the CLI.
+    - OpenTelemetry is supported as an export format through Pixie's plugin system.
+  sources:
+    - https://docs.newrelic.com/whats-new/2021/05/pixie/
+    - https://docs.px.dev/
+    - https://github.com/pixie-io/pixie
+    - https://newrelic.com/press-release/20201210
+    - https://www.cncf.io/projects/pixie/
+  summary:
+    - >
+      Pixie is an open-source Kubernetes observability platform that automatically
+      collects telemetry with eBPF and exposes it through a web interface, APIs, and the
+      `px` command-line client.
+  timeline:
+    - '2020: New Relic announced its agreement to acquire Pixie Labs.'
+    - '2021: New Relic released Pixie as open-source software.'
+    - '2021: CNCF accepted Pixie as a Sandbox project.'
+  usage:
+    - >
+      Operators use `px` to deploy Pixie's Vizier components, inspect their health,
+      collect diagnostic logs, and run PxL scripts against live cluster telemetry. When
+      several clusters are registered, the CLI can use the current kubectl context or an
+      explicitly selected cluster ID.
+related-packages:
+  - id: brew:kubernetes-cli
+    reason: >
+      Pixie deploys into Kubernetes and its CLI uses the current kubectl context when
+      selecting a cluster, so kubectl is the natural companion for cluster
+      administration and troubleshooting.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.px.dev/using-pixie/using-cli/
+      - https://kubernetes.io/docs/reference/kubectl/
 tags:
   - cli
   - ebpf
@@ -53,13 +82,11 @@ provenance:
   docs-sources:
     - Official Pixie documentation at docs.px.dev and official pixie-io GitHub README.
   history-sources:
+    - https://docs.newrelic.com/whats-new/2021/05/pixie/
+    - https://docs.px.dev/
     - https://github.com/pixie-io/pixie
-    - https://raw.githubusercontent.com/pixie-io/pixie/main/README.md
     - https://newrelic.com/press-release/20201210
-    - https://blog.px.dev/open-source-release/
     - https://www.cncf.io/projects/pixie/
-    - https://docs.px.dev/using-pixie/using-cli/
-    - https://api.github.com/repos/pixie-io/pixie
   repo-sources:
     - >
       source_facts.repo already supplies the official repository, so repo is null per
