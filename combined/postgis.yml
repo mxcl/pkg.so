@@ -8,38 +8,91 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PostGIS began at Refractions Research in the early 2000s as an answer to a practical
-    GIS storage problem: keeping geographic objects inside PostgreSQL rather than in a
-    separate proprietary spatial system. Refractions' history page records the first
-    public PostGIS release, version 0.1, on May 31, 2001; Paul Ramsey's retrospective
-    places the project in Refractions' British Columbia government consulting work,
-    where open spatial data management was a business need rather than an academic
-    exercise.
-  - >
-    The project moved from experiment to infrastructure through the 1.x series.
-    Refractions announced PostGIS 1.0.0 in April 2005, and the project became one of the
-    defining examples of PostgreSQL's extension model: geometry types, spatial indexes,
-    predicates, measurements, and import/export tools all lived close to SQL instead of
-    in a separate GIS server. Its GPL licensing and PostgreSQL base made it a natural
-    backend for open-source GIS stacks, web mapping systems, and public-sector geodata
-    deployments.
-  - >
-    PostGIS' ecosystem role is larger than a single extension package. It connects
-    PostgreSQL with standards and libraries used across geospatial software, including
-    OGC Simple Features semantics, GEOS-style topology operations, raster support,
-    topology support, and command-line data conversion utilities. The Homebrew package
-    exposes tools such as shp2pgsql, pgsql2shp, raster2pgsql, and postgis_restore, which
-    is why practitioners install it both as a database extension and as a set of
-    migration and ETL commands.
-  - >
-    In day-to-day use, PostGIS lets database teams model points, lines, polygons, and
-    rasters in ordinary PostgreSQL databases, index them with GiST-backed spatial
-    indexes, and query them with SQL predicates such as containment, intersection,
-    distance, and buffering. GIS analysts use it behind QGIS, GeoServer, MapServer,
-    application APIs, and batch pipelines; database engineers use it when spatial joins,
-    address lookup, routing preparation, or geofencing need to share the same
-    transactional store as application data.
+  adoption-history:
+    - >
+      PostGIS grew from a Refractions Research spatial-database project into a central
+      component of the open-source GIS stack. It is packaged across major Unix-like
+      systems and is commonly used behind desktop GIS, mapping servers, application
+      APIs, and geospatial ETL pipelines.
+  package-nerd-significance:
+    - >
+      PostGIS is a defining example of PostgreSQL's extension model: a package
+      installation adds substantial domain-specific data types, indexes, SQL functions,
+      upgrade machinery, and command-line loaders to an existing database platform.
+    - >
+      Its packaging connects PostgreSQL with a native geospatial dependency stack that
+      includes GEOS, PROJ, and GDAL. Compatibility between those components,
+      database-extension upgrade paths, and dump/restore tooling makes PostGIS
+      particularly significant to distribution maintainers and database operators.
+  project-history:
+    - >
+      Refractions Research created PostGIS as a spatial database technology research
+      project. The first public pre-release appeared on May 31, 2001, initially with
+      primitive documentation and without data loading.
+    - >
+      PostGIS reached 1.0 in April 2005 after a long release-candidate period. That
+      release introduced a smaller, faster on-disk representation and tighter PostgreSQL
+      integration, marking its transition from an experimental extension into durable
+      database infrastructure.
+    - >
+      The project subsequently expanded beyond vector geometry to include geography,
+      raster, topology, address standardization, and a broad spatial SQL reference while
+      remaining governed by the PostGIS development community under OSGeo.
+  related-projects:
+    - PostgreSQL supplies the database and extension framework in which PostGIS runs.
+    - >
+      GEOS provides many geometric operations, PROJ handles coordinate transformations,
+      and GDAL participates in raster support and data conversion.
+    - >
+      GDAL and OGR provide documented workflows for moving raster and vector datasets
+      between PostGIS and other geospatial formats.
+  sources:
+    - https://postgis.net/2001/05/Pre-Release-0.1/
+    - https://postgis.net/2005/04/PostGIS-1.0.0-Released/
+    - https://postgis.net/development/compatibility/
+    - https://postgis.net/docs/index.html
+    - https://postgis.net/documentation/training/
+    - source_facts.package-manager
+  summary:
+    - >
+      PostGIS is the spatial extension for PostgreSQL, adding geographic data types,
+      spatial indexes, analysis functions, and import/export utilities to the relational
+      database.
+  timeline:
+    - '2001: First public PostGIS pre-release.'
+    - '2005: PostGIS 1.0.0 released.'
+    - >
+      Later development: Geography, raster, topology, and broader spatial-processing
+      facilities join the core geometry functionality.
+  usage:
+    - >
+      Database administrators enable PostGIS in a PostgreSQL database as an extension.
+      Application and GIS users then store points, lines, polygons, geography values,
+      and rasters; create spatial indexes; and run spatial predicates, measurements,
+      transformations, and joins in SQL.
+    - >
+      The package also supplies utilities such as `shp2pgsql`, `pgsql2shp`,
+      `raster2pgsql`, and `postgis_restore` for data loading, extraction, and migration.
+      PostGIS settings are PostgreSQL GUCs rather than a separately documented PostGIS
+      configuration file.
+related-packages:
+  - id: brew:postgresql@18
+    reason: >
+      PostgreSQL supplies the database server and extension system required to create
+      and operate a PostGIS-enabled database.
+    rel: adjacent_workflow
+    sources:
+      - https://postgis.net/docs/index.html
+      - https://www.postgresql.org/about/
+  - id: brew:gdal
+    reason: >
+      Use GDAL alongside PostGIS to import, export, and translate raster or vector data
+      between PostGIS and formats such as GeoTIFF, GeoPackage, Shapefile, and GeoJSON.
+    rel: adjacent_workflow
+    sources:
+      - https://postgis.net/documentation/faq/raster-inout/
+      - https://postgis.net/documentation/training/
+      - https://gdal.org/en/stable/drivers/vector/pg.html
 category: data
 package-manager:
   apk: postgis

@@ -11,36 +11,85 @@ config-file-location:
     - graphile.config.js
 credentials-file-location: null
 history:
-  - >
-    PostGraphile grew out of the Graphile ecosystem as a PostgreSQL-first way to expose
-    a database schema as a GraphQL API by reflection. Its core idea was deliberately
-    database-centric: use PostgreSQL tables, views, functions, constraints, comments,
-    permissions, and types as the source of truth, then generate a GraphQL schema that
-    respects those database semantics instead of requiring a separate hand-written API
-    layer.
-  - >
-    The project was previously known as PostGraphQL before the PostGraphile name became
-    the public identity used by the Graphile team. A major adoption milestone came with
-    PostGraphile 4, announced on October 2, 2018, when the project was rewritten with an
-    emphasis on performance, customization, extensibility, and production GraphQL
-    behavior. That release helped position PostGraphile as a serious option for teams
-    that wanted GraphQL without abandoning relational modeling or PostgreSQL
-    authorization patterns.
-  - >
-    Version 5 continued that trajectory with a larger architectural reset. Graphile's
-    documentation describes V5 as a rework around Grafast, a planning and execution
-    engine intended to replace the older look-ahead system and make execution planning
-    more explicit and extensible. The package therefore sits at the intersection of
-    Node.js, GraphQL, and PostgreSQL: it is installed as a CLI/server tool, configured
-    with files such as graphile.config.mjs or graphile.config.ts, and commonly embedded
-    into application servers or used during API prototyping.
-  - >
-    Practitioners use PostGraphile when the database schema is the contract: internal
-    tools, SaaS backends, admin APIs, and applications that already rely on PostgreSQL
-    row-level security or stored functions can get a GraphQL surface with less resolver
-    code. Its ecosystem role is strongest among teams comfortable letting PostgreSQL do
-    more of the application model work, while using GraphQL clients and tooling at the
-    API edge.
+  adoption-history:
+    - >
+      PostGraphile is used by teams that treat PostgreSQL schemas, constraints,
+      functions, grants, and row-level security as application primitives and want a
+      GraphQL API without maintaining a conventional resolver for every field. Its
+      official material describes use for SaaS backends, internal tools, and other
+      PostgreSQL-centered applications.
+    - >
+      The fourth major generation established the project's extensible Graphile Engine
+      architecture. The fifth followed several years of design, prereleases, production
+      feedback, and community sponsorship before becoming generally available.
+  package-nerd-significance:
+    - >
+      PostGraphile represents a database-first approach to API generation: installing
+      one CLI or Node.js package can turn PostgreSQL metadata into a customizable
+      GraphQL schema. Package users care about its interplay with Node.js, PostgreSQL
+      client libraries, GraphQL tooling, plugins, schema migration, and database
+      authorization.
+    - >
+      Its Crystal monorepo also houses Grafast, Graphile Build, PostgreSQL
+      introspection, SQL-construction, and configuration packages, making PostGraphile
+      both an end-user server and an integration point for a modular GraphQL toolchain.
+  project-history:
+    - >
+      The project was originally known as PostGraphQL and was renamed PostGraphile as
+      the surrounding Graphile ecosystem developed. Its central design remained
+      PostgreSQL-first: reflect database objects and permissions into an extensible
+      GraphQL API rather than duplicate the database model in a hand-written resolver
+      layer.
+    - >
+      PostGraphile 4 was announced on October 2, 2018 after a ground-up rewrite focused
+      on performance, customization, extensibility, and production GraphQL behavior.
+    - >
+      Work on the fifth generation began in 2020 and replaced the earlier look-ahead
+      execution system with Grafast, a declarative planning and execution engine.
+      PostGraphile 5 became generally available on March 24, 2026 after public alpha,
+      beta, and release-candidate stages.
+  related-projects:
+    - PostgreSQL is the database reflected and queried by PostGraphile.
+    - Grafast is the GraphQL planning and execution engine underlying PostGraphile 5.
+    - >
+      Graphile Build, Graphile Config, and the PostgreSQL introspection packages provide
+      its schema-building and plugin infrastructure.
+  sources:
+    - https://github.com/graphile/crystal
+    - https://postgraphile.org/news/2026-03-24-v5-published/
+    - https://postgraphile.org/postgraphile/5/
+    - https://postgraphile.org/postgraphile/5/quick-start-guide/
+    - https://www.graphile.org/news/postgraphile-version-4/
+  summary:
+    - >
+      PostGraphile is a PostgreSQL-first system that reflects database schemas,
+      functions, relationships, and permissions into a customizable GraphQL API.
+  timeline:
+    - 'Before 2018: Project known as PostGraphQL.'
+    - '2018: PostGraphile 4 announced after a ground-up rewrite.'
+    - '2020: Work begins on the architecture that becomes PostGraphile 5 and Grafast.'
+    - '2023: PostGraphile 5 enters public prerelease testing.'
+    - '2026: PostGraphile 5 becomes generally available.'
+  usage:
+    - >
+      Users point the CLI or library at a PostgreSQL connection and select the schemas
+      to expose. PostGraphile introspects the database, generates a GraphQL schema, and
+      can update it automatically while the database schema changes.
+    - >
+      For repeatable operation, users place a Graphile preset in a project-root
+      `graphile.config.*` file. Connection strings may be supplied through that preset,
+      environment variables, or CLI options; PostGraphile does not prescribe a dedicated
+      credentials file.
+related-packages:
+  - id: brew:postgresql@18
+    reason: >
+      PostgreSQL provides the database schema, permissions, functions, and data that
+      PostGraphile reflects into a GraphQL API.
+    rel: adjacent_workflow
+    sources:
+      - https://postgraphile.org/postgraphile/5/quick-start-guide/
+      - https://postgraphile.org/postgraphile/5/config/overview/
+      - https://www.postgresql.org/about/
 tags:
   - api
   - cli
@@ -67,15 +116,11 @@ provenance:
   docs-sources:
     - Official PostGraphile documentation has dedicated current and v5 documentation sections.
   history-sources:
+    - https://github.com/graphile/crystal
+    - https://postgraphile.org/news/2026-03-24-v5-published/
+    - https://postgraphile.org/postgraphile/5/
+    - https://postgraphile.org/postgraphile/5/quick-start-guide/
     - https://www.graphile.org/news/postgraphile-version-4/
-    - https://www.graphile.org/news/press-kit/
-    - https://postgraphile.org/postgraphile
-    - https://postgraphile.org/postgraphile/5
-    - https://postgraphile.org/postgraphile/5/migrating-from-v4/v5-new-feature-summary
-    - https://github.com/graphile/crystal/blob/main/postgraphile/postgraphile/CHANGELOG.md
-    - https://formulae.brew.sh/formula/postgraphile
-    - source_facts.config-file-location
-    - source_facts.executables
   repo-sources:
     - >
       source_facts.repo is empty; official PostGraphile docs link GitHub to

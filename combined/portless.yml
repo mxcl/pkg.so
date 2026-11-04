@@ -11,24 +11,80 @@ config-file-location:
     - package.json "portless" key
 credentials-file-location: null
 history:
-  - >
-    Portless is a Vercel Labs local-development tool for replacing changing localhost
-    port numbers with stable named .localhost URLs. Its README frames the project around
-    the everyday problem of development servers binding to ports such as 3000 or 5173
-    while humans, browser state, OAuth callbacks, and coding agents need a predictable
-    URL.
-  - >
-    The package belongs to the tooling wave created by multi-app local development,
-    monorepos, worktrees, and agent-driven coding workflows. Rather than asking every
-    application to standardize on one fixed port, Portless wraps a dev command and gives
-    it a name, using .localhost hostnames and proxying so developers can refer to
-    services by app identity instead of by whichever port was free.
-  - >
-    Practitioners use it in package scripts and local project configuration, commonly
-    through a portless.json file or a package.json portless key. Its Homebrew formula
-    distributes the CLI for users who want it outside a JavaScript package-manager
-    workflow, while the project documentation focuses on local HTTPS, reverse-proxy
-    behavior, and stable URLs for repeated development sessions.
+  adoption-history:
+    - >
+      Distributed through npm and Homebrew, portless targets contemporary
+      multi-application development. Its official documentation describes support for
+      popular development servers, JavaScript workspace package managers, monorepos, Git
+      worktrees, Turborepo, and optional Tailscale sharing.
+  package-nerd-significance:
+    - >
+      portless packages reverse proxying, local TLS, certificate trust, hostname
+      routing, process management, and framework-specific port injection into one CLI.
+      It is especially relevant to developers running several applications or
+      agent-driven sessions concurrently, where hard-coded localhost ports become
+      unreliable identifiers.
+  project-history:
+    - >
+      portless was created by Vercel Labs to replace changing local port numbers with
+      stable, named `.localhost` URLs. Its initial public feature set centered on a
+      local reverse proxy, automatic port allocation, route discovery, and a CLI for
+      listing named services.
+    - >
+      Subsequent releases added project configuration, HTTPS by default, worktree-aware
+      names, monorepo orchestration, operating-system startup services, and integrations
+      for sharing development services over Tailscale and other tunnels.
+  related-projects:
+    - mkcert can supply custom locally trusted certificates accepted by portless.
+    - Tailscale Serve and Funnel are integrated sharing targets for portless applications.
+    - Turborepo is detected and used to preserve task ordering in supported monorepos.
+  sources:
+    - https://github.com/vercel-labs/portless
+    - https://portless.sh/
+    - https://portless.sh/changelog
+    - https://portless.sh/configuration
+    - https://portless.sh/why
+    - source_facts.package-manager
+  summary:
+    - >
+      portless is a Vercel Labs local-development CLI that gives development servers
+      stable, named `.localhost` URLs while assigning their underlying ports
+      automatically.
+  timeline:
+    - >
+      0.1.0: Initial reverse proxy, named localhost URLs, route listing, and subdomain
+      support.
+    - '0.3.0: Added `portless.json` configuration.'
+    - '0.9.0: Made clean HTTPS URLs the default.'
+    - '0.11.0: Added zero-argument startup and monorepo orchestration.'
+    - '0.12.0: Added Tailscale Serve and Funnel integration.'
+  usage:
+    - >
+      Users wrap an explicit development command with a service name or run bare
+      `portless` to discover the project's development script. The proxy allocates a
+      backend port, exposes a stable HTTPS hostname, and injects appropriate port or
+      host options for supported frameworks.
+    - >
+      Configuration can live in a project-root `portless.json` or the `portless` key of
+      `package.json`; both are optional because names and scripts can be inferred.
+      Runtime route and TLS state is kept separately under `~/.portless`.
+related-packages:
+  - id: brew:mkcert
+    reason: >
+      Use mkcert to create custom locally trusted certificates for portless's documented
+      `--cert` and `--key` workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://portless.sh/https
+      - https://github.com/FiloSottile/mkcert#readme
+  - id: brew:tailscale
+    reason: >
+      Install Tailscale when using portless's built-in `--tailscale` or `--funnel` modes
+      to share a development service over a tailnet or Funnel.
+    rel: adjacent_workflow
+    sources:
+      - https://portless.sh/changelog
+      - https://tailscale.com/docs/features/tailscale-funnel
 category: developer-tools
 package-manager:
   brew: portless
