@@ -3,34 +3,94 @@ display-name: Python 3.14
 repo: https://github.com/python/cpython
 docs:
   - https://docs.python.org/3.14
-config-file-location: null
+config-file-location:
+  unix:
+    - ${PYTHONSTARTUP}
+  windows:
+    - '%PYTHONSTARTUP%'
 credentials-file-location: null
 history:
-  - >
-    CPython is the reference implementation of Python, a language created by Guido van
-    Rossum and first released in 1991. Its role grew from a readable scripting language
-    into the common runtime behind command-line tools, web services, data workflows,
-    build systems, test suites, and application glue code. The project is distributed by
-    the Python Software Foundation, developed in the public CPython repository,
-    documented at python.org, and mirrored into operating-system and language-package
-    ecosystems so developers can choose either a platform interpreter or a
-    version-pinned toolchain.
-  - >
-    Python 3.14 followed the PEP 745 schedule, with development beginning in May 2024
-    and the 3.14.0 final release scheduled for October 7, 2025. Its documentation
-    describes changes such as deferred evaluation of annotations, multiple-interpreter
-    support improvements, compression and debugging updates, and continued work around
-    experimental free-threaded Python. In ecosystem terms, 3.14 is the track package
-    maintainers use to prove compatibility with the next CPython ABI and language
-    behavior after 3.13.
-  - >
-    Homebrew treats python@3.14 as the main python3-style formula in this batch: the
-    input lists unversioned commands such as python3, pip3, wheel3, pydoc3, and idle3
-    alongside versioned 3.14 commands. That packaging role matters because many shell
-    scripts, build tools, and virtual-environment workflows call python3 rather than a
-    fully pinned python3.14. The input also maps the branch across apk, Debian, DNF,
-    MacPorts, Nix, pacman, Scoop, Ubuntu, Winget, and zypper, reflecting the
-    interpreter's role as both a developer tool and a dependency for other packages.
+  adoption-history:
+    - >
+      Python's adoption expanded from scripting into education, automation, application
+      services, testing, build systems, scientific computing, data analysis, and machine
+      learning. Its deployment culture spans operating-system packages, pip
+      distributions, virtual environments, and binary wheels.
+    - >
+      Homebrew's package exposes unversioned python3-style commands as well as
+      3.14-specific commands, making this branch both a default command-line runtime and
+      an explicit compatibility target. The supplied package-manager map shows broad
+      packaging across Unix, Linux, macOS, and Windows ecosystems.
+  package-nerd-significance:
+    - >
+      Python 3.14 matters to maintainers as a distinct language and extension ABI
+      target. Deferred annotation evaluation, standard-library multiple-interpreter
+      support, template strings, free-threaded-runtime work, and changes to
+      virtual-environment path initialization all affect libraries, build backends,
+      wheels, and deployment tooling.
+  project-history:
+    - >
+      Guido van Rossum began Python in December 1989 as an ABC-influenced interpreter
+      designed to fit Unix and C culture while remaining portable. The Python Software
+      Foundation has stewarded the language's intellectual property since 2001.
+    - >
+      Python 3.14 was released on October 7, 2025 under Python's annual feature-release
+      cadence. Its headline changes included deferred evaluation of annotations,
+      template string literals, multiple interpreters in the standard library,
+      compression additions, and continued free-threaded CPython work.
+  related-projects:
+    - 'CPython: the reference implementation delivered by the formula.'
+    - "pip and PyPI: Python's standard package installer and primary public package index."
+    - 'venv: the standard-library isolated-environment workflow.'
+    - 'PyPy: an alternative Python implementation focused on JIT execution.'
+  sources:
+    - https://docs.python.org/3.14/license.html
+    - https://docs.python.org/3.14/whatsnew/3.14.html
+    - https://peps.python.org/pep-0745/
+    - https://www.python.org/doc/essays/foreword/
+  summary:
+    - >
+      Python is a high-level, interpreted, general-purpose programming language. This
+      package provides the CPython 3.14 runtime together with interpreter, pip, wheel,
+      IDLE, documentation, and build-configuration commands.
+  timeline:
+    - '1989: Guido van Rossum begins work on Python.'
+    - '1991: Python is first published publicly.'
+    - '2001: The Python Software Foundation is formed.'
+    - '2024-05-08: Python 3.14 development begins.'
+    - '2025-10-07: Python 3.14.0 is released.'
+  usage:
+    - >
+      Users invoke Python interactively or for scripts and modules, isolate applications
+      with venv, and install distributions with pip. PYTHONSTARTUP may point to an
+      optional user-selected file evaluated before an interactive prompt; there is no
+      mandatory filesystem location.
+related-packages:
+  - id: brew:pypy
+    reason: >
+      Choose PyPy when a supported long-running workload spends substantial time in
+      Python code and can benefit from its tracing JIT; verify version and extension
+      compatibility first.
+    rel: alternative
+    sources:
+      - https://pypy.org/features.html
+      - https://docs.python.org/3.14/
+  - id: brew:cython
+    reason: >
+      Use Cython with CPython when building compiled extension modules, adding static
+      types to hot paths, or integrating C and C++ libraries.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.cython.org/en/latest/src/quickstart/overview.html
+      - https://docs.python.org/3.14/extending/
+  - id: brew:pythran
+    reason: >
+      Use Pythran with Python to compile selected annotated scientific and NumPy kernels
+      into native modules rather than rewriting them manually in C++.
+    rel: adjacent_workflow
+    sources:
+      - https://pythran.readthedocs.io/en/latest/
+      - https://pythran.readthedocs.io/en/latest/MANUAL.html
 tags:
   - cli
   - cpython
@@ -49,16 +109,10 @@ provenance:
     - 'official Python 3.14 documentation: https://docs.python.org/3.14/'
     - 'source_facts.homepage: https://www.python.org/'
   history-sources:
-    - https://computerhistory.org/profile/guido-van-rossum/
-    - https://peps.python.org/pep-0602/
-    - https://peps.python.org/pep-0745/
+    - https://docs.python.org/3.14/license.html
     - https://docs.python.org/3.14/whatsnew/3.14.html
-    - https://docs.python.org/3.14/
-    - https://formulae.brew.sh/formula/python@3.14
-    - https://github.com/python/cpython
-    - https://packaging.python.org/guides/installing-using-pip-and-virtual-environments/
-    - source_facts.__source_record.package-manager
-    - source_facts.executables
+    - https://peps.python.org/pep-0745/
+    - https://www.python.org/doc/essays/foreword/
   repo-sources:
     - 'official Python source code repository: https://github.com/python/cpython'
   tags-sources:

@@ -10,32 +10,98 @@ config-file-location:
     - .pythranrc
 credentials-file-location: null
 history:
-  - >
-    Pythran grew out of the scientific-Python need for fast numeric kernels without
-    rewriting whole modules in C, C++, or Fortran. By the time of its SciPy 2013 paper,
-    it was described as a young open source static compiler that turns modules written
-    in a subset of Python into native extension modules, deliberately trading some of
-    Python's dynamic flexibility for interprocedural optimization on array-heavy code.
-  - >
-    The project positioned itself as an ahead-of-time compiler for annotated Python and
-    NumPy code: users keep ordinary importable Python source, add Pythran export
-    declarations for the functions and signatures they want compiled, and receive native
-    modules with the same interface. Its documentation emphasizes scientific computing,
-    C++ generation, multi-core execution, SIMD use, and package-build integration,
-    including generating C++ that can be folded into a normal extension build.
-  - >
-    Adoption stayed specialized rather than broad application-framework adoption. A
-    FOSDEM 2018 talk framed Pythran as a six-year-old open source niche compiler, while
-    later SciPy documentation shows the project becoming part of the mainstream
-    scientific-Python build toolchain: SciPy 1.7 made Pythran a build dependency with an
-    opt-out path, and SciPy build notes document Pythran alongside Cython and
-    compiled-language dependencies.
-  - >
-    Practitioners use Pythran when a hot loop is already expressible as clean
-    Python/NumPy but needs native-code performance. It fits library maintainers who can
-    tolerate an ahead-of-time build step and users who want distribution through PyPI,
-    distro packages, or Homebrew without asking downstream users to call a JIT compiler
-    at runtime.
+  adoption-history:
+    - >
+      Pythran remained a specialized compiler rather than a general application runtime,
+      but it found a durable role in scientific Python. SciPy began accepting
+      Pythran-based performance improvements and made it a default build dependency in
+      the SciPy 1.7 development cycle, with an opt-out during the transition.
+    - >
+      Its distribution through PyPI, conda-forge, Homebrew, and Linux distributions
+      reflects use both as a developer-facing compiler and as build infrastructure
+      behind native scientific-Python extensions.
+  package-nerd-significance:
+    - >
+      Pythran is interesting to package maintainers because it occupies the boundary
+      between Python source, generated C++, compiler toolchains, NumPy APIs, BLAS
+      selection, SIMD libraries, and platform-specific extension modules. Reproducible
+      compilation and compatibility with new CPython and NumPy releases are therefore
+      central concerns.
+    - >
+      Unlike a general Python interpreter, Pythran is normally a build-time accelerator:
+      users preserve a Python-facing import interface while packaging native artifacts
+      produced from a statically analyzable subset of the language.
+  project-history:
+    - >
+      Pythran emerged from scientific-Python work on compiling numerical kernels without
+      requiring developers to rewrite entire modules in C, C++, or Fortran. Its 2013
+      SciPy paper presented a static compiler that translates annotated Python modules
+      into native extension modules.
+    - >
+      The project developed into a Python-to-C++17 translator with interprocedural
+      optimization, partial NumPy support, SIMD and multicore facilities, package-build
+      integration, configurable compiler and BLAS settings, and an interface for
+      producing either Python modules or raw C++.
+  related-projects:
+    - 'NumPy: the array library and expression vocabulary used by many Pythran kernels.'
+    - >
+      SciPy: a scientific-computing library that incorporated Pythran into its build and
+      optimization workflow.
+    - >
+      Cython: another compiler-based route to native Python extensions, using a Python
+      superset and optional static types.
+    - >
+      CPython: the runtime into which ordinary Pythran-generated extension modules are
+      imported.
+  sources:
+    - https://conference.scipy.org/proceedings/scipy2013/serge_guelton.html
+    - https://docs.scipy.org/doc/scipy/release/1.7.0-notes.html
+    - https://pythran.readthedocs.io/en/latest/
+    - https://pythran.readthedocs.io/en/latest/Changelog.html
+    - https://pythran.readthedocs.io/en/latest/MANUAL.html
+  summary:
+    - >
+      Pythran is an ahead-of-time compiler for a statically analyzable subset of Python,
+      focused on scientific and numerical kernels. It translates annotated modules into
+      optimized native modules while preserving a Python import interface.
+  timeline:
+    - >
+      2013: Pythran is presented to the SciPy community as a static compiler for
+      scientific Python.
+    - '2021: SciPy 1.7 adopts Pythran as a default build dependency with an opt-out path.'
+    - '2024: Pythran documents Meson integration and improved BLAS detection.'
+    - >
+      2026: Pythran adds compatibility work for CPython 3.15 and continues
+      reproducible-build improvements.
+  usage:
+    - >
+      Developers add export declarations or supported type annotations to selected
+      Python functions and invoke pythran to create an importable native module. It is
+      best suited to numerical kernels expressible within Pythran's supported Python and
+      NumPy subset.
+    - >
+      Compiler, linker, optimization, and BLAS choices can be stored in .pythranrc. The
+      documented XDG location is $XDG_CONFIG_HOME/.pythranrc, ~/.pythranrc is also
+      documented, and PYTHRANRC can override the selected file; command-line settings
+      take precedence.
+related-packages:
+  - id: brew:cython
+    reason: >
+      Choose Cython when you need a Python-superset language with explicit C/C++ types
+      and broad foreign-library integration; choose Pythran when supported numerical
+      Python should remain close to ordinary annotated source.
+    rel: alternative
+    sources:
+      - https://docs.cython.org/en/latest/src/quickstart/overview.html
+      - https://pythran.readthedocs.io/en/latest/MANUAL.html
+  - id: brew:numpy
+    reason: >
+      Use NumPy to express the array operations that Pythran can analyze and compile;
+      NumPy is also a documented Pythran prerequisite.
+    rel: adjacent_workflow
+    sources:
+      - https://pythran.readthedocs.io/en/latest/MANUAL.html
+      - https://numpy.org/doc/stable/
 tags:
   - ahead-of-time
   - cli
@@ -62,12 +128,11 @@ provenance:
   docs-sources:
     - source_facts.homepage provides the official Read the Docs documentation URL.
   history-sources:
-    - https://proceedings.scipy.org/articles/Majora-8b375195-008
-    - https://archive.fosdem.org/2018/interviews/serge-guelton/
-    - https://pythran.readthedocs.io/
+    - https://conference.scipy.org/proceedings/scipy2013/serge_guelton.html
+    - https://docs.scipy.org/doc/scipy/release/1.7.0-notes.html
+    - https://pythran.readthedocs.io/en/latest/
+    - https://pythran.readthedocs.io/en/latest/Changelog.html
     - https://pythran.readthedocs.io/en/latest/MANUAL.html
-    - https://docs.scipy.org/doc/scipy-1.15.3/dev/toolchain.html
-    - https://formulae.brew.sh/formula/pythran
   repo-sources:
     - >
       source_facts.repo is empty, so repo was inferred from the official Pythran project

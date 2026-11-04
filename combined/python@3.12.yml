@@ -4,34 +4,94 @@ homepage: https://www.python.org/
 repo: https://github.com/python/cpython
 docs:
   - https://docs.python.org/3.12
-config-file-location: null
+config-file-location:
+  unix: ${PYTHONSTARTUP}
+  windows: '%PYTHONSTARTUP%'
 credentials-file-location: null
 history:
-  - >
-    CPython is the reference implementation of Python, a language created by Guido van
-    Rossum and first released in 1991. Its role grew from a readable scripting language
-    into the common runtime behind command-line tools, web services, data workflows,
-    build systems, test suites, and application glue code. The project is distributed by
-    the Python Software Foundation, developed in the public CPython repository,
-    documented at python.org, and mirrored into operating-system and language-package
-    ecosystems so developers can choose either a platform interpreter or a
-    version-pinned toolchain.
-  - >
-    Python 3.12 was the October 2, 2023 feature release scheduled by PEP 693. Its
-    'What's New' documentation emphasizes parser and syntax refinements, typing
-    improvements, f-string changes from PEP 701, interpreter performance work, and
-    removal of long-deprecated standard-library pieces. For many maintainers, 3.12
-    marked the branch where packaging and CI work centered on cleaning up deprecated
-    APIs while taking advantage of the steady yearly CPython release rhythm.
-  - >
-    Homebrew packages python@3.12 as a named formula with python3.12, pip3.12,
-    wheel3.12, pydoc3.12, idle3.12, and python3.12-config. That executable set is
-    important in day-to-day use: developers create isolated environments with venv,
-    install packages with pip, build wheels, and compile native extensions against a
-    selected interpreter. The input's package-manager map shows corresponding 3.12
-    packages across Chocolatey, DNF, MacPorts, Scoop, Ubuntu, Winget, and zypper, making
-    the branch a portable target for applications that need the same major.minor Python
-    across laptops, CI, and servers.
+  adoption-history:
+    - >
+      Python evolved from a scripting language into a general-purpose runtime used for
+      education, automation, web services, scientific computing, data analysis, and
+      developer tooling. Operating-system package managers distribute CPython alongside
+      the language-level pip and venv workflows.
+    - >
+      Versioned packages such as Homebrew's python@3.12 let applications, CI jobs, and
+      extension maintainers retain a particular interpreter ABI while the default Python
+      formula advances. The supplied package-manager map identifies corresponding 3.12
+      packages in several other distribution ecosystems.
+  package-nerd-significance:
+    - >
+      Python 3.12 is consequential to package maintainers because it removed distutils
+      from the standard library, stopped installing setuptools by default in new virtual
+      environments, changed CPython internals, and established a new extension-module
+      and wheel compatibility target.
+  project-history:
+    - >
+      Guido van Rossum began Python in December 1989 as an ABC-influenced language
+      intended to appeal to Unix and C users. Python later moved through CNRI and
+      PythonLabs, and the Python Software Foundation was formed in 2001 to hold
+      Python-related intellectual property.
+    - >
+      Python 3.12 was released on October 2, 2023. Its release highlights included
+      generalized f-string parsing, new type-parameter syntax, a per-interpreter GIL,
+      low-impact monitoring, performance work, and removal of long-deprecated
+      standard-library components.
+  related-projects:
+    - 'CPython: the reference Python implementation provided by this formula.'
+    - >
+      pip and PyPI: Python's standard package-installation command and principal public
+      package index.
+    - 'venv: the standard-library mechanism for creating isolated Python environments.'
+    - 'PyPy: an alternative Python implementation centered on a tracing JIT.'
+  sources:
+    - https://docs.python.org/3.12/license.html
+    - https://docs.python.org/3.12/whatsnew/3.12.html
+    - https://peps.python.org/pep-0693/
+    - https://www.python.org/doc/essays/foreword/
+  summary:
+    - >
+      Python is a high-level, interpreted, general-purpose programming language. This
+      package supplies the CPython 3.12 runtime and its versioned command-line,
+      packaging, documentation, and development tools.
+  timeline:
+    - '1989: Guido van Rossum begins work on Python.'
+    - '1991: Python is first published publicly.'
+    - '2001: The Python Software Foundation is formed.'
+    - '2022-05-08: Python 3.12 development begins.'
+    - '2023-10-02: Python 3.12.0 is released.'
+  usage:
+    - >
+      Users run scripts and modules, work in the interactive interpreter, create
+      isolated environments with venv, and install third-party distributions with pip.
+      PYTHONSTARTUP may name an optional user-selected file whose commands run before
+      the first interactive prompt; Python does not assign that file a fixed filesystem
+      path.
+related-packages:
+  - id: brew:pypy
+    reason: >
+      Choose PyPy for long-running, Python-heavy programs that benefit from a tracing
+      JIT, while checking its CPython C-extension compatibility boundaries first.
+    rel: alternative
+    sources:
+      - https://pypy.org/features.html
+      - https://docs.python.org/3.12/
+  - id: brew:cython
+    reason: >
+      Use Cython with CPython when you need compiled extension modules, optional static
+      typing, or direct integration with C and C++ libraries.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.cython.org/en/latest/src/quickstart/overview.html
+      - https://docs.python.org/3.12/extending/
+  - id: brew:pythran
+    reason: >
+      Use Pythran with Python when selected scientific or NumPy kernels should be
+      compiled ahead of time into native extension modules.
+    rel: adjacent_workflow
+    sources:
+      - https://pythran.readthedocs.io/en/latest/
+      - https://pythran.readthedocs.io/en/latest/MANUAL.html
 category: language-runtime
 package-manager:
   brew: python@3.12

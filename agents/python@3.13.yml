@@ -3,34 +3,92 @@ display-name: Python 3.13
 repo: https://github.com/python/cpython
 docs:
   - https://docs.python.org/3.13
-config-file-location: null
+config-file-location:
+  unix:
+    - ${PYTHONSTARTUP}
+  windows:
+    - '%PYTHONSTARTUP%'
 credentials-file-location: null
 history:
-  - >
-    CPython is the reference implementation of Python, a language created by Guido van
-    Rossum and first released in 1991. Its role grew from a readable scripting language
-    into the common runtime behind command-line tools, web services, data workflows,
-    build systems, test suites, and application glue code. The project is distributed by
-    the Python Software Foundation, developed in the public CPython repository,
-    documented at python.org, and mirrored into operating-system and language-package
-    ecosystems so developers can choose either a platform interpreter or a
-    version-pinned toolchain.
-  - >
-    Python 3.13 developed under PEP 719 and reached its 3.13.0 release on October 7,
-    2024. The official documentation describes a modernized interactive interpreter,
-    improved error messages, an experimental free-threaded build mode, an experimental
-    just-in-time compiler, and standard-library removals that followed earlier
-    deprecations. Adoption therefore split between ordinary interpreter upgrades and
-    early experimentation by performance, concurrency, and packaging maintainers testing
-    how the new build modes affected extension modules and deployment workflows.
-  - >
-    The Homebrew python@3.13 formula exposes the branch as python3.13 with matching pip,
-    wheel, pydoc, IDLE, and config commands. That makes it useful both as an application
-    runtime and as a package-building target: developers can create 3.13 virtual
-    environments, check wheel compatibility, and run test suites without replacing
-    another installed CPython. The input records parallel names in Chocolatey, Debian,
-    DNF, MacPorts, Scoop, Winget, and zypper, showing the distribution-level work needed
-    before a CPython feature release becomes a practical ecosystem target.
+  adoption-history:
+    - >
+      Python grew into a widely deployed general-purpose language spanning education,
+      automation, web applications, scientific computing, data work, and machine
+      learning. Its ecosystem combines distribution packages with pip-installed
+      distributions and isolated environments.
+    - >
+      Versioned packages such as python@3.13 give application developers and extension
+      maintainers a stable major-minor interpreter and ABI target. The supplied
+      package-manager map records parallel 3.13 packaging across multiple desktop and
+      Linux distribution ecosystems.
+  package-nerd-significance:
+    - >
+      Python 3.13 gave runtime and packaging specialists two important experimental
+      tracks: a free-threaded build mode and a just-in-time compiler. Both required
+      extension authors and wheel builders to test assumptions that had accumulated
+      around CPython's traditional GIL-protected runtime.
+  project-history:
+    - >
+      Guido van Rossum began Python in December 1989 as a readable, extensible successor
+      influenced by ABC. The implementation and community later moved through CNRI and
+      PythonLabs, with the Python Software Foundation formed in 2001.
+    - >
+      Python 3.13 was released on October 7, 2024. It introduced a modernized
+      interactive interpreter, improved diagnostics, experimental free-threaded
+      operation, an experimental JIT, typing improvements, and another round of
+      standard-library removals.
+  related-projects:
+    - 'CPython: the reference implementation packaged here.'
+    - 'pip and PyPI: the principal installer and public distribution index for Python packages.'
+    - "venv: Python's standard isolated-environment facility."
+    - 'PyPy: an alternative Python implementation with a tracing JIT.'
+  sources:
+    - https://docs.python.org/3.13/license.html
+    - https://docs.python.org/3.13/whatsnew/3.13.html
+    - https://peps.python.org/pep-0719/
+    - https://www.python.org/doc/essays/foreword/
+  summary:
+    - >
+      Python is a high-level, interpreted, general-purpose programming language. This
+      package supplies the CPython 3.13 runtime and its version-specific interpreter,
+      packaging, documentation, and development commands.
+  timeline:
+    - '1989: Guido van Rossum begins work on Python.'
+    - '1991: Python is first published publicly.'
+    - '2001: The Python Software Foundation is formed.'
+    - '2023-05-22: Python 3.13 development begins.'
+    - '2024-10-07: Python 3.13.0 is released.'
+  usage:
+    - >
+      Python 3.13 runs scripts and modules, provides an interactive shell, creates
+      virtual environments with venv, and installs third-party distributions through
+      pip. PYTHONSTARTUP can identify an optional user-chosen interactive startup file,
+      but the interpreter does not prescribe a fixed path for it.
+related-packages:
+  - id: brew:pypy
+    reason: >
+      Choose PyPy for supported long-running, Python-heavy workloads where its tracing
+      JIT is valuable, after checking language-version and C-extension compatibility.
+    rel: alternative
+    sources:
+      - https://pypy.org/features.html
+      - https://docs.python.org/3.13/
+  - id: brew:cython
+    reason: >
+      Use Cython with CPython to build optimized extension modules or connect Python
+      code directly to C and C++ libraries.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.cython.org/en/latest/src/quickstart/overview.html
+      - https://docs.python.org/3.13/extending/
+  - id: brew:pythran
+    reason: >
+      Use Pythran alongside Python when annotated scientific or NumPy kernels should
+      become ahead-of-time-compiled native modules.
+    rel: adjacent_workflow
+    sources:
+      - https://pythran.readthedocs.io/en/latest/
+      - https://pythran.readthedocs.io/en/latest/MANUAL.html
 tags:
   - cli
   - cpython
@@ -49,16 +107,10 @@ provenance:
     - 'official Python 3.13 documentation: https://docs.python.org/3.13/'
     - 'source_facts.homepage: https://www.python.org/'
   history-sources:
-    - https://computerhistory.org/profile/guido-van-rossum/
-    - https://peps.python.org/pep-0602/
-    - https://peps.python.org/pep-0719/
+    - https://docs.python.org/3.13/license.html
     - https://docs.python.org/3.13/whatsnew/3.13.html
-    - https://docs.python.org/3.13/
-    - https://formulae.brew.sh/formula/python@3.13
-    - https://github.com/python/cpython
-    - https://packaging.python.org/guides/installing-using-pip-and-virtual-environments/
-    - source_facts.__source_record.package-manager
-    - source_facts.executables
+    - https://peps.python.org/pep-0719/
+    - https://www.python.org/doc/essays/foreword/
   repo-sources:
     - 'official Python source code repository: https://github.com/python/cpython'
   tags-sources:
