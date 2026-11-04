@@ -1,10 +1,122 @@
 id: cask:spotify-soloist
-display-name: spotify-soloist
+display-name: Spotify Soloist
 homepage: https://developer.spotify.com/documentation/soloist
-repo: null
+repo: https://github.com/spotify/soloist
+docs:
+  - https://developer.spotify.com/documentation/soloist
+  - https://developer.spotify.com/documentation/soloist/concepts/overview
+  - https://developer.spotify.com/documentation/soloist/features
+  - https://developer.spotify.com/documentation/soloist/reference
+config-file-location: null
+credentials-file-location:
+  linux:
+    - ~/.local/share/soloist
+    - $XDG_DATA_HOME/soloist
+    - $STATE_DIRECTORY
+  macos: ~/Library/Application Support/soloist
+  windows: '%LOCALAPPDATA%\soloist\data'
+history:
+  adoption-history:
+    - >
+      Spotify introduced Soloist for Raspberry Pi, Linux, and other headless or DIY
+      playback setups, then expanded it to Apple-silicon macOS and x86-64 Windows.
+      Homebrew Cask provides a package-managed installation path alongside Spotify's own
+      downloads.
+    - >
+      Its official-client status distinguishes it from community clients that
+      reverse-engineer Spotify protocols. Setup requires a personal Spotify for
+      Developers API key and initial pairing, after which both Free and Premium users
+      can connect; Premium enables additional playback capabilities.
+  package-nerd-significance:
+    - >
+      Soloist gives headless-audio builders an official Spotify Connect receiver with
+      Spotify's playback engine, local command control, and a WebSocket integration API.
+      It targets Raspberry Pis, home servers, DAC-equipped appliances, physical
+      controls, displays, and home-automation projects.
+    - >
+      Its packaging is unusual: binaries have a 90-day lifetime and must be refreshed,
+      an API key is required at startup, persistent account state lives in a
+      platform-specific data directory, and there is explicitly no configuration file.
+      Those constraints matter for service definitions and reproducible deployments.
+  project-history:
+    - >
+      Spotify publicly introduced Spotify Soloist on August 13, 2026 as a terminal
+      client for headless and DIY systems. The first announcement emphasized Raspberry
+      Pi and Linux use, Spotify Connect, the full audio catalog, and a local WebSocket
+      API.
+    - >
+      By October 2026, Spotify documented desktop support for Apple-silicon Macs and
+      x86-64 Windows systems. The official spotify/soloist repository serves as the
+      public project and issue surface, while detailed installation and API
+      documentation remains on Spotify for Developers.
+  related-projects:
+    - >
+      Spotifyd and librespot occupy the community-maintained, open-source headless
+      Spotify-client ecosystem.
+    - >
+      Local integrations can use Soloist's WebSocket API or soloist ctl to build
+      displays, hardware controllers, automation, and monitoring around the running
+      receiver.
+  sources:
+    - https://developer.spotify.com/blog/2026-08-13-introducing-spotify-soloist
+    - https://developer.spotify.com/documentation/soloist
+    - https://developer.spotify.com/documentation/soloist/concepts/overview
+    - https://github.com/spotify/soloist
+  summary:
+    - >
+      Spotify Soloist is Spotify's official headless command-line Spotify Connect
+      receiver for Linux, Apple-silicon macOS, and x86-64 Windows, with local audio
+      output, command control, and an optional WebSocket API.
+  timeline:
+    - '2026-08-13: Spotify announced Soloist for headless and DIY playback setups.'
+    - '2026-10: Spotify documented expanded macOS and Windows availability.'
+    - 'Current: Official builds expire after 90 days and must be replaced with a newer build.'
+  usage:
+    - >
+      Generate a personal Soloist API key in Spotify for Developers, start the daemon
+      with a device name and key, then select the advertised device from a Spotify app
+      on the same network. Optional WebSocket and soloist ctl interfaces support
+      playback commands, events, status, queues, displays, and hardware automation.
+    - >
+      Soloist reads no configuration file. Operators configure it with command-line
+      options, platform storage conventions, environment-driven directory overrides, and
+      a process manager.
+related-packages:
+  - id: brew:spotifyd
+    reason: >
+      Spotifyd is an open-source Unix daemon built around community Spotify protocol
+      support; choose it for a conventional configurable service, while Soloist provides
+      Spotify's official playback engine and supports Free listeners after
+      Premium-backed setup.
+    rel: alternative
+    sources:
+      - https://developer.spotify.com/documentation/soloist
+      - https://docs.spotifyd.rs/
+      - https://github.com/Spotifyd/spotifyd
+  - id: brew:librespot
+    reason: >
+      librespot is the open-source Rust library and CLI for embedding or directly
+      configuring a Spotify Connect receiver; choose Soloist when an official Spotify
+      engine and supported modern feature set are more important than source
+      availability and library-level control.
+    rel: alternative
+    sources:
+      - https://developer.spotify.com/blog/2026-08-13-introducing-spotify-soloist
+      - https://github.com/librespot-org/librespot
+      - https://github.com/librespot-org/librespot/tree/dev/docs
+category: media
 package-manager:
   brew-cask: spotify-soloist
 package-manager-url: https://formulae.brew.sh/cask/spotify-soloist
+tags:
+  - audio
+  - cli
+  - headless
+  - raspberry-pi
+  - spotify
+  - spotify-connect
+  - streaming
+  - websocket-api
 description: Headless Spotify client
 executables:
   - soloist
