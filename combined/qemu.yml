@@ -8,35 +8,86 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    QEMU began as Fabrice Bellard's fast portable dynamic translator, announced in 2003
-    as an x86 emulator aimed in part at running Wine on non-x86 Linux hosts. Bellard's
-    2005 USENIX paper framed the design around dynamic translation: QEMU could run a
-    complete unmodified operating system in full-system emulation, or run Linux
-    user-mode binaries compiled for one CPU on another CPU.
-  - >
-    Its adoption broadened as the project moved from a clever cross-architecture
-    emulator into core virtualization plumbing. QEMU's device models, disk-image tools,
-    user-mode emulators, and system emulators made it useful to operating-system
-    developers, distribution builders, CI systems, embedded developers, and people
-    testing foreign architectures. With KVM acceleration on Linux, the same project also
-    became a common userspace companion for hardware-assisted virtual machines rather
-    than only a pure software emulator.
-  - >
-    In the ecosystem, QEMU occupies a rare position: it is both an end-user command-line
-    tool and an infrastructure component hidden behind higher-level systems.
-    Practitioners use qemu-system-* commands to boot whole machines, qemu-* user
-    emulators for cross-architecture binaries, qemu-img and qemu-nbd for disk images,
-    and integration layers such as libvirt, cloud stacks, build farms, and
-    operating-system test suites to drive QEMU indirectly.
-  - >
-    Packaging reflects that breadth. Homebrew exposes dozens of target-specific
-    executables, Linux distributions split QEMU into architecture, block, image, GUI,
-    and system packages, and Windows package managers distribute builds for local
-    emulation and image tooling. For package users, installing QEMU usually means
-    installing a toolkit rather than a single program: CPU translators, virtual devices,
-    image utilities, storage daemons, and machine front ends all arrive under the same
-    project identity.
+  adoption-history:
+    - >
+      QEMU became foundational infrastructure for development, cloud, server
+      virtualization, operating-system testing, cross-architecture builds, and
+      emulation. The official download page documents distribution packaging, while
+      source_facts.package-manager records availability across major Linux, macOS, and
+      Windows package managers.
+    - >
+      Management layers such as libvirt and virt-manager built durable workflows around
+      QEMU/KVM, while QEMU also remained useful as a standalone command-line emulator
+      and disk-image toolkit.
+  package-nerd-significance:
+    - >
+      QEMU is one of the central packages in open-source systems work. It combines
+      full-system emulation, cross-architecture user-mode execution, hardware-assisted
+      virtualization, a large device-model collection, and indispensable image and
+      storage utilities in one extensively portable codebase.
+    - >
+      Its breadth makes packaging unusually consequential: build options determine which
+      targets, accelerators, display stacks, networking backends, firmware integrations,
+      and storage formats are available.
+  project-history:
+    - >
+      QEMU's source history begins in 2003 with Fabrice Bellard. An official project
+      account says it was initially intended to help Wine run Windows applications on
+      other architectures and later grew into a broad system emulator and virtualization
+      platform.
+    - >
+      The project developed two major execution models: full-system emulation for
+      complete guest machines and user-mode emulation for running processes built for a
+      different CPU architecture. Hardware accelerators such as KVM and
+      Hypervisor.framework supplement its software translation engine.
+    - >
+      QEMU later adopted time-based version numbering and continues as a large
+      community-maintained component of the free-software virtualization stack.
+  related-projects:
+    - >
+      KVM and Hypervisor.framework accelerate compatible guests; libvirt manages QEMU
+      virtual machines through a stable API and domain model; virt-manager provides a
+      desktop interface over libvirt.
+  sources:
+    - https://www.libvirt.org/drvqemu.html
+    - https://www.qemu.org/blog/
+    - https://www.qemu.org/docs/master/about/
+    - https://www.qemu.org/download/
+    - source_facts.package-manager
+  summary:
+    - >
+      QEMU is an open-source machine emulator and virtualizer supporting full-system
+      emulation, cross-architecture user-mode execution, hardware-assisted
+      virtualization, and standalone disk-image and storage utilities.
+  timeline:
+    - "2003: QEMU's source history begins under Fabrice Bellard."
+    - 'Version 3.0.0: QEMU adopted time-based version numbering.'
+    - >
+      Later development: QEMU expanded into a community-maintained foundation of the
+      open-source virtualization stack.
+  usage:
+    - >
+      Users launch qemu-system-* binaries to model complete machines, optionally
+      accelerating compatible guests with a host hypervisor. qemu-* user emulators run
+      foreign-architecture processes, while qemu-img, qemu-nbd, qemu-io, and the storage
+      daemon handle virtual-disk and storage workflows.
+related-packages:
+  - id: brew:libvirt
+    reason: >
+      Use libvirt with QEMU when you need a stable management API, persistent domain
+      definitions, virtual networks, storage pools, or system and per-user VM services.
+    rel: adjacent_workflow
+    sources:
+      - https://www.libvirt.org/drvqemu.html
+      - https://www.qemu.org/docs/master/about/
+  - id: brew:virt-manager
+    reason: >
+      Use virt-manager as a desktop interface for creating and managing QEMU/KVM virtual
+      machines through libvirt.
+    rel: adjacent_workflow
+    sources:
+      - https://virt-manager.org/
+      - https://www.libvirt.org/drvqemu.html
 category: system
 package-manager:
   apk: qemu

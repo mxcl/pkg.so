@@ -7,33 +7,70 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Qhull is the software embodiment of the Quickhull work by C. Bradford Barber, David
-    P. Dobkin, and Hannu Huhdanpaa, published in ACM Transactions on Mathematical
-    Software in December 1996. The algorithm combined the two-dimensional Quickhull idea
-    with the general-dimension beneath-beyond method, with attention to floating-point
-    roundoff and practical behavior on imperfect input data.
-  - >
-    The package became a standard computational-geometry dependency because it solved
-    several neighboring problems under one small C codebase: convex hulls, Delaunay
-    triangulations, Voronoi diagrams, furthest-site variants, and halfspace
-    intersections. That made it attractive not just as command-line software, but as a
-    library embedded by numerical, CAD, visualization, statistics, scientific-computing,
-    and geometry packages.
-  - >
-    Practitioners use Qhull in two modes. The standalone tools, including qhull,
-    qconvex, qdelaunay, qvoronoi, qhalf, and rbox, are useful for experiments,
-    reproducible geometry pipelines, and debugging point sets. The library form is the
-    more common hidden role: applications call Qhull to compute geometric primitives
-    while relying on its options for precision handling, randomized input
-    transformations, tracing, and output formats.
-  - >
-    Packaging history mirrors that library-plus-tools role. Unix package managers
-    commonly provide both runtime tools and development packages such as libqhull-dev or
-    libqhull, while Homebrew and MacPorts ship the command suite under the qhull name.
-    Its ecosystem role is unusually durable for a small package: many users encounter it
-    indirectly through higher-level software that needs robust n-dimensional hulls or
-    triangulations.
+  adoption-history:
+    - >
+      Qhull became a long-lived packaged component because it supplies both Unix
+      command-line programs and reusable C and C++ libraries for common
+      computational-geometry operations. source_facts.package-manager records adoption
+      across Alpine, Homebrew, Debian/Ubuntu, Fedora-family systems, MacPorts, Nix, Arch
+      Linux, and openSUSE.
+    - >
+      The project later introduced a reentrant library and C++ interface, improving its
+      suitability as an embedded geometry backend and for concurrent applications.
+  package-nerd-significance:
+    - >
+      Qhull turns a difficult family of numerical geometry problems into composable Unix
+      filters and linkable libraries. Its explicit treatment of floating-point
+      imprecision, merged facets, joggled input, verification, and diagnostic output
+      makes it especially valuable in scientific and engineering stacks.
+  project-history:
+    - >
+      C. B. Barber developed Qhull as a general-dimensional implementation of the
+      Quickhull algorithm, with the official documentation carrying a copyright period
+      beginning in 1995.
+    - >
+      The project grew beyond convex hulls to provide Delaunay triangulations, Voronoi
+      diagrams, halfspace intersections, furthest-site variants, random point
+      generation, C libraries, and a C++ interface.
+    - >
+      Later releases introduced the reentrant libqhull_r interface and modernized CMake,
+      shared-library, and C++ build support.
+  related-projects:
+    - >
+      The official manual recommends Fukuda's cdd for high-dimensional inputs with a
+      small number of non-simplicial facets and discusses specialized triangulation
+      tools for constrained or low-dimensional problems.
+  sources:
+    - https://github.com/qhull/qhull/blob/master/src/Changes.txt
+    - https://www.qhull.org/html/
+    - https://www.qhull.org/html/index.htm
+    - https://www.qhull.org/news/qhull-news.html
+    - source_facts.package-manager
+  summary:
+    - >
+      Qhull is a command-line and library toolkit for computing convex hulls, Delaunay
+      triangulations, Voronoi diagrams, and halfspace intersections in general
+      dimensions.
+  timeline:
+    - "1995: Qhull's documented copyright period begins."
+    - '2015: The reentrant libqhull_r interface became the recommended library interface.'
+    - '2020: The 2020.2 release updated build systems and the C++ interface.'
+  usage:
+    - >
+      Users pipe point sets into qconvex, qdelaunay, qvoronoi, qhalf, or qhull and
+      select output, precision, and verification options. Applications can instead link
+      the reentrant C library or C++ interface; rbox generates test point distributions.
+related-packages:
+  - id: brew:cddlib
+    reason: >
+      Choose cddlib for high-dimensional polyhedral computations with relatively few
+      non-simplicial facets, a workload for which Qhull's official guidance specifically
+      recommends Fukuda's cdd approach.
+    rel: alternative
+    sources:
+      - https://www.qhull.org/html/
+      - https://github.com/cddlib/cddlib
+      - https://people.inf.ethz.ch/fukudak/cdd_home/
 tags:
   - cli
   - computational-geometry
@@ -64,12 +101,11 @@ provenance:
       Official Qhull README lists html/index.htm and http://www.qhull.org/html as
       documentation and lists the GitHub wiki.
   history-sources:
-    - http://www.qhull.org/
+    - https://github.com/qhull/qhull/blob/master/src/Changes.txt
+    - https://www.qhull.org/html/
     - https://www.qhull.org/html/index.htm
-    - https://www.cs.princeton.edu/research/techreps/264
-    - https://github.com/qhull/qhull/blob/master/Announce.txt
+    - https://www.qhull.org/news/qhull-news.html
     - source_facts.package-manager
-    - source_facts.executables
   repo-sources:
     - Official Qhull README says Qhull is on GitHub and gives git@github.com:qhull/qhull.git.
   tags-sources:
