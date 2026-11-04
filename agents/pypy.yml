@@ -6,47 +6,57 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PyPy began in late 2002 and early 2003 as an ambitious language-implementation
-    project: write a Python interpreter in a restricted, analyzable subset of Python and
-    use a translation toolchain to generate an efficient runtime. That architecture
-    separated the Python implementation from the RPython translation framework, a
-    distinction the documentation later emphasized because the project name had been
-    used for both ideas.
-  - >
-    The early project was not only an alternative Python interpreter but also a research
-    vehicle for language implementation. Its European-funded period pushed the RPython
-    toolchain, garbage collection experiments, and just-in-time compilation work. By
-    2007 the JIT generator could produce machine code for a PyPy VM, but the
-    retrospective records that the generated code was not yet especially fast.
-  - >
-    PyPy's ecosystem role solidified as a fast, compatible alternative to CPython,
-    especially for long-running pure-Python programs. The tracing JIT is generated from
-    annotations and refactorings in the RPython interpreter rather than being
-    hand-written for every Python operation, so PyPy became both a runtime and a
-    demonstration of meta-tracing JIT techniques.
-  - >
-    Adoption was shaped by both performance wins and compatibility boundaries. For code
-    that mostly uses Python objects and the standard library, PyPy can be close to a
-    drop-in replacement; for projects built around CPython C-extension internals,
-    compatibility requires extra work or different extension strategies such as CFFI,
-    HPy, or PyPy-specific wheels. That tradeoff defined how practitioners evaluated PyPy
-    for web services, scientific code, command-line programs, and performance-sensitive
-    workloads.
-  - >
-    The `brew:pypy` package represents the Python 2.7 line of PyPy. Even after the wider
-    Python ecosystem moved to Python 3, PyPy kept a PyPy2.7 interpreter line with
-    CPython 2.7.18 standard-library compatibility plus security backports, giving legacy
-    Python 2 applications a JIT-enabled runtime option. Package managers such as
-    Homebrew, Alpine, Fedora, MacPorts, Nix, and Arch expose this runtime through the
-    `pypy` command.
-  - >
-    Practitioners use PyPy by running the `pypy` executable or creating environments
-    against that interpreter, then installing packages specifically for PyPy rather than
-    assuming CPython site-packages are shared. In performance work it is commonly paired
-    with benchmark suites such as pyperformance, while in production it is selected when
-    the JIT's warm-up and memory profile fit the workload better than CPython's
-    C-extension ecosystem advantages.
+  adoption-history:
+    - >
+      PyPy evolved from an experimental interpreter and language-implementation research
+      platform into a production alternative to CPython. The project identifies 2010 as
+      the point when its first practically usable JIT-enabled implementation arrived.
+      This package preserves the Python 2.7-compatible runtime for users maintaining
+      legacy Python software.
+  package-nerd-significance:
+    - >
+      PyPy demonstrated that an interpreter written at a high level could be translated
+      into an efficient executable and supplied with an automatically generated tracing
+      JIT. Its RPython toolchain, garbage collectors, object spaces, and meta-JIT
+      research have made it influential well beyond users who simply install the
+      interpreter for faster long-running Python programs.
+  project-history:
+    - >
+      PyPy began around 2003 with the goal of implementing Python in Python. From
+      December 2004 through March 2007, an EU-funded research program supported its
+      developers and sprint-based open-source work. Early releases established a
+      self-contained translated interpreter; later JIT work transformed PyPy into a
+      high-performance Python implementation.
+  related-projects:
+    - RPython
+    - CPython
+    - Psyco
+    - CFFI
+    - PyPy benchmarks
+  sources:
+    - https://doc.pypy.org/eventhistory.html
+    - https://doc.pypy.org/index-report.html
+    - https://doc.pypy.org/introduction.html
+    - https://pypy.org/features.html
+    - https://pypy.org/posts/2018/09/the-first-15-years-of-pypy-3412615975376972020.html
+  summary:
+    - >
+      PyPy is an alternative Python implementation generated from an interpreter written
+      in RPython; this package supplies its Python 2.7-compatible runtime.
+  timeline:
+    - 'Circa 2003: The PyPy project began.'
+    - '2004-12–2007-03: EU funding supported intensive research and development.'
+    - '2005-08-28: PyPy 0.7 delivered an early self-contained translated interpreter.'
+    - '2010: The project describes its first usable JIT-enabled PyPy as released.'
+    - '2020s: PyPy continued publishing Python 2.7-compatible builds for legacy workloads.'
+  usage:
+    - >
+      Run Python 2 programs with the `pypy` executable. PyPy is most likely to improve
+      sustained, pure-Python workloads after JIT warm-up; short-lived commands and
+      C-extension-heavy applications may see less benefit. Compatibility is broad but
+      not identical to CPython, so applications and native dependencies should be tested
+      under PyPy.
+related-packages: []
 tags:
   - cli
   - interpreter
@@ -76,14 +86,11 @@ provenance:
   docs-sources:
     - Official PyPy homepage links to documentation at doc.pypy.org.
   history-sources:
-    - https://www.pypy.org/posts/2018/09/the-first-15-years-of-pypy-3412615975376972020.html
-    - https://www.pypy.org/
-    - https://doc.pypy.org/faq.html
+    - https://doc.pypy.org/eventhistory.html
+    - https://doc.pypy.org/index-report.html
     - https://doc.pypy.org/introduction.html
-    - https://doc.pypy.org/architecture.html
-    - https://doc.pypy.org/extending.html
-    - https://www.pypy.org/posts/2025/02/pypy-v7319-release.html
-    - https://formulae.brew.sh/formula/pypy
+    - https://pypy.org/features.html
+    - https://pypy.org/posts/2018/09/the-first-15-years-of-pypy-3412615975376972020.html
   repo-sources:
     - >
       Official PyPy blog states the canonical repo and issue tracker moved to

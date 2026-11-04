@@ -7,29 +7,69 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PyPy grew out of the early-2000s effort to write a Python implementation in Python
-    itself, using the RPython translation toolchain to produce a practical interpreter
-    and experiments in JIT compilation. The project combined open-source implementation
-    work with programming-language research, and its 1.0 release marked the point where
-    years of EU-funded research had become a runnable Python implementation rather than
-    only a prototype.
-  - >
-    Adoption has centered on workloads where CPython compatibility is useful but
-    long-running pure-Python performance matters. PyPy's tracing JIT made it a recurring
-    alternative for services, scientific glue code, interpreters, and command-line
-    programs that spend enough time in Python code to amortize warmup. Its ecosystem
-    role has therefore been complementary to CPython: it follows Python language
-    versions while offering a different runtime tradeoff, especially around JIT
-    speedups, memory behavior, and C-extension compatibility.
-  - >
-    The pypy3.11 package track represents PyPy built for the Python 3.11 language line.
-    Practitioners install it as a separate interpreter with its own pip entry points,
-    test applications against it alongside CPython, and use it where dependencies are
-    pure Python or known to work through PyPy's compatibility layers. Distribution
-    through Homebrew and other system package managers makes it convenient as a drop-in
-    executable named pypy3 or pypy3.11 rather than as a library embedded into an
-    application.
+  adoption-history:
+    - >
+      PyPy evolved from an experimental interpreter and language-implementation research
+      platform into a production alternative to CPython. PyPy 3 extended the project's
+      JIT and RPython architecture to modern Python-language users; Python 3.11 support
+      first appeared as a beta in the project's February 2025 release and subsequently
+      joined its regular combined releases.
+  package-nerd-significance:
+    - >
+      PyPy offers Python users a meaningfully different runtime implementation while
+      retaining broad language and library compatibility. Runtime enthusiasts care about
+      its tracing JIT, high-level RPython implementation, alternative garbage
+      collectors, CFFI integration, and the practical opportunity to compare the same
+      application under PyPy and CPython.
+  project-history:
+    - >
+      PyPy began around 2003 with the goal of implementing Python in Python. An
+      EU-funded research period from December 2004 through March 2007 accelerated its
+      open-source, sprint-driven development. After early translated-interpreter
+      releases, the project produced a usable JIT-enabled implementation and later
+      carried that architecture forward across successive Python 3 compatibility
+      targets.
+  related-projects:
+    - RPython
+    - CPython
+    - CFFI
+    - Psyco
+    - PyPy benchmarks
+  sources:
+    - https://doc.pypy.org/index-of-release-notes.html
+    - https://doc.pypy.org/index-report.html
+    - https://doc.pypy.org/introduction.html
+    - https://pypy.org/posts/2018/09/the-first-15-years-of-pypy-3412615975376972020.html
+    - https://pypy.org/posts/2025/02/pypy-v7318-release.html
+  summary:
+    - >
+      PyPy 3.11 is the Python 3.11-compatible edition of the PyPy alternative
+      interpreter, built with the RPython toolchain and a tracing JIT compiler.
+  timeline:
+    - 'Circa 2003: The PyPy project began.'
+    - '2004-12–2007-03: EU funding supported intensive research and development.'
+    - '2005-08-28: PyPy 0.7 delivered an early self-contained translated interpreter.'
+    - '2010: The project describes its first usable JIT-enabled PyPy as released.'
+    - '2025-02-06: Python 3.11 support debuted as a beta in a combined PyPy release.'
+    - '2026: Python 3.11 appeared in regular PyPy release lines.'
+  usage:
+    - >
+      Use `pypy3` or `pypy3.11` to run Python 3.11-compatible programs and the
+      corresponding pip entry point to install packages into that interpreter.
+      Long-running pure-Python programs are the usual candidates for JIT speedups. Test
+      CPython C-extension dependencies carefully because compatibility is broad but
+      extension-heavy code may not gain the same advantage.
+related-packages:
+  - id: brew:python@3.11
+    reason: >
+      Choose CPython 3.11 when maximum C-extension compatibility and the reference
+      implementation's behavior matter more than PyPy's potential JIT speedups and
+      alternative runtime architecture.
+    rel: alternative
+    sources:
+      - https://pypy.org/compat.html
+      - https://pypy.org/features.html
+      - https://docs.python.org/3.11/
 category: language-runtime
 package-manager:
   apk: pypy3
