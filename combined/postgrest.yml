@@ -8,30 +8,70 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PostgREST is a Haskell web server project for exposing a PostgreSQL database as a
-    REST API. Its GitHub repository was created on June 13, 2014, and early tagged
-    releases were already being cut in 2015, before the project settled into the
-    long-running PostgREST organization and documentation site. The project origin is
-    tightly bound to a database-first API idea: tables, views, functions, constraints,
-    and permissions in PostgreSQL define the HTTP surface instead of an application
-    layer re-declaring the same model.
-  - >
-    The adoption story for PostgREST follows the rise of PostgreSQL as an application
-    platform. Its documentation describes it as a standalone server that turns a
-    PostgreSQL database directly into a RESTful API, with structural constraints and
-    database permissions determining endpoints and operations. The README frames it as a
-    cleaner, more standards-compliant API than many hand-written CRUD services, and the
-    sponsor list and packaging across Homebrew, Nix, pacman, and Scoop show its use
-    outside a single vendor stack.
-  - >
-    Practitioners use the postgrest executable as a small API server in front of an
-    existing PostgreSQL schema. Common patterns include exposing views as stable
-    resources, mapping stored procedures to RPC-style endpoints, relying on PostgreSQL
-    roles and row-level security for authorization, generating OpenAPI descriptions from
-    the schema, and deploying the binary or Docker image as a stateless component beside
-    a database. The Homebrew formula packages that server for local development,
-    prototyping, and macOS deployment scripts.
+  adoption-history:
+    - >
+      PostgREST developed a production user base around organizations that wanted
+      PostgreSQL itself to remain the source of API structure and authorization. The
+      official documentation lists production adopters including Supabase and several
+      independent services.
+    - >
+      It is distributed as a standalone server and has accumulated an ecosystem of
+      client libraries, templates, deployment examples, and integrations.
+  package-nerd-significance:
+    - >
+      PostgREST is a notable example of turning database metadata into an application
+      interface: tables, views, functions, relationships, and roles become an HTTP API
+      without maintaining a conventional object-relational application layer.
+    - >
+      For package users it is a compact companion to PostgreSQL, but its operational
+      behavior still depends on careful database-role design, connection configuration,
+      and schema-cache management.
+  project-history:
+    - >
+      PostgREST emerged in 2014 around the idea of serving a REST interface directly
+      from a PostgreSQL schema. It grew into a community-maintained Haskell server with
+      automatic OpenAPI descriptions, JWT-aware authorization, resource embedding, and
+      database-driven configuration.
+  related-projects:
+    - PostgreSQL supplies the database, schema, roles, and functions that PostgREST exposes.
+    - Supabase uses PostgREST as part of its PostgreSQL-centered platform.
+  sources:
+    - https://docs.postgrest.org/en/stable/
+    - https://docs.postgrest.org/en/stable/references/configuration.html
+    - https://github.com/PostgREST/postgrest
+    - https://github.com/PostgREST/postgrest/blob/main/CHANGELOG.md
+  summary:
+    - >
+      PostgREST is a standalone web server that exposes a PostgreSQL database as a
+      RESTful API derived from database objects and permissions.
+  timeline:
+    - '2014: The core PostgREST approach was publicly presented.'
+    - >
+      Later development: The project added richer querying, JWT authorization, OpenAPI
+      output, resource embedding, and operational controls.
+    - >
+      Current project: PostgREST maintains a production ecosystem and parallel supported
+      release lines.
+  usage:
+    - >
+      Users point PostgREST at a PostgreSQL database and model endpoints and permissions
+      with tables, views, functions, and roles. Clients then query and mutate those
+      resources over HTTP.
+    - >
+      There is no predefined configuration-file location: the file path is supplied as
+      the server's sole positional argument. Settings can instead come from `PGRST_`
+      environment variables or in-database configuration. Secrets such as the database
+      URI and JWT key are configuration values rather than a separately documented
+      credentials file.
+related-packages:
+  - id: brew:postgresql@18
+    reason: >
+      PostgREST requires PostgreSQL and derives its REST resources, relationships, and
+      authorization behavior from PostgreSQL database objects.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.postgrest.org/en/v12/tutorials/tut0.html
+      - https://www.postgresql.org/docs/18/
 category: data
 package-manager:
   brew: postgrest

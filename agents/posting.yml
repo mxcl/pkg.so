@@ -9,25 +9,91 @@ config-file-location:
     - config.yaml (see `posting locate config`)
 credentials-file-location: null
 history:
-  - >
-    Posting is an open source terminal API client by Darren Burns. The GitHub repository
-    was created on May 26, 2024, and the 1.x release line began in July 2024. It belongs
-    to the wave of developer tools built on rich terminal UI frameworks, offering a
-    Postman- or Insomnia-like workflow without requiring a desktop app.
-  - >
-    The project positions itself as an HTTP client for people who develop and test APIs
-    from terminals, SSH sessions, remote machines, and containers. Its README and site
-    emphasize keyboard-centric use, local YAML request storage, version-control-friendly
-    collections, environments and variables, autocompletion, tree-sitter syntax
-    highlighting, Vim keys, configurable themes, command palette access, cURL
-    import/export, and Postman/OpenAPI import. That made it attractive to practitioners
-    who want API exploration close to source control and shell workflows.
-  - >
-    The Homebrew formula packages the posting command for macOS users, while the project
-    is also distributed through Python-oriented channels and Nix. In daily use,
-    practitioners keep request collections in repositories, run Posting beside services
-    during development, connect over SSH to test APIs from the same network context as a
-    deployment, and use the TUI as a lighter local alternative to GUI API clients.
+  adoption-history:
+    - >
+      Posting is distributed through Homebrew and project releases and stores requests
+      as readable YAML files, making collections suitable for version control and team
+      exchange. Its documentation also describes importing Postman collections and curl
+      commands.
+    - >
+      Posting 3 preserves Posting 2 configuration and collection compatibility while
+      moving to a self-contained binary distribution.
+  package-nerd-significance:
+    - >
+      Posting brings a graphical API-client workflow into a terminal-native TUI: request
+      editing, collections, environments, authentication, response inspection, history,
+      and keyboard navigation remain available without leaving the shell.
+    - >
+      Its plain YAML request format and curl import/export make it attractive to users
+      who want inspectable, version-controlled API fixtures rather than an opaque
+      desktop-client database.
+  project-history:
+    - >
+      Darren Burns created Posting as a terminal HTTP client using Python and the
+      Textual interface framework. The 2.x line expanded collections, scripting, OpenAPI
+      import, themes, authentication, and persisted history.
+    - >
+      In 2026 the project announced Posting 3, a Go rewrite distributed as a single
+      binary while retaining compatibility with existing Posting 2 collections and
+      configuration.
+  related-projects:
+    - >
+      curl commands can be imported into Posting and Posting requests can be exported
+      back to curl.
+    - Postman collection files can be imported into Posting.
+  sources:
+    - https://posting.sh/
+    - https://posting.sh/CHANGELOG/
+    - https://posting.sh/guide/
+    - https://posting.sh/guide/importing/
+  summary:
+    - >
+      Posting is a keyboard-oriented terminal UI for creating, organizing, sending, and
+      inspecting HTTP and API requests.
+  timeline:
+    - '2024: Posting 2.0 added pre-request and post-request scripting.'
+    - '2026: Posting 2.11 added persisted request-and-response history.'
+    - >
+      2026: Posting 3 began a Go-based single-binary generation while retaining
+      collection compatibility.
+  usage:
+    - >
+      Users compose HTTP requests interactively, organize `.posting.yaml` request files
+      into collection directories, switch variable environments, inspect responses, and
+      import or export curl commands.
+    - >
+      The configuration path can be printed with `posting locate config`; its documented
+      default is `$XDG_CONFIG_HOME/posting/config.yaml`, normally
+      `~/.config/posting/config.yaml`. Environment files and request files may contain
+      secrets, but they are user-selected project files rather than a fixed credentials
+      file. Posting 3 stores OAuth tokens in the operating system credential store when
+      available.
+related-packages:
+  - id: brew:httpie
+    reason: >
+      Choose HTTPie when a composable command-line interface with concise request syntax
+      and persistent sessions is preferable to Posting's interactive TUI.
+    rel: alternative
+    sources:
+      - https://posting.sh/
+      - https://httpie.io/docs/cli
+  - id: brew:curl
+    reason: >
+      Choose curl for scriptable, noninteractive transfers across many protocols;
+      Posting can import curl commands and export requests back to curl for this
+      workflow.
+    rel: alternative
+    sources:
+      - https://posting.sh/guide/importing/
+      - https://curl.se/docs/faq.html
+  - id: brew:xh
+    reason: >
+      Choose xh for a fast single-command HTTP client with HTTPie-compatible syntax and
+      a statically linked binary instead of an interactive request editor.
+    rel: alternative
+    sources:
+      - https://posting.sh/
+      - https://github.com/ducaale/xh
 tags:
   - api-client
   - cli
@@ -58,12 +124,10 @@ provenance:
     - Official GitHub README points users to posting.sh for the roadmap and user guide
     - posting.sh navigation exposes Guide documentation
   history-sources:
-    - https://api.github.com/repos/darrenburns/posting
-    - https://api.github.com/repos/darrenburns/posting/releases
-    - https://github.com/darrenburns/posting
     - https://posting.sh/
-    - https://pypi.org/project/posting/
-    - https://formulae.brew.sh/formula/posting
+    - https://posting.sh/CHANGELOG/
+    - https://posting.sh/guide/
+    - https://posting.sh/guide/importing/
   repo-sources:
     - Official posting.sh site links to darrenburns/posting
     - source_facts.homepage is the official GitHub repository
@@ -78,6 +142,6 @@ category-path:
   - api-client
 display-name-confidence: high
 docs-confidence: high
-history-confidence: medium
+history-confidence: high
 repo-confidence: high
 tags-confidence: high

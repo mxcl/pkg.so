@@ -16,26 +16,90 @@ credentials-file-location:
   windows:
     - '%APPDATA%\postgresql\pgpass.conf'
 history:
-  - >
-    PostgreSQL descends from Berkeley POSTGRES, whose implementation began in 1986, and
-    from Postgres95, which replaced POSTQUEL with SQL support before the PostgreSQL name
-    was adopted in 1996. The project became one of the central open source relational
-    databases because it pairs SQL compliance with extensibility, a permissive license,
-    and a mature operational toolchain distributed with the server.
-  - >
-    PostgreSQL 18 was released on September 25, 2025. The 18.0 release notes describe
-    the branch around an asynchronous I/O subsystem, retention of optimizer statistics
-    by pg_upgrade, skip-scan lookups for multicolumn B-tree indexes, uuidv7(), virtual
-    generated columns, OAuth authentication support, OLD and NEW values in RETURNING
-    clauses, and temporal constraints. For practitioners, those features made the 18
-    branch relevant to performance-sensitive scans and maintenance-heavy upgrades as
-    well as application schemas using modern UUID and temporal modeling patterns.
-  - >
-    The Homebrew formula postgresql@18 is the PostgreSQL 18 major-version package track.
-    It supplies the server and standard utilities as a pinned branch so developers and
-    DBAs can keep PostgreSQL 18 distinct from earlier installed tracks, exercise
-    pg_upgrade and dump/restore workflows, and run psql, pg_dump, pg_basebackup,
-    pg_waldump, pgbench, and related tools against version-matched clusters.
+  adoption-history:
+    - >
+      PostgreSQL moved from a Berkeley research system to a community-developed
+      open-source database. The project reports use across major operating systems and a
+      reputation for reliability, extensibility, data integrity, and standards-oriented
+      relational workloads.
+    - >
+      Version 18 continues the project's annual major-release cadence and adds
+      performance, upgrade, UUIDv7, and OAuth-related improvements.
+  package-nerd-significance:
+    - >
+      PostgreSQL is a cornerstone package in Unix-like repositories: one formula
+      supplies the server, the `psql` client, cluster-management programs, backup and
+      restore utilities, benchmarking tools, and development interfaces.
+    - >
+      Its major versions are commonly packaged in parallel because database clusters
+      require deliberate upgrade and compatibility planning. The `postgresql@18` formula
+      identifies that versioned packaging model rather than an unrelated fork.
+  project-history:
+    - >
+      PostgreSQL descends from the POSTGRES research project led by Michael Stonebraker
+      at the University of California, Berkeley. Implementation began in 1986, and the
+      research system progressed through several releases and production uses.
+    - >
+      Andrew Yu and Jolly Chen added an SQL interpreter in 1994 and released the result
+      as Postgres95. The community adopted the PostgreSQL name in 1996 to preserve the
+      POSTGRES lineage while recognizing its SQL support.
+  related-projects:
+    - PostgREST exposes a PostgreSQL schema as a REST API.
+    - >
+      pgcli provides an alternative interactive client with completion and syntax
+      highlighting.
+    - PgBouncer adds lightweight connection pooling in front of PostgreSQL servers.
+  sources:
+    - https://www.postgresql.org/about/
+    - https://www.postgresql.org/about/news/postgresql-18-released-3142/
+    - https://www.postgresql.org/docs/18/
+    - https://www.postgresql.org/docs/18/history.html
+  summary:
+    - >
+      PostgreSQL is an open-source object-relational database system. This package
+      tracks the PostgreSQL 18 major release and includes the server, interactive
+      client, and extensive administration toolset.
+  timeline:
+    - '1986: Implementation of the Berkeley POSTGRES project began.'
+    - '1994: SQL was added and the open-source Postgres95 line was created.'
+    - '1996: The project adopted the PostgreSQL name and resumed versioning at 6.0.'
+    - '2025: PostgreSQL 18 was released on September 25.'
+  usage:
+    - >
+      Administrators initialize and operate database clusters with tools such as
+      `initdb`, `postgres`, and `pg_ctl`; users connect interactively with `psql`;
+      backup and migration workflows use `pg_dump`, `pg_restore`, `pg_basebackup`, and
+      `pg_upgrade`.
+    - >
+      The principal server configuration files conventionally live in `PGDATA`, although
+      PostgreSQL permits relocating them. libpq clients can read passwords from
+      `.pgpass` or the Windows `pgpass.conf` location.
+related-packages:
+  - id: brew:postgrest
+    reason: >
+      Use PostgREST alongside PostgreSQL when you want the database schema, roles,
+      views, and functions to define a REST API.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.postgrest.org/en/v12/tutorials/tut0.html
+      - https://www.postgresql.org/docs/18/
+  - id: brew:pgbouncer
+    reason: >
+      Place PgBouncer in front of PostgreSQL when applications need lightweight
+      connection pooling rather than opening a dedicated server connection for every
+      client session.
+    rel: adjacent_workflow
+    sources:
+      - https://www.pgbouncer.org/features.html
+      - https://www.postgresql.org/docs/18/client-interfaces.html
+  - id: brew:pgcli
+    reason: >
+      Use pgcli as an interactive PostgreSQL client when completion and syntax
+      highlighting are preferable to the bundled `psql` interface.
+    rel: adjacent_workflow
+    sources:
+      - https://www.pgcli.com/docs
+      - https://www.postgresql.org/docs/18/app-psql.html
 tags:
   - cli
   - database
@@ -51,11 +115,10 @@ provenance:
   docs-sources:
     - Official PostgreSQL 18 documentation, file locations, and password file pages.
   history-sources:
-    - https://www.postgresql.org/docs/current/history.html
+    - https://www.postgresql.org/about/
     - https://www.postgresql.org/about/news/postgresql-18-released-3142/
-    - https://www.postgresql.org/docs/release/18.0/
-    - https://www.postgresql.org/support/versioning/
-    - https://formulae.brew.sh/formula/postgresql@18
+    - https://www.postgresql.org/docs/18/
+    - https://www.postgresql.org/docs/18/history.html
   repo-sources:
     - >
       source_facts.repo is empty; official PostgreSQL gitweb page identifies
