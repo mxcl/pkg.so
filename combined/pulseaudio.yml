@@ -10,51 +10,90 @@ config-file-location:
     - /etc/pulse/client.conf
     - /etc/pulse/daemon.conf
     - /etc/pulse/default.pa
-credentials-file-location: null
+credentials-file-location:
+  unix: ~/.config/pulse/cookie
 history:
-  - >
-    PulseAudio is a network-capable sound server and client library stack for
-    POSIX-style systems, developed in the freedesktop.org ecosystem and written
-    primarily in C. It began in 2004 as Polypaudio under Lennart Poettering and was
-    renamed PulseAudio in 2006. The project sat above ALSA, OSS, and other low-level
-    audio interfaces, giving desktop applications a shared daemon for PCM streams,
-    per-application routing, volume control, format conversion, and network-transparent
-    audio.
-  - >
-    Its rise was bound to the Linux desktop's long transition away from older
-    sound-server models such as ESD and aRts and away from applications competing
-    directly for hardware devices. Fedora 8 was announced as the first Fedora release to
-    enable PulseAudio by default, and Poettering's Fedora interview framed the change
-    around user-visible desktop audio features: moving streams between devices,
-    hot-plugging hardware, per-application volume, and a more flexible mixing layer than
-    raw ALSA alone provided to applications.
-  - >
-    Distribution adoption spread through the late 2000s because PulseAudio solved a
-    packaging and integration problem as much as an audio problem. Desktop environments,
-    browsers, media players, telephony applications, and sound settings panels could
-    target libpulse or compatibility layers instead of each carrying their own hardware
-    policy. Packagers split the stack into the daemon, command-line tools, libraries,
-    headers, modules, and desktop integration packages; this is why package names vary
-    across ecosystems, with Homebrew shipping `pulseaudio`, Debian and Ubuntu exposing
-    development headers through `libpulse-dev`, Alpine using `libpulse`, and Fedora
-    using `pulseaudio` packages.
-  - >
-    Practitioners use PulseAudio through both the daemon and its tooling. The
-    `pulseaudio` process manages sinks, sources, cards, modules, and streams; `pactl` is
-    the common scripting interface for listing and changing server state; `pacmd`
-    historically provided an interactive command shell; `paplay`, `parec`, `parecord`,
-    and `pacat` move audio to and from the server; `pasuspender` temporarily releases
-    devices for software that needs direct access. Developers link against libpulse when
-    they want native PulseAudio behavior, while many ordinary applications reach it
-    through higher-level audio frameworks.
-  - >
-    PulseAudio also became the compatibility target for later Linux audio work. PipeWire
-    includes a PulseAudio-compatible server, commonly deployed as `pipewire-pulse`, so
-    existing libpulse applications and user scripts can keep using the PulseAudio
-    protocol while the underlying graph manager changes. That compatibility layer is
-    evidence of PulseAudio's ecosystem role: it standardized enough desktop-audio
-    behavior that replacing the implementation required preserving its client-facing
-    protocol and command-line expectations.
+  adoption-history:
+    - >
+      PulseAudio became a standard desktop sound layer in major Linux distributions
+      during the late 2000s. Its official project history lists adoption across
+      Mandriva, Pardus, openSUSE, FreeBSD, NetBSD, and embedded distributions, while
+      Fedora documented it as a desktop feature.
+    - >
+      Many newer Linux desktops use PipeWire as the active media server while providing
+      a PulseAudio-compatible server. Consequently, PulseAudio's client protocol,
+      utilities, and application-facing interfaces remain relevant even on systems that
+      no longer run the original daemon.
+  package-nerd-significance:
+    - >
+      PulseAudio is a defining package in desktop Linux audio history. It moved mixing,
+      per-stream volume, device switching, network transport, and audio policy into a
+      common userspace sound server above lower-level systems such as ALSA.
+    - >
+      Its interface has proved more durable than its position as the default daemon:
+      PipeWire deliberately implements PulseAudio server compatibility, preserving
+      existing clients and workflows during migration.
+  project-history:
+    - >
+      PulseAudio began under the name Polypaudio and was developed by Lennart Poettering
+      as a network-capable sound server and improved replacement for the Enlightened
+      Sound Daemon. Official source notices date the early code to 2004–2006.
+    - >
+      The project grew into the freedesktop.org audio stack, combining a server, client
+      libraries, command-line tools, loadable modules, compatibility layers, resampling,
+      device discovery, and network-audio facilities.
+  related-projects:
+    - >
+      PipeWire is the principal modern replacement on many Linux desktops and provides
+      PulseAudio protocol compatibility.
+    - ALSA commonly supplies the Linux kernel and userspace device layer beneath PulseAudio.
+    - >
+      pavucontrol is a graphical controller commonly used to manipulate PulseAudio
+      devices and individual streams.
+  sources:
+    - https://fedoraproject.org/wiki/Desktop
+    - https://pipewire.pages.freedesktop.org/pipewire/page_pulse.html
+    - https://www.freedesktop.org/software/pulseaudio/doxygen/
+    - https://www.freedesktop.org/wiki/Software/PulseAudio/
+    - https://www.freedesktop.org/wiki/Software/PulseAudio/About/
+    - https://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/
+    - https://www.freedesktop.org/wiki/Software/PulseAudio/FAQ/
+  summary:
+    - >
+      PulseAudio is a network-capable sound server for POSIX systems. It brokers audio
+      between applications and hardware while providing software mixing, routing,
+      per-stream controls, device policy, and client libraries.
+  timeline:
+    - >
+      2004–2006: Early Polypaudio and PulseAudio source notices establish the project's
+      initial development period.
+    - '2007: Fedora 8 includes PulseAudio as a desktop feature.'
+    - '2008: The official project history records default adoption by Mandriva and Pardus.'
+    - >
+      2021: Fedora changes its desktop audio default to PipeWire while retaining
+      PulseAudio client compatibility.
+  usage:
+    - >
+      Applications normally connect through libpulse or compatibility plugins while the
+      server manages the underlying devices. Users inspect and alter live state with
+      pactl, play or record audio with tools such as paplay and parec, and use
+      pavucontrol for graphical stream routing.
+    - >
+      Administrators customize client.conf, daemon.conf, and startup scripts such as
+      default.pa. Advanced uses include choosing fallback devices, loading protocol or
+      routing modules, network playback, and controlling authentication with a shared
+      cookie.
+related-packages:
+  - id: brew:pipewire
+    reason: >
+      Choose PipeWire for a newer Linux media server that can replace the PulseAudio
+      daemon while preserving existing PulseAudio clients through its compatible server
+      implementation.
+    rel: alternative
+    sources:
+      - https://pipewire.org/
+      - https://pipewire.pages.freedesktop.org/pipewire/page_pulse.html
+      - https://www.freedesktop.org/wiki/Software/PulseAudio/
 category: media
 package-manager:
   apk: libpulse

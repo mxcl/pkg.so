@@ -21,51 +21,96 @@ config-file-location:
 credentials-file-location:
   unix: ~/.pulumi/credentials.json
 history:
-  - >
-    Pulumi is an infrastructure-as-code platform and CLI built around the idea that
-    cloud infrastructure can be modeled in general-purpose programming languages instead
-    of a dedicated declarative language alone. The Pulumi GitHub repository was created
-    on 2016-10-31, the company was founded in March 2017, and Pulumi's own timeline
-    records the open source launch in June 2018. The early project combined a CLI
-    engine, language hosts, resource providers, state management, and a hosted service
-    for collaboration and deployment history.
-  - >
-    Pulumi entered an ecosystem already shaped by tools such as Terraform,
-    CloudFormation, ARM templates, Kubernetes YAML, and configuration-management
-    systems. Its differentiator was not merely another resource graph engine; it let
-    practitioners use TypeScript, JavaScript, Python, Go, .NET languages, Java, and YAML
-    to describe infrastructure while reusing package managers, type systems, loops,
-    functions, testing libraries, and IDE support from those languages. The repository
-    tagline, documentation, and CLI packaging all reinforce that positioning: the
-    `pulumi` command orchestrates deployments, while language-specific hosts and
-    provider plugins execute user programs and talk to cloud APIs.
-  - >
-    The adoption timeline moved quickly after the 2018 launch. Pulumi's company history
-    records the Pulumi Service launch and Series A funding in October 2018, Pulumi 1.0
-    in September 2019, Pulumi 2.0 in April 2020, and Pulumi 3.0 in April 2021. The
-    project's 20,000-star milestone post lists ecosystem landmarks around the same
-    period, including a Kubernetes native provider in August 2018, Stack References in
-    November 2018, AWSX higher-level components in June 2019, and the Universal
-    Infrastructure as Code launch in May 2022.
-  - >
-    Pulumi's ecosystem role is two-sided. For application developers, it makes
-    infrastructure code look like ordinary software projects with package manifests,
-    unit-testable components, reusable libraries, and language-native abstractions. For
-    platform and DevOps teams, it provides a deployment engine with previews, updates,
-    stack state, secrets handling, policy hooks, provider plugins, and integration with
-    CI systems and Pulumi Cloud. The result is a tool that competes in IaC workflows
-    while deliberately borrowing ergonomics from software engineering rather than only
-    from operations-specific DSLs.
-  - >
-    Package users install the `pulumi` executable through Homebrew, Chocolatey, winget,
-    Scoop, Nix, Pacman, MacPorts, Alpine packages, or the upstream installer. They run
-    `pulumi new` to scaffold a project, store project metadata in `Pulumi.yaml`, select
-    or create stacks, preview changes with `pulumi preview`, apply them with `pulumi
-    up`, inspect outputs, and tear resources down with `pulumi destroy`. The Homebrew
-    package also exposes language hosts such as `pulumi-language-nodejs`,
-    `pulumi-language-python`, `pulumi-language-go`, `pulumi-language-dotnet`,
-    `pulumi-language-java`, and `pulumi-language-yaml`, reflecting the CLI's
-    plugin-based architecture rather than a single monolithic binary.
+  adoption-history:
+    - >
+      Pulumi attracted teams that wanted infrastructure as code without placing all
+      resource definitions in a separate domain-specific language. Support for
+      TypeScript, JavaScript, Python, Go, .NET, Java, and YAML made it accessible to
+      application-development and platform-engineering teams.
+    - >
+      The project combines an open-source CLI and SDKs with Pulumi Cloud for managed
+      state and organizational workflows. It also supports self-managed state backends,
+      allowing teams to adopt the programming model independently of the hosted service.
+  package-nerd-significance:
+    - >
+      Pulumi made ordinary language package ecosystems, IDEs, tests, functions, and
+      abstractions first-class infrastructure-authoring tools. Reusable infrastructure
+      components can therefore be distributed through familiar language registries as
+      well as Pulumi's package ecosystem.
+    - >
+      Its provider model also connects package cultures: Pulumi publishes native
+      providers and can consume Terraform or OpenTofu providers, modules, and state,
+      making interoperability a central part of its infrastructure package story.
+  project-history:
+    - >
+      Pulumi was founded in 2017 to simplify cloud engineering through general-purpose
+      programming languages. The project launched publicly as open source in June 2018
+      with support for major clouds and Kubernetes.
+    - >
+      Pulumi 1.0 reached general availability in September 2019. Subsequent development
+      broadened language support, providers, component packages, policy, automation
+      APIs, managed deployments, and environment and secrets management.
+  related-projects:
+    - >
+      OpenTofu and Terraform represent the declarative HCL-oriented infrastructure
+      workflow that Pulumi commonly contrasts or interoperates with.
+    - >
+      Kubernetes is both a major deployment target and the basis of native Pulumi
+      provider and component workflows.
+    - >
+      Pulumi ESC supplies environments, secrets, and configuration for Pulumi
+      infrastructure and deployment workflows.
+  sources:
+    - https://www.pulumi.com/about/
+    - https://www.pulumi.com/blog/introducing-pulumi-a-cloud-development-platform/
+    - https://www.pulumi.com/blog/pulumi-1-0/
+    - https://www.pulumi.com/docs/iac/
+    - https://www.pulumi.com/docs/iac/concepts/state-and-backends/
+    - https://www.pulumi.com/docs/iac/languages-sdks/
+    - https://www.pulumi.com/docs/integrations/terraform/
+  summary:
+    - >
+      Pulumi is an open-source infrastructure-as-code platform that provisions cloud,
+      Kubernetes, and SaaS resources using general-purpose programming languages or
+      YAML. Its CLI evaluates programs, previews changes, performs updates, and records
+      deployment state in Pulumi Cloud or a self-managed backend.
+  timeline:
+    - '2017: Pulumi is founded.'
+    - '2018: Pulumi launches publicly as an open-source cloud development platform.'
+    - '2019: Pulumi 1.0 reaches general availability.'
+    - '2020: Pulumi 2.0 launches.'
+    - '2021: Pulumi 3.0 launches.'
+    - '2023: Pulumi introduces ESC for environments, secrets, and configuration.'
+  usage:
+    - >
+      A typical workflow uses pulumi new to scaffold a project, pulumi stack to select
+      an isolated deployment, pulumi config to manage stack values, pulumi preview to
+      inspect proposed changes, and pulumi up to apply them. Pulumi.yaml identifies the
+      project, while Pulumi.<stack-name>.yaml stores stack settings.
+    - >
+      Teams use Pulumi for multi-cloud provisioning, Kubernetes resources, SaaS
+      configuration, reusable platform components, CI/CD, policy as code, and embedded
+      deployment automation. Backend and encryption-provider choices determine how state
+      and secrets are stored.
+related-packages:
+  - id: brew:opentofu
+    reason: >
+      Choose OpenTofu for a Linux Foundation-governed, Terraform-compatible HCL
+      workflow; choose Pulumi when general-purpose languages and language-native
+      abstractions are the priority.
+    rel: alternative
+    sources:
+      - https://opentofu.org/docs/intro/
+      - https://www.pulumi.com/docs/iac/comparisons/terraform/
+      - https://www.pulumi.com/docs/integrations/terraform/
+  - id: brew:pulumictl
+    reason: >
+      pulumictl complements the Pulumi CLI with maintainer-focused commands for
+      publishing Pulumi packages, generating from schemas, and automating release work.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/pulumi/pulumictl#readme
+      - https://www.pulumi.com/docs/iac/cli/
 category: cloud-infrastructure
 package-manager:
   apk: pulumi

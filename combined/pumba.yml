@@ -5,21 +5,114 @@ repo: https://github.com/alexei-led/pumba
 docs:
   - https://github.com/alexei-led/pumba#readme
 config-file-location: null
-credentials-file-location: null
+credentials-file-location:
+  unix:
+    - /etc/ssl/docker/cert.pem
+    - /etc/ssl/docker/key.pem
 history:
-  - >
-    Pumba began as a container-level chaos-testing CLI inspired by Netflix Chaos Monkey:
-    instead of terminating virtual machines or services at a higher orchestration layer,
-    it targets individual Docker containers with disruptive actions. Early public
-    writing described it as a resilience-testing tool for random Docker container
-    failures, including process, network, and performance faults.
-  - >
-    The project later broadened from a Docker-only tool into a chaos and
-    network-emulation utility for Docker, containerd, and Podman. Its role in the
-    ecosystem is deliberately small and scriptable: practitioners run pumba commands to
-    kill, stop, pause, remove, delay, drop packets for, or stress selected containers so
-    services can be exercised under failure conditions without deploying a larger chaos
-    platform.
+  adoption-history:
+    - >
+      Pumba occupies a niche in container-based development, continuous integration, and
+      resilience testing where teams want repeatable chaos experiments without deploying
+      a larger experiment-control platform. It can run as a binary or container and
+      target workloads by name, regular expression, or label.
+    - >
+      The project expanded beyond its original Docker focus to support containerd and
+      Podman directly. Its deployment documentation also covers Kubernetes and OpenShift
+      environments while retaining a runtime-level fault model.
+  package-nerd-significance:
+    - >
+      Pumba packages container termination, pausing, resource pressure, network delay,
+      packet loss, corruption, duplication, and rate limiting into a single scriptable
+      CLI.
+    - >
+      It is a characteristic runtime-level chaos tool: small enough to install for local
+      or CI experiments, but capable of reaching Linux networking and cgroup primitives
+      through helper containers and stress-ng.
+  project-history:
+    - >
+      Alexei Ledenev created Pumba as an open-source chaos-testing tool for containers,
+      inspired by the failure-injection ideas associated with Netflix Chaos Monkey.
+    - >
+      The project evolved from Docker lifecycle disruption into a broader toolkit
+      supporting Docker, containerd, and Podman, Linux netem and iptables network
+      faults, stress-ng resource pressure, scheduled experiments, dry runs, and
+      structured automation output.
+  related-projects:
+    - >
+      Docker, containerd, and Podman are the supported container runtimes against which
+      Pumba applies faults.
+    - >
+      Linux traffic control, netem, and iptables provide mechanisms for Pumba's
+      network-chaos operations.
+    - stress-ng supplies the CPU, memory, and I/O stressors used by Pumba's stress workflow.
+  sources:
+    - https://github.com/alexei-led/pumba#readme
+    - https://github.com/alexei-led/pumba/blob/master/docs/deployment.md
+    - https://github.com/alexei-led/pumba/blob/master/docs/guide.md
+    - https://github.com/alexei-led/pumba/blob/master/docs/network-chaos.md
+    - https://github.com/alexei-led/pumba/blob/master/docs/stress-testing.md
+  summary:
+    - >
+      Pumba is an open-source chaos-testing, network-emulation, and stress-testing CLI
+      for Docker, containerd, and Podman containers. It injects lifecycle, network, and
+      resource failures into selected workloads.
+  timeline:
+    - "2016: Pumba's public repository is established."
+    - >
+      Early development: Container kill, stop, pause, and removal operations define its
+      Docker-oriented workflow.
+    - >
+      Later development: Network emulation and stress-ng integration broaden the
+      available failure models.
+    - >
+      Current architecture: Direct Docker, containerd, and Podman runtimes are
+      documented alongside structured automation and cleanup controls.
+  usage:
+    - >
+      Users select containers by name, regular expression, or label and invoke a
+      disruption such as kill, pause, netem, iptables, or stress. Intervals enable
+      recurring experiments, while dry-run and target caps help validate scope before
+      faults are injected.
+    - >
+      Network and stress operations depend on Linux primitives and may require elevated
+      runtime access. The documentation recommends carefully scoped tests and provides
+      runtime-specific requirements, helper-container modes, and cleanup checks.
+related-packages:
+  - id: brew:toxiproxy
+    reason: >
+      Choose Toxiproxy when application tests should route specific TCP dependencies
+      through a controllable userspace proxy; choose Pumba for runtime-level lifecycle,
+      network, and resource faults applied to containers.
+    rel: alternative
+    sources:
+      - https://github.com/Shopify/toxiproxy#readme
+      - https://github.com/alexei-led/pumba/blob/master/docs/guide.md
+  - id: brew:stress-ng
+    reason: >
+      stress-ng is the stressor engine behind Pumba's CPU, memory, and I/O experiments
+      and is useful directly when finer host-level stress control is needed without
+      Pumba's container targeting layer.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/alexei-led/pumba/blob/master/docs/stress-testing.md
+      - https://github.com/ColinIanKing/stress-ng#readme
+  - id: brew:podman
+    reason: >
+      Pumba can target Podman through its Docker-compatible socket, including lifecycle
+      chaos and rootful network or stress experiments.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/alexei-led/pumba/blob/master/docs/guide.md
+      - https://docs.podman.io/en/latest/
+  - id: brew:containerd
+    reason: >
+      Pumba supports containerd directly, including Kubernetes and Docker-managed
+      namespaces, for applying chaos without a Docker daemon.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/alexei-led/pumba/blob/master/docs/guide.md
+      - https://containerd.io/docs/
 category: developer-tools
 package-manager:
   brew: pumba
