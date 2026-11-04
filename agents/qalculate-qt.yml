@@ -3,30 +3,82 @@ display-name: Qalculate! Qt
 repo: null
 docs:
   - https://qalculate.github.io/manual/index.html
-config-file-location: null
+config-file-location:
+  unix:
+    - $XDG_CONFIG_HOME/qalculate/qalculate-qt.cfg
+    - ~/.config/qalculate/qalculate-qt.cfg (when XDG_CONFIG_HOME is unset)
 credentials-file-location: null
 history:
-  - >
-    Qalculate! Qt is the Qt desktop frontend for the Qalculate! calculator family. The
-    broader project started as a GNU/Linux desktop calculator with a GTK interface and a
-    libqalculate engine, then grew into a multi-frontend project where the calculation
-    core, qalc CLI, GTK UI, and Qt UI could be packaged separately. The Qt repository
-    describes the same project goal as the other frontends: a cross-platform calculator
-    that exposes advanced math, units, and everyday calculation features through a
-    simple interface.
-  - >
-    The Qt package fills the ecosystem slot for users and distributions that prefer Qt
-    desktop integration over GTK. The input package metadata lists Alpine, Debian,
-    Fedora, Homebrew, MacPorts, Nix, Arch, and openSUSE packaging, and the official
-    downloads page offers a distinct Qt Flatpak package alongside the GTK Flatpak. That
-    packaging split lets desktop environments and downstream distributions choose the
-    frontend that fits their stack while sharing the Qalculate! calculation model.
-  - >
-    Practitioners use qalculate-qt in the same problem space as qalculate-gtk: quick
-    exact calculations, unit conversions, symbolic expressions, financial or scientific
-    constants, and programmer-style number handling. Its significance is mostly in
-    desktop integration and distribution choice rather than a different calculation
-    engine.
+  adoption-history:
+    - >
+      Qalculate! Qt is distributed across major Unix-like package ecosystems and through
+      project-supported Windows and Flatpak packages. It is offered alongside the
+      classic GTK interface and the qalc command-line interface.
+  package-nerd-significance:
+    - >
+      Qalculate! packages a broad mathematical engine—symbolic calculations, arbitrary
+      precision, units, uncertainties, plotting, currencies, and customizable
+      definitions—in an approachable desktop application.
+    - >
+      The Qt package is significant as the newer graphical interpretation of the shared
+      libqalculate engine. It offers a distinct workflow with always-visible history,
+      context-oriented conversions, and customizable workspaces rather than merely
+      changing the widget toolkit.
+  project-history:
+    - >
+      Hanna Knutsson developed Qalculate! around the libqalculate engine; the official
+      manual's copyright history begins in 2005. GTK and command-line interfaces
+      preceded the newer Qt front end.
+    - >
+      The Qt interface was introduced as an alternative layout over the same calculation
+      capabilities. Official documentation distinguishes its history-centered result
+      display, context-dependent conversion controls, hidden-by-default keypad, and
+      rearranged menus from the classic GTK interface.
+  related-projects:
+    - libqalculate supplies the shared calculation engine and qalc command-line interface.
+    - Qalculate! GTK is the classic graphical front end documented by the main manual.
+  sources:
+    - https://github.com/Qalculate/qalculate-qt
+    - https://qalculate.github.io/manual/qalculate-qt.html
+    - https://qalculate.github.io/news.html
+  summary:
+    - >
+      Qalculate! Qt is the Qt desktop interface to the Qalculate! multipurpose
+      calculation engine.
+  timeline:
+    - '2005: The surviving official Qalculate! manual copyright history begins.'
+    - 'Later development: A Qt interface was introduced alongside the classic GTK front end.'
+    - '2020s: Qt, GTK, and CLI interfaces continued to receive coordinated Qalculate! releases.'
+  usage:
+    - >
+      Users evaluate natural mathematical expressions, perform symbolic and numerical
+      work, convert units and currencies, plot functions, propagate uncertainty, and
+      manage reusable functions, variables, units, and data sets.
+    - >
+      Choose the Qt interface for its always-visible calculation history,
+      calculate-as-you-type presentation, contextual conversion controls, customizable
+      workspaces, and optional keypad. Preferences are stored in `qalculate-qt.cfg`; no
+      credential file is required.
+related-packages:
+  - id: brew:qalculate-gtk
+    reason: >
+      Choose the GTK interface for the classic menu-rich layout, meta modes, and
+      extensive history controls; choose Qt for workspaces and its always-visible,
+      context-oriented result history.
+    rel: alternative
+    sources:
+      - https://qalculate.github.io/manual/qalculate-qt.html
+      - https://github.com/Qalculate/qalculate-gtk
+      - https://github.com/Qalculate/qalculate-qt
+  - id: brew:libqalculate
+    reason: >
+      Choose libqalculate when you want the same calculation engine through the
+      interactive qalc terminal interface or as a library instead of a desktop GUI.
+    rel: alternative
+    sources:
+      - https://github.com/Qalculate/qalculate-qt
+      - https://github.com/Qalculate/libqalculate
+      - https://qalculate.github.io/manual/qalc.html
 tags:
   - calculator
   - cli
@@ -56,12 +108,9 @@ provenance:
       source_facts.homepage is the official Qalculate! site; its official manual is
       under qalculate.github.io/manual.
   history-sources:
-    - https://sourceforge.net/projects/qalculate/
-    - https://qalculate.github.io/
-    - https://qalculate.github.io/manual/index.html
-    - https://qalculate.github.io/downloads.html
     - https://github.com/Qalculate/qalculate-qt
-    - https://formulae.brew.sh/formula/qalculate-qt
+    - https://qalculate.github.io/manual/qalculate-qt.html
+    - https://qalculate.github.io/news.html
   repo-sources:
     - >
       source_facts.repo already provides the official repository
@@ -76,6 +125,6 @@ category-path:
   - calculators
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high

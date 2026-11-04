@@ -3,37 +3,88 @@ display-name: Qalculate! GTK
 repo: null
 docs:
   - https://qalculate.github.io/manual/index.html
-config-file-location: null
+config-file-location:
+  unix:
+    - $XDG_CONFIG_HOME/qalculate/qalculate-gtk.cfg
+    - ~/.config/qalculate/qalculate-gtk.cfg (when XDG_CONFIG_HOME is unset)
 credentials-file-location: null
 history:
-  - >
-    Qalculate! began as a free desktop calculator for GNU/Linux with a GTK interface,
-    but its defining feature was that it behaved more like a small computer algebra and
-    units system than like a four-function desktop accessory. The older SourceForge
-    project page describes the GTK application as small and simple on the surface while
-    supporting customizable functions, units, arbitrary precision, plotting, and
-    everyday calculations such as currency conversion. The project later moved its
-    active development presence to GitHub under the Qalculate organization.
-  - >
-    The ecosystem split is important: libqalculate provides the calculation engine and
-    qalc command-line interface, while qalculate-gtk packages the GTK desktop frontend.
-    That architecture let the same calculator language and unit database serve terminal
-    users, GTK desktop users, and other frontends. The official manual and homepage
-    describe the project as cross-platform and aimed at giving ordinary calculator users
-    access to capabilities often associated with larger math packages.
-  - >
-    Distribution followed the shape of a long-lived Linux desktop utility. The input
-    package metadata lists Alpine, Debian, Fedora, Homebrew, MacPorts, Nix, Arch,
-    Ubuntu, and openSUSE-related packaging, while the official downloads page points
-    users toward Flatpak and Snap channels for GTK and Qt builds. That mix made the GTK
-    frontend a familiar install for Linux desktop users while also making it available
-    through Mac-oriented package managers.
-  - >
-    Practitioners use Qalculate! GTK when they want a persistent graphical calculator
-    with exact arithmetic, unit conversion, symbolic-friendly input, variables,
-    functions, and history, but without opening a notebook environment or a full CAS.
-    Package maintainers usually treat qalculate-gtk as the GUI companion to
-    libqalculate/qalc rather than as a standalone calculation engine.
+  adoption-history:
+    - >
+      Qalculate! GTK is distributed across major Unix-like package ecosystems and is
+      offered by the project alongside Qt, command-line, Flatpak, Snap, and Windows
+      forms. The GTK interface remains the classic interface described by the main
+      manual.
+  package-nerd-significance:
+    - >
+      Qalculate! occupies the space between a basic desktop calculator and a full
+      computer-algebra package. Package users get exact and approximate arithmetic,
+      symbolic manipulation, units, uncertainty propagation, plotting, currencies, and
+      customizable definitions without adopting a large mathematical environment.
+    - >
+      The GTK package matters separately from the shared libqalculate engine because it
+      provides the project's mature, menu-rich desktop workflow and extensive
+      object-management dialogs.
+  project-history:
+    - >
+      Hanna Knutsson developed Qalculate! as a multipurpose calculator built around
+      libqalculate. Official manual copyright records begin in 2005, and the project
+      subsequently developed GTK, Qt, and command-line interfaces around the same
+      calculation engine.
+    - >
+      The GTK interface became Qalculate!'s classic graphical front end, emphasizing
+      flexible expression entry, calculation history, customizable keypads, modes,
+      plotting, and editors for functions, variables, units, matrices, and data sets.
+  related-projects:
+    - libqalculate provides the calculation engine and qalc command-line interface.
+    - >
+      Qalculate! Qt provides an alternative graphical interface with a different
+      main-window layout and workflow.
+  sources:
+    - https://github.com/Qalculate/qalculate-gtk
+    - https://qalculate.github.io/manual/index.html
+    - https://qalculate.github.io/news.html
+  summary:
+    - >
+      Qalculate! GTK is the classic GTK desktop interface to the Qalculate! calculation
+      engine.
+  timeline:
+    - '2005: The surviving official manual copyright history begins.'
+    - '2016: Active manual publication resumed, according to its copyright range.'
+    - >
+      2020s: GTK, Qt, and CLI interfaces continued to ship together as maintained
+      Qalculate! front ends.
+  usage:
+    - >
+      Users enter natural mathematical expressions, perform exact or approximate
+      symbolic and numerical calculations, convert units and currencies, propagate
+      uncertainties, plot functions, and maintain custom variables, functions, and
+      units.
+    - >
+      Choose the GTK interface for extensive menus, a customizable keypad, meta modes,
+      object-management dialogs, and a history list supporting comments, bookmarks, and
+      search. Preferences are stored in `qalculate-gtk.cfg`; no credential file is
+      required.
+related-packages:
+  - id: brew:qalculate-qt
+    reason: >
+      Choose the Qt interface for an always-visible result history, customizable
+      workspaces, and a more context-driven layout; choose GTK for the classic menu-rich
+      interface and meta modes.
+    rel: alternative
+    sources:
+      - https://qalculate.github.io/manual/qalculate-qt.html
+      - https://github.com/Qalculate/qalculate-gtk
+      - https://github.com/Qalculate/qalculate-qt
+  - id: brew:libqalculate
+    reason: >
+      Choose libqalculate when you want the same calculation engine through the
+      interactive qalc terminal interface or as a library instead of a desktop GUI.
+    rel: alternative
+    sources:
+      - https://github.com/Qalculate/qalculate-gtk
+      - https://github.com/Qalculate/libqalculate
+      - https://qalculate.github.io/manual/qalc.html
 tags:
   - calculator
   - cli
@@ -63,12 +114,9 @@ provenance:
       source_facts.homepage is the official Qalculate! site; its official manual is
       under qalculate.github.io/manual.
   history-sources:
-    - https://sourceforge.net/projects/qalculate/
-    - https://qalculate.github.io/
-    - https://qalculate.github.io/manual/index.html
-    - https://qalculate.github.io/downloads.html
     - https://github.com/Qalculate/qalculate-gtk
-    - https://formulae.brew.sh/formula/qalculate-gtk
+    - https://qalculate.github.io/manual/index.html
+    - https://qalculate.github.io/news.html
   repo-sources:
     - >
       source_facts.repo already provides the official repository
@@ -83,6 +131,6 @@ category-path:
   - calculators
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high

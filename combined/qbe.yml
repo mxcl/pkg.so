@@ -8,33 +8,80 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    QBE is a compact compiler backend from the c9x.me compiler work, created around a
-    deliberately small SSA-based intermediate language and a C99 implementation. Its
-    public pitch is the famous engineering tradeoff: about 70 percent of the performance
-    of industrial optimizing compilers in about 10 percent of the code. That goal made
-    QBE attractive to language implementers who wanted a real native backend without
-    adopting the scale and integration cost of LLVM.
-  - >
-    The project was designed around hackability and C interoperability. QBE keeps the
-    same IL through compilation stages, implements a full C ABI so generated programs
-    can call into C and be called from C, and targets amd64, arm64, and riscv64 in the
-    documented overview. Its LLVM comparison frames QBE as a backend for amateur and
-    experimental language designers, with a smaller IL, fewer dependencies, and less
-    frontend burden for C ABI details.
-  - >
-    Adoption is visible through language frontends and teaching material rather than
-    mass end-user installation. The QBE users page lists cproc, Hare, Antimony, SCC, and
-    PACC, and notes that Hare used QBE from the beginning while cproc is able to
-    bootstrap and has been used as a main C compiler in the oasis Linux distribution.
-    The same page also records use in compiler education by ISPRAS.
-  - >
-    Practitioners use qbe by emitting QBE IL from a frontend, invoking qbe to produce
-    assembly, and then passing that assembly through a platform C toolchain. In package
-    ecosystems it appears as a developer tool dependency for compiler authors, language
-    experiments, small C toolchains, and educational compiler courses; Homebrew, Debian,
-    Fedora, Nix, Arch, Alpine, and openSUSE packaging make it easy to script into build
-    workflows.
+  adoption-history:
+    - >
+      QBE has been adopted as a backend by language implementations including cproc,
+      Hare, Antimony, and SCC. It is also used as compiler-course practice material,
+      reflecting its value as a readable implementation as well as a production
+      component.
+    - >
+      The 1.0 release was made in response to requests from package maintainers and
+      users, marking a transition from a rolling source project to a versioned package
+      with all supported targets at parity.
+  package-nerd-significance:
+    - >
+      QBE deliberately occupies the space between writing a bespoke backend and adopting
+      a large compiler framework. Its small C codebase, uniform SSA-based intermediate
+      language, full C ABI, and quick compilation make it attractive to new systems
+      languages and compiler experimentation.
+    - >
+      For package enthusiasts, QBE is a notable example of a compiler component whose
+      constrained scope is the feature: it targets useful optimization and
+      interoperability while remaining small enough to study, modify, and package
+      easily.
+  project-history:
+    - >
+      QBE began around 2014 as a compact compiler-backend project. Its stated goal is to
+      deliver much of the performance of industrial optimizing compilers with a fraction
+      of their implementation size.
+    - >
+      Development added amd64, arm64, and riscv64 targets, a simple SSA-based
+      intermediate language, C ABI interoperability, optimization passes, register
+      allocation, and tutorial material. QBE 1.0 arrived in 2022 after roughly eight
+      years of repository development.
+  related-projects:
+    - cproc is a self-hosting C11 frontend for QBE.
+    - Hare has used QBE as its backend from the language's beginning.
+    - >
+      LLVM is compared directly in QBE's official documentation as the larger industrial
+      compiler infrastructure representing a different complexity and optimization
+      tradeoff.
+  sources:
+    - https://c9x.me/compile/
+    - https://c9x.me/compile/releases.html
+    - https://c9x.me/compile/users.html
+  summary:
+    - >
+      QBE is a compact C compiler backend designed to make language implementation
+      approachable without giving up useful optimization or C interoperability.
+  timeline:
+    - >
+      2014: The QBE repository received its first commits, based on the official 1.0
+      retrospective.
+    - '2022: QBE 1.0 was released after eight years of development.'
+    - '2023: QBE 1.1 added Apple arm64 support, TLS, and further optimization work.'
+    - '2024: QBE 1.2 delivered correctness and documentation improvements.'
+    - '2026: QBE 1.3 added Windows ABI support and improved position-independent-code support.'
+  usage:
+    - >
+      Language frontends emit QBE's textual intermediate language, run `qbe` to produce
+      assembly, and use a platform C toolchain to assemble and link the result.
+    - >
+      QBE is best suited to language implementers who value a compact, hackable backend,
+      straightforward C calls, and fast compilation over the breadth of targets and
+      optimization machinery offered by larger frameworks. It has no documented
+      persistent configuration or credential files.
+related-packages:
+  - id: brew:llvm
+    reason: >
+      Choose LLVM for broader target support and industrial optimization infrastructure;
+      choose QBE when a much smaller, easier-to-integrate backend and textual IL are
+      more important.
+    rel: alternative
+    sources:
+      - https://c9x.me/compile/
+      - https://c9x.me/compile/docs.html
+      - https://llvm.org/
 category: developer-tools
 package-manager:
   apk: qbe
