@@ -8,28 +8,79 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Python Free-Threading is Homebrew's packaging of the free-threaded CPython build,
-    the CPython variant produced from the long-running effort to make the global
-    interpreter lock optional. The upstream work is tied to PEP 703 and entered public
-    Python releases with Python 3.13, where the Python documentation describes a build
-    that can run with the GIL disabled so threads may execute Python code in parallel on
-    multiple cores.
-  - >
-    Its adoption story is mostly an ecosystem-porting story rather than the launch of a
-    separate language. Package maintainers, especially maintainers of native extension
-    modules, have had to audit assumptions around interpreter state, locking, reference
-    handling, and wheel tagging. The community free-threading guide and compatibility
-    tracker grew around that need, giving maintainers and users a shared place to test
-    package support and document migration practices.
-  - >
-    In packaging terms, the formula sits beside the normal Python interpreter instead of
-    replacing it. Homebrew exposes versioned executables such as python3.14t, pip3.14t,
-    pydoc3.14t, idle3.14t, and wheel3.14t, letting practitioners create virtual
-    environments, install wheels, and run experiments against the free-threaded ABI
-    without disturbing their default Python. That makes it useful for concurrency
-    experiments, extension-porting work, CI jobs that probe free-threaded compatibility,
-    and early performance investigations for threaded workloads.
+  adoption-history:
+    - >
+      Free-threaded CPython entered the public release line as an optional build in
+      Python 3.13. Adoption initially centered on experimentation, scientific and
+      numeric workloads, and work by native-extension maintainers to make packages safe
+      under parallel execution.
+    - >
+      The rollout is deliberately gradual. Extension modules must explicitly declare
+      support or the interpreter may re-enable the GIL, so adoption depends on
+      separately built wheels, extension audits, and ecosystem compatibility work.
+  package-nerd-significance:
+    - >
+      Free-threaded CPython introduces a distinct interpreter and extension ABI while
+      preserving the Python language and most user-facing behavior. This makes it a
+      consequential packaging transition: maintainers must test native code, publish
+      compatible artifacts, and understand when an import silently restores the GIL.
+    - >
+      Homebrew's separate formula makes the experimental or supported free-threaded
+      runtime usable beside ordinary CPython, using t-suffixed executables so developers
+      can test compatibility without replacing their default interpreter.
+  project-history:
+    - >
+      Efforts to remove or reduce the GIL predate PEP 703, including Greg Stein's 1996
+      patch, python-safethread, PyParallel, and Gilectomy. These experiments established
+      the long-running interest in parallel Python execution but exposed substantial
+      compatibility and performance costs.
+    - >
+      Sam Gross created PEP 703 in 2023 to make the GIL optional through a --disable-gil
+      build. The Python Steering Council accepted it with a staged, reversible rollout,
+      and CPython 3.13 delivered the first public free-threaded build.
+  related-projects:
+    - The standard GIL-enabled CPython build remains the compatibility-oriented alternative.
+    - PEP 703 specifies the optional-GIL implementation and rollout.
+    - >
+      Native extension projects must use the free-threading C API support and declare
+      whether they can operate without the GIL.
+  sources:
+    - https://docs.python.org/3/howto/free-threading-extensions.html
+    - https://docs.python.org/3/howto/free-threading-python.html
+    - https://peps.python.org/pep-0703/
+    - https://peps.python.org/pep-0779/
+  summary:
+    - >
+      Python Free-Threading is the CPython build that can run with the global
+      interpreter lock disabled, allowing Python threads to execute bytecode in parallel
+      across CPU cores.
+  timeline:
+    - '1996: Greg Stein published an early free-threading patch for CPython.'
+    - '2023: PEP 703 was created and accepted for a gradual rollout.'
+    - '2024: Python 3.13 introduced an optional free-threaded CPython build.'
+    - '2025: Python 3.14 advanced free-threading beyond its initial experimental phase.'
+  usage:
+    - >
+      Use the t-suffixed interpreter for multithreaded workloads, compatibility testing,
+      CI, or native-extension porting. Check sys._is_gil_enabled() when runtime behavior
+      matters.
+    - >
+      Free-threaded execution does not automatically accelerate every program.
+      Unsupported extension modules may re-enable the GIL, and code must still use
+      synchronization for shared mutable state.
+    - >
+      PYTHON_GIL or the -X gil option can control the GIL at runtime in a free-threaded
+      build; these are runtime controls rather than configuration files.
+related-packages:
+  - id: brew:python@3.14
+    reason: >
+      Choose the standard CPython build when broad native-extension compatibility and
+      lower single-thread overhead matter more than running Python threads in parallel
+      without the GIL.
+    rel: alternative
+    sources:
+      - https://docs.python.org/3/howto/free-threading-python.html
+      - https://docs.python.org/3.14/
 category: language-runtime
 package-manager:
   brew: python-freethreading

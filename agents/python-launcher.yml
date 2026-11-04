@@ -6,27 +6,81 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Python Launcher is Brett Cannon's Unix-oriented implementation of the py launcher
-    workflow, packaged by Homebrew as python-launcher and exposed as the py command. The
-    project follows the convention established by the Windows Python launcher: give
-    users a short command that can locate and select an installed Python interpreter
-    without remembering every versioned executable path.
-  - >
-    The launcher occupies a narrow but practical Python-tooling niche. Python
-    installations are often spread across system Python, Homebrew, pyenv, virtual
-    environments, source builds, and package-manager builds; python-launcher gives shell
-    users a consistent entry point for choosing an interpreter. Its adoption has
-    therefore been strongest among developers who want Windows-style py ergonomics on
-    macOS and other Unix-like systems, and among tool authors who need predictable
-    interpreter selection behavior.
-  - >
-    Practitioners use it directly from the command line, for example invoking py as a
-    generic Python entry point or selecting a specific interpreter version according to
-    the launcher's documented rules. Distribution through Homebrew, Fedora, Nix, winget,
-    and the Rust crate ecosystem reflects its implementation and packaging model: a
-    small CLI utility whose value is in interpreter discovery rather than in replacing
-    Python, pip, or virtual environment tools.
+  adoption-history:
+    - >
+      The launcher occupies a focused tooling niche for developers who want
+      Windows-style py command ergonomics on Unix systems. Official installation
+      instructions cover Homebrew, Fedora, Nix, source installation through Cargo, and
+      prebuilt binaries.
+    - >
+      Its practical adoption is tied to projects that keep a virtual environment in
+      .venv and to machines with multiple Python versions on PATH. It complements
+      installed interpreters rather than downloading or maintaining Python itself.
+  package-nerd-significance:
+    - >
+      The project distills interpreter selection into a small Rust command and exposes
+      the same py spelling used by Python's Windows launcher. It is interesting to
+      package maintainers because useful behavior comes from discovery rules and PATH
+      integration rather than bundling a runtime.
+    - >
+      Unlike full version managers, it can automatically prefer an activated or local
+      .venv and then fall back to the newest suitable interpreter already installed.
+  project-history:
+    - >
+      Brett Cannon created the project as an implementation of the py launcher workflow
+      for Unix-based platforms. The manual records authorship from 2018, and the project
+      subsequently developed dedicated documentation, shell completions, packages, and
+      cross-platform release artifacts.
+    - >
+      The project intentionally remains a personal convenience tool rather than an
+      official CPython component. Its behavior has evolved beyond a literal Windows-port
+      model, particularly through automatic .venv discovery.
+  related-projects:
+    - >
+      Python's Windows launcher and PEP 397 established the py command convention that
+      inspired the project.
+    - PEP 486 made the Windows launcher aware of active virtual environments.
+    - >
+      pyenv is a broader alternative that installs and selects Python distributions
+      through shims and per-project version files.
+  sources:
+    - https://github.com/brettcannon/python-launcher/blob/main/man-page/py.1.md
+    - https://pythoncode.run/
+    - https://pythoncode.run/cli/
+    - https://pythoncode.run/install/
+  summary:
+    - >
+      Python Launcher for Unix provides the py command, selecting an appropriate
+      installed Python from an active virtual environment, a nearby .venv, shebang or
+      version constraint, environment variables, and PATH.
+  timeline:
+    - "2018: The project and manual originated under Brett Cannon's authorship."
+    - >
+      2022: The 1.0 release line established packaged binaries and the documented Unix
+      launcher workflow.
+  usage:
+    - >
+      Run py as a convenient generic Python command, py -3 or py -3.12 to constrain the
+      selected version, and py --list to inspect interpreters found on PATH.
+    - >
+      A common workflow is py -m venv .venv followed by py commands; the launcher
+      automatically reuses that environment from the project directory or its
+      descendants.
+    - >
+      Selection can be influenced with PY_PYTHON and PY_PYTHONX environment variables.
+      The project explicitly does not support py.ini, so it has no official
+      configuration-file location.
+related-packages:
+  - id: brew:pyenv
+    reason: >
+      Choose pyenv when you need to install Python distributions and pin per-project
+      versions with .python-version; choose Python Launcher when the interpreters
+      already exist and you mainly want automatic .venv and PATH-based selection.
+    rel: alternative
+    sources:
+      - https://github.com/pyenv/pyenv/blob/master/README.md
+      - https://pythoncode.run/
+      - https://pythoncode.run/faq/
 tags:
   - cli
   - developer-tools
@@ -54,12 +108,10 @@ provenance:
       source_facts.homepage is the official GitHub repository; no separate docs URL was
       provided, so the official README is the best documentation surface.
   history-sources:
-    - https://github.com/brettcannon/python-launcher
-    - https://pythoncode.run
-    - https://crates.io/crates/python-launcher
-    - https://formulae.brew.sh/formula/python-launcher
-    - source_facts.executables
-    - source_facts.package-manager
+    - https://github.com/brettcannon/python-launcher/blob/main/man-page/py.1.md
+    - https://pythoncode.run/
+    - https://pythoncode.run/cli/
+    - https://pythoncode.run/install/
   repo-sources:
     - >
       source_facts.repo already contains https://github.com/brettcannon/python-launcher;

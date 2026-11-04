@@ -8,30 +8,78 @@ config-file-location:
     - pyproject.toml
 credentials-file-location: null
 history:
-  - >
-    The `build` project belongs to the post-PEP 517 Python packaging era. PEP 517
-    standardized the split between build frontends, which users run, and build backends,
-    which implement hooks such as building wheels and source distributions. That split
-    let projects declare build requirements and backend choice in `pyproject.toml`
-    instead of relying on direct `setup.py` invocation.
-  - >
-    `build` was created under the Python Packaging Authority as a deliberately small,
-    correct build frontend for that model. Its job is not to replace setuptools, flit,
-    hatchling, meson-python, or other backends; it reads `pyproject.toml`, creates an
-    isolated build environment, installs declared build requirements, calls the
-    backend's standardized hooks, and produces distribution artifacts.
-  - >
-    The tool became a packaging-workflow staple because it gave maintainers a neutral
-    command for producing both sdists and wheels: `python -m build`, exposed by some
-    system packages as `pyproject-build`. It fits naturally before `twine upload`,
-    inside release automation, and in distribution packaging checks where maintainers
-    want to verify that a source tree can build through the standardized PEP 517 path.
-  - >
-    Distribution names vary by channel, which is typical for Python packaging
-    infrastructure. PyPI uses the project name `build`, Homebrew packages it as
-    `python-build`, and Linux distributions commonly use names such as `python3-build`
-    or `python-build`. That packaging spread reflects its role as plumbing shared by
-    application authors, library maintainers, release tooling, and downstream packagers.
+  adoption-history:
+    - >
+      build became common packaging infrastructure by giving maintainers a
+      backend-neutral command for producing source distributions and wheels. It is used
+      in local release preparation, continuous integration, packaging tutorials, and
+      downstream checks of PEP 517 source trees.
+    - >
+      The project is distributed under differing ecosystem names: PyPI calls it build,
+      Homebrew uses python-build, and several Linux distributions use python3-build or
+      python-build.
+  package-nerd-significance:
+    - >
+      build embodies the modern separation between a build frontend and backends such as
+      setuptools, Flit, or Hatchling. Package maintainers value it as a small reference
+      workflow that exercises the standardized hooks instead of invoking setup.py
+      directly.
+    - >
+      Its isolated-build behavior helps reveal incomplete build requirements and
+      supports reproducible packaging workflows without tying a project to one backend.
+  project-history:
+    - >
+      PEP 517 standardized a build-system-independent interface between frontends and
+      backends, while pyproject.toml records the selected backend and its requirements.
+      build was created to provide a focused, standards-following frontend for this
+      model.
+    - >
+      The initial public release appeared in 2020. The project moved under the Python
+      Packaging Authority later that year, adopted isolated builds by default, and
+      eventually reached a stable 1.0 release.
+  related-projects:
+    - PEP 517 defines the frontend/backend interface implemented by build.
+    - >
+      pyproject.toml supplies the build-system requirements and backend selection read
+      by build.
+    - >
+      Twine commonly follows build in release workflows by uploading the resulting
+      distributions.
+  sources:
+    - https://build.pypa.io/en/latest/
+    - https://build.pypa.io/en/latest/explanation/how-it-works.html
+    - https://github.com/pypa/build/blob/main/CHANGELOG.rst
+    - https://packaging.python.org/en/latest/flow/
+    - https://peps.python.org/pep-0517/
+  summary:
+    - >
+      build is PyPA's small PEP 517 build frontend. It reads pyproject.toml, prepares an
+      isolated environment by default, invokes the selected backend, and produces source
+      and wheel distributions.
+  timeline:
+    - '2015: PEP 517 was created to standardize build frontend and backend interaction.'
+    - "2020: build's initial public release appeared."
+    - '2020: The project moved under PyPA and renamed its executable to pyproject-build.'
+    - '2021: The CLI began building wheels from the generated source distribution by default.'
+    - '2023: The project replaced the renamed pep517 library with pyproject-hooks.'
+    - '2023: build reached its 1.0 release.'
+  usage:
+    - >
+      Run python -m build in a Python project to create both an sdist and a wheel, or
+      select an individual artifact type with command-line options.
+    - >
+      The project-level pyproject.toml declares the backend and build requirements.
+      build is a frontend and does not replace the selected backend.
+related-packages:
+  - id: brew:twine
+    reason: >
+      Use Twine after build to upload the generated wheel and source distribution to
+      PyPI or another Python package index.
+    rel: adjacent_workflow
+    sources:
+      - https://packaging.python.org/en/latest/flow/
+      - https://packaging.python.org/en/latest/tutorials/packaging-projects/
+      - https://twine.readthedocs.io/en/stable/
 tags:
   - build-frontend
   - cli
@@ -63,10 +111,10 @@ provenance:
       documentation for build.
   history-sources:
     - https://build.pypa.io/en/latest/
-    - https://build.pypa.io/en/latest/explanation/build-backends.html
+    - https://build.pypa.io/en/latest/explanation/how-it-works.html
+    - https://github.com/pypa/build/blob/main/CHANGELOG.rst
+    - https://packaging.python.org/en/latest/flow/
     - https://peps.python.org/pep-0517/
-    - https://github.com/pypa/build
-    - https://formulae.brew.sh/formula/python-build
   repo-sources:
     - >
       source_facts.homepage is https://github.com/pypa/build; Read the Docs project
