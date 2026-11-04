@@ -7,24 +7,74 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PPSS, the Parallel Processing Shell Script, is a Bash-based utility for running
-    commands, scripts, or programs in parallel. Its upstream history reflects the
-    small-tool era of Unix automation: the project was moved from Google Code to GitHub
-    along with its wiki pages, and the README identifies it as no longer under active
-    development or maintenance.
-  - >
-    The tool's adoption niche is shell users who need parallelism without adopting a
-    larger workflow system. PPSS detects available CPU cores, starts jobs per core by
-    default, can process items from a directory or source file, and also supports
-    multi-host processing for a single work queue. That makes it a pragmatic fit for
-    batch conversions, file processing, test sweeps, and one-off operations where a
-    shell command is already the unit of work.
-  - >
-    Homebrew packages PPSS as the `ppss` executable. In practice it competes less with
-    full schedulers than with tools such as `xargs -P`, GNU Parallel, and small custom
-    loops; its value is a ready-made Bash wrapper with logging, job-count control,
-    config-file support, and source item handling.
+  adoption-history:
+    - >
+      PPSS moved from Google Code to GitHub together with its wiki. It was packaged by
+      Homebrew, but upstream now explicitly states that the project is no longer
+      developed or maintained.
+  package-nerd-significance:
+    - >
+      PPSS represents an older, deliberately small Unix-tool approach to multicore and
+      distributed work: a Bash script turns a directory or text file into a bounded job
+      queue without introducing a large scheduler.
+    - >
+      Its combination of automatic CPU detection, per-item status logging, restart
+      support, and optional coordination through a shared SSH host made it more
+      ambitious than a simple background-process loop, while retaining shell-level
+      transparency.
+  project-history:
+    - >
+      Louwrentius developed PPSS as the Parallel Processing Shell Script to apply one
+      command independently to many input items. The project initially lived on Google
+      Code and was later migrated to GitHub with its wiki.
+    - >
+      Distributed processing arrived in the 2.x line. Multiple hosts could divide a
+      common item queue while communicating through an SSH server. The repository now
+      labels the project unmaintained.
+  related-projects:
+    - >
+      GNU Parallel addresses the same command-parallelization problem with a maintained,
+      extensively documented command-line interface.
+  sources:
+    - https://github.com/louwrentius/PPSS
+    - https://github.com/louwrentius/PPSS#readme
+    - source_facts.package-manager
+  summary:
+    - >
+      PPSS is an unmaintained Bash utility that runs a command over files or input
+      records concurrently on one machine or across multiple hosts.
+  timeline:
+    - >
+      2009: Copyright notices in the upstream script identify the early PPSS development
+      period.
+    - '2.0 era: PPSS added distributed processing through an SSH-coordinated queue.'
+    - 'Later: The project and its wiki moved from Google Code to GitHub.'
+    - 'Current: Upstream marks PPSS as no longer maintained.'
+  usage:
+    - >
+      Users give PPSS either a directory or a text file of work items plus a command
+      containing the item placeholder. PPSS chooses a worker count from the available
+      processors unless the user supplies an explicit job limit.
+    - >
+      Suitable workloads are independent per-item tasks such as compression,
+      transcoding, downloading, or image conversion. The -C option accepts a
+      user-selected configuration file, but upstream does not document a conventional
+      configuration pathname.
+    - >
+      Distributed mode lets several Unix-like hosts consume parts of one queue through
+      an SSH server. Users should account for the project's unmaintained status when
+      choosing it for new automation.
+related-packages:
+  - id: brew:parallel
+    reason: >
+      Choose GNU Parallel for a maintained and much more extensively documented command
+      runner that supports local and SSH-distributed jobs, multiple input forms,
+      replacement expressions, and controlled output ordering.
+    rel: alternative
+    sources:
+      - https://github.com/louwrentius/PPSS#readme
+      - https://www.gnu.org/software/parallel/parallel_tutorial.html
+      - https://www.gnu.org/software/parallel/man.html
 category: developer-tools
 package-manager:
   brew: ppss
