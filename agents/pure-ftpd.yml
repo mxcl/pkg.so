@@ -6,33 +6,90 @@ docs:
 config-file-location:
   unix:
     - pure-ftpd.conf
-credentials-file-location: null
+credentials-file-location:
+  unix:
+    - /etc/pureftpd.passwd
+    - /etc/pureftpd.pdb
 history:
-  - >
-    Pure-FTPd is one of the older security-oriented FTP server projects still widely
-    packaged by Unix-like operating systems. Its lineage starts with Troll-FTPd, written
-    by Arnt Gulbrandsen at Trolltech between 1995 and 1999; after Troll-FTPd stopped
-    being maintained, Frank Denis created Pure-FTPd in 2001. The project retained the
-    small-server orientation of its predecessor while emphasizing safer defaults,
-    portability, and straightforward administration.
-  - >
-    The project's own documentation describes Pure-FTPd as a fast, production-quality,
-    standard-conformant FTP server designed to be secure in its default configuration
-    and trivial to set up. Over time it accumulated the features expected by hosting
-    providers and administrators who still needed FTP service: chrooted and virtual
-    chrooted home directories, virtual domains, passive-port control, bandwidth
-    throttling, ratios, LDAP, MySQL and PostgreSQL authentication, Apache-like logs,
-    virtual users, quotas, privilege separation, TLS, and real-time status reporting.
-  - >
-    Its adoption history is visible through operating-system packaging rather than a
-    plugin ecosystem. The input package record lists packages for Alpine, Homebrew,
-    Debian, Fedora, MacPorts, Nix, Ubuntu, and openSUSE, and the upstream documentation
-    names ports across Linux, BSD variants, macOS, AIX, and other Unix-like systems.
-    Practitioners use Pure-FTPd as a conventional daemon in hosting, appliance, lab, and
-    legacy-transfer environments where FTP compatibility is still required but
-    administrators want a small, security-focused implementation with
-    external-authentication hooks and scripted maintenance tools such as pure-pw and
-    pure-quotacheck.
+  adoption-history:
+    - >
+      Upstream documentation says Pure-FTPd is used by Unix newcomers, embedded systems,
+      heavily loaded production servers, and hosting services. Its portability across
+      Linux, BSD variants, macOS, Solaris, AIX, and other Unix-like systems helped it
+      become a longstanding distribution package.
+    - >
+      Its hosting-oriented adoption is supported by virtual users, quotas, chrooting,
+      virtual hosts, SQL and LDAP authentication, bandwidth controls, TLS, and external
+      authentication modules.
+  package-nerd-significance:
+    - >
+      Pure-FTPd represents the security-focused generation of Unix FTP daemons that
+      followed older servers such as Troll-FTPd and WU-FTPd. Package maintainers value
+      its small-server orientation, portable source tree, optional feature set,
+      command-line configuration, and conventional daemon-management utilities.
+    - >
+      It remains relevant for appliances, hosting systems, laboratories, archives, and
+      compatibility environments that still require FTP or FTPS despite the protocol's
+      declining role in new deployments.
+  project-history:
+    - >
+      Pure-FTPd descends from Troll-FTPd, written by Arnt Gulbrandsen at Troll Tech.
+      After Troll-FTPd became inactive, Frank Denis collected patches, audited and
+      repackaged the code, rewrote its documentation, and created Pure-FTPd.
+    - >
+      The first Pure-FTPd release was numbered 0.90 and was based on Troll-FTPd 1.25
+      with changes from 1.26 backported. The project retained Troll-FTPd's emphasis on
+      standards conformance, ease of setup, and security while adding the features
+      needed for production and hosting deployments.
+  related-projects:
+    - >
+      Troll-FTPd is the direct ancestor of Pure-FTPd. ProFTPD and vsftpd occupy the same
+      Unix FTP-server niche with different configuration and design priorities.
+  sources:
+    - https://github.com/jedisct1/pure-ftpd/blob/master/HISTORY
+    - https://github.com/jedisct1/pure-ftpd/blob/master/README
+    - https://github.com/jedisct1/pure-ftpd/blob/master/README.Configuration-File
+    - https://www.pureftpd.org/project/pure-ftpd/
+    - https://www.pureftpd.org/project/pure-ftpd/doc/
+  summary:
+    - >
+      Pure-FTPd is a portable, security-oriented FTP and FTPS server descended from
+      Troll-FTPd and designed for straightforward administration, hosting, and
+      production service.
+  timeline:
+    - '1999: Troll-FTPd 1.25 was released.'
+    - '2001: Troll-FTPd 1.26 appeared after a two-year maintenance gap.'
+    - 'Undated: Frank Denis created Pure-FTPd and labeled its first release 0.90.'
+  usage:
+    - >
+      Administrators run Pure-FTPd as a standalone daemon or under a service supervisor,
+      configuring it with command-line switches or an optional pure-ftpd.conf file.
+      Common deployments use system, PAM, PureDB, LDAP, MySQL, PostgreSQL, or custom
+      authentication together with chrooting, quotas, virtual hosting, passive-port
+      controls, and TLS.
+    - >
+      The pure-pw utility manages optional FTP-only virtual accounts. Its default text
+      and indexed databases are /etc/pureftpd.passwd and /etc/pureftpd.pdb, although
+      deployments may select other paths or use external authentication instead.
+related-packages:
+  - id: brew:vsftpd
+    reason: >
+      Choose vsftpd when a deliberately small daemon optimized for security,
+      performance, and stability is more important than Pure-FTPd's hosting-oriented
+      virtual-user and authentication features.
+    rel: alternative
+    sources:
+      - https://security.appspot.com/vsftpd.html
+      - https://www.pureftpd.org/project/pure-ftpd/
+  - id: brew:proftpd
+    reason: >
+      Choose ProFTPD when you want a highly configurable Unix FTP daemon with an
+      Apache-inspired configuration model; choose Pure-FTPd for its simpler
+      security-first administration and built-in hosting features.
+    rel: alternative
+    sources:
+      - https://github.com/proftpd/proftpd
+      - https://www.pureftpd.org/project/pure-ftpd/
 tags:
   - cli
   - ftp-server
@@ -63,12 +120,11 @@ provenance:
       Official Pure-FTPd documentation page lists main documentation, configuration,
       TLS, authentication, FAQ, and related docs.
   history-sources:
-    - https://www.pureftpd.org/
-    - https://www.pureftpd.org/project/pure-ftpd/doc
-    - https://github.com/jedisct1/pure-ftpd
-    - https://en.wikipedia.org/wiki/Pure-FTPd
-    - https://linux.die.net/man/8/pure-ftpd
-    - https://formulae.brew.sh/formula/pure-ftpd
+    - https://github.com/jedisct1/pure-ftpd/blob/master/HISTORY
+    - https://github.com/jedisct1/pure-ftpd/blob/master/README
+    - https://github.com/jedisct1/pure-ftpd/blob/master/README.Configuration-File
+    - https://www.pureftpd.org/project/pure-ftpd/
+    - https://www.pureftpd.org/project/pure-ftpd/doc/
   repo-sources:
     - >
       Official Pure-FTPd download page says the public Git repository is hosted on

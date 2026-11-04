@@ -7,38 +7,79 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    The PureScript language server sits on top of a language whose first public identity
-    was established in 2013 by Phil Freeman: a small, strongly typed, purely functional
-    language that compiles to JavaScript. PureScript appealed to Haskell-adjacent web
-    developers because it brought algebraic data types, type classes, row polymorphism,
-    extensible records, and typed effects into JavaScript projects while still
-    preserving JavaScript interop through the foreign-function interface.
-  - >
-    PureScript's adoption developed around a compact but opinionated toolchain. Early
-    projects used the compiler, Bower-era package conventions, Pursuit for
-    documentation, and build tools such as Pulp; the ecosystem later moved toward
-    package sets and Spago as the package manager and build tool. The PureScript
-    registry records the newer publishing path, in which Spago has official registry
-    support, packages are added to package sets when they compile, and documentation is
-    uploaded to Pursuit.
-  - >
-    Editor tooling became important because PureScript's practical value depends on
-    type-directed feedback: autocomplete, import fixes, typed holes, diagnostics, and
-    jump-to-definition make the language usable in larger browser, server, and library
-    codebases. The compiler's IDE server provided the foundation for editor
-    integrations, and the PureScript language server wrapped that capability in the
-    Language Server Protocol so VS Code, Neovim, and other LSP clients could share the
-    same backend.
-  - >
-    purescript-language-server's README presents it as the LSP server for PureScript and
-    documents the workflow practitioners expect: it discovers compiler and package
-    tooling from PATH or npm installs, talks to purs ide, reports diagnostics, exposes
-    completion and hover information, performs code actions such as import management,
-    and delegates formatting to external formatters through the standard LSP formatting
-    interface. Homebrew packaging gives non-npm users another route to install the
-    executable, while the wider ecosystem still commonly combines it with the PureScript
-    compiler, Spago, a formatter, and an editor plugin.
+  adoption-history:
+    - >
+      The server was originally consumed by VS Code and Atom integrations but was
+      designed around the editor-neutral Language Server Protocol. Its README documents
+      use with Neovim, Vim LSP clients, Coc, and other clients supporting stdio,
+      sockets, pipes, or Node IPC.
+    - >
+      Its practical adoption follows the PureScript toolchain: projects commonly combine
+      the language server with the purs compiler, Spago sources and builds, and an
+      external formatter.
+  package-nerd-significance:
+    - >
+      The package separates PureScript editor intelligence from any single editor. This
+      lets package-manager users install one backend executable and connect it to many
+      LSP clients rather than relying on editor-specific implementations.
+    - >
+      It also illustrates a common language-tooling architecture: an LSP adapter wraps a
+      compiler-owned IDE protocol, delegates builds to the compiler or package tool, and
+      delegates formatting to specialized formatters.
+  project-history:
+    - >
+      PureScript Language Server was developed as a Node-based LSP wrapper around the
+      IDE server included with the PureScript compiler, historically known as psc-ide
+      and now invoked through purs ide server.
+    - >
+      The project broadened compiler IDE functionality into standard LSP features,
+      including completion, definitions, hover information, symbols, diagnostics, code
+      actions, import fixes, case splitting, and formatter integration.
+  related-projects:
+    - >
+      The server starts and communicates with purs ide server. It can add Spago
+      dependency sources, run configured builds, serve VS Code and other LSP clients,
+      and delegate formatting to purs-tidy, pose, or purty.
+  sources:
+    - https://github.com/nwolverson/purescript-language-server
+    - https://github.com/purescript/purescript
+    - https://github.com/purescript/spago
+  summary:
+    - >
+      PureScript Language Server is a Node-based Language Server Protocol implementation
+      that wraps the PureScript compiler's IDE server for use by VS Code, Neovim, Vim,
+      and other LSP clients.
+  timeline:
+    - 'Undated: The project wrapped psc-ide/purs ide server in the Language Server Protocol.'
+    - 'Undated: Support expanded beyond its VS Code and Atom backends to general LSP clients.'
+  usage:
+    - >
+      Editors launch purescript-language-server with a transport such as --stdio and
+      send purescript.* settings through LSP configuration. The server locates the
+      compiler and project tooling, starts purs ide server, reports diagnostics,
+      provides navigation and completion, and invokes a configured external formatter.
+    - >
+      Configuration is client-supplied through LSP initialization or workspace
+      configuration, with a JSON --config option as a fallback; upstream does not
+      document a standalone configuration-file location.
+related-packages:
+  - id: brew:purescript
+    reason: >
+      PureScript Language Server requires the PureScript compiler because it starts and
+      communicates with the compiler's purs ide server to provide editor intelligence.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/nwolverson/purescript-language-server
+      - https://github.com/purescript/purescript
+  - id: brew:spago
+    reason: >
+      Use Spago alongside the language server for dependency sources and full project
+      builds; the server exposes Spago-related settings and the official Spago workflow
+      recommends editor LSP tooling for automatic rebuilds.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/nwolverson/purescript-language-server
+      - https://github.com/purescript/spago
 category: developer-tools
 package-manager:
   brew: purescript-language-server
