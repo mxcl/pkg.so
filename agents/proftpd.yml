@@ -9,29 +9,75 @@ config-file-location:
     - /usr/local/etc/proftpd.conf
 credentials-file-location: null
 history:
-  - >
-    ProFTPD grew out of the Unix FTP-server world as an attempt to build a secure,
-    highly configurable FTP daemon without inheriting the old BSD ftpd code base. Its
-    own project description frames the design as a fresh implementation inspired by
-    admiration for the Apache HTTP Server, which explains both its Apache-like
-    configuration style and its emphasis on modules, virtual servers, per-directory
-    policy, and administrator-facing flexibility.
-  - >
-    The project became one of the standard FTP server choices on Unix-like systems
-    alongside servers such as vsftpd and Pure-FTPd. Its ecosystem role was not to be the
-    smallest FTP daemon, but to serve sites that needed rich policy controls: anonymous
-    FTP areas, virtual hosts, authentication modules, quotas, transfer logging, TLS
-    support through modules, and deployment either as a standalone daemon or under
-    inetd-style service supervision.
-  - >
-    Practitioners use ProFTPD as an operating-system service rather than as a developer
-    library. It is distributed through common Unix package managers under names such as
-    proftpd, exposes administrative commands such as ftpasswd, ftpwho, ftptop, ftpquota,
-    ftpshut, and ftpdctl, and is configured through proftpd.conf files in system
-    locations such as /etc or /usr/local/etc. That packaging shape reflects its long
-    role as infrastructure software for hosting providers, internal file-transfer
-    systems, and legacy FTP/SFTP-adjacent workflows where administrators want
-    Apache-like configuration semantics.
+  adoption-history:
+    - >
+      The upstream README describes adoption by service providers that use ProFTPD to
+      provide website-update access without granting Unix shell accounts. Its standalone
+      and inetd modes also fit traditional Unix service-management practices.
+  package-nerd-significance:
+    - >
+      ProFTPD brought an Apache-inspired, directive-based configuration model to Unix
+      FTP administration. Its modular authentication, virtual-host, FTPS, and SFTP
+      capabilities make it the highly configurable member of the classic packaged
+      FTP-daemon family.
+  project-history:
+    - >
+      ProFTPD originated from a desire for a secure, configurable FTP server. Although
+      inspired by Apache's administration model, upstream describes it as a new
+      implementation rather than a derivative of the historical BSD ftpd code.
+    - >
+      The project developed around a modular architecture, one principal configuration
+      file, virtual servers, anonymous service, and multiple authentication backends.
+  related-projects:
+    - >
+      The official source tree includes modules for PAM, LDAP, SQL, RADIUS, TLS, and
+      SSH-based SFTP, reflecting its role as an extensible file-transfer service rather
+      than only a basic FTP daemon.
+  sources:
+    - https://github.com/proftpd/proftpd
+    - https://github.com/proftpd/proftpd/blob/master/INSTALL
+    - https://github.com/proftpd/proftpd/blob/master/NEWS
+  summary:
+    - >
+      ProFTPD is a configurable FTP daemon for Unix-like systems, distinguished by its
+      Apache-inspired configuration syntax and modular server architecture.
+  timeline:
+    - >
+      Project origin: ProFTPD was designed as a new FTP server implementation inspired
+      by Apache's configuration model.
+    - >
+      1.2 series: Upstream installation guidance documented the mature single-file
+      configuration and standalone or inetd deployment model.
+    - >
+      1.3 series: Development continued around the modular daemon architecture,
+      including FTPS and SFTP-related modules.
+  usage:
+    - >
+      Administrators deploy ProFTPD as a standalone daemon or through inetd/xinetd and
+      configure authentication, access control, virtual servers, logging, and protocol
+      modules in proftpd.conf.
+    - >
+      A source installation defaults to /usr/local/etc/proftpd.conf; packaged
+      installations may use /etc/proftpd.conf or another compile-time path. The -c
+      option selects an alternate file.
+related-packages:
+  - id: brew:vsftpd
+    reason: >
+      Choose vsftpd when security, speed, stability, and a deliberately smaller Unix FTP
+      daemon matter more than ProFTPD's extensive configurability.
+    rel: alternative
+    sources:
+      - https://github.com/proftpd/proftpd
+      - https://security.appspot.com/vsftpd.html
+  - id: brew:pure-ftpd
+    reason: >
+      Choose Pure-FTPd for a security-focused FTP server emphasizing straightforward
+      command-line configuration, easy initial setup, and built-in hosting-oriented
+      account features.
+    rel: alternative
+    sources:
+      - https://github.com/proftpd/proftpd
+      - https://www.pureftpd.org/project/pure-ftpd/
 tags:
   - cli
   - file-transfer
@@ -59,10 +105,8 @@ provenance:
     - Official ProFTPD site hosts the dedicated /docs/ documentation path.
   history-sources:
     - https://github.com/proftpd/proftpd
-    - https://www.proftpd.org/
-    - https://www.proftpd.org/docs/faq/faq_full.html
-    - https://formulae.brew.sh/formula/proftpd
-    - source_facts.__source_record.package-manager
+    - https://github.com/proftpd/proftpd/blob/master/INSTALL
+    - https://github.com/proftpd/proftpd/blob/master/NEWS
   repo-sources:
     - >
       source_facts.repo is already populated with https://github.com/proftpd/proftpd, so
@@ -76,6 +120,6 @@ category-path:
   - ftp-server
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high

@@ -7,34 +7,69 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    ProGuard was created by Belgian engineer Eric Lafortune as a free Java bytecode
-    shrinker, optimizer, obfuscator, and preverifier. Its original problem space was the
-    Java distribution problem: remove unused classes, fields, methods, and attributes,
-    optimize bytecode, and make shipped applications and libraries smaller and harder to
-    casually reverse engineer while preserving runnable class files.
-  - >
-    By the late 2000s and early 2010s, ProGuard had become an important part of the Java
-    ME and Android toolchain story. Guardsquare's history notes that by December 2010
-    ProGuard had close to half a million downloads and was integrated directly into the
-    Android SDK with Android 2.3 Gingerbread. That made its configuration model,
-    especially keep rules that describe which classes and members must survive shrinking
-    and obfuscation, part of everyday Android release engineering.
-  - >
-    ProGuard's ecosystem positioning shifted after Android introduced R8 as the default
-    shrinker, but the ProGuard rule language remained a compatibility surface.
-    Guardsquare's manual states that Android R8 is compatible with ProGuard keep rules,
-    which means ProGuard's influence persists in Gradle builds, library consumer rules,
-    SDK documentation, and debugging workflows even when the executable used by an
-    Android build is R8 rather than ProGuard itself.
-  - >
-    Practitioners use ProGuard directly for Java and non-R8 Android-adjacent bytecode
-    processing, or indirectly through rule files consumed by Android tooling. The
-    Homebrew package exposes proguard, proguardgui, and retrace; retrace is part of the
-    operational workflow because obfuscated stack traces must be mapped back to source
-    names using generated mapping files. Linux distribution packages such as
-    libproguard-java and ant-proguard show its parallel role as both a command-line tool
-    and a build-system component.
+  adoption-history:
+    - >
+      ProGuard became a familiar release-build tool in Java and Android packaging.
+      Android's current R8 shrinker remains compatible with ProGuard configuration,
+      preserving the importance of ProGuard-style keep rules even where R8 performs the
+      optimization.
+    - >
+      Upstream supports standalone command-line use and Gradle integration, and
+      publishes ProGuard artifacts through Maven Central.
+  package-nerd-significance:
+    - >
+      ProGuard helped normalize shrinking, bytecode optimization, identifier
+      obfuscation, and preverification as repeatable build stages. Package maintainers
+      still encounter both the executable tool and the durable configuration language
+      used throughout JVM and Android build ecosystems.
+  project-history:
+    - >
+      ProGuard's first public release appeared in June 2002, based partly on
+      class-parsing code from RetroGuard. Early releases added stack-trace retracing, a
+      GUI, Ant integration, and broader Java class-file support.
+    - >
+      Version 3.0 introduced a dedicated bytecode-optimization stage in 2004. Later
+      development added Gradle integration, Kotlin metadata handling, newer Java class
+      formats, and Android-oriented processing.
+  related-projects:
+    - >
+      Android's R8 is the default Android shrinker and accepts ProGuard-compatible
+      configuration. Guardsquare also maintains ProGuardCORE as the bytecode-processing
+      library underlying related tooling.
+  sources:
+    - https://github.com/Guardsquare/proguard
+    - https://www.guardsquare.com/manual/configuration/usage
+    - https://www.guardsquare.com/manual/home
+    - https://www.guardsquare.com/manual/releasenotes
+  summary:
+    - >
+      ProGuard is a Java bytecode shrinker, optimizer, obfuscator, and preverifier
+      usable from the command line or build systems such as Gradle.
+  timeline:
+    - '2002: ProGuard 1.0 became the first public release.'
+    - '2004: ProGuard 3.0 added a bytecode-optimization stage.'
+    - '2018: ProGuard 6.0 added explicit Android tuning and support for newer Java class files.'
+    - "Current ecosystem: Android's R8 shrinker continues to support ProGuard-compatible rules."
+  usage:
+    - >
+      ProGuard reads program and library bytecode, applies configured shrinking,
+      optimization, obfuscation, and preverification steps, and writes processed
+      artifacts.
+    - >
+      Configuration is supplied through command-line options, an explicitly selected
+      file such as myconfig.pro, or a Gradle task. Upstream does not prescribe a
+      universal filesystem location, and the tool requires no credentials.
+related-packages:
+  - id: brew:redex
+    reason: >
+      Choose Redex for an Android-specific optimizer that directly analyzes and rewrites
+      DEX/APK bytecode; choose ProGuard for Java class-file shrinking, optimization,
+      obfuscation, and Gradle or standalone JVM workflows.
+    rel: alternative
+    sources:
+      - https://github.com/Guardsquare/proguard
+      - https://fbredex.com/
+      - https://github.com/meta/redex
 category: developer-tools
 package-manager:
   brew: proguard

@@ -7,25 +7,73 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Prog8 is Irmen de Jong's compiled language for the 6502, 6510, and 65C02 family of
-    8-bit CPUs. The project was written for machines such as the Commodore 64, Commodore
-    128, PET, Commander X16, and related retro-computing targets, with a design goal of
-    giving programmers structured-language conveniences while staying close enough to
-    the hardware for high-performance 8-bit programs.
-  - >
-    Its adoption history is tied to the modern retro-computing and Commander X16
-    communities rather than to mainstream systems programming. In that ecosystem, Prog8
-    sits between raw assembly and high-level cross-development tools: it lets
-    practitioners write compact compiled code, call into target ROMs and
-    machine-specific libraries, and still reason about memory, CPU cost, and generated
-    code.
-  - >
-    Practitioners generally use Prog8 through the prog8c compiler in a cross-compilation
-    workflow on a modern machine, then run the output on emulators or physical
-    6502-class systems. Homebrew packaging gives macOS users a package-manager install
-    path, while the upstream documentation and GitHub repository remain the center for
-    language reference material, examples, target support, and source builds.
+  adoption-history:
+    - >
+      Prog8 remains a specialist cross-development language centered on retrocomputing.
+      Upstream documents package-manager installation, emulator-assisted development,
+      and a community concentrated particularly around the Commander X16 while
+      continuing to support Commodore targets.
+  package-nerd-significance:
+    - >
+      Prog8 packages a modern high-level language experience for resource-constrained
+      6502 systems while retaining direct access to memory, ROM routines, and inline
+      assembly. Its toolchain connects a JVM-hosted compiler, the separately packaged
+      64tass assembler, and classic-machine emulators.
+  project-history:
+    - >
+      Prog8 began as a Python compiler and was rewritten in Kotlin in early 2022.
+      Upstream credits the rewrite with improving performance, type safety, IDE support,
+      and maintainability.
+    - >
+      Subsequent development expanded the language and its target model while retaining
+      the project's low-level 6502 focus. The documentation records milestones including
+      Commander X16 support, new control structures and data types, and customizable
+      machine targets.
+  related-projects:
+    - >
+      Prog8 automatically feeds generated assembly to 64tass. Its emulator-launching
+      workflow uses VICE for Commodore targets and documents other emulators for
+      additional target machines.
+  sources:
+    - https://prog8.readthedocs.io/_/downloads/en/latest/pdf/
+    - https://prog8.readthedocs.io/en/latest/introduction.html
+    - https://prog8.readthedocs.io/en/stable/
+    - https://prog8.readthedocs.io/en/stable/compiling.html
+  summary:
+    - >
+      Prog8 is a compiled programming language and cross-compiler for 6502-family
+      computers, designed to provide higher-level conveniences while remaining close to
+      the hardware.
+  timeline:
+    - 'Pre-2022: The original Prog8 compiler was implemented in Python.'
+    - '2022: The compiler was rewritten in Kotlin beginning with the 1.0 beta line.'
+    - "2023: Upstream's release history describes a period of language maturation."
+    - '2024 onward: Development added more advanced language and target-system capabilities.'
+  usage:
+    - >
+      Developers compile .p8 modules with prog8c, select a target, and receive an
+      assembled runnable program for real hardware or an emulator.
+    - >
+      The compiler supports built-in targets and user-supplied target properties files.
+      Because those files are explicitly selected project inputs rather than a fixed
+      application configuration location, no standard config path is documented.
+related-packages:
+  - id: brew:tass64
+    reason: >
+      64tass is Prog8's required 6502 assembler: prog8c automatically passes its
+      generated assembly to 64tass to produce the runnable program.
+    rel: adjacent_workflow
+    sources:
+      - https://prog8.readthedocs.io/en/stable/compiling.html
+      - https://tass64.sourceforge.net/
+  - id: brew:vice
+    reason: >
+      VICE supplies the documented execution and debugging environment used by Prog8's
+      emulator workflow for Commodore 64, 128, and PET targets.
+    rel: adjacent_workflow
+    sources:
+      - https://prog8.readthedocs.io/en/latest/introduction.html
+      - https://vice-emu.sourceforge.io/
 category: language-runtime
 package-manager:
   brew: prog8
