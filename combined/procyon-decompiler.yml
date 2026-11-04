@@ -8,25 +8,80 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Procyon began as Mike Strobel's suite of Java metaprogramming tools for code
-    generation and analysis. The repository groups together a core framework, reflection
-    framework, expression-tree API, compiler toolset, and Java decompiler, with the
-    libraries distributed through Maven Central under the `org.bitbucket.mstrobel` group
-    ID.
-  - >
-    `procyon-decompiler` is the standalone front end for the Java decompiler inside
-    Procyon's compiler tools. The upstream README describes the compiler toolset as
-    using class metadata and bytecode inspection/manipulation ideas based on Mono.Cecil
-    and a decompiler framework based on ILSpy, while the command package embeds
-    dependencies in a redistributable JAR.
-  - >
-    Adoption came from Java reverse-engineering and bytecode-analysis workflows rather
-    than from application runtime use. Package managers such as Homebrew, Debian/Ubuntu,
-    Fedora, and Arch expose the command so practitioners can decompile Java 5-and-later
-    class files from the shell, compare compiler output, inspect third-party binaries,
-    or plug Procyon into decompiler front ends alongside tools such as CFR and
-    FernFlower.
+  adoption-history:
+    - >
+      Procyon is distributed as libraries through Maven Central and as a standalone
+      decompiler through system package managers including Homebrew, Debian/Ubuntu,
+      Fedora, and Arch according to the supplied package map.
+    - >
+      The official README lists third-party front ends and Bytecode Viewer integration,
+      reflecting adoption in Java reverse-engineering workflows beyond direct
+      command-line use.
+  package-nerd-significance:
+    - >
+      Procyon is notable because the packaged command is one component of a broader Java
+      metaprogramming suite. It gives shell users a redistributable decompiler while
+      exposing the same engine through a documented API for tooling authors.
+  project-history:
+    - >
+      Mike Strobel began Procyon's decompiler to improve support for Java 5-and-later
+      language constructs, drawing inspiration from ILSpy and Mono.Cecil. The project
+      grew as a suite containing core, reflection, expression-tree, compiler-tooling,
+      and decompiler components.
+    - >
+      The standalone procyon-decompiler front end packages its dependencies in a
+      redistributable JAR. Its official documentation covers both console operation and
+      embedding through the procyon-compilertools API.
+  related-projects:
+    - ILSpy
+    - Mono.Cecil
+    - Fernflower
+    - Vineflower
+    - Java bytecode tooling
+  sources:
+    - https://github.com/mstrobel/procyon
+    - https://github.com/mstrobel/procyon/wiki/Decompiler-API
+    - https://github.com/mstrobel/procyon/wiki/Java-Decompiler
+    - source_facts.package-manager
+  summary:
+    - >
+      Procyon Decompiler is the standalone Java decompiler front end from the Procyon
+      metaprogramming and bytecode-analysis suite.
+  timeline:
+    - >
+      Early development: The decompiler was created to improve reconstruction of Java
+      5-and-later language features.
+    - >
+      2019: The official Java Decompiler and Decompiler API wiki documentation received
+      its documented revisions.
+    - >
+      Later releases: Support expanded to newer constructs including lambdas, records,
+      sealed types, switch expressions, and text blocks.
+  usage:
+    - >
+      Users pass Java classes or types to the command-line front end and select Java
+      source, raw bytecode, or bytecode-AST output. Tool authors can embed the engine
+      through the Decompiler API with configurable type loaders and decompiler settings.
+related-packages:
+  - id: brew:vineflower
+    reason: >
+      Choose Vineflower when modern Java-language coverage, multithreaded decompilation,
+      and an actively documented CLI/library are priorities; choose Procyon when its
+      broader reflection and bytecode-analysis suite is useful.
+    rel: alternative
+    sources:
+      - https://vineflower.org/
+      - https://vineflower.org/usage/
+      - https://github.com/mstrobel/procyon
+  - id: brew:fernflower
+    reason: >
+      Choose Fernflower when compatibility with the decompiler engine used by IntelliJ
+      IDEA is important; choose Procyon for its standalone front end and broader
+      metaprogramming APIs.
+    rel: alternative
+    sources:
+      - https://github.com/JetBrains/fernflower
+      - https://github.com/mstrobel/procyon
 category: developer-tools
 package-manager:
   brew: procyon-decompiler
