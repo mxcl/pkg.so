@@ -7,33 +7,57 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Qt Quick 3D Physics is the physics-simulation add-on for Qt Quick 3D. Qt announced
-    it for Qt 6.4 as a technology preview, alongside other Qt 6.4 modules, and described
-    it as a pure QML API layered on top of Qt Quick 3D. The module was promoted to full
-    support in Qt 6.5, after the Qt 6.4 technology-preview phase.
-  - >
-    The module integrates NVIDIA PhysX 4.1.2 under Qt's QML-facing API. Its purpose is
-    practical scene behavior rather than a general-purpose simulation framework:
-    developers add physics worlds, dynamic and static rigid bodies, collision shapes,
-    trigger-style overlap detection, character controllers, physical materials, gravity,
-    mass, density, friction, and mesh or height-field collision data to a Qt Quick 3D
-    scene. Qt's documentation states that it has no C++ API; users import
-    QtQuick3D.Physics in QML.
-  - >
-    Practitioners use qtquick3dphysics to replace hand-authored keyframe motion with
-    simulated interaction when objects need to collide, fall, roll, push, stack, or
-    respond to character movement. The package includes the cooker tool for preparing
-    physics collision data, and the documentation includes examples for simple scenes,
-    materials, mass, compound shapes, custom shapes, a cannon, an impeller, and a
-    character controller. API changes from the Qt 6.4 technology preview are documented,
-    which matters for code written against the first release.
-  - >
-    In distribution packaging, qtquick3dphysics is a narrow add-on above the Qt Quick 3D
-    stack. Homebrew packages it separately from qtquick3d and lists dependencies on
-    qtbase, qtdeclarative, qtquick3d, and qtshadertools. That shape matches its
-    ecosystem role: it is installed by projects that already chose Qt Quick 3D and need
-    rigid-body behavior, not by ordinary widget or 2D QML applications.
+  adoption-history:
+    - >
+      Qt Quick 3D Physics debuted as a technology preview in Qt 6.4 and left
+      technology-preview status with Qt 6.5. The transition included source-incompatible
+      renames and behavioral changes based on API review and user feedback.
+  package-nerd-significance:
+    - >
+      This is a narrowly scoped add-on rather than a general Qt dependency. Its separate
+      package makes the optional physics layer visible and avoids imposing the
+      simulation stack on ordinary Qt Quick or Qt Quick 3D applications.
+  project-history:
+    - >
+      Qt introduced Qt Quick 3D Physics in 2022 as a pure-QML simulation API layered on
+      Qt Quick 3D. Its first release supported rigid bodies, primitive and mesh
+      collision shapes, height fields, character control, and configurable properties
+      such as gravity, mass, density, and friction.
+    - >
+      The implementation uses the established PhysX engine internally while presenting
+      Qt-oriented QML types. Qt 6.5 stabilized the API, including the rename from
+      DynamicsWorld to PhysicsWorld.
+  related-projects:
+    - >
+      Qt Quick 3D supplies the scene, models, transforms, and renderer to which the
+      physics simulation is attached.
+  sources:
+    - https://doc.qt.io/qt-6/qtquick3dphysics-changes-6-5.html
+    - https://doc.qt.io/qt-6/qtquick3dphysics-index.html
+    - https://www.qt.io/blog/qt-6.4-released
+    - https://www.qt.io/blog/qt-quick-3d-physics-in-qt-6.4
+  summary:
+    - >
+      Qt Quick 3D Physics is a QML add-on that supplies rigid-body simulation,
+      collisions, triggers, joints, physical materials, and character control for Qt
+      Quick 3D scenes.
+  timeline:
+    - '2022: Qt 6.4 introduced Qt Quick 3D Physics as a technology preview.'
+    - '2023: Qt 6.5 promoted the module from technology preview and stabilized its API.'
+  usage:
+    - >
+      Applications import QtQuick3D.Physics and add a PhysicsWorld plus static, dynamic,
+      or kinematic bodies and collision shapes to a Qt Quick 3D scene. The cooker
+      utility prepares collision data for mesh and height-field workflows.
+related-packages:
+  - id: brew:qtquick3d
+    reason: >
+      Qt Quick 3D Physics is specifically layered on Qt Quick 3D and adds simulation
+      behavior to its rendered scenes.
+    rel: adjacent_workflow
+    sources:
+      - https://doc.qt.io/qt-6/qtquick3dphysics-index.html
+      - https://www.qt.io/blog/qt-quick-3d-physics-in-qt-6.4
 category: developer-tools
 package-manager:
   brew: qtquick3dphysics

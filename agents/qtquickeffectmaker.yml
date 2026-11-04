@@ -6,30 +6,71 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Qt Quick Effect Maker is a Qt tool for building shader effects for Qt Quick through
-    a mix of node editing, live preview, and GLSL code editing. Its role grew out of the
-    Qt 6 graphics transition, where Qt Quick effects had to fit the Rendering Hardware
-    Interface and the multi-backend shader workflow rather than the older OpenGL-centric
-    model. The tool is implemented with Qt Quick and Qt Quick Controls, is usable as a
-    standalone application, and is also integrated into Qt Design Studio.
-  - >
-    Qt Design Studio 3.8 integrated the Qt Effect Maker workflow, presenting it as a way
-    to create post-processing shader effects from reusable nodes such as blur, shadows,
-    noise, colorization, masks, and animated textures, then export the result as a QML
-    component. Qt 6.5 made the tool easier to obtain through the Qt installer under
-    Additional Libraries, and Qt's own effects guidance positioned it alongside
-    MultiEffect as part of the replacement path for common Qt Graphical Effects usage in
-    Qt 6.
-  - >
-    Practitioners use QQEM when a Qt Quick UI needs a custom visual effect that is more
-    maintainable or more performant than stacking runtime shader/image/layer effects.
-    Typical workflows involve experimenting in the live preview, combining built-in
-    nodes, editing shader code for specialized cases, porting selected Shadertoy-style
-    fragment shaders, and exporting QML/assets back into a Qt Quick or Qt Design Studio
-    project. The Homebrew formula packages the command-line executable as qqem, making
-    the standalone tool available outside the Qt Online Installer on macOS and
-    Linux/Homebrew systems.
+  adoption-history:
+    - >
+      Qt Design Studio 3.8 integrated Effect Maker in 2022, allowing effect projects to
+      be opened from the design environment and exported as QML components. Qt 6.5 then
+      listed Qt Quick Effect Maker among its new tools and made it available through the
+      Qt installer's Additional Libraries section.
+  package-nerd-significance:
+    - >
+      QQEM packages a specialized design tool independently of the Qt Quick runtime. It
+      exposes Qt 6's shader workflow in a designer-oriented application while still
+      permitting GLSL editing, making it useful to both visual designers and graphics
+      programmers.
+  project-history:
+    - >
+      Qt publicly introduced Qt Quick Effect Maker in October 2022 as an open-source
+      work in progress for creating performant Qt Quick shader effects. It combined a
+      visual node graph, a code editor, live preview, reusable effect nodes, and
+      automatic baking to Qt's cross-platform shader format.
+    - >
+      The project was designed around Qt Quick and the Rendering Hardware Interface
+      rather than the older OpenGL-specific effects stack. Exported components can be
+      used in Qt Quick and Qt Design Studio projects.
+  related-projects:
+    - Qt Quick consumes the generated QML and ShaderEffect components.
+    - >
+      Qt Shader Tools supplies qsb, the shader-baking pipeline used for Qt's multiple
+      graphics backends.
+    - Qt Design Studio embeds the Effect Maker workflow for UI designers.
+  sources:
+    - https://doc.qt.io/qt-6/qqem-installing.html
+    - https://doc.qt.io/qt-6/qtquickeffectmaker-index.html
+    - https://doc.qt.io/qt-6/whatsnew65.html
+    - https://www.qt.io/blog/introducing-qt-quick-effect-maker
+    - https://www.qt.io/blog/qt-design-studio-3.8-released
+  summary:
+    - >
+      Qt Quick Effect Maker, or QQEM, is a visual and code-based editor for authoring
+      high-performance custom shader effects for Qt Quick.
+  timeline:
+    - '2022: Qt publicly introduced Qt Quick Effect Maker.'
+    - '2022: Qt Design Studio 3.8 integrated the Effect Maker workflow.'
+    - '2023: Qt 6.5 added Qt Quick Effect Maker as an installable Qt tool.'
+  usage:
+    - >
+      Users combine built-in or custom effect nodes, edit GLSL where needed, inspect the
+      live preview, and export the result as QML for Qt Quick or Qt Design Studio.
+      Effect projects use the .qep format, but Qt does not document a shared per-user
+      configuration-file location.
+related-packages:
+  - id: brew:qtdeclarative
+    reason: >
+      Effect Maker exports QML shader-effect components that are consumed by Qt Quick
+      applications.
+    rel: adjacent_workflow
+    sources:
+      - https://www.qt.io/blog/qt-design-studio-3.8-released
+      - https://doc.qt.io/qt-6/qtquick-index.html
+  - id: brew:qtshadertools
+    reason: >
+      Effect Maker's live-preview and export workflow bakes shaders into Qt's
+      cross-platform qsb format supplied by Qt Shader Tools.
+    rel: adjacent_workflow
+    sources:
+      - https://www.qt.io/blog/introducing-qt-quick-effect-maker
+      - https://doc.qt.io/qt-6/qtshadertools-index.html
 tags:
   - cli
   - effects
@@ -47,11 +88,11 @@ provenance:
   docs-sources:
     - Official Qt Quick Effect Maker documentation.
   history-sources:
-    - https://doc.qt.io/qt-6/qtquickeffectmaker-index.html
     - https://doc.qt.io/qt-6/qqem-installing.html
+    - https://doc.qt.io/qt-6/qtquickeffectmaker-index.html
+    - https://doc.qt.io/qt-6/whatsnew65.html
+    - https://www.qt.io/blog/introducing-qt-quick-effect-maker
     - https://www.qt.io/blog/qt-design-studio-3.8-released
-    - https://www.qt.io/blog/a-short-guide-to-qt-quick-effects
-    - https://formulae.brew.sh/formula/qtquickeffectmaker
   repo-sources:
     - Official Qt code browser page for qt/qtquickeffectmaker.git.
   tags-sources:

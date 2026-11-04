@@ -8,36 +8,80 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Qt Declarative is the repository and package line for QML, Qt Quick, and related
-    declarative UI modules. Its roots are in Qt 4.7, where Qt Quick was introduced as a
-    UI creation kit made from the QML language, the QtDeclarative framework module, and
-    Qt Creator tooling. Nokia-era Qt positioned QML and Qt Quick as a way to build
-    fluid, animated, touch-oriented interfaces for desktop and mobile targets while
-    still allowing application logic and performance-sensitive pieces to remain in C++.
-  - >
-    Qt 5 changed the architecture and naming around the original QtDeclarative module.
-    The old Qt 4 module was replaced by Qt QML, which provides the engine and language
-    infrastructure, and Qt Quick, which provides the visual canvas and scene graph. Qt
-    Quick 2 moved QML rendering from the Qt 4 Graphics View approach to a retained scene
-    graph rendered through graphics APIs such as OpenGL, Vulkan, Metal, or Direct3D,
-    making QML a central part of Qt 5 and Qt 6 user-interface development.
-  - >
-    The repository name qtdeclarative persisted even though the public module names
-    became Qt Qml, Qt Quick, Qt Quick Controls, Qt Quick Layouts, Qt Quick Local
-    Storage, Qt Quick Test, and several labs modules. Developers use it by importing
-    QtQuick and related QML modules, writing declarative object trees with bindings,
-    states, transitions, animations, models, views, and JavaScript snippets, and
-    connecting those UIs to C++ through QObject properties, models, invokable methods,
-    and custom QML types.
-  - >
-    Distribution packaging mirrors that layered role. Homebrew exposes qtdeclarative as
-    a formula depending on qtbase and qtsvg, with build-time dependencies for
-    language-server and shader-tooling support. Debian and Ubuntu split the source into
-    many libraries and QML module packages, including Qt QML engine libraries, Qt Quick
-    runtime libraries, Qt Quick Controls, layouts, shapes, and qml command-line tools.
-    The result is that users may install a single qtdeclarative formula on macOS while
-    Linux users often install several qml6-module-* packages to satisfy QML imports.
+  adoption-history:
+    - >
+      Qt Quick became a cornerstone of Qt's application architecture. Distribution
+      packaging commonly exposes the underlying qtdeclarative repository separately even
+      though developers encounter its public modules as Qt QML, Qt Quick, Qt Quick
+      Controls, layouts, testing tools, and related QML tooling.
+  package-nerd-significance:
+    - >
+      The repository-to-module naming mismatch is notable to package maintainers:
+      qtdeclarative is the source package behind a broad collection of QML libraries and
+      command-line tools. It is a foundational dependency for many Qt add-ons rather
+      than merely a single library.
+  project-history:
+    - >
+      Qt 4.7 introduced Qt Quick as a UI creation kit combining the QML language, the
+      QtDeclarative C++ engine, and Qt Creator integration. It targeted fluid, animated
+      interfaces while preserving integration with Qt's C++ object system.
+    - >
+      In the Qt 5 and Qt 6 architecture, Qt QML provides the language and engine
+      infrastructure while Qt Quick supplies the visual canvas, input, models, views,
+      and animation types. Qt Quick 2 uses a retained scene graph capable of rendering
+      through OpenGL, Vulkan, Metal, or Direct3D.
+  related-projects:
+    - Qt Quick 3D extends the Qt Quick scene graph with spatial content.
+    - Qt Lottie Animation renders or converts Lottie assets for use in Qt Quick.
+    - Qt Quick Effect Maker generates shader effects for Qt Quick applications.
+  sources:
+    - https://code.qt.io/cgit/qt/qtdeclarative.git/
+    - https://doc.qt.io/Archives/qt-4.7/qt4-7-intro.html
+    - https://doc.qt.io/Archives/qt-4.7/qtquick.html
+    - https://doc.qt.io/qt-6/qtqml-index.html
+    - https://doc.qt.io/qt-6/qtquick-index.html
+    - https://doc.qt.io/qt-6/qtquick-visualcanvas-scenegraph.html
+  summary:
+    - >
+      Qt Declarative is the source repository and distribution package line for QML, Qt
+      Quick, and their associated declarative UI libraries and developer tools.
+  timeline:
+    - '2010: Qt 4.7 introduced Qt Quick, QML, and the QtDeclarative module.'
+    - '2012: Qt 5 established Qt QML and Qt Quick 2 as core parts of the framework.'
+    - >
+      2020: Qt 6 moved the Qt Quick rendering stack onto the cross-platform Rendering
+      Hardware Interface.
+  usage:
+    - >
+      Developers write object trees, bindings, states, transitions, animations, and
+      JavaScript logic in QML, then connect them to C++ through properties, models,
+      methods, and registered QML types. The package also supplies tools such as
+      qmllint, qmlformat, qmlls, qmlscene, and qmlprofiler.
+related-packages:
+  - id: brew:qtquick3d
+    reason: >
+      Use Qt Quick 3D when a Qt Quick interface needs integrated spatial content and
+      mixed 2D/3D scenes.
+    rel: adjacent_workflow
+    sources:
+      - https://doc.qt.io/qt-6/qtquick3d-index.html
+      - https://doc.qt.io/qt-6/qtquick-index.html
+  - id: brew:qtlottie
+    reason: >
+      Qt Lottie Animation loads or converts Lottie motion assets into components
+      rendered inside Qt Quick applications.
+    rel: adjacent_workflow
+    sources:
+      - https://doc.qt.io/qt-6/qtlottieanimation-index.html
+      - https://doc.qt.io/qt-6/lottietoqml.html
+  - id: brew:qtquickeffectmaker
+    reason: >
+      Qt Quick Effect Maker visually authors and exports custom shader effects for use
+      with Qt Quick items.
+    rel: adjacent_workflow
+    sources:
+      - https://doc.qt.io/qt-6/qtquickeffectmaker-index.html
+      - https://www.qt.io/blog/introducing-qt-quick-effect-maker
 category: developer-tools
 package-manager:
   brew: qtdeclarative

@@ -7,36 +7,84 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Qt Quick 3D was introduced in 2019 as a high-level 3D API for Qt Quick. The project
-    was framed as an evolution of Qt 3D Studio's UI-oriented 3D workflow rather than a
-    replacement for the lower-level Qt 3D module. The development discussion around the
-    repository request described the goal as reducing parallel 3D/UI stacks by extending
-    Qt Quick with a 3D API and unifying the tooling story around Qt Design Studio.
-  - >
-    The module appeared as a technology preview in Qt 5.14 and became fully supported in
-    Qt 5.15. Qt's 5.15 release notes emphasized integration of 3D content into Qt Quick
-    applications, support for mixing 2D Qt Quick content inside 3D scenes,
-    post-processing effects, custom geometry APIs, quaternion-based rotations,
-    spotlights, and Qt Design Studio support. Qt 6 deepened the integration by moving Qt
-    Quick 3D onto the shared Rendering Hardware Interface used by Qt Quick, allowing the
-    same rendering stack to target OpenGL, Vulkan, Metal, and Direct3D.
-  - >
-    Practitioners use Qt Quick 3D when they want 3D content inside a Qt Quick UI without
-    embedding a separate game engine or writing a full custom renderer. QML types such
-    as View3D, Model, Camera, Light, materials, effects, and animation types let UI
-    developers describe spatial scenes declaratively. The repository and documentation
-    also cover asset import, physically based materials, image-based lighting, picking,
-    particles, custom materials, and tooling such as balsam for conditioning 3D assets.
-  - >
-    The packaging tells the same story: qtquick3d is an add-on module above qtbase and
-    qtdeclarative, with dependencies such as assimp for model import, Qt Quick Timeline
-    for keyframe animation, and Qt Shader Tools for shader processing. Homebrew packages
-    the module separately, and the upstream README documents both Qt Installer
-    installation and standalone source builds using qt-configure-module. Its ecosystem
-    role is UI-centric 3D: dashboards, product visualizers, embedded interfaces,
-    design-studio prototypes, and applications that mix 2D controls with spatial
-    content.
+  adoption-history:
+    - >
+      Qt Quick 3D shipped as a technology preview in Qt 5.14 and became fully supported
+      in Qt 5.15. It was positioned as the unified choice for UI-oriented 3D content,
+      especially where applications need to combine conventional Qt Quick controls with
+      spatial scenes.
+    - >
+      Qt 6 moved Qt Quick 3D onto the common Rendering Hardware Interface. This allowed
+      the same scene stack to target OpenGL, Vulkan, Metal, and Direct3D and aligned its
+      graphics configuration with ordinary Qt Quick applications.
+  package-nerd-significance:
+    - >
+      Qt Quick 3D is a separately packaged add-on, but upstream documents qtdeclarative
+      and qtshadertools as required when building it from source. That dependency
+      structure makes it a useful map of Qt 6's layered graphics architecture: QML and
+      the scene graph below, shader conditioning alongside, and optional physics and
+      timeline modules above.
+  project-history:
+    - >
+      Qt announced Qt Quick 3D in 2019 as a high-level 3D API for Qt Quick, drawing on
+      the Qt 3D Studio rendering engine while seeking a single runtime, scene graph,
+      animation framework, and design workflow for 2D and 3D interfaces.
+    - >
+      The initial technology preview arrived with Qt 5.14. Qt 5.15 added a supported
+      release with improved 2D/3D integration, post-processing effects, custom geometry,
+      quaternion rotations, spotlights, and Qt Design Studio support.
+  related-projects:
+    - Qt Quick provides the 2D scene and QML engine that Qt Quick 3D extends.
+    - Qt Shader Tools supplies the cross-platform shader pipeline required by the module.
+    - Qt Quick 3D Physics adds simulated physical behavior to Qt Quick 3D scenes.
+  sources:
+    - https://doc.qt.io/qt-6/qtquick3d-changes-qt6.html
+    - https://doc.qt.io/qt-6/qtquick3d-index.html
+    - https://www.qt.io/blog/2019/08/14/introducing-qt-quick-3d-high-level-3d-api-qt-quick
+    - https://www.qt.io/blog/qt-5.14-has-released
+    - https://www.qt.io/blog/qt-5.15-released
+  summary:
+    - >
+      Qt Quick 3D is Qt's high-level QML and C++ API for embedding 3D content and user
+      interfaces within Qt Quick scenes.
+  timeline:
+    - '2019: Qt announced Qt Quick 3D and its unified 2D/3D design goals.'
+    - '2019: Qt 5.14 shipped Qt Quick 3D as a technology preview.'
+    - '2020: Qt 5.15 promoted Qt Quick 3D to fully supported status.'
+    - '2020: Qt 6 migrated Qt Quick 3D to the common Rendering Hardware Interface.'
+  usage:
+    - >
+      Developers declare scenes with View3D, Model, Camera, Light, material, effect,
+      particle, and animation types. Common uses include product visualizers, instrument
+      panels, embedded displays, design prototypes, and applications mixing 2D controls
+      with spatial content. Asset-conditioning and diagnostic tools are included in the
+      package.
+related-packages:
+  - id: brew:qtdeclarative
+    reason: >
+      Qt Quick 3D extends the Qt Quick scene graph and requires the qtdeclarative
+      modules and tools when built from source.
+    rel: adjacent_workflow
+    sources:
+      - https://doc.qt.io/qt-6/qtquick3d-index.html
+      - https://doc.qt.io/qt-6/qtquick3d-architecture.html
+  - id: brew:qtshadertools
+    reason: >
+      Qt Quick 3D requires Qt Shader Tools for its cross-platform shader pipeline and
+      shader conditioning workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://doc.qt.io/qt-6/qtquick3d-index.html
+      - https://doc.qt.io/qt-6/qtquick3d-requirements.html
+      - https://doc.qt.io/qt-6/qtshadertools-index.html
+  - id: brew:qtquick3dphysics
+    reason: >
+      Qt Quick 3D Physics adds rigid bodies, collision shapes, physical materials, and
+      character controllers to Qt Quick 3D scenes.
+    rel: adjacent_workflow
+    sources:
+      - https://doc.qt.io/qt-6/qtquick3dphysics-index.html
+      - https://doc.qt.io/qt-6/qtquick3d-index.html
 category: developer-tools
 package-manager:
   brew: qtquick3d

@@ -7,37 +7,63 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Qt Lottie Animation brings the Lottie and Bodymovin animation format into Qt Quick.
-    Lottie files are JSON-based vector animation files that grew out of the Bodymovin
-    Adobe After Effects exporter and Airbnb's cross-platform Lottie player work. Qt
-    announced Qt Lottie as a technology preview for Qt 5.13, describing it as a way for
-    engineers and UI designers to embed Adobe After Effects animations into Qt Quick
-    applications without rebuilding the animation by hand in code.
-  - >
-    Qt 5.15 promoted Qt Lottie from technology preview to a supported module. The
-    module's practical value is in designer-developer handoff: designers export motion
-    graphics from After Effects via Bodymovin or compatible Lottie tooling, and Qt
-    developers load those assets through QML. The QML API exposes a LottieAnimation item
-    with playback controls such as starting, pausing, reversing, and changing sources,
-    while the module remains separate from Qt Quick itself so applications can avoid the
-    dependency when they do not need Lottie support.
-  - >
-    The implementation has two main workflows. LottieAnimation renders through an
-    intermediate buffer using the QPainter software renderer, which can be acceptable
-    for modest animations but can impose size and hardware limits. The lottietoqml
-    command-line tool and qt_target_qml_from_lottie CMake helper convert known Lottie
-    files into QML so the Qt Quick renderer can handle them with hardware acceleration;
-    later Qt Quick VectorImage integration also uses lottietoqml functionality to load
-    Lottie files through the vector-image path.
-  - >
-    Package managers expose qtlottie as a small graphics add-on above qtbase and
-    qtdeclarative. Homebrew describes the formula as displaying graphics and animations
-    exported by Bodymovin and depends on the Qt base and QML stack. The module is useful
-    in application splash screens, onboarding flows, product UIs, embedded displays, and
-    other places where teams want compact vector animation assets, with the caveat that
-    Qt documents unsupported Lottie features such as expressions, some text/assets, and
-    several layer, shape, and effect properties.
+  adoption-history:
+    - >
+      Qt Lottie entered Qt 5.14 as a technology preview and became a fully supported
+      module in Qt 5.15. Its adoption path centers on designer-to-developer handoff:
+      motion graphics exported from Adobe After Effects can be incorporated into Qt
+      applications without manually recreating every animation.
+  package-nerd-significance:
+    - >
+      The package illustrates Qt's modular distribution model: Lottie support is shipped
+      independently above the Qt Quick stack. It also offers both a software-rendered
+      runtime item and an ahead-of-time conversion workflow, giving packagers and
+      application developers a clear size, deployment, and performance tradeoff.
+  project-history:
+    - >
+      Qt Lottie Animation implements playback for the JSON-based Lottie animation format
+      commonly exported by the Bodymovin plugin. The official Qt repository contains
+      release branches beginning with the Qt 5 era.
+    - >
+      The module later added lottietoqml, which converts known assets into Qt Quick
+      primitives. Newer Qt releases can also use its conversion functionality through Qt
+      Quick's VectorImage path.
+  related-projects:
+    - >
+      Qt Quick supplies the QML scene and hardware-accelerated primitives used by
+      converted animations.
+    - Adobe After Effects and Bodymovin-compatible exporters produce the source Lottie assets.
+  sources:
+    - https://code.qt.io/cgit/qt/qtlottie.git/
+    - https://doc.qt.io/qt-6/lottietoqml.html
+    - https://doc.qt.io/qt-6/qtlottieanimation-index.html
+    - https://www.qt.io/blog/qt-5.15-released
+  summary:
+    - >
+      Qt Lottie Animation is Qt's module and toolset for displaying or converting Lottie
+      vector animations in Qt Quick applications.
+  timeline:
+    - '2019: Qt Lottie appeared in the Qt 5 series as a technology-preview module.'
+    - '2020: Qt 5.15 promoted Qt Lottie to fully supported status.'
+    - >
+      2024: Qt Quick's VectorImage integration expanded the available Lottie conversion
+      workflow.
+  usage:
+    - >
+      Applications can load trusted Lottie files with the LottieAnimation QML item,
+      which uses an intermediate buffer and software rendering. For compile-time assets,
+      lottietoqml or qt_target_qml_from_lottie converts animation JSON into QML
+      primitives that use Qt Quick's hardware-accelerated renderer.
+related-packages:
+  - id: brew:qtdeclarative
+    reason: >
+      Qt Lottie relies on Qt Quick for its QML API and for hardware-accelerated
+      rendering of animations converted by lottietoqml.
+    rel: adjacent_workflow
+    sources:
+      - https://doc.qt.io/qt-6/qtlottieanimation-index.html
+      - https://doc.qt.io/qt-6/lottietoqml.html
+      - https://doc.qt.io/qt-6/qtquick-index.html
 category: media
 package-manager:
   brew: qtlottie
