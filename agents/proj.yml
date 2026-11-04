@@ -13,33 +13,73 @@ config-file-location:
     - '%LOCALAPPDATA%\proj\proj.ini'
 credentials-file-location: null
 history:
-  - >
-    PROJ descends from Gerald I. Evenden's cartographic projection work at the U.S.
-    Geological Survey. The historical line runs through Unix-oriented projection
-    procedures documented in USGS Open-File Report 90-284 and the PROJ.4 lineage, where
-    command-line filters and a C library turned longitude/latitude coordinates and
-    projected coordinates into a reusable Unix geospatial component.
-  - >
-    The project began as cartographic projection software and then expanded as
-    geospatial software needed datum shifts and broader coordinate reference system
-    transformations. The PROJ documentation describes this evolution from a projection
-    application into software supporting more than a hundred projections and geodetic
-    transformation techniques. In 2019, PROJ became an Open Source Geospatial Foundation
-    project governed by the PROJ Project Steering Committee.
-  - >
-    PROJ's ecosystem role is foundational: it is the coordinate-transformation engine
-    beneath GIS applications, spatial databases, command-line workflows, and language
-    bindings. Tools such as proj, invproj, cs2cs, geod, cct, gie, projinfo, and projsync
-    expose that machinery directly, while libraries and applications such as GRASS GIS
-    use PROJ through wrapper APIs for projection and datum operations.
-  - >
-    Practitioners use PROJ both interactively and as infrastructure. GIS users invoke
-    command-line tools to inspect CRS definitions, transform coordinates, calculate
-    geodesics, run transformation tests, and synchronize grid data; developers link
-    against the library through C/C++ APIs or higher-level bindings. Its packaging under
-    names such as proj and libproj-dev across Homebrew, Debian, Ubuntu, Fedora, Arch,
-    Alpine, Nix, MacPorts, and openSUSE reflects its status as a shared geospatial
-    dependency rather than a single end-user application.
+  adoption-history:
+    - >
+      PROJ became foundational geospatial infrastructure. Its official user list
+      includes GDAL, GRASS GIS, MapServer, PDAL, PostGIS, QGIS, R, GeoTIFF software,
+      national mapping authorities, and proprietary mapping products.
+  package-nerd-significance:
+    - >
+      PROJ is both a command-line toolkit and a native library beneath a large part of
+      the GIS stack. Package maintainers must coordinate its library ABI, SQLite CRS
+      database, transformation grids, and downstream consumers such as GDAL.
+    - >
+      The modern package exposes specialized Unix-friendly utilities including `proj`,
+      `cs2cs`, `cct`, `geod`, `projinfo`, and `projsync`, while applications typically
+      consume the same transformation engine as a library.
+  project-history:
+    - >
+      PROJ originated in Gerald I. Evenden's work at the United States Geological
+      Survey. The first incarnation appeared in 1983, followed by PROJ.2, PROJ.3, and
+      the long-lived PROJ.4 line.
+    - >
+      After PROJ.4 remained in use for more than 25 years, the project decoupled its
+      name from its major version and returned to the name PROJ. Development also
+      expanded beyond cartographic projections into general coordinate-reference-system
+      and geodetic transformations.
+  related-projects:
+    - >
+      GDAL is a principal downstream geospatial library and uses PROJ for coordinate
+      transformation. Other documented consumers include QGIS, GRASS GIS, MapServer,
+      PDAL, PostGIS, and R.
+  sources:
+    - https://proj.org/en/stable/about.html
+    - https://proj.org/en/stable/apps/index.html
+    - https://proj.org/en/stable/faq.html
+    - https://proj.org/en/stable/resource_files.html
+    - https://proj.org/en/stable/users.html
+  summary:
+    - >
+      PROJ is an open-source cartographic projection and coordinate-transformation
+      library with a suite of command-line programs and a long history in Unix and GIS
+      software.
+  timeline:
+    - '1983: The first incarnation of PROJ appeared.'
+    - 'PROJ.4 era: The fourth major line remained in widespread use for more than 25 years.'
+    - >
+      2019: PROJ 6 broadened the modern CRS and transformation architecture and removed
+      legacy APIs.
+    - '2020: PROJ 7 introduced `proj.ini` and the modern network-enabled resource model.'
+  usage:
+    - >
+      CLI users transform coordinates, inspect coordinate reference systems, calculate
+      geodesics, test transformation pipelines, and synchronize transformation grids.
+      Developers access the same machinery through the C or C++ APIs and language
+      bindings.
+    - >
+      `proj.ini` controls network-related behavior and is searched in the
+      platform-specific user-writable PROJ directory. The `PROJ_DATA` environment
+      variable and API search paths can select additional resource directories.
+related-packages:
+  - id: brew:gdal
+    reason: >
+      Use GDAL alongside PROJ when transforming raster or vector datasets: GDAL handles
+      geospatial formats and delegates coordinate transformations to PROJ.
+    rel: adjacent_workflow
+    sources:
+      - https://proj.org/en/stable/faq.html
+      - https://proj.org/en/stable/users.html
+      - https://gdal.org/en/stable/about.html
 tags:
   - cartography
   - cli
@@ -69,11 +109,10 @@ provenance:
       under /en/stable/.
   history-sources:
     - https://proj.org/en/stable/about.html
-    - https://github.com/OSGeo/PROJ
-    - https://pubs.usgs.gov/publication/ofr90284
-    - https://grass.osgeo.org/programming8/projlib.html
-    - https://formulae.brew.sh/formula/proj
-    - source_facts.__source_record.package-manager
+    - https://proj.org/en/stable/apps/index.html
+    - https://proj.org/en/stable/faq.html
+    - https://proj.org/en/stable/resource_files.html
+    - https://proj.org/en/stable/users.html
   repo-sources:
     - >
       source_facts.repo is already populated with https://github.com/OSGeo/PROJ, so repo

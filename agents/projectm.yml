@@ -7,38 +7,83 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    projectM grew out of the long afterlife of MilkDrop, Ryan Geiss's Winamp visualizer,
-    by reimplementing the MilkDrop style as an open-source, cross-platform visualization
-    library. Accounts of the project place its beginnings in the early 2000s as an
-    attempt to preserve MilkDrop-compatible presets outside the original Winamp and
-    DirectX environment. That origin explains projectM's enduring design center: preset
-    compatibility and real-time audio-reactive visuals rather than a single media-player
-    integration.
-  - >
-    The project evolved from an application-oriented visualizer into libprojectM, a
-    reusable C and C++ library. The library parses MilkDrop-style presets, analyzes PCM
-    audio with beat detection and FFT, applies preset equations and shaders, and renders
-    through OpenGL. Presets are part of the broader ecosystem rather than the core
-    library: projectM's documentation distinguishes the library from separate preset
-    packs, including MilkDrop 1 and 2 collections and community packs.
-  - >
-    Adoption has been strongest where MilkDrop nostalgia, live visuals, media-player
-    integration, and embeddable rendering overlap. The project lists third-party
-    integrations in Kodi, VLC, Silverjuke, and earlier XMMS, Winamp, ALSA, JACK, and
-    GStreamer-related code paths, while packagers ship it as `projectm`,
-    `libprojectm-dev`, or platform-specific library packages. Practitioners use it
-    either as the standalone SDL visualizer or as a rendering engine embedded in
-    players, VJ tools, screensavers, and audio applications that need an existing preset
-    language and an OpenGL visualization core.
-  - >
-    The packaging story reflects that split role. Homebrew exposes executables such as
-    `projectMSDL` and `projectM-unittest`, Linux distributions package the library and
-    development headers, and the upstream README asks package maintainers to treat
-    libprojectM as the main artifact while considering frontends as examples or separate
-    applications. In the audiovisual open-source ecosystem, projectM's main role is as
-    the portable compatibility layer that kept a large body of MilkDrop preset culture
-    usable after the original Winamp plugin ceased to be the default target.
+  adoption-history:
+    - >
+      projectM found a niche wherever MilkDrop preset culture, cross-platform media
+      software, and embeddable visualization overlap. Upstream documents third-party
+      integrations with Kodi, VLC, Silverjuke, and earlier audio frameworks and players.
+    - >
+      Linux and Unix package collections commonly separate the visualization library and
+      development headers from frontends, while the Homebrew package also exposes the
+      SDL frontend.
+  package-nerd-significance:
+    - >
+      projectM preserved a large body of MilkDrop-compatible presets outside the
+      original Winamp and DirectX environment. It gives package maintainers and media
+      applications a reusable open-source engine instead of tying visualizations to one
+      player.
+    - >
+      The package is unusual in being simultaneously a native C/C++ library, an OpenGL
+      rendering engine, a compatibility layer for a community-authored preset language,
+      and a source of standalone example frontends.
+  project-history:
+    - >
+      projectM was initiated in 2003 and released in 2004 to reproduce MilkDrop-style
+      music visualization on non-Windows and open-source platforms.
+    - >
+      Its core became `libprojectM`, which analyzes audio using FFT and related
+      techniques, evaluates MilkDrop-compatible preset scripts, and renders responsive
+      graphics through OpenGL. Preset packs are maintained separately from the core
+      library.
+  related-projects:
+    - >
+      MilkDrop, originally developed by Ryan Geiss for Winamp, supplied the preset
+      language and visual tradition projectM reimplements.
+    - >
+      The upstream project lists Kodi and VLC as third-party integrations of
+      `libprojectM` and maintains separate repositories for preset and texture packs.
+  sources:
+    - https://github.com/projectM-visualizer/projectm
+    - https://github.com/projectM-visualizer/projectm/wiki
+    - https://projectm-visualizer.org/docs/user/
+  summary:
+    - >
+      projectM is an open-source, cross-platform music-visualization library and SDL
+      frontend compatible with MilkDrop presets.
+  timeline:
+    - '2003: Development of projectM began.'
+    - '2004: projectM was released under the LGPL.'
+    - >
+      Later development: The project evolved around reusable `libprojectM`, OpenGL
+      rendering, and separately distributed preset packs.
+  usage:
+    - >
+      End users can run the SDL frontend for real-time audio visualization and load
+      MilkDrop-compatible presets. Developers embed `libprojectM` in media players, VJ
+      tools, screensavers, and other audio applications.
+    - >
+      A usable installation also needs preset content; upstream explicitly notes that
+      the core library itself does not ship presets and points users to separate
+      official preset and texture repositories.
+related-packages:
+  - id: cask:kodi
+    reason: >
+      Choose Kodi when you want a full media-center frontend with a documented
+      third-party projectM visualization integration rather than the standalone SDL
+      frontend.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/projectM-visualizer/projectm
+      - https://kodi.tv/about/
+  - id: cask:vlc
+    reason: >
+      Choose VLC when you want general-purpose media playback that can participate in
+      the projectM ecosystem through the third-party integration listed by projectM
+      upstream.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/projectM-visualizer/projectm
+      - https://www.videolan.org/vlc/
 tags:
   - audio-visualization
   - cli
@@ -69,11 +114,9 @@ provenance:
     - Official GitHub README points developers to the wiki for developer documentation.
     - Official projectM website hosts user documentation under /docs/user/.
   history-sources:
-    - https://projectm-visualizer.org/
     - https://github.com/projectM-visualizer/projectm
-    - https://lwn.net/Articles/750152/
-    - https://spiegelmock.com/2018/04/07/projectm-music-visualizer-status-update/
-    - source_facts.package-manager
+    - https://github.com/projectM-visualizer/projectm/wiki
+    - https://projectm-visualizer.org/docs/user/
   repo-sources:
     - >
       source_facts.repo is already populated with
