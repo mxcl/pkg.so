@@ -6,56 +6,93 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PyTorch was created at Facebook AI Research as a Python-first successor in the Torch
-    lineage, pairing tensor computation with GPU acceleration and a dynamic
-    computation-graph style that appealed to researchers iterating on neural-network
-    architectures. The first public wave of PyTorch adoption centered on this imperative
-    programming model: users wrote normal Python control flow, inspected tensors and
-    gradients interactively, and relied on autograd rather than constructing a static
-    graph ahead of execution.
-  - >
-    The framework's early growth was driven by research ergonomics. Facebook's 2018
-    PyTorch 1.0 announcement described the first version as having launched a little
-    over a year earlier and noted that its speed, productivity, and support for dynamic
-    graphs had made it popular with AI researchers; the same announcement cited more
-    than 1.1 million downloads and strong arXiv citation momentum. That period
-    established PyTorch as a default choice for papers, prototypes, teaching material,
-    and model code shared in Python notebooks or repositories.
-  - >
-    PyTorch 1.0 marked the project's major transition from research tool to
-    research-and-production platform. The 1.0 roadmap and Facebook engineering
-    announcement tied PyTorch together with Caffe2 and ONNX: Caffe2 contributed
-    production-oriented deployment capabilities, ONNX provided a model-exchange format,
-    and PyTorch kept the flexible front end. That merger made the ecosystem less about
-    choosing separate research and serving frameworks and more about authoring in
-    PyTorch, then optimizing, exporting, scripting, tracing, or embedding models for
-    deployment.
-  - >
-    The project's governance changed in 2022 when PyTorch moved from Meta to the Linux
-    Foundation as the PyTorch Foundation. The founding-member list included AMD, AWS,
-    Google, Meta, Microsoft, and NVIDIA, which reflected the framework's role as shared
-    infrastructure across cloud providers, accelerator vendors, and AI application
-    companies. The foundation model put business governance in a neutral open-source
-    home while leaving technical decisions with maintainers.
-  - >
-    Practitioners use PyTorch at several layers of the machine-learning stack.
-    Researchers and model developers build modules with torch tensors, autograd,
-    optimizers, datasets, and domain libraries; infrastructure teams use distributed
-    training primitives and launchers such as torchrun for multi-process jobs;
-    production teams lean on compilation, export, quantization, C++ integration, and
-    accelerator backends when moving models out of notebooks and training scripts.
-    Packaging spans Python wheels and conda packages for most users, native
-    libtorch-style packages for C++ users, and operating-system packages such as
-    Homebrew's pytorch formula for environments where system package management matters.
-  - >
-    The ecosystem around PyTorch expanded into domain libraries, training frameworks,
-    model hubs, compiler and inference projects, and foundation-governed companion
-    projects. Its importance comes less from a single executable and more from the
-    conventions it established: eager tensor code as ordinary Python, composable
-    nn.Module model definitions, a large CUDA and accelerator backend surface, and a
-    community expectation that research code can often become the starting point for
-    production code rather than a disposable prototype.
+  adoption-history:
+    - >
+      PyTorch initially won adoption among AI researchers through its imperative,
+      Python-first interface and dynamic computation graphs. The project's first-year
+      retrospective documented a rapidly growing ecosystem of domain libraries, research
+      use, meetups, and model-export work.
+    - >
+      PyTorch 1.0 broadened that appeal toward production by incorporating
+      Caffe2-derived deployment capabilities and introducing a path from eager research
+      code to tracing, compilation, and export. The project subsequently became shared
+      infrastructure across academia, cloud providers, hardware vendors, and AI
+      application developers.
+  package-nerd-significance:
+    - >
+      PyTorch helped make eager tensor programs written as ordinary Python a mainstream
+      deep-learning workflow. Package maintainers care about its unusually broad binary
+      surface: Python bindings, native libraries, CPU and accelerator backends,
+      distributed launch tools, and closely coordinated domain packages must all remain
+      compatible.
+    - >
+      The Homebrew formula is useful where PyTorch is managed as system software rather
+      than solely inside a Python environment. Its `torchrun` executable also makes the
+      package directly relevant to command-line and distributed-training workflows.
+  project-history:
+    - >
+      Development began in 2016 among contributors from the Lua Torch community, with
+      substantial support from Facebook AI Research and participation from other
+      organizations. PyTorch launched publicly in 2017 as a tensor and
+      automatic-differentiation framework designed for flexible neural-network research.
+    - >
+      The PyTorch 1.0 effort combined PyTorch's research-oriented frontend with
+      production capabilities associated with Caffe2 and ONNX. Later compiler work added
+      `torch.compile` while retaining eager execution as the normal programming model.
+    - >
+      In 2022, governance moved from Meta to the PyTorch Foundation under the Linux
+      Foundation. This established a neutral organizational home supported by major
+      cloud and accelerator companies while technical direction remained with project
+      maintainers.
+  related-projects:
+    - Lua Torch supplied the project lineage and part of its original contributor community.
+    - >
+      Caffe2 contributed production-oriented capabilities during the development of
+      PyTorch 1.0.
+    - >
+      ONNX provided an interchange route for exporting models to other runtimes and
+      hardware stacks.
+    - >
+      The wider official ecosystem includes torchvision, torchaudio, TorchRL,
+      ExecuTorch, torchao, and distributed and compiler components.
+  sources:
+    - https://github.com/pytorch/pytorch#readme
+    - https://pytorch.org/blog/PyTorchfoundation/
+    - https://pytorch.org/blog/a-year-in/
+    - https://pytorch.org/blog/pytorch-the-open-language-of-ai/
+    - https://pytorch.org/blog/the-road-to-1_0/
+  summary:
+    - >
+      PyTorch is an open-source tensor and deep-learning framework that combines a
+      Python-first eager programming model with automatic differentiation, accelerator
+      support, distributed training, compilation, and production deployment facilities.
+  timeline:
+    - '2016: Development begins among members of the Lua Torch community.'
+    - '2017: PyTorch launches publicly.'
+    - >
+      2018: The PyTorch 1.0 initiative combines the research frontend with Caffe2
+      production capabilities.
+    - '2022: PyTorch joins the Linux Foundation under the new PyTorch Foundation.'
+    - '2023: PyTorch 2.0 introduces `torch.compile` while preserving eager-mode development.'
+  usage:
+    - >
+      Researchers and developers use tensors, autograd, `torch.nn`, optimizers, data
+      utilities, and domain libraries to build and train models on CPUs, GPUs, and other
+      accelerators.
+    - >
+      Infrastructure teams use distributed primitives and `torchrun` for multi-process
+      training. Deployment workflows may use compilation, export, quantization, native
+      C++ integration, or specialized runtimes from the wider PyTorch ecosystem.
+related-packages:
+  - id: brew:libtensorflow
+    reason: >
+      Choose libtensorflow when an application needs TensorFlow's stable,
+      language-binding-oriented C interface; PyTorch instead emphasizes a Python-first
+      eager tensor and autograd workflow.
+    rel: alternative
+    sources:
+      - https://github.com/pytorch/pytorch#readme
+      - https://www.tensorflow.org/install/lang_c
 tags:
   - ai
   - cli
@@ -86,14 +123,11 @@ provenance:
       source_facts.homepage is the official PyTorch site; the official documentation is
       hosted under pytorch.org/docs.
   history-sources:
-    - >
-      https://engineering.fb.com/2018/05/02/ai-research/announcing-pytorch-1-0-for-both-research-and-production/
+    - https://github.com/pytorch/pytorch#readme
+    - https://pytorch.org/blog/PyTorchfoundation/
+    - https://pytorch.org/blog/a-year-in/
+    - https://pytorch.org/blog/pytorch-the-open-language-of-ai/
     - https://pytorch.org/blog/the-road-to-1_0/
-    - https://caffe2.ai/blog/2018/05/02/Caffe2_PyTorch_1_0.html
-    - https://pytorch.org/blog/pytorchfoundation/
-    - https://pytorch.org/blog/join-pytorch/
-    - https://docs.pytorch.org/tutorials/beginner/dist_overview.html
-    - https://formulae.brew.sh/formula/pytorch
   repo-sources:
     - >
       source_facts.repo already provides the official repository
