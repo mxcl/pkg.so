@@ -1,11 +1,116 @@
 id: brew:wordcraft-cli
-display-name: wordcraft-cli
+display-name: WordCraft CLI
 homepage: https://getartcraft.com/apps/wordcraft
 repo: https://github.com/storytold/wordcraft
+docs:
+  - https://github.com/storytold/wordcraft/blob/main/docs/control-protocol.md
+  - https://github.com/storytold/wordcraft/blob/main/docs/mcp.md
+  - https://github.com/storytold/wordcraft/blob/main/README.md
+  - https://getartcraft.com/apps/wordcraft
+config-file-location:
+  linux:
+    - $XDG_CONFIG_HOME/wordcraft
+    - ~/.config/wordcraft
+  macos: ~/Library/Application Support/WordCraft
+  windows: '%APPDATA%\WordCraft'
+credentials-file-location:
+  linux:
+    - $XDG_CONFIG_HOME/wordcraft/control-key.<instance>
+    - ~/.config/wordcraft/control-key.<instance>
+  macos: ~/Library/Application Support/WordCraft/control-key.<instance>
+  windows: '%APPDATA%\WordCraft\control-key.<instance>'
+history:
+  adoption-history:
+    - >
+      WordCraft distributes desktop, command-line, web, and MCP interfaces from one Rust
+      workspace. The CLI makes the document engine available to shell scripts and
+      headless automation, while MCP clients can either run the engine directly or drive
+      the live desktop application.
+    - >
+      Official releases provide native builds across major desktop systems. The project
+      remains explicitly alpha software, with its roadmap publishing feature-parity and
+      readiness assessments rather than presenting the application as a finished
+      office-suite replacement.
+  package-nerd-significance:
+    - >
+      WordCraft CLI is unusual among document packages because conversion, structural
+      JSON inspection, scripted editing, rendering, and agent automation share an
+      editable word-processing engine rather than only a markup-conversion pipeline.
+    - >
+      The MCP server's file-access boundaries and the live application's short-lived
+      control keys make unattended document editing more suitable for constrained agent
+      workflows.
+  project-history:
+    - >
+      WordCraft began as an open-source, clean-room reimplementation of Microsoft Word
+      in Rust. Its architecture separates document modeling, layout, file formats,
+      rendering, editing commands, MCP, and UI layers.
+    - >
+      During its 2026 alpha development, the project expanded document-format fidelity,
+      desktop editing, headless commands, conversion, PDF output, inspection, scripting,
+      and MCP automation while tracking remaining compatibility and stability work in a
+      public roadmap.
+  related-projects:
+    - >
+      Pandoc is the established command-line alternative for converting between document
+      and markup formats, but it operates through an intermediate document model and may
+      lose formatting details that WordCraft's word-processing engine attempts to
+      preserve.
+  sources:
+    - https://github.com/storytold/wordcraft/blob/main/README.md
+    - https://github.com/storytold/wordcraft/blob/main/ROADMAP.md
+    - https://github.com/storytold/wordcraft/blob/main/docs/mcp.md
+    - https://github.com/storytold/wordcraft/releases
+  summary:
+    - >
+      WordCraft CLI is the headless command-line and MCP interface to WordCraft, an
+      open-source Rust word processor. It converts, extracts, inspects, edits, renders,
+      and exports documents without requiring the desktop UI.
+  timeline:
+    - >
+      2026: Public alpha releases delivered native desktop, CLI, web, and MCP interfaces
+      from a shared engine.
+    - >
+      2026: The project documented constrained headless MCP access and authenticated
+      control of a live desktop instance.
+    - >
+      2026: The public roadmap continued tracking Word-format fidelity, feature parity,
+      stability, and printing readiness.
+  usage:
+    - >
+      The CLI converts among DOCX, PDF, ODT, RTF, HTML, Markdown, LaTeX, text, and image
+      outputs; extracts plain text; inspects document structure as JSON; and runs
+      command sequences from arguments or scripts.
+    - >
+      In MCP mode, agents can inspect and edit documents headlessly, restrict readable
+      and writable roots, render pages for verification, or connect to a desktop
+      instance. Connect mode obtains its short-lived control key from
+      `WORDCRAFT_CONTROL_KEY` or the application's key file.
+related-packages:
+  - id: brew:pandoc
+    reason: >
+      Choose Pandoc for mature, composable conversion among many markup and publishing
+      formats; choose WordCraft CLI when DOCX-oriented structural inspection, scripted
+      editing, page rendering, or MCP-driven interaction is required.
+    rel: alternative
+    sources:
+      - https://pandoc.org/MANUAL.html
+      - https://github.com/storytold/wordcraft/blob/main/README.md
+      - https://github.com/storytold/wordcraft/blob/main/docs/mcp.md
+category: productivity
 package-manager:
   brew: wordcraft-cli
 package-manager-url: https://formulae.brew.sh/formula/wordcraft-cli
 license: MIT OR Apache-2.0
+tags:
+  - ai-agents
+  - cli
+  - document-automation
+  - document-conversion
+  - docx
+  - mcp
+  - pdf
+  - word-processing
 description: Headless WordCraft CLI and MCP server to convert, inspect and script documents
 executables:
   - wordcraft-cli
