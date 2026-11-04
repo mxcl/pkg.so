@@ -16,37 +16,84 @@ credentials-file-location:
     - ~/.local/share/pueue/certs/daemon.cert
     - ~/.local/share/pueue/certs/daemon.key
 history:
-  - >
-    Pueue was created by Nukesor on GitHub on 4 September 2015 as a command-line queue
-    manager for shell commands. The project name reflects its core idea: processing a
-    queue of shell commands while separating task control from the terminal session that
-    launched them. A legacy Python implementation existed before the Rust implementation
-    became the main project, and the Rust version kept the same practical focus on
-    long-running local commands.
-  - >
-    Adoption came from users who needed something between shell backgrounding, terminal
-    multiplexers, `nq` or task-spooler, GNU Parallel, and heavier schedulers. Pueue's
-    README explicitly frames it as a single-user helper rather than a distributed,
-    multi-user, programmable scheduler. Package availability across Homebrew, Alpine,
-    MacPorts, Nix, Arch, Scoop, openSUSE packaging, crates.io, and release binaries made
-    the client-and-daemon pair easy to install on developer workstations and small
-    servers.
-  - >
-    The practical workflow is daemon-centered. `pueued` runs in the background, while
-    `pueue` adds tasks, inspects status, follows logs, pauses groups, changes
-    parallelism, sends input to running processes, waits for completion, and restarts or
-    kills work. Because queued commands keep running after the user closes an SSH
-    session, practitioners use it for builds, downloads, media processing, experiments,
-    test matrices, and maintenance commands where visibility and later control matter
-    more than cluster scheduling.
-  - >
-    In the ecosystem, Pueue occupies a deliberately modest niche: persistent local task
-    queues with human-friendly inspection. It stores queue state and logs on disk,
-    supports groups and dependencies, provides JSON output for integration, and
-    documents out-of-scope boundaries such as distributed execution and sophisticated
-    load balancing. That boundary is part of its adoption story, because it stays small
-    enough for interactive command-line use while avoiding the operational weight of a
-    full scheduler.
+  adoption-history:
+    - >
+      Pueue is packaged across several operating-system ecosystems; the supplied facts
+      record Alpine, Homebrew, MacPorts, Nix, Arch Linux, Scoop, and openSUSE packages.
+      Upstream identifies system package managers as the preferred installation route
+      because packages commonly include service files and shell completions.
+  package-nerd-significance:
+    - >
+      Pueue occupies the useful middle ground between terminal multiplexers and heavy
+      schedulers: it gives one user a persistent, inspectable queue for long-running
+      shell work. Package maintainers also handle a client-daemon pair, service-manager
+      integration, completions, configuration migrations, and cross-platform process
+      behavior.
+  project-history:
+    - >
+      Arne Beer began Pueue as a shell-command scheduler in 2019. Its early 0.x series
+      established the daemon, queue, Windows support, groups, persisted logs, Unix
+      sockets, and TLS. Version 1.0 marked a stability milestone in August 2021,
+      followed by a second stable major line in February 2022 and continued
+      cross-platform process-management work.
+  related-projects:
+    - GNU Parallel is upstream's comparison for multi-host and data-parallel processing.
+    - nq is upstream's lightweight, no-supervision queue comparison.
+    - Task Spooler is upstream's local Unix batch-system comparison.
+    - OpenSSH can forward Pueue's TCP port or Unix socket for remote control.
+  sources:
+    - https://github.com/Nukesor/pueue#readme
+    - https://github.com/Nukesor/pueue/blob/main/CHANGELOG.md
+    - https://github.com/Nukesor/pueue/wiki
+  summary:
+    - >
+      Pueue is a client-daemon command-line task manager for sequential or parallel
+      execution of long-running shell commands. It persists its queue and logs, supports
+      groups and dependencies, and remains controllable after the originating terminal
+      or SSH session closes.
+  timeline:
+    - '2019: Arne Beer began the Pueue project.'
+    - >
+      2020: The early release series added Windows support, groups, Unix sockets, and
+      TLS-protected TCP communication.
+    - '2021: Pueue reached version 1.0.'
+    - "2022: Version 2.0 became the project's second stable major release."
+    - >
+      Current direction: Upstream describes Pueue as feature-complete and focused on
+      maintenance and minor improvements.
+  usage:
+    - >
+      Start pueued, add shell commands with pueue add, and inspect or control them with
+      status, log, follow, pause, start, kill, and group commands. Pueue is intended for
+      interactive single-user task management rather than distributed scheduling or
+      heavy programmable workloads.
+related-packages:
+  - id: brew:parallel
+    reason: >
+      Choose GNU Parallel for input-oriented or multi-host parallel processing; Pueue
+      explicitly contrasts that with its own persistent visibility across long-running
+      commands.
+    rel: alternative
+    sources:
+      - https://github.com/Nukesor/pueue#similar-projects
+      - https://www.gnu.org/software/parallel/
+  - id: brew:nq
+    reason: >
+      Choose nq for an ad-hoc POSIX queue with no daemon, setup, or supervision, while
+      Pueue offers a persistent daemon and richer interactive control.
+    rel: alternative
+    sources:
+      - https://github.com/Nukesor/pueue#similar-projects
+      - https://github.com/leahneukirchen/nq
+  - id: brew:task-spooler
+    reason: >
+      Choose Task Spooler for a script-friendly local Unix batch queue with minimal
+      configuration; Pueue provides a more featureful persistent client-daemon
+      interface.
+    rel: alternative
+    sources:
+      - https://github.com/Nukesor/pueue#similar-projects
+      - https://viric.name/soft/ts/
 category: system
 package-manager:
   apk: pueue
