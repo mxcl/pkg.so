@@ -7,26 +7,57 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    QCA, the Qt Cryptographic Architecture, originated in the Qt 3 and early Qt 4 era as
-    a way to give Qt applications a Qt-style cryptography API instead of making each
-    application bind directly to OpenSSL, Botan, GnuPG, or platform-specific libraries.
-    Project records list Justin Karneges as project lead and maintainer from 2003 to
-    2012, with Brad Hards contributing development, documentation, and tests during the
-    2004-2009 period.
-  - >
-    Its adoption path ran through KDE and Qt applications that needed SSL/TLS, X.509
-    certificates, SASL, OpenPGP, S/MIME CMS, smart-card support, hashing, and encryption
-    while keeping Qt datatypes and conventions at the API boundary. The provider model
-    separated the public API from crypto implementations, which let distributions
-    package a core library and optional plugin backends.
-  - >
-    In package ecosystems QCA is usually consumed as a development library rather than
-    as an end-user application. The Homebrew package exposes utilities such as
-    `qcatool-qt6` and `mozcerts-qt6`, while Linux distributions split it into
-    Qt-versioned runtime and development packages such as `qca-qt5`, `libqca-qt5-2-dev`,
-    or `libqca-qt5`. Practitioners install it when building Qt/KDE software that needs a
-    stable cross-platform crypto abstraction.
+  adoption-history:
+    - >
+      QCA's adoption has centered on Qt and KDE applications that need TLS,
+      certificates, SASL, OpenPGP, CMS, smart-card, hashing, and encryption facilities
+      while preserving Qt types and conventions.
+    - >
+      The input records packages in Homebrew, Alpine Linux, Fedora, Arch Linux, and
+      MacPorts. Distribution naming commonly reflects the supported Qt generation
+      because QCA is primarily consumed as a runtime or development library.
+  package-nerd-significance:
+    - >
+      QCA lets package maintainers separate a stable Qt-facing API from replaceable
+      cryptographic provider plugins. That architecture permits backend changes without
+      recompiling every client application, while making provider availability an
+      important runtime packaging concern.
+  project-history:
+    - >
+      QCA, the Qt Cryptographic Architecture, dates to the early Qt 3 and Qt 4 era;
+      official source headers carry Justin Karneges copyright beginning in 2003 and Brad
+      Hards contributions beginning in 2004.
+    - >
+      Inspired by the Java Cryptography Architecture, QCA introduced a cross-platform
+      Qt-style API separated from concrete implementations through dynamically selected
+      providers.
+  related-projects:
+    - >
+      Qt supplies QCA's types and plugin paths. Provider plugins supply most
+      cryptographic implementations, while qcatool exposes selected QCA operations from
+      the command line.
+  sources:
+    - 'Package adoption: source_facts.package-manager'
+    - https://api.kde.org/qca/html/
+    - https://api.kde.org/qca/html/providers.html
+    - https://api.kde.org/qca/html/qca_8h_source.html
+  summary:
+    - >
+      QCA is KDE's cross-platform cryptographic abstraction for Qt applications,
+      exposing a consistent API while loading cryptographic implementations through
+      providers.
+  timeline:
+    - "2003: Copyright records in QCA's public headers mark the project's early development."
+    - >
+      2004: Brad Hards began contributing code, documentation, and tests according to
+      official source headers.
+    - 'QCA 2.x: The provider-based API became the maintained release line documented by KDE.'
+  usage:
+    - >
+      Applications include QtCrypto, initialize QCA for provider-backed operations, link
+      against the QCA library, and test required algorithms with QCA::isSupported().
+      Provider plugins normally reside in Qt's plugins/crypto directory.
+related-packages: []
 tags:
   - cli
   - cryptography
@@ -57,11 +88,10 @@ provenance:
       Official KDE API documentation is the primary API documentation; official KDE
       UserBase page links to current online documentation.
   history-sources:
-    - https://github.com/KDE/qca
-    - https://invent.kde.org/libraries/qca
-    - https://userbase.kde.org/QCA
-    - https://packages.debian.org/sid/libqca-qt5-2-dev
-    - https://formulae.brew.sh/formula/qca
+    - 'Package adoption: source_facts.package-manager'
+    - https://api.kde.org/qca/html/
+    - https://api.kde.org/qca/html/providers.html
+    - https://api.kde.org/qca/html/qca_8h_source.html
   repo-sources:
     - >
       source_facts.repo is empty; official KDE API documentation gives `git clone

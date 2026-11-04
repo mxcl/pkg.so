@@ -5,35 +5,73 @@ repo: https://code.qt.io/cgit/qbs/qbs.git
 docs:
   - https://doc.qt.io/qbs
   - https://wiki.qt.io/Qbs
-config-file-location: null
+config-file-location:
+  linux: ~/.config/QtProject/qbs
+  macos: ~/Library/Preferences/qbs
+  windows: '%APPDATA%\QtProject\qbs'
 credentials-file-location: null
 history:
-  - >
-    Qbs, pronounced "cubes", grew out of Nokia and the Qt Project as a proposed
-    successor to qmake for large cross-platform software builds. Development began
-    around 2010, and Qbs 1.0 was released in 2013 with integration planned for Qt
-    Creator 2.8. Its design combined a high-level project language with its own
-    build-graph executor, so it occupied space between project generators such as qmake
-    or CMake and command executors such as make or Ninja.
-  - >
-    The tool was adopted most visibly inside the Qt tooling ecosystem. Qt Creator gained
-    first-class Qbs support, and Qbs project files became a practical option for C and
-    C++ projects that wanted IDE integration, multiple build variants from one source
-    tree, and declarative modules for toolchains, Qt code generators, Android, Apple
-    platforms, Windows installers, and other targets.
-  - >
-    Qt Company deprecated Qbs in 2018 and redirected its build-system work toward CMake,
-    while leaving the code and infrastructure available for Qt Project community
-    development. After that shift, Qbs settled into a smaller but persistent role as an
-    independent build tool maintained by enthusiasts rather than the expected build
-    system for Qt itself.
-  - >
-    Practitioners use the package through the `qbs` command and helper tools such as
-    `qbs-config`, `qbs-setup-qt`, and `qbs-setup-toolchains`. Packaging across Homebrew,
-    Debian-family systems, Fedora, Arch, Nix, MacPorts, Chocolatey, and other channels
-    reflects its niche but portable role: a build-system option for developers who like
-    QML/JavaScript-flavored project descriptions, explicit profiles, and a
-    self-contained build graph.
+  adoption-history:
+    - >
+      Qbs was adopted most visibly through Qt Creator, which provides direct Qbs project
+      and profile integration. Official installation documentation also identifies
+      packages for Homebrew, MacPorts, Chocolatey, Linux distributions, and FreeBSD.
+    - >
+      After The Qt Company moved official Qt builds toward CMake, Qbs continued as a
+      standalone, community-maintained open-source project.
+  package-nerd-significance:
+    - >
+      Qbs combines a declarative, QML-based project language with its own build-graph
+      executor. That all-in-one design distinguishes it from generators such as CMake
+      and low-level executors such as Make or Ninja.
+  project-history:
+    - >
+      Qbs originated in the Qt ecosystem as a cross-platform build automation system.
+      Its project format describes products, dependencies, toolchains, and
+      platform-specific rules while Qbs resolves and executes the resulting build graph.
+    - >
+      The project later transitioned from company-led Qt development to an independent
+      community-maintained project, while retaining integration with Qt Creator and
+      support for non-Qt projects.
+  related-projects:
+    - >
+      Qt Creator integrates Qbs projects and profiles. CMake and qmake occupy comparable
+      project-generation roles in the Qt ecosystem, while Qbs additionally executes its
+      own low-level build graph.
+  sources:
+    - https://doc.qt.io/qtcreator/creator-project-qbs.html
+    - https://qbs.io/
+    - https://qbs.io/docs/
+    - https://qbs.io/docs/installing/
+    - https://wiki.qt.io/Qbs
+  summary:
+    - >
+      Qbs, pronounced “cubes,” is a community-maintained, language-agnostic build system
+      built around declarative, portable project descriptions and fast incremental
+      builds.
+  timeline:
+    - '2013: Qbs 1.0-era APIs and project properties entered the documented public toolchain.'
+    - >
+      2018: The Qt Company announced Qbs would transition to a standalone community
+      project while Qt's official builds moved toward CMake.
+    - '2023: Qbs 2.0 introduced a new JavaScript backend.'
+    - '2025: The Qbs 3.0 release series began.'
+  usage:
+    - >
+      Developers write .qbs project files, detect or configure toolchain profiles, and
+      invoke qbs build, run, test, install, or generate. Profiles keep machine-specific
+      compiler and Qt installation details outside shared project files.
+related-packages:
+  - id: brew:cmake
+    reason: >
+      Choose CMake when you need the build system now used for official Qt builds or its
+      broader generator ecosystem; Qbs provides an all-in-one declarative engine, and
+      its manual explicitly supports migration from CMake projects.
+    rel: alternative
+    sources:
+      - https://wiki.qt.io/Qbs
+      - https://doc.qt.io/qbs/porting-to-qbs.html
+      - https://doc.qt.io/qtcreator/creator-reference-build-systems.html
 category: developer-tools
 package-manager:
   apk: qbs

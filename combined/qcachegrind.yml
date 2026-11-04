@@ -8,32 +8,65 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    QCachegrind is the Qt-only sibling of KCachegrind, Josef Weidendorfer's profiler
-    data browser from the KDE performance-tooling world. KCachegrind appeared as a
-    graphical frontend for profiling data at a time when Cachegrind and Callgrind were
-    making Valgrind useful not only for memory debugging but also for instruction,
-    cache, branch, and call-graph analysis.
-  - >
-    The project became closely associated with Callgrind: Callgrind records dynamic call
-    relationships and event counts, while KCachegrind and QCachegrind turn the output
-    into navigable caller/callee views, cost tables, annotated source and disassembly,
-    call graphs, and multiple visualization layouts. KDE documentation and Valgrind
-    documentation both describe this pairing as the normal graphical workflow for
-    nontrivial Callgrind output.
-  - >
-    QCachegrind exists because the visualization core was useful outside a full KDE
-    desktop. The plain Qt build made the tool easier to package on macOS,
-    Windows-oriented Qt environments, and non-KDE Linux systems, while the KDE
-    application remained the canonical desktop-integrated variant. Homebrew, MacPorts,
-    Fedora, Arch, and other package sets distribute it as a developer tool rather than a
-    library.
-  - >
-    Practitioners usually generate data with commands such as `valgrind --tool=callgrind
-    ./program`, optionally enabling cache simulation, then open the resulting
-    `callgrind.out.*` files in `qcachegrind`. Its ecosystem role is pragmatic: it is the
-    standard GUI people reach for when flat profiler text is too hard to reason about
-    and when inclusive costs, hot call paths, and source-line attribution matter.
+  adoption-history:
+    - >
+      KCachegrind became closely associated with Callgrind: Callgrind records call
+      relationships and event counts, while KCachegrind and QCachegrind turn those files
+      into navigable cost tables, call graphs, annotated source, and disassembly views.
+    - >
+      QCachegrind broadened that workflow beyond a full KDE desktop by providing a
+      Qt-only executable that could be built on macOS and Windows as well as Unix-like
+      systems. The input records Homebrew, Fedora, Arch Linux, and MacPorts packages.
+  package-nerd-significance:
+    - >
+      QCachegrind is a classic two-package workflow: Valgrind collects Callgrind data,
+      and a separate GUI makes the large result set understandable. It is especially
+      useful when inclusive costs and hot call paths are difficult to interpret from
+      flat text reports.
+  project-history:
+    - >
+      KCachegrind was created by Josef Weidendorfer as a visual browser for profiler
+      data. The official handbook carries project copyright beginning in 2002 and
+      documents the tool's roots in Cachegrind and Calltree data.
+    - >
+      The Qt-only qcachegrind binary first appeared in the 0.7.0 release in 2011. It
+      shares the visualization code and file formats with KCachegrind while avoiding a
+      dependency on the full KDE application stack.
+  related-projects:
+    - >
+      Callgrind and Cachegrind are Valgrind profiling tools that generate native input
+      for QCachegrind. OProfile data can be consumed through converter scripts.
+  sources:
+    - https://apps.kde.org/kcachegrind/
+    - https://docs.kde.org/trunk_kf6/en/kcachegrind/kcachegrind/index.html
+    - https://docs.kde.org/trunk_kf6/en/kcachegrind/kcachegrind/using-kcachegrind.html
+    - https://kcachegrind.github.io/html/Download.html
+  summary:
+    - >
+      QCachegrind is the Qt-only build of KCachegrind, a graphical browser for
+      Callgrind, Cachegrind, and compatible profiling data.
+  timeline:
+    - "2002: Copyright records in the official handbook mark KCachegrind's early development."
+    - '2004: The original handbook documentation period concluded.'
+    - >
+      2011: KCachegrind 0.7.0 delivered the first qcachegrind binary requiring only Qt
+      4.3 or later.
+    - '2013: QCachegrind gained Qt 5 build support.'
+  usage:
+    - >
+      A typical workflow runs a program with valgrind --tool=callgrind, then opens the
+      generated callgrind.out.* file in qcachegrind. Developers inspect inclusive and
+      self costs, callers and callees, call graphs, and source or disassembly
+      annotations before repeating the profile after optimization.
+related-packages:
+  - id: brew:valgrind
+    reason: >
+      Valgrind's Callgrind tool generates the call-graph profiling files that
+      QCachegrind is designed to visualize interactively.
+    rel: adjacent_workflow
+    sources:
+      - https://valgrind.org/docs/manual/cl-manual.html
+      - https://docs.kde.org/trunk_kf6/en/kcachegrind/kcachegrind/using-kcachegrind.html
 category: developer-tools
 package-manager:
   brew: qcachegrind
