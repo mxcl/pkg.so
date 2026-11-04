@@ -6,28 +6,66 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Simon Tatham's Portable Puzzle Collection is the shared codebase behind the
-    `puzzles` package: a suite of small, single-player logic games built to run across
-    platforms. Tatham explains the origin as a desire for lightweight desktop toys that
-    could be played for a few minutes, plus frustration that a good puzzle available on
-    Unix might not be available on Windows, or the reverse. The project solved that by
-    putting many games behind a portable framework.
-  - >
-    The collection is intentionally more of a puzzle engine family than a single game.
-    Most games are reimplementations of known puzzle concepts, while the framework
-    supplies common generation, solving, UI, and portability layers. The official site
-    lists web builds, Windows binaries, manuals, and bundled downloads for other
-    platforms; the developer documentation describes the collection's internal
-    architecture for people adding puzzles or porting the front end.
-  - >
-    Its ecosystem role is unusual for a Homebrew package: it is both a desktop game
-    bundle and a portable reference implementation of many generated logic puzzles.
-    Practitioners and packagers use the same upstream source to produce GTK/Unix builds,
-    Windows executables, browser-playable versions, mobile ports, and distribution
-    packages. Users typically install it for quick offline puzzle play, while developers
-    inspect it for puzzle generation, solver logic, and portable C application
-    structure.
+  adoption-history:
+    - >
+      The collection was deliberately designed for portability: the same puzzle engines
+      support native Unix and Windows front ends, and the official site also provides
+      browser-playable builds. Additional front ends can expose the whole framework on
+      another platform.
+    - >
+      The games are packaged together on Unix-like systems, while Windows users can
+      obtain individual game executables. The official macOS build stopped receiving
+      updates in 2023 after the maintainer's build machine failed, with the web edition
+      remaining available.
+  package-nerd-significance:
+    - >
+      The package is a distinctive example of a large application collection sharing one
+      portable C framework. A single package installs dozens of small deterministic
+      puzzle programs rather than one monolithic game.
+    - >
+      Its separation of puzzle back ends from graphical front ends makes it useful both
+      as a lightweight desktop-games bundle and as a case study in portable GUI
+      architecture.
+  project-history:
+    - >
+      Simon Tatham created the collection to provide short, self-contained desktop
+      diversions that would be available across the different computers he used. Most
+      games reimplement established puzzle concepts; some code and games were
+      contributed by other authors.
+    - >
+      Net was the first puzzle in the collection. The framework subsequently grew to
+      encompass dozens of logic, path, tiling, deduction, and spatial puzzles, with
+      shared facilities for generated games, identifiers, saved states, and
+      user-interface behavior.
+  related-projects:
+    - >
+      The collection's native and web front ends share the same C puzzle back ends. Its
+      individual games reimplement many established pencil-and-paper and computer puzzle
+      forms rather than depending on another game package.
+  sources:
+    - https://www.chiark.greenend.org.uk/~sgtatham/puzzles/
+    - https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/
+    - https://www.chiark.greenend.org.uk/~sgtatham/quasiblog/net-solver/
+  summary:
+    - >
+      Simon Tatham's Portable Puzzle Collection is a cross-platform suite of small,
+      single-player logic and puzzle games.
+  timeline:
+    - "2004: The collection's official manual dates its documentation from this year."
+    - '2019: Simon Tatham documented Net as the first puzzle in the collection.'
+    - >
+      2023: Official production of updated macOS builds ended; Unix, Windows, and web
+      editions continued.
+  usage:
+    - >
+      Users launch each installed puzzle as its own program, choose generated difficulty
+      and size parameters, and can reproduce games using game identifiers or random
+      seeds. Shared controls support actions such as undo, restart, and saving a game
+      where the front end permits it.
+    - >
+      The package has no account or network credential requirement, and the official
+      manual does not document a shared user configuration-file location.
+related-packages: []
 tags:
   - cli
   - desktop-games
@@ -58,9 +96,8 @@ provenance:
       collection and games
   history-sources:
     - https://www.chiark.greenend.org.uk/~sgtatham/puzzles/
-    - https://www.chiark.greenend.org.uk/~sgtatham/puzzles/devel/
-    - https://git.tartarus.org/simon/puzzles.git
-    - https://formulae.brew.sh/formula/puzzles
+    - https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/
+    - https://www.chiark.greenend.org.uk/~sgtatham/quasiblog/net-solver/
   repo-sources:
     - >
       official gitweb summary lists URL https://git.tartarus.org/simon/puzzles.git for
@@ -74,6 +111,6 @@ category-path:
   - puzzle
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high

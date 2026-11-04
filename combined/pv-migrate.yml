@@ -44,6 +44,41 @@ history:
       or backing up and restoring persistent-volume contents. Operation requires access
       to the target Kubernetes cluster; it uses the operator's existing Kubernetes
       configuration rather than documenting a dedicated pv-migrate credentials file.
+related-packages:
+  - id: brew:rsync
+    reason: >
+      pv-migrate runs rsync inside Kubernetes for direct PVC-to-PVC copies, so rsync is
+      the underlying transfer tool to understand when tuning or diagnosing that
+      workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/utkuozdemir/pv-migrate
+      - https://rsync.samba.org/
+  - id: brew:rclone
+    reason: >
+      pv-migrate uses rclone for PVC backup and restore through S3-compatible, Azure,
+      GCS, and custom remote storage backends.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/utkuozdemir/pv-migrate/blob/main/docs/backup-restore.md
+      - https://rclone.org/docs/
+  - id: brew:kubernetes-cli
+    reason: >
+      pv-migrate can operate as a kubectl plugin, letting cluster administrators invoke
+      its storage workflow through the standard kubectl extension mechanism.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/utkuozdemir/pv-migrate
+      - https://kubernetes.io/docs/tasks/extend-kubectl/kubectl-plugins/
+  - id: brew:velero
+    reason: >
+      Velero is the broader cluster-level alternative when the goal is policy-driven
+      backup, restore, or migration of Kubernetes resources and persistent volumes
+      rather than a focused PVC copy.
+    rel: alternative
+    sources:
+      - https://github.com/utkuozdemir/pv-migrate
+      - https://velero.io/docs/main/
 category: cloud-infrastructure
 package-manager:
   brew: pv-migrate

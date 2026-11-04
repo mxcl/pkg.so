@@ -4,40 +4,82 @@ repo: https://git.tartarus.org/simon/putty.git
 docs:
   - https://www.chiark.greenend.org.uk/~sgtatham/putty/docs.html
   - https://the.earth.li/~sgtatham/putty/latest/htmldoc
-config-file-location: null
+config-file-location:
+  unix:
+    - ~/.putty
 credentials-file-location: null
 history:
-  - >
-    PuTTY began with Simon Tatham's 1996 Windows GUI Telnet client, written because the
-    Windows terminal clients available to him had weak or inconsistent terminal
-    emulation. In 1998, as systems he used moved toward SSH, he refactored that Telnet
-    program into a multi-protocol client with an SSH-1 backend and renamed it PuTTY. In
-    early 1999 he published it as a single downloadable `putty.exe` with no installer or
-    manual.
-  - >
-    The familiar PuTTY suite took shape through practical needs and contributed patches
-    rather than a long product roadmap. `pscp` arrived in 1999 from a contributed SCP
-    implementation. Late-2000 work at Arm added features needed for CVS over SSH on
-    Windows, producing Plink, Pageant, PuTTYgen, and SSH-2 support. X11 forwarding, TCP
-    port forwarding, Unicode support, a manual, and the Unix `pterm` port followed in
-    the early 2000s, turning PuTTY from a Windows terminal-login client into a
-    cross-platform SSH, Telnet, file-transfer, key-management, and terminal-emulation
-    toolkit.
-  - >
-    PuTTY's adoption history is tied to Windows administration. Before OpenSSH became a
-    normal part of Windows installations, PuTTY was the standard free SSH client many
-    administrators, developers, network engineers, and embedded-device users reached
-    for. Its tools still map cleanly onto common workflows: `putty` and `pterm` for
-    interactive terminal sessions, `plink` for scripted remote commands and tunnels,
-    `pscp` and `psftp` for file transfer, `pageant` for agent-held private keys, and
-    `puttygen` for generating or converting keys in PuTTY's PPK format.
-  - >
-    Packaging reflects that long-lived utility role. The project is distributed by many
-    OS package managers, including Homebrew, Chocolatey, Debian and Ubuntu packages for
-    `pterm`, Fedora, Arch, MacPorts, Nix, Scoop, WinGet, and openSUSE. That breadth
-    mirrors PuTTY's place as a small, stable remote-access tool rather than a framework:
-    practitioners install it where they need a known SSH/Telnet/serial terminal suite
-    with scriptable companion commands.
+  adoption-history:
+    - >
+      PuTTY became closely associated with SSH access from Windows because it was a
+      small, self-contained graphical client at a time when Windows did not ship a
+      comparable standard SSH environment. Its suite later expanded to cover
+      command-line connections, secure copying, SFTP, key generation, and SSH-agent use.
+    - >
+      The project also maintains Unix builds, although its own FAQ notes that PuTTY
+      remains best known as a Windows tool. Its terminal interaction deliberately
+      inherited conventions familiar to Unix users, including X-style selection and
+      paste behavior.
+  package-nerd-significance:
+    - >
+      PuTTY is a foundational cross-platform remote-access package whose companion
+      programs established a durable Windows SSH vocabulary: Plink for scripts, PSCP and
+      PSFTP for file transfer, PuTTYgen for keys, and Pageant for agent-managed
+      credentials.
+    - >
+      Package users care about the distinction between PuTTY and OpenSSH key and session
+      conventions, and about PuTTY's deliberately portable, standalone deployment model.
+  project-history:
+    - >
+      Simon Tatham began the project in 1996 as STel, a Windows GUI Telnet client
+      written to improve on the terminal emulation available to him. In 1998 he added a
+      switchable protocol backend and SSH-1 support and renamed it PuTTY.
+    - >
+      PuTTY was first published on the web in early 1999 as a single executable.
+      Contributor and employer-supported work subsequently produced PSCP, Plink,
+      Pageant, PuTTYgen, SSH-2 support, and X11 forwarding.
+    - >
+      The project's major features generally evolved from maintainer needs and
+      contributed patches rather than from a long-term roadmap. It remains independently
+      implemented rather than being a port of OpenSSH.
+  related-projects:
+    - >
+      OpenSSH provides the dominant Unix-oriented SSH client and server suite. PuTTY is
+      an independent implementation with its own graphical client and companion
+      command-line programs.
+  sources:
+    - https://www.chiark.greenend.org.uk/~sgtatham/putty/
+    - https://www.chiark.greenend.org.uk/~sgtatham/putty/faq.html
+    - https://www.chiark.greenend.org.uk/~sgtatham/quasiblog/putty-history/
+  summary:
+    - PuTTY is a free SSH, Telnet, serial, and terminal-emulation suite for Windows and Unix.
+  timeline:
+    - '1996: Simon Tatham began the Windows Telnet client STel.'
+    - '1998: STel gained SSH-1 and a multi-protocol architecture and was renamed PuTTY.'
+    - '1999: PuTTY was first published on the web; PSCP followed later that year.'
+    - >
+      2000: Plink, Pageant, PuTTYgen, and SSH-2 support emerged from a major development
+      period.
+    - '2001: Contributor work added X11 forwarding.'
+  usage:
+    - >
+      Users open interactive SSH or Telnet sessions with PuTTY, automate remote commands
+      with Plink, copy files with PSCP or PSFTP, create and convert keys with PuTTYgen,
+      and hold unlocked keys in Pageant.
+    - >
+      On Unix, saved sessions, host keys, and related PuTTY state are stored under
+      ~/.putty by default. Private-key files are user-selected, so no single official
+      credentials-file path is documented.
+related-packages:
+  - id: brew:openssh
+    reason: >
+      OpenSSH is the primary command-line alternative for SSH, SCP, SFTP, agents, and
+      key management, while PuTTY is preferable when its graphical terminal and
+      PuTTY-specific Windows tool suite fit the workflow better.
+    rel: alternative
+    sources:
+      - https://www.chiark.greenend.org.uk/~sgtatham/putty/faq.html
+      - https://www.openssh.com/
 tags:
   - cli
   - networking
@@ -69,11 +111,9 @@ provenance:
     - official PuTTY documentation page links current release documentation
     - official PuTTY download page links the HTML contents page for documentation
   history-sources:
+    - https://www.chiark.greenend.org.uk/~sgtatham/putty/
+    - https://www.chiark.greenend.org.uk/~sgtatham/putty/faq.html
     - https://www.chiark.greenend.org.uk/~sgtatham/quasiblog/putty-history/
-    - https://www.chiark.greenend.org.uk/~sgtatham/putty/docs.html
-    - https://the.earth.li/~sgtatham/putty/latest/htmldoc/
-    - https://git.tartarus.org/simon/putty.git
-    - https://formulae.brew.sh/formula/putty
   repo-sources:
     - >
       official PuTTY latest release page lists clone URL

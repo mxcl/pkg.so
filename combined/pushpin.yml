@@ -10,26 +10,72 @@ config-file-location:
     - routes
 credentials-file-location: null
 history:
-  - >
-    Pushpin emerged from Fanout's realtime-web work as a reverse proxy for adding push
-    behavior to ordinary web APIs. A 2013 Fanout article introduced the core model:
-    place Pushpin in front of an application server, let it hold client connections, and
-    let the backend continue to speak short-lived HTTP while Pushpin handles HTTP
-    long-polling, HTTP streaming, and WebSocket delivery.
-  - >
-    The project deliberately occupies a different niche from application-level realtime
-    frameworks. Its documentation describes it as transparent to clients and designed
-    for API creators, with backend applications controlling HTTP and WebSocket semantics
-    while Pushpin provides the connection management and publish endpoint. That made it
-    fit API stacks where authentication, rate limiting, logging, or API-management
-    proxies already existed.
-  - >
-    Pushpin later became associated with Fastly's Fanout and Edge Messaging work; Fastly
-    describes it as the open-source implementation of Fanout's pub/sub-style messaging
-    system. Practitioners deploy it as an edge or service-side component in front of
-    existing services, configure routes and publish channels, and use it for chat, live
-    dashboards, webhook inboxes, streaming API endpoints, and microservice update feeds
-    without forcing the backend to own every long-lived socket.
+  adoption-history:
+    - >
+      Pushpin is used at the core of Fastly's Fanout service. Its transparent proxy
+      model lets existing HTTP applications add long-lived streaming and WebSocket
+      behavior without requiring a client-side Pushpin library.
+    - >
+      Official documentation describes horizontally scaled and geographically
+      distributed deployments. Because instances do not coordinate directly, publishers
+      send events to every instance serving listeners.
+  package-nerd-significance:
+    - >
+      Pushpin is unusual among reverse proxies because it turns long-lived HTTP
+      streaming, long polling, Server-Sent Events, and WebSocket connections into
+      short-lived backend interactions. That makes realtime delivery an infrastructure
+      concern while allowing application backends to remain comparatively stateless.
+    - >
+      Its GRIP-oriented gateway design is especially interesting to infrastructure users
+      who want realtime APIs without adopting a persistent message broker as the
+      public-facing connection layer.
+  project-history:
+    - >
+      Pushpin was developed as a reverse proxy for adding realtime push behavior to
+      ordinary web APIs. The official project describes it as a gateway rather than a
+      message queue: it does not persist application data and leaves data-model
+      decisions to the backend.
+    - >
+      The project is maintained in Fastly's official GitHub organization and combines
+      Rust and C++ components. It is distributed under the Apache License 2.0.
+  related-projects:
+    - >
+      Fastly Fanout uses Pushpin at its core. Kafka and RabbitMQ are described by the
+      Pushpin documentation as complementary persistent messaging systems rather than
+      direct substitutes.
+    - >
+      Pushpin can run behind a layer-7 load balancer such as HAProxy, with its
+      forwarded-address handling configured to trust the upstream proxy.
+  sources:
+    - https://github.com/fastly/pushpin
+    - https://pushpin.org/docs/about/
+    - https://pushpin.org/docs/configuration/
+  summary:
+    - >
+      Pushpin is a reverse proxy and realtime API gateway for WebSockets, HTTP
+      streaming, Server-Sent Events, and long polling.
+  timeline:
+    - 'Fastly era: Pushpin became the open-source core of the Fastly Fanout realtime service.'
+  usage:
+    - >
+      Operators place Pushpin between clients and an HTTP backend, define backend
+      targets in the routes file, and publish events through its control API. The
+      backend can use ordinary short-lived HTTP requests while Pushpin owns long-lived
+      client connections.
+    - >
+      The main configuration files are pushpin.conf for service-wide settings and routes
+      for request matching and backend targets. Pushpin can also use ZeroMQ for
+      lower-level backend integration.
+related-packages:
+  - id: brew:haproxy
+    reason: >
+      HAProxy is a documented upstream layer-7 load balancer for Pushpin, useful when
+      TLS termination, traffic distribution, or forwarded-client-address handling should
+      happen before realtime connections reach Pushpin.
+    rel: adjacent_workflow
+    sources:
+      - https://pushpin.org/docs/configuration/
+      - https://docs.haproxy.org/
 category: networking
 package-manager:
   brew: pushpin
