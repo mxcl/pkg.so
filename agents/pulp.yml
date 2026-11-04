@@ -8,28 +8,77 @@ config-file-location:
     - bower.json
 credentials-file-location: null
 history:
-  - >
-    This `pulp` package is the PureScript build tool, not the Pulp content-management
-    server. Its repository was created on GitHub on 2014-06-07, during the period when
-    PureScript projects commonly combined the `purs` compiler, Bower-era package
-    management, Node.js tooling, and Pursuit documentation publishing. The README
-    defines the tool plainly as a front end for the PureScript compiler: `pulp build`
-    gathers project sources and invokes `purs compile`, producing CommonJS JavaScript
-    output.
-  - >
-    Pulp became the de facto PureScript project tool before Spago displaced much of that
-    role. Community documentation and forum posts describe Pulp as the standard build
-    tool of the earlier PureScript ecosystem, with commands for initializing projects,
-    building, running, testing, bundling browser output, and publishing package
-    documentation to Pursuit. That made it a practical bridge between a strongly typed
-    language compiler and JavaScript developer workflows.
-  - >
-    Package users invoke the Homebrew-provided `pulp` executable inside a PureScript
-    project, typically through commands such as `pulp init`, `pulp build`, `pulp run`,
-    `pulp test`, `pulp bundle`, and `pulp publish`. Its role is intentionally narrow: it
-    wraps the compiler and surrounding project conventions rather than replacing the
-    compiler, which is why it remains historically important for older PureScript
-    repositories even where Spago-based workflows are preferred for new projects.
+  adoption-history:
+    - >
+      Pulp became a conventional project tool in the earlier PureScript ecosystem, when
+      a common installation combined the purs compiler, Pulp, and Bower. Its conventions
+      joined compilation, dependency discovery, tests, browser bundling, documentation,
+      REPL, and development-server tasks behind one executable.
+    - >
+      Spago subsequently became PureScript's actively documented package manager and
+      build tool. Pulp remains relevant when maintaining older Bower-based PureScript
+      repositories whose workflows and manifests predate Spago.
+  package-nerd-significance:
+    - >
+      Pulp captures an earlier phase of small-language package culture: a
+      language-specific build wrapper connected a compiler to Bower and the JavaScript
+      toolchain before the ecosystem converged on a more integrated package manager.
+  project-history:
+    - >
+      Pulp was developed as a build tool and front end for the PureScript compiler. It
+      follows project conventions rather than requiring a dedicated global settings
+      file: source and test trees accompany a package manifest, usually bower.json.
+    - >
+      Its command surface grew to cover project initialization, compilation, execution,
+      testing, bundling, documentation generation, REPL sessions, development serving,
+      and package publishing.
+  related-projects:
+    - PureScript supplies the purs compiler that Pulp invokes.
+    - >
+      Bower supplies the package manifest and dependency layout expected by traditional
+      Pulp projects.
+    - Spago occupies the modern PureScript package-management and build-tool role.
+  sources:
+    - https://github.com/purescript-contrib/pulp#readme
+    - https://github.com/purescript/spago#readme
+  summary:
+    - >
+      Pulp is a convention-based build tool for Bower-era PureScript projects and a
+      front end to the purs compiler.
+  timeline:
+    - >
+      Early PureScript ecosystem: Pulp becomes a common companion to the PureScript
+      compiler and Bower.
+    - >
+      Later PureScript ecosystem: Spago assumes the package-manager and build-tool role
+      for newer projects.
+  usage:
+    - >
+      A traditional workflow uses pulp init followed by commands such as pulp build,
+      pulp run, pulp test, pulp bundle, and pulp publish. Pulp expects project sources
+      under src, tests under test, and normally a bower.json manifest at the project
+      root.
+    - >
+      The package is chiefly useful for maintaining legacy PureScript projects. New
+      projects generally use Spago's spago.yaml workflow instead of Bower and Pulp.
+related-packages:
+  - id: brew:spago
+    reason: >
+      Spago is the current PureScript package manager and build tool; choose it for new
+      spago.yaml-based projects, while Pulp remains useful for older Bower-based
+      projects.
+    rel: alternative
+    sources:
+      - https://github.com/purescript/spago#readme
+      - https://github.com/purescript-contrib/pulp#readme
+  - id: brew:purescript
+    reason: >
+      Pulp is a front end to the PureScript compiler and its official installation
+      workflow installs the purs compiler alongside Pulp.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/purescript-contrib/pulp#readme
+      - https://github.com/purescript/purescript
 tags:
   - build-tool
   - cli
@@ -54,12 +103,8 @@ provenance:
   docs-sources:
     - Official GitHub repository README is the primary documentation surface for this tool.
   history-sources:
-    - https://github.com/purescript-contrib/pulp
-    - https://api.github.com/repos/purescript-contrib/pulp
-    - >
-      https://discourse.purescript.org/t/recommended-tooling-for-purescript-applications-in-2019/948
-    - https://picostitch.com/blog/2017/03/07-purescript-build-tool-pulp-3/
-    - https://formulae.brew.sh/formula/pulp
+    - https://github.com/purescript-contrib/pulp#readme
+    - https://github.com/purescript/spago#readme
   repo-sources:
     - source_facts.homepage is the official GitHub repository and source_facts.repo is empty.
   tags-sources:

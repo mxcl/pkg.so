@@ -7,29 +7,78 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PulledPork is a Perl-based rule-management utility for Snort and Suricata
-    deployments. Its GitHub repository describes the project as a continuation of
-    earlier Google Code work and records the repository creation date as 2015-04-23,
-    while the README positions it around the operational chores that appear after an
-    intrusion-detection sensor is installed: fetching rule packages, verifying
-    downloads, modifying rule state, generating sid-msg.map data, handling shared-object
-    rules, and maintaining rule-change records.
-  - >
-    The tool's adoption history is tied to the Snort rule-distribution model. Snort.org
-    documents PulledPork as a helper script for downloading rules and matching them to a
-    Snort version, and practitioner guides commonly pair it with an Oinkcode, a
-    pulledpork.conf file, and cron-driven rule refreshes. That made PulledPork a small
-    but durable part of IDS operations: it sits between upstream rule feeds, local
-    policy files, and the Snort or Suricata process that consumes the resulting ruleset.
-  - >
-    Package users install PulledPork through system packaging such as Homebrew or
-    Fedora/DNF, then invoke the packaged `pulledpork.pl` executable with a configuration
-    file that names rule URLs, local rule files, output paths, disables/enables/dropsid
-    policy files, and sensor version information. In practice it is used less as an
-    interactive CLI and more as a repeatable maintenance command in a security
-    operations runbook, often scheduled so rule downloads and sid-msg.map generation
-    happen before the IDS service is reloaded.
+  adoption-history:
+    - >
+      PulledPork became part of the operational workflow around Snort rule distribution.
+      Snort's own site identifies it as a helper for automatically downloading current
+      rules, while PulledPork also documents support for Suricata and Emerging Threats
+      rule feeds.
+    - >
+      The tool is normally run repeatedly or from a scheduler rather than used as an
+      interactive shell. This places it between upstream rule services, local
+      rule-policy files, and the IDS process that consumes the generated ruleset.
+  package-nerd-significance:
+    - >
+      PulledPork represents the data-maintenance side of packaging an IDS: installing
+      the detection engine is insufficient unless its independently changing rule data
+      can be downloaded, verified, locally tuned, and reloaded reproducibly.
+  project-history:
+    - >
+      PulledPork's copyright history begins in 2009. Its current official repository
+      describes the code as a continuation of the earlier Google Code project and
+      identifies JJ Cummings, Michael Shirk, and the PulledPork Team.
+    - >
+      The Perl implementation accumulated checksum validation, multiple ruleset
+      downloads, shared-object and reputation-list handling, rule-state transformations,
+      sid-msg.map generation, changelogs, and process reload signaling.
+  related-projects:
+    - >
+      Snort is PulledPork's primary IDS consumer and Snort.org documents PulledPork as a
+      rule-download helper.
+    - >
+      Suricata is also supported for compatible rules, although PulledPork's
+      documentation notes limitations around Talos rules.
+  sources:
+    - https://github.com/shirkdog/pulledpork#readme
+    - https://www.snort.org/oinkcodes.Snort
+  summary:
+    - >
+      PulledPork is a Perl utility for downloading, verifying, transforming, and
+      deploying rules for Snort and compatible Suricata workflows.
+  timeline:
+    - "2009: PulledPork's official copyright history begins."
+    - 'Google Code era: The project initially develops outside GitHub.'
+    - >
+      Later development: The project moves to its current GitHub repository and
+      continues supporting Snort, Suricata, and multiple rule feeds.
+  usage:
+    - >
+      Operators pass a configuration path with -c and define rule sources, an optional
+      Snort Oinkcode, temporary and output paths, local policy files, and sensor
+      details. PulledPork can generate consolidated rules and sid-msg.map data, record
+      changes, and signal an IDS to reload.
+    - >
+      The official documentation does not prescribe one default configuration-file
+      location, so no fixed path is asserted here. Oinkcodes may be placed in the
+      general configuration or passed on the command line; no separate official
+      credentials file is documented.
+related-packages:
+  - id: brew:snort
+    reason: >
+      PulledPork automates downloading and preparing rules for Snort, then can signal
+      the running IDS to load the updated ruleset.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/shirkdog/pulledpork#readme
+      - https://www.snort.org/oinkcodes.Snort
+  - id: brew:suricata
+    reason: >
+      PulledPork officially supports processing compatible Suricata and ET Open/ET Pro
+      rulesets, with documented limitations for Talos rules.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/shirkdog/pulledpork#readme
+      - https://docs.suricata.io/
 category: security
 package-manager:
   brew: pulledpork
