@@ -7,30 +7,69 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PSUtils belongs to the PostScript printing and TeX-document-processing era, when
-    page imposition, booklet signatures, n-up printing, page selection, and Encapsulated
-    PostScript fitting were routine command-line jobs. The older package lineage is
-    credited to Angus J. C. Duggan, with copyright notices from 1991-1995 and a 1997
-    distribution README describing utilities for manipulating PostScript documents. The
-    modern maintained project is by Reuben Thomas, whose README explicitly identifies
-    Duggan's work as version 1.
-  - >
-    The tool family reflects its origins in DVI and PostScript workflows. The modern
-    README notes that psselect was modeled on Chris Torek's dviselect, psbook on
-    dvibook, pstops on Tom Rokicki's dvidvi, and psjoin originated with Tom Sato. That
-    ancestry matters: PSUtils was not a single-purpose filter but a bundle of small
-    page-transformation programs shaped by the needs of TeX, desktop publishing, and
-    printer pipelines.
-  - >
-    Packagers keep PSUtils available because legacy and generated PostScript still
-    appears in build systems, academic publishing, print shops, and archival document
-    workflows. Linux distributions, BSD-like package collections, Homebrew, MacPorts,
-    Nix, Chocolatey, Scoop, and TeX-adjacent indexes expose commands such as psbook,
-    psnup, psresize, psselect, pstops, epsffit, extractres, and includeres. Users reach
-    for it when they need scriptable page rearrangement rather than an interactive PDF
-    editor; its ecosystem role is a stable command-line bridge between old PostScript
-    conventions and automated document processing.
+  adoption-history:
+    - >
+      The official README says PSUtils is available in most GNU/Linux distributions,
+      Homebrew on macOS, and Cygwin on Windows. Its long-lived commands remain useful in
+      automated publishing and printing workflows where PostScript Document Structuring
+      Conventions are still encountered.
+  package-nerd-significance:
+    - >
+      PSUtils is a classic Unix-toolbox package: separate commands perform page
+      selection, booklet imposition, n-up layout, resizing, rotation, and resource
+      extraction. It preserves a scriptable bridge between TeX-era PostScript workflows
+      and contemporary PDF processing.
+    - >
+      Its documented dependency on libpaper also illustrates how Unix distributions
+      centralize regional paper-size policy instead of embedding A4 or Letter defaults
+      independently in every document tool.
+  project-history:
+    - >
+      Version 1 was written by Angus Duggan; the maintained project is written and
+      maintained by Reuben Thomas. The official acknowledgements trace several commands
+      to earlier DVI utilities: psselect to dviselect, psbook to dvibook, and pstops to
+      dvidvi, while psjoin originated with Tom Sato.
+    - >
+      The modern suite handles both PDF and PostScript while retaining its page-oriented
+      command structure. It expects PostScript input to follow the Document Structuring
+      Conventions, although it deliberately does not reject nonconforming files
+      automatically.
+  related-projects:
+    - libpaper supplies the configurable named paper sizes required by modern PSUtils.
+    - >
+      dviselect, dvibook, and dvidvi influenced the page-selection and imposition model
+      of several PSUtils commands.
+  sources:
+    - https://github.com/rrthomas/psutils#readme
+    - https://github.com/rrthomas/psutils/blob/master/psutils.1
+  summary:
+    - >
+      PSUtils is a suite of command-line utilities for manipulating PDF and PostScript
+      documents, particularly page selection, rearrangement, booklet signatures, n-up
+      printing, and page resizing or rotation.
+  timeline:
+    - 'Version 1: Angus Duggan created the original PSUtils suite.'
+    - >
+      Later maintenance: Reuben Thomas assumed development and expanded the maintained
+      suite to cover PDF as well as PostScript.
+  usage:
+    - >
+      Users compose commands such as psselect, psbook, psnup, psresize, and pstops in
+      print or publishing pipelines. Typical jobs include selecting page ranges,
+      arranging signatures for booklet printing, placing multiple pages on one sheet, or
+      changing page geometry.
+    - >
+      PostScript inputs work best when they conform to Adobe's Document Structuring
+      Conventions. Named paper sizes are obtained through libpaper.
+related-packages:
+  - id: brew:libpaper
+    reason: >
+      Install libpaper alongside PSUtils to provide the configurable named paper sizes
+      that PSUtils explicitly requires for page-layout operations.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/rrthomas/psutils#readme
+      - https://github.com/rrthomas/libpaper#readme
 tags:
   - cli
   - document-processing
@@ -60,10 +99,8 @@ provenance:
       Official GitHub README is primary documentation; official repository includes
       psutils.1 and individual utility manpage sources.
   history-sources:
-    - https://github.com/rrthomas/psutils
-    - https://ctan.org/pkg/psutils
-    - https://spdx.org/licenses/psutils.html
-    - https://man.archlinux.org/man/psutils.1.en
+    - https://github.com/rrthomas/psutils#readme
+    - https://github.com/rrthomas/psutils/blob/master/psutils.1
   repo-sources:
     - >
       source_facts.homepage is https://github.com/rrthomas/psutils; official README

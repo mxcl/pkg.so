@@ -14,27 +14,67 @@ config-file-location:
   windows: C:\Users\{USER}\AppData\Roaming\PsySH\config.php
 credentials-file-location: null
 history:
-  - >
-    PsySH is Justin Hileman's interactive shell for PHP: a runtime developer console,
-    debugger-style inspection shell, and REPL distributed as the Composer package
-    psy/psysh and as a standalone command. It filled a gap in PHP's developer tooling by
-    providing a richer interactive environment than the basic php -a shell, including
-    namespace-aware evaluation, history handling, source and documentation inspection
-    commands, and configuration through user and project files.
-  - >
-    Its adoption expanded through framework integrations rather than only through direct
-    shell use. The PsySH site lists Laravel Tinker, Drush, WP-CLI, and other
-    integrations, and Laravel's own documentation describes Tinker as a REPL powered by
-    PsySH. That made PsySH part of the daily workflow for many Laravel developers who
-    run php artisan tinker to inspect Eloquent models, dispatch jobs, test snippets
-    against an application container, or explore framework state from the command line.
-  - >
-    Practitioners use PsySH in two common modes. As a global or project-local Composer
-    tool, psysh starts a PHP REPL for ad hoc language and library exploration. Embedded
-    in applications or framework commands, it becomes a live console with application
-    context and a lightweight breakpoint-style debugger that can pause execution and
-    inspect variables. Homebrew and Nix packaging add system-package-manager routes for
-    users who prefer a command installed outside a single Composer project.
+  adoption-history:
+    - >
+      PsySH is distributed as the Composer package psy/psysh, as a directly downloadable
+      executable, and through system package managers. Its official site also lists
+      integrations with Laravel Tinker, Drush, WP-CLI, and other PHP frameworks and
+      tools, extending its use beyond standalone REPL sessions.
+  package-nerd-significance:
+    - >
+      PsySH gave PHP developers a feature-rich interactive environment comparable to
+      REPLs common in other language ecosystems. Its combination of runtime
+      introspection, inline documentation, source display, history, completion, and
+      application-aware debugging makes it useful both for language exploration and live
+      framework work.
+    - >
+      It also sits at an interesting packaging boundary: Composer can install it within
+      a PHP project or globally, while Homebrew and other system package managers can
+      provide an independent command.
+  project-history:
+    - >
+      Justin Hileman created and maintains PsySH as an interactive shell for modern PHP.
+      The project grew from a REPL into a runtime developer console with debugger-style
+      inspection, source and documentation commands, namespace support, history
+      management, and integrations with major PHP applications.
+  related-projects:
+    - Composer is the official PHP dependency-management route shown for installing psy/psysh.
+    - >
+      Laravel Tinker and several other PHP tools embed or integrate PsySH to expose an
+      application-aware interactive console.
+  sources:
+    - https://github.com/bobthecow/psysh#readme
+    - https://github.com/bobthecow/psysh/wiki
+    - https://github.com/bobthecow/psysh/wiki/Configuration
+    - https://psysh.org/
+  summary:
+    - >
+      PsySH is Justin Hileman's runtime developer console, interactive debugger, and
+      read-eval-print loop for PHP.
+  timeline:
+    - 'Early project: PsySH was established as an interactive shell for modern PHP.'
+    - >
+      Subsequent development: The project accumulated debugger, introspection, history,
+      completion, and framework-integration features.
+  usage:
+    - >
+      Running psysh starts an interactive PHP session with commands for documentation,
+      source inspection, reflection, exception inspection, history, and completion.
+      Developers can also invoke PsySH inside an application to inspect live state.
+    - >
+      PsySH loads the user configuration first, then a project-local .psysh.php when
+      applicable. The official configuration guide documents trust controls for project
+      files because these files contain executable PHP.
+related-packages:
+  - id: brew:composer
+    reason: >
+      Use Composer when PsySH should be installed as the psy/psysh dependency of a PHP
+      project or as a Composer-managed global command, both of which are documented
+      installation paths.
+    rel: adjacent_workflow
+    sources:
+      - https://psysh.org/
+      - https://getcomposer.org/doc/00-intro.md
 category: language-runtime
 package-manager:
   brew: psysh

@@ -6,31 +6,62 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Ptex is Walt Disney Animation Studios' per-face texture mapping system for
-    production rendering. Brent Burley and Dylan Lacewell presented the method in "Ptex:
-    Per-Face Texture Mapping for Production Rendering" at the Eurographics Symposium on
-    Rendering 2008. The motivation was practical film-production pain: explicit UV
-    parameterization added setup cost, seams could produce artifacts, and large
-    texture-file sets created pipeline and I/O overhead.
-  - >
-    The core idea is to store a separate texture for each face of a subdivision or
-    polygon mesh, together with adjacency data for filtering across face boundaries,
-    inside a single Ptex file per surface. Disney's documentation describes the API as
-    C++ support for cached file I/O, filtering, and renderer or texture-authoring
-    integration. The 2008 paper reported successful use on all models in an animated
-    theatrical short and application to an animated feature; Disney's project page says
-    it has been used on virtually every surface of every Walt Disney Animation Studios
-    production since 2008.
-  - >
-    Ptex became an important example of production graphics technology released as open
-    source: specialized enough for film and high-end rendering, but packaged broadly
-    enough to be useful to renderers, digital-content tools, and distribution
-    maintainers. Practitioners use the library and ptxinfo tooling to inspect and
-    integrate Ptex assets, especially in pipelines that want to avoid manual UV layout
-    while preserving high-quality filtering and variable texture resolution per face.
-    Package managers such as Homebrew, MacPorts, Nix, Alpine, Fedora, and Arch make the
-    C++ library available outside Disney's internal pipeline.
+  adoption-history:
+    - >
+      Disney's official overview says Ptex has been used on virtually every surface of
+      every Walt Disney Animation Studios production since 2008. The project news
+      records adoption by RenderMan, Houdini, Mudbox, V-Ray, Mari, 3D-Coat, 3Delight,
+      and other production graphics tools after its public release.
+  package-nerd-significance:
+    - >
+      Ptex is a notable transfer of film-production infrastructure into open source. It
+      packages a specialized per-face texturing method, file format, cache, filtering
+      API, and inspection utility for use outside Disney's internal renderer pipeline.
+    - >
+      For graphics package maintainers, it is an enabling library rather than a
+      standalone authoring application: renderers and digital-content tools integrate
+      its C++ API, while ptxinfo inspects Ptex assets.
+  project-history:
+    - >
+      Brent Burley and Dylan Lacewell presented Ptex at the Eurographics Symposium on
+      Rendering in 2008. Disney's history identifies the short Glago's Guest as its
+      first production use and Bolt as its first feature-film use.
+    - >
+      Disney released Ptex as free open-source software in January 2010. Its design
+      avoids explicit UV assignment by storing a separate texture for each mesh face and
+      retaining adjacency data for seamless filtering.
+  related-projects:
+    - The Ptex technical paper documents the original production-rendering technique.
+    - >
+      Renderer and content-creation integrations listed by the official project include
+      RenderMan, Houdini, Mudbox, V-Ray, Mari, 3D-Coat, and 3Delight.
+  sources:
+    - https://ptex.us/
+    - https://ptex.us/PtexFile.html
+    - https://ptex.us/apidocs/
+    - https://ptex.us/documentation.html
+    - https://ptex.us/overview.html
+  summary:
+    - >
+      Ptex is Walt Disney Animation Studios' per-face texture-mapping system and C++ API
+      for production rendering, designed to eliminate explicit UV assignment while
+      supporting efficient storage and high-quality filtering.
+  timeline:
+    - '2008-06: Ptex was presented at the Eurographics Symposium on Rendering.'
+    - "2008-06: Glago's Guest became the first production to use Ptex."
+    - '2008-11: Bolt became the first feature film to use Ptex.'
+    - '2009-09: Pixar RenderMan Pro Server added Ptex integration.'
+    - '2010-01: Disney released Ptex as free open-source software.'
+  usage:
+    - >
+      A production pipeline stores texture data per mesh face in a Ptex file, including
+      mipmaps and adjacency information used for filtering across boundaries. Renderers
+      use the C++ API for cached file I/O, texture lookup, and filtering.
+    - >
+      The approach is especially useful for subdivision or polygon meshes where manual
+      UV layout, texture seams, and large collections of separate texture files would
+      complicate authoring and rendering.
+related-packages: []
 tags:
   - cli
   - computer-graphics
@@ -56,11 +87,11 @@ provenance:
   docs-sources:
     - Official Ptex site has a dedicated documentation page.
   history-sources:
-    - https://disneyanimation.com/open-source/ptex/
     - https://ptex.us/
-    - https://ptex.us/ptexpaper.html
+    - https://ptex.us/PtexFile.html
+    - https://ptex.us/apidocs/
     - https://ptex.us/documentation.html
-    - https://github.com/wdas/ptex
+    - https://ptex.us/overview.html
   repo-sources:
     - source_facts.repo already has a value, so repo is returned as null per instruction.
   tags-sources:
