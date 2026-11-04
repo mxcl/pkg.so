@@ -7,38 +7,79 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PSSH, the Parallel SSH Tools suite, began as Brent N. Chun's Python implementation
-    of parallel versions of OpenSSH-related commands. Its command family covers pssh for
-    running commands, pscp for copying files, prsync for rsync-style synchronization,
-    pnuke for killing processes, and pslurp for collecting files from multiple hosts;
-    the project also exposes psshlib for programs that want to reuse the
-    parallel-execution machinery.
-  - >
-    The maintenance history is unusually explicit. The README says Brent N. Chun
-    originally wrote and maintained the project, then handed maintenance to Andrew
-    McNabb in October 2009. The changelog shows Andrew McNabb's 2.0 release on
-    2009-10-20, which rewrote communication to use only one or two threads, added
-    interrupt support and password prompting, and refactored the internals into psshlib.
-    The 2.1 release on 2010-02-24 added Python 3.0 and 3.1 support, host specification
-    with `-H`, stdin script input with `-I`, extra SSH and rsync arguments, and better
-    output naming.
-  - >
-    The project later moved from Google Code into the GitHub-hosted lilydjwg fork after
-    Google Code closed. That fork states support for Python 3.5 and later, and the
-    changelog records later packaging and usability work such as pyproject.toml
-    packaging, host globbing, IPv6 host fixes, inline output modes, and new pscp/prsync
-    options. Distribution through Homebrew, Alpine, Debian, Fedora, MacPorts, Nix,
-    Ubuntu, and openSUSE helped keep the older sysadmin tool available after the
-    original hosting era ended.
-  - >
-    PSSH's ecosystem role is the pre-orchestrator Unix answer to 'run this SSH operation
-    across a host list.' It is lighter than configuration-management systems and less
-    stateful than deployment frameworks: operators prepare a hosts file or pass hosts on
-    the command line, choose a fan-out command, and collect per-host output or failures.
-    Practitioners use it for fleet checks, emergency commands, copying small files,
-    pulling logs, and simple rsync fan-out when OpenSSH semantics are desired but a
-    serial loop would be too slow.
+  adoption-history:
+    - >
+      PSSH became a lightweight option for administrators needing fan-out execution
+      without a full configuration-management platform. The supplied package metadata
+      records packaging across Homebrew, Debian and Ubuntu, Fedora, Alpine Linux,
+      MacPorts, Nix, and openSUSE.
+  package-nerd-significance:
+    - >
+      PSSH occupies the practical space between a shell loop and a fleet-management
+      system. Its suite parallelizes familiar SSH and file-transfer operations without
+      requiring an agent on remote hosts.
+  project-history:
+    - >
+      PSSH originated as a Python collection of parallel versions of OpenSSH tools. The
+      official README credits Brent N. Chun as the original author and maintainer and
+      records that maintenance passed to Andrew McNabb in October 2009.
+    - >
+      After the original Google Code site closed, lilydjwg exported the project to
+      GitHub and maintained a Python 3-compatible fork. The suite retains pssh, pscp,
+      prsync, pnuke, and pslurp, along with the reusable psshlib library.
+  related-projects:
+    - OpenSSH provides the underlying remote-login and file-transfer model.
+    - >
+      The package's companion commands cover parallel copying, synchronization, process
+      termination, and collection of remote files.
+  sources:
+    - 'Official manual pages: https://github.com/lilydjwg/pssh/tree/master/man/man1'
+    - 'Official project README: https://github.com/lilydjwg/pssh#readme'
+    - 'OpenSSH manuals: https://www.openssh.com/manual.html'
+  summary:
+    - >
+      PSSH, or Parallel SSH, is a suite for running SSH-based commands and file
+      operations concurrently across multiple hosts.
+  timeline:
+    - '2009-10: Maintenance passed from Brent N. Chun to Andrew McNabb.'
+    - "After Google Code's closure: lilydjwg exported the project to GitHub."
+    - 'Python 3 era: The maintained fork carried the established command suite forward.'
+  usage:
+    - >
+      Administrators provide hosts directly or through a host file, choose concurrency
+      and timeout settings, and execute one command across the group. Separate commands
+      handle parallel copying, rsync-style synchronization, process termination, and
+      retrieval of remote files.
+    - >
+      PSSH delegates SSH behavior through command-line options and the underlying SSH
+      tooling; its documentation does not define a dedicated persistent configuration or
+      credentials file.
+related-packages:
+  - id: brew:openssh
+    reason: >
+      PSSH provides parallel versions of OpenSSH operations, while OpenSSH supplies the
+      core client, authentication, configuration, and transport model.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/lilydjwg/pssh#readme
+      - https://www.openssh.com/manual.html
+  - id: brew:pdsh
+    reason: >
+      Choose pdsh for a high-performance parallel remote shell with selectable
+      remote-command modules; choose PSSH for a Python suite centered on SSH plus
+      companion copy and synchronization commands.
+    rel: alternative
+    sources:
+      - https://github.com/lilydjwg/pssh#readme
+      - https://github.com/chaos/pdsh
+  - id: brew:ansible
+    reason: >
+      Choose Ansible for declarative, repeatable configuration through playbooks; choose
+      PSSH for lightweight fan-out execution of ordinary SSH commands.
+    rel: alternative
+    sources:
+      - https://github.com/lilydjwg/pssh#readme
+      - https://docs.ansible.com/projects/ansible/latest/getting_started/introduction.html
 category: networking
 package-manager:
   apk: pssh
