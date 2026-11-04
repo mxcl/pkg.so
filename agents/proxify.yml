@@ -11,26 +11,83 @@ config-file-location:
     - ~/.config/proxify/export-config.yaml
 credentials-file-location: null
 history:
-  - >
-    Proxify is part of ProjectDiscovery's security-tooling ecosystem, where small Go
-    command-line programs are packaged for recon, testing, and automation workflows. The
-    project presents itself as a portable proxy for capturing, manipulating, and
-    replaying HTTP and HTTPS traffic, with the upstream repository and documentation
-    centered on rapid deployments rather than a desktop debugging workflow.
-  - >
-    Its adoption history is tied to practitioners who need a proxy that can run on
-    remote hosts, CI-like environments, or disposable test boxes. ProjectDiscovery's
-    documentation and README emphasize binary installation or `go install`, default
-    local HTTP and SOCKS listeners, upstream HTTP/SOCKS routing, TLS MITM support,
-    traffic dumping, DSL-based matching and replacement, and replay into tools such as
-    Burp Suite.
-  - >
-    In the package ecosystem, the Homebrew, MacPorts, and Nix entries position `proxify`
-    as a single executable security utility rather than a library. Practitioners use it
-    as a CLI companion to browser, mobile, thick-client, and API testing: start
-    `proxify`, point a client or upstream proxy at its listener, save
-    JSONL/YAML/filesystem dumps, filter or mutate requests and responses, and replay
-    captured traffic into another proxy for inspection.
+  adoption-history:
+    - >
+      ProjectDiscovery distributes Proxify as a portable Go command and through release
+      binaries and package managers. Its workflow targets security testing and remote
+      traffic collection rather than general-purpose proxy serving.
+  package-nerd-significance:
+    - >
+      Proxify combines an intercepting proxy, embedded DNS behavior, programmable
+      match-and-replace rules, durable traffic dumps, and replay helpers in a portable
+      CLI. Package users value it as composable security-testing plumbing that can feed
+      captured traffic into larger inspection suites.
+  project-history:
+    - >
+      ProjectDiscovery developed Proxify as a portable proxy for capturing,
+      manipulating, and replaying HTTP and HTTPS traffic. The project subsequently added
+      SOCKS5 upstream support, non-HTTP protocol plugins, filtering and replacement
+      expressions, an embedded DNS resolver, and separate replay tooling.
+  related-projects:
+    - >
+      The official README documents forwarding captured traffic to Burp Suite, replaying
+      dumps into Burp, and using Tor as an upstream SOCKS5 proxy.
+  sources:
+    - https://github.com/projectdiscovery/proxify
+    - https://github.com/projectdiscovery/proxify#readme
+    - https://github.com/projectdiscovery/proxify/releases
+  summary:
+    - >
+      Proxify is ProjectDiscovery's portable intercepting proxy and replay toolkit for
+      inspecting and manipulating HTTP, HTTPS, and selected non-HTTP traffic.
+  timeline:
+    - "Public release history: GitHub records the project's v0.0.x release series."
+    - >
+      Later development: Filtering, match-and-replace, embedded DNS, upstream SOCKS5,
+      and replay workflows became part of the documented toolset.
+  usage:
+    - >
+      Run `proxify` as a local interception proxy, direct a client through it, and save
+      request-response pairs as JSONL, YAML, or individual files. Operators can modify
+      traffic with DSL expressions, forward through HTTP or SOCKS5 upstream proxies, and
+      replay captured sessions into another proxy. HTTPS inspection requires trusting
+      Proxify's generated CA certificate.
+related-packages:
+  - id: brew:proxyfor
+    reason: >
+      Choose Proxyfor when the same HTTP(S) interception task benefits from built-in
+      terminal and web interfaces; choose Proxify for DSL-based manipulation, non-HTTP
+      plugins, and traffic replay.
+    rel: alternative
+    sources:
+      - https://github.com/projectdiscovery/proxify#readme
+      - https://github.com/sigoden/proxyfor#readme
+  - id: cask:mitmproxy
+    reason: >
+      mitmproxy is a mature alternative with console, web, dump, and Python-addon
+      interfaces when programmable interactive inspection matters more than Proxify's
+      compact replay-oriented workflow.
+    rel: alternative
+    sources:
+      - https://github.com/projectdiscovery/proxify#readme
+      - https://docs.mitmproxy.org/stable/
+  - id: cask:burp-suite
+    reason: >
+      Proxify explicitly supports forwarding and replaying captured traffic into Burp
+      Suite, letting Burp provide the downstream interactive web-security analysis
+      environment.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/projectdiscovery/proxify#readme
+      - https://portswigger.net/burp/documentation/desktop
+  - id: brew:tor
+    reason: >
+      Proxify can use Tor's local SOCKS service as its upstream proxy, combining traffic
+      capture or manipulation with Tor routing.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/projectdiscovery/proxify#readme
+      - https://support.torproject.org/connecting/connecting-2/
 tags:
   - cli
   - http-proxy
@@ -66,11 +123,8 @@ provenance:
     - Official projectdiscovery/proxify README documents features, installation, and usage.
   history-sources:
     - https://github.com/projectdiscovery/proxify
-    - https://raw.githubusercontent.com/projectdiscovery/proxify/master/README.md
-    - https://docs.projectdiscovery.io/tools/proxify/overview
-    - https://formulae.brew.sh/formula/proxify
-    - source_facts.__source_record.package-manager
-    - source_facts.tags
+    - https://github.com/projectdiscovery/proxify#readme
+    - https://github.com/projectdiscovery/proxify/releases
   repo-sources:
     - >
       source_facts.repo already has https://github.com/projectdiscovery/proxify, so repo
