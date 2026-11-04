@@ -78,6 +78,33 @@ history:
       be import-path-based or source-relative. The tool uses command-line options and
       schema declarations rather than a documented persistent config or credentials
       file.
+related-packages:
+  - id: brew:protobuf
+    reason: >
+      Install Protocol Buffers to provide protoc, which discovers protoc-gen-go on PATH
+      and invokes it through --go_out to generate .pb.go files.
+    rel: adjacent_workflow
+    sources:
+      - https://protobuf.dev/reference/go/go-generated/
+      - https://protobuf.dev/getting-started/gotutorial/
+  - id: brew:protoc-gen-go-grpc
+    reason: >
+      Add protoc-gen-go-grpc when .proto files define gRPC services: protoc-gen-go
+      generates message code, while the separate gRPC plugin generates Go client and
+      server bindings.
+    rel: adjacent_workflow
+    sources:
+      - https://grpc.io/docs/languages/go/quickstart/
+      - https://grpc.io/docs/languages/go/basics/
+      - https://protobuf.dev/design-decisions/insertion-points-and-generic-services/
+  - id: brew:buf
+    reason: >
+      Use Buf to run protoc-gen-go through a checked-in buf.gen.yaml, with either a
+      local executable or a pinned registry plugin for reproducible generation.
+    rel: adjacent_workflow
+    sources:
+      - https://buf.build/docs/generate/
+      - https://protobuf.dev/reference/go/go-generated/
 tags:
   - cli
   - code-generation

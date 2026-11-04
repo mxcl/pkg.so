@@ -77,6 +77,24 @@ history:
       The maintainers recommend regenerating bindings during the build rather than
       committing stale generated files, because generated headers and the installed
       runtime may become incompatible.
+related-packages:
+  - id: brew:nanopb
+    reason: >
+      Choose nanopb instead when targeting memory-constrained microcontrollers: its
+      official documentation emphasizes static allocation, a small C runtime, and no
+      required malloc, while protobuf-c is a more general C runtime and protoc plugin.
+    rel: alternative
+    sources:
+      - https://jpa.kapsi.fi/nanopb/docs/
+      - https://github.com/protobuf-c/protobuf-c#readme
+  - id: brew:protobuf
+    reason: >
+      Install Protocol Buffers alongside protobuf-c to supply the protoc compiler that
+      invokes protoc-gen-c and compiles .proto schemas into C bindings.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/protobuf-c/protobuf-c#readme
+      - https://protobuf.dev/programming-guides/overview/
 category: developer-tools
 package-manager:
   apk: protobuf-c
