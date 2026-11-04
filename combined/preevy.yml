@@ -12,27 +12,79 @@ config-file-location:
     - docker-compose.preevy.yml
 credentials-file-location: null
 history:
-  - >
-    Preevy is an open-source CLI from Livecycle, with its GitHub repository created in
-    February 2023 and public releases appearing in July 2023. It was built around a
-    concrete DevOps gap: Docker Compose applications are easy to run locally, but giving
-    every pull request a shareable, browser-accessible preview environment usually
-    requires cloud infrastructure, ingress, DNS, and CI glue.
-  - >
-    The project positioned itself as a lightweight alternative to building a bespoke
-    preview-environment platform. Preevy provisions ephemeral environments for
-    Dockerized applications on affordable cloud VMs or Kubernetes, exposes services with
-    URLs, and integrates with CI so pull requests can receive links to the running app.
-    That made it useful to teams that wanted review apps without committing to a larger
-    platform migration.
-  - >
-    Practitioners invoke the `preevy` command locally or from CI, commonly against
-    Docker Compose files and optional Preevy-specific compose overrides such as
-    `compose.preevy.yaml`. Typical workflows run an environment up for a branch or pull
-    request, share generated service links for product and QA review, list active
-    environments, and tear them down when the review is done. Homebrew packaging
-    provides the macOS CLI distribution path alongside the project's npm-style and
-    CI-action ecosystem.
+  adoption-history:
+    - >
+      Preevy was designed around existing Docker Compose applications and cloud
+      accounts, lowering the entry cost for preview environments without requiring teams
+      to build a full production-style platform. It supports local developer use and
+      CI-driven pull-request environments on AWS, Google Cloud, Azure, or Kubernetes,
+      with profiles optionally shared through cloud object storage.
+  package-nerd-significance:
+    - >
+      Preevy is significant to package and DevOps users because it turns a Compose
+      application into disposable review infrastructure through one CLI. It sits at the
+      intersection of locally packaged tools, cloud SDK credential chains, Compose
+      configuration, CI systems, and ephemeral infrastructure.
+  project-history:
+    - >
+      Livecycle initially planned Preevy as a side project for provisioning preview
+      environments on customers' own infrastructure. The company open-sourced it to make
+      preview environments more accessible and to encourage shared practices and tooling
+      around branch-based review environments.
+  related-projects:
+    - >
+      Preevy consumes Docker Compose application definitions, can provision Docker hosts
+      on several cloud providers, can create single-Pod environments on Kubernetes, uses
+      BuildKit optionally, and ships a GitHub integration plugin for pull-request
+      workflows.
+  sources:
+    - https://github.com/livecycle/preevy#readme
+    - https://preevy.dev/intro/getting-started/
+    - https://preevy.dev/intro/motivation/
+  summary:
+    - >
+      Preevy is Livecycle's open-source CLI for provisioning, updating, exposing, and
+      deleting ephemeral preview environments for containerized applications.
+  timeline:
+    - >
+      Origin: Livecycle plans Preevy as an internal side project for customer-hosted
+      preview environments.
+    - 'Open-source era: Livecycle publishes Preevy for broader use and ecosystem development.'
+    - >
+      Current workflow: Preevy supports cloud-VM and Kubernetes targets, CI profile
+      sharing, and a bundled GitHub integration.
+  usage:
+    - >
+      From a Git-backed directory containing a Compose application, users initialize a
+      deployment profile with `preevy init`, create or update an environment with
+      `preevy up`, inspect it with commands such as `ls`, `urls`, and `logs`, and remove
+      it with `preevy down`. Preevy uses the selected provider's existing credential
+      mechanism rather than storing cloud credentials itself.
+related-packages:
+  - id: brew:docker-compose
+    reason: >
+      Docker Compose supplies the application definition that Preevy reads and deploys
+      as an ephemeral preview environment.
+    rel: adjacent_workflow
+    sources:
+      - https://preevy.dev/intro/getting-started/
+      - https://docs.docker.com/compose/
+  - id: brew:docker
+    reason: >
+      The Docker CLI with its Compose and Buildx plugins is an official Preevy
+      prerequisite for building and deploying Compose applications.
+    rel: adjacent_workflow
+    sources:
+      - https://preevy.dev/intro/getting-started/
+      - https://docs.docker.com/reference/cli/docker/
+  - id: brew:kubernetes-cli
+    reason: >
+      Install kubectl alongside Preevy when using its Kubernetes single-Pod runtime,
+      whose official requirements include an accessible cluster and kubectl on PATH.
+    rel: adjacent_workflow
+    sources:
+      - https://preevy.dev/deploy-runtimes/kube-pod/
+      - https://kubernetes.io/docs/reference/kubectl/
 category: developer-tools
 package-manager:
   brew: preevy

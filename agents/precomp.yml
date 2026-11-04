@@ -7,26 +7,64 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Precomp is a specialist precompression utility by Christian Schneider, published as
-    a C++ project on GitHub in 2014 after earlier project-page distribution. Its purpose
-    is counterintuitive but well established in compression circles: instead of directly
-    making a file smaller, it detects already-compressed streams, expands them with
-    enough reconstruction data to recreate the original byte-for-byte, and lets a
-    stronger compressor handle the transformed result.
-  - >
-    The 0.4 release series from 2016 through 2019 broadened the tool from
-    deflate-oriented inputs toward more file and stream types, including formats
-    commonly found inside PDF, PNG, ZIP, GIF, JPEG, MP3, and bzip2 data. Its adoption
-    remained niche because precompression is most valuable for archival, recompression,
-    and data-hoarding workflows where extra processing time is acceptable and exact
-    restoration matters.
-  - >
-    Practitioners invoke the `precomp` command before a general-purpose compressor such
-    as 7-Zip, ZPAQ, or other archival tools, then reverse the process during extraction
-    to recover the original files. Homebrew packaging gives macOS users a convenient
-    install path, but the project remains closer to a compression engineer's utility
-    than a mainstream file-management tool.
+  adoption-history:
+    - >
+      Precomp began as Windows-oriented software and became portable to Linux and other
+      Unix-like systems during the 0.4.3 development cycle. Its official README says PCF
+      files are interchangeable among Windows, Linux, Unix-like systems, and macOS;
+      Homebrew subsequently made the command available as a packaged Unix tool.
+  package-nerd-significance:
+    - >
+      Precomp occupies a specialized layer between file formats and general-purpose
+      compressors. Compression enthusiasts use it because ZIP, PNG, PDF, JPEG, GIF, MP3,
+      and similar data may contain streams that defeat a second ordinary compression
+      pass; reversible precompression exposes data that stronger back-end compressors
+      can exploit.
+  project-history:
+    - >
+      Christian Schneider began the code in 2006 as `recomp`, a utility that detected
+      zlib streams, decompressed them, and searched for parameters capable of
+      reproducing the original bytes. It was renamed Precomp in August 2006, gained a
+      reversible recompressor and PCF format, and later expanded to additional stream
+      types and platforms. The maintained C++ repository continues that implementation.
+  related-projects:
+    - >
+      The official implementation incorporates or builds on compression components
+      including zlib, bzip2, XZ/liblzma, Brotli, Brunsli, packJPG, packMP3, GifLib, and
+      preflate. Its documented workflow commonly feeds Precomp output to a stronger
+      general-purpose compressor such as 7-Zip's LZMA2 implementation.
+  sources:
+    - https://github.com/schnaader/precomp-cpp#readme
+    - https://raw.githubusercontent.com/schnaader/precomp-cpp/master/changes_before_git.txt
+  summary:
+    - >
+      Precomp is a reversible command-line precompressor that transforms
+      already-compressed streams into representations that can sometimes be compressed
+      more effectively by a general-purpose compressor.
+  timeline:
+    - >
+      2006: The first `recomp` prototype is written and renamed Precomp; reversible
+      processing and the PCF format follow.
+    - >
+      2007–2009: Support expands beyond zlib/Deflate to formats and streams including
+      GIF, JPEG, bzip2, Base64, and recursive ZIP content.
+    - '2011: A working codebase capable of compiling for both Windows and Linux is recorded.'
+    - '0.4.3 era: PCF interchange expands across Windows, Linux, Unix-like systems, and macOS.'
+  usage:
+    - >
+      Running `precomp` on a supported input normally creates a `.pcf` file; users may
+      then compress that result with a stronger compressor. Reverse mode reconstructs
+      the original file bit for bit. A no-compression mode can emit transformed data
+      plus reconstruction information for a separate downstream compressor.
+related-packages:
+  - id: brew:sevenzip
+    reason: >
+      Use 7-Zip after Precomp when you want the officially demonstrated workflow of
+      applying LZMA2 compression to Precomp's reversible transformed output.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/schnaader/precomp-cpp#readme
+      - https://www.7-zip.org/7z.html
 tags:
   - cli
   - compression
@@ -57,12 +95,8 @@ provenance:
       source_facts.repo is the official GitHub repository; its README documents usage
       and behavior.
   history-sources:
-    - http://schnaader.info/precomp.php
-    - https://github.com/schnaader/precomp-cpp
-    - https://github.com/schnaader/precomp-cpp/blob/master/readme.txt
-    - https://api.github.com/repos/schnaader/precomp-cpp
-    - source_facts.description
-    - source_facts.package-manager-url
+    - https://github.com/schnaader/precomp-cpp#readme
+    - https://raw.githubusercontent.com/schnaader/precomp-cpp/master/changes_before_git.txt
   repo-sources:
     - >
       source_facts.repo is already populated, so repo is intentionally returned as null
@@ -76,6 +110,6 @@ category-path:
   - compression
 display-name-confidence: high
 docs-confidence: high
-history-confidence: medium
+history-confidence: high
 repo-confidence: high
 tags-confidence: high

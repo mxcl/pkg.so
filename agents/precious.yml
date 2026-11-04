@@ -9,27 +9,74 @@ config-file-location:
     - .precious.toml
 credentials-file-location: null
 history:
-  - >
-    Precious was started by Dave Rolsky under the House Absolute GitHub account in 2019,
-    with its repository created in March and its first GitHub release, v0.0.1, published
-    in August of that year. The project came from the same problem space as earlier
-    code-quality orchestrators such as Code::TidyAll: development teams often accumulate
-    many linters, formatters, and pretty-printers, each with its own command line and
-    file-selection rules.
-  - >
-    Its adoption story is intentionally modest and workflow-driven rather than
-    platform-driven. Precious offers one configuration file, usually `precious.toml` or
-    `.precious.toml`, and one command, `precious`, for running multiple
-    language-specific quality tools over selected files. That makes it a small
-    developer-workflow package rather than a linter itself: it coordinates tools that
-    already exist and gives repositories a common local and CI entry point.
-  - >
-    Practitioners use Precious to reduce command sprawl in polyglot projects and to make
-    code-quality checks reproducible across local development, pre-commit-style
-    workflows, and continuous integration. Binary releases, Homebrew, Debian, Ubuntu,
-    and Nix packaging place it in the same practical distribution lane as other
-    standalone developer CLIs: install the executable, define commands and globs in
-    TOML, then run `precious` to dispatch the underlying formatters and linters.
+  adoption-history:
+    - >
+      Precious is distributed as release binaries, a Rust crate, and packages in
+      ecosystems including Homebrew, Debian, Ubuntu, and Nix. Its language-neutral
+      configuration and support for editor, commit-hook, and CI-oriented selections let
+      one orchestration layer serve mixed-language repositories.
+  package-nerd-significance:
+    - >
+      Precious packages the coordination problem around code-quality tools: it does not
+      replace specialized linters and formatters, but gives package users one command,
+      one project configuration, ignore-file handling, parallel execution, and
+      consistent lint-versus-tidy behavior.
+  project-history:
+    - >
+      Precious was created by Dave Rolsky to consolidate projects that otherwise invoke
+      many separate linters and formatters. The Rust implementation centers on a single
+      TOML file that maps file patterns to external commands and classifies each command
+      as a linter, tidier, or both.
+  related-projects:
+    - >
+      Official configuration-generation components integrate Precious with tools
+      including ShellCheck, shfmt, Prettier, rustfmt, Clippy, golangci-lint, Taplo,
+      perltidy, and perlcritic.
+  sources:
+    - https://github.com/houseabsolute/precious#readme
+    - source_facts.package-manager
+  summary:
+    - >
+      Precious is a language-neutral command-line orchestrator for running a
+      repository's linters and formatting tools through one consistent interface.
+  timeline:
+    - >
+      Early releases: Precious establishes `precious.toml` as its project-level command
+      and file-selection configuration.
+    - >
+      Later releases: Configuration generation adds components for common language and
+      file-format toolchains.
+  usage:
+    - >
+      A project defines external commands and matching files in `precious.toml` or
+      `.precious.toml`. Developers then use `precious lint` or `precious tidy` against
+      all, modified, staged, diff-selected, or explicitly named files; the same commands
+      can run in hooks and CI.
+related-packages:
+  - id: brew:shellcheck
+    reason: >
+      Use ShellCheck under Precious when a repository needs educational static analysis
+      of shell scripts selected and orchestrated by the shared Precious configuration.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/houseabsolute/precious#readme
+      - https://www.shellcheck.net/
+  - id: brew:shfmt
+    reason: >
+      Use shfmt as a Precious tidier when shell files need deterministic formatting
+      alongside the repository's other lint and tidy commands.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/houseabsolute/precious#readme
+      - https://github.com/mvdan/sh
+  - id: brew:prettier
+    reason: >
+      Use Prettier through Precious for supported web and documentation formats while
+      Precious supplies cross-tool file selection, ordering, and CI behavior.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/houseabsolute/precious#readme
+      - https://prettier.io/docs/
 tags:
   - cli
   - code-quality
@@ -58,12 +105,8 @@ provenance:
       source_facts.homepage is the official GitHub repository; its README is the primary
       official documentation surface.
   history-sources:
-    - https://github.com/houseabsolute/precious
-    - https://github.com/houseabsolute/precious/releases
-    - https://api.github.com/repos/houseabsolute/precious
-    - https://blog.urth.org/page/7/
-    - source_facts.description
-    - source_facts.package-manager-url
+    - https://github.com/houseabsolute/precious#readme
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo is already populated, so repo is intentionally returned as null
