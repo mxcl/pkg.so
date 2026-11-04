@@ -11,26 +11,76 @@ credentials-file-location:
     - $AWS_SHARED_CREDENTIALS_FILE
     - $AWS_CONFIG_FILE
 history:
-  - >
-    Principal Mapper, commonly invoked as pmapper, is an NCC Group tool for analyzing
-    AWS Identity and Access Management configurations. Its central idea is to model IAM
-    users and roles as a directed graph so that effective access, privilege-escalation
-    paths, and role-assumption chains can be queried locally instead of inspected one
-    policy document at a time.
-  - >
-    The project emerged from cloud-security assessment practice, where AWS accounts
-    often contain many interacting identity policies, resource policies, and trust
-    relationships. NCC Group's 1.1.0 release write-up describes features such as local
-    IAM policy simulation, query interfaces for who can access which resources or APIs,
-    following AssumeRole-style chains, and support useful for infrastructure-as-code and
-    organization-level analysis.
-  - >
-    Practitioners use Principal Mapper during audits, penetration tests, and defensive
-    IAM reviews: they collect account data with AWS credentials, build a graph, and ask
-    questions about privilege escalation or whether a principal can reach a resource.
-    Its packaging as a Homebrew formula gives security engineers a simple CLI install
-    path, while the Python project and wiki remain the main documentation and extension
-    surface.
+  adoption-history:
+    - >
+      Principal Mapper is installable as the `principalmapper` Python package, while
+      Homebrew exposes the same project as `principalmapper`. Its workflow fits
+      cloud-security assessments because AWS account data can be gathered once, stored
+      locally and repeatedly queried without making a live policy-simulation call for
+      every question.
+    - >
+      The project’s documentation also supports Docker operation and Graphviz-based
+      visualization, broadening its use from an interactive security script to
+      repeatable analysis and reporting workflows.
+  package-nerd-significance:
+    - >
+      PMapper is notable for turning AWS IAM authorization and privilege-escalation
+      analysis into a local graph problem. Package users get a compact CLI that can
+      gather an account, run path-aware queries, produce machine-readable findings and
+      render privilege relationships without assembling those components manually.
+  project-history:
+    - >
+      Principal Mapper was developed by Erik Steringer at NCC Group to identify risks in
+      AWS IAM configurations. It models users and roles as a directed graph, allowing an
+      analyst to detect indirect paths in which one principal can reach another
+      principal that holds the desired permission.
+    - >
+      The 1.0 redesign introduced local policy simulation, a new graph-storage format,
+      an interactive query interface and an analysis command while dropping Python 2 and
+      AWS IAM’s remote simulation APIs. Later development added AWS Organizations data,
+      service control policies, permission boundaries, session and resource policies,
+      GraphML output and configurable graph storage.
+  related-projects:
+    - >
+      AWS CLI profiles supply credentials using the same profile-oriented workflow
+      recognized by Principal Mapper.
+    - Graphviz renders PMapper’s IAM and privilege-escalation graphs.
+  sources:
+    - https://github.com/nccgroup/PMapper#readme
+    - https://github.com/nccgroup/PMapper/blob/master/CHANGELOG.md
+    - https://github.com/nccgroup/PMapper/wiki/Core-Concepts
+  summary:
+    - >
+      Principal Mapper, commonly shortened to PMapper, is a script and library for
+      graphing AWS IAM principals and finding effective permissions,
+      privilege-escalation routes and other paths between identities.
+  timeline:
+    - >
+      2019: Principal Mapper originated as an NCC Group cloud-security project by Erik
+      Steringer.
+    - >
+      Version 1.0.0: The project adopted local policy simulation, new graph storage, a
+      REPL and a dedicated analysis module.
+    - >
+      Version 1.1.0: Support expanded to AWS Organizations, SCPs, permission boundaries,
+      session policies, resource policies and GraphML output.
+  usage:
+    - >
+      An analyst first creates a graph from an AWS account or organization using
+      AWS-compatible credentials. The stored graph can then be queried for effective
+      access and privilege-escalation paths, analyzed for predefined risks or visualized
+      through Graphviz. Read-only credentials are sufficient for the documented
+      collection workflow.
+related-packages:
+  - id: brew:cloudsplaining
+    reason: >
+      Choose Cloudsplaining for report-oriented scanning of IAM policies for broad-risk
+      categories; choose Principal Mapper when indirect access and privilege-escalation
+      paths between principals are the central question.
+    rel: alternative
+    sources:
+      - https://github.com/salesforce/cloudsplaining#readme
+      - https://github.com/nccgroup/PMapper#readme
 tags:
   - aws
   - cli
@@ -58,11 +108,9 @@ provenance:
       Official GitHub wiki is referenced by the README for getting started, CLI
       reference, and library reference.
   history-sources:
-    - https://github.com/nccgroup/PMapper
-    - https://www.nccgroup.com/research/tool-release-principal-mapper-v110-update/
-    - source_facts.credentials-file-location
-    - source_facts.package-manager
-    - source_facts.description
+    - https://github.com/nccgroup/PMapper#readme
+    - https://github.com/nccgroup/PMapper/blob/master/CHANGELOG.md
+    - https://github.com/nccgroup/PMapper/wiki/Core-Concepts
   repo-sources:
     - >
       source_facts.homepage points to the official NCC Group GitHub repository; NCC

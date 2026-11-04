@@ -20,25 +20,63 @@ credentials-file-location:
     - $XDG_CONFIG_DIRS/privatebin/config.json
   windows: '%AppData%\privatebin\config.json'
 history:
-  - >
-    PrivateBin CLI is gearnode's Go command-line client for PrivateBin, the
-    zero-knowledge pastebin web application. Rather than being the PrivateBin server
-    itself, the package wraps the paste service's client workflow for terminal users:
-    create encrypted pastes, fetch existing paste URLs, and use a configured PrivateBin
-    instance without opening a browser.
-  - >
-    The project is a small but practical companion in the PrivateBin ecosystem. Its
-    repository documents package-manager installation on macOS through Homebrew as
-    `privatebin-cli`, Debian and Ubuntu through `apt-get install privatebin-cli`, Arch
-    through AUR packages, and direct installation from release binaries or source. That
-    distribution pattern reflects its role as an operator and developer convenience tool
-    rather than a large platform component.
-  - >
-    Practitioners use the `privatebin` executable in shell pipelines, for example piping
-    a file into `privatebin create`, displaying a paste with `privatebin show <url>`, or
-    routing traffic through a SOCKS5 proxy such as Tor. The package stores configuration
-    in platform config directories, which lets users set instance defaults and reuse the
-    command in scripts.
+  adoption-history:
+    - >
+      PrivateBin CLI is distributed through Homebrew, Debian, Nix, the Arch User
+      Repository and upstream release artifacts. Those channels make an encrypted paste
+      workflow available without requiring users to operate through a browser.
+    - >
+      Its terminal-oriented input and output allow it to participate in ordinary
+      pipelines, while optional proxy support makes it useful in privacy-conscious
+      workflows such as routing requests through Tor.
+  package-nerd-significance:
+    - >
+      The package brings a browser-associated encrypted-paste service into Unix
+      pipelines: a file or command output can be piped into a client, encrypted and
+      uploaded from the terminal. A single cross-platform Go binary, native
+      config-directory discovery and man pages make it especially package-manager
+      friendly.
+  project-history:
+    - >
+      Bryan Frimin’s PrivateBin CLI began as a command-line client for creating
+      encrypted pastes on PrivateBin instances. The project established its
+      configuration and manual-page conventions in 2021, then added paste passwords,
+      file attachments, compression and richer paste-management commands.
+    - >
+      The 2.0 redesign introduced explicit `create` and `show` subcommands and a revised
+      configuration format. Later work added additional headers, TLS controls, proxy
+      configuration, combined messages and attachments, an initialization command and
+      XDG-aware configuration discovery.
+  related-projects:
+    - >
+      PrivateBin is the server-side encrypted-paste application with which this client
+      communicates.
+    - Tor can be used through the CLI’s documented SOCKS5 proxy option.
+  sources:
+    - https://github.com/gearnode/privatebin#readme
+    - https://github.com/gearnode/privatebin/blob/master/CHANGELOG.md
+    - https://github.com/gearnode/privatebin/blob/master/doc/privatebin.conf.5.md
+  summary:
+    - >
+      PrivateBin CLI is a cross-platform terminal client for creating, retrieving and
+      managing client-side-encrypted pastes on PrivateBin instances.
+  timeline:
+    - >
+      2021: The first public release appeared in May; version 1.0 added man pages and
+      the standard per-user configuration file.
+    - '2022: Paste passwords, version reporting and file attachments were added.'
+    - '2024: Version 2.0 introduced the `create` and `show` command structure.'
+    - >
+      2026: Configuration discovery became XDG-aware, proxy support and `privatebin
+      init` were added, and messages could accompany attachments.
+  usage:
+    - >
+      Users can pipe text or files into `privatebin create`, retrieve a paste with
+      `privatebin show`, select named PrivateBin instances and configure expiry,
+      formatting, discussion, burn-after-reading and compression defaults. The
+      configuration may also contain HTTP basic-auth credentials, custom headers and
+      proxy settings.
+related-packages: []
 category: developer-tools
 package-manager:
   brew: privatebin-cli

@@ -8,25 +8,78 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Prism CLI is the command-line packaging of Stoplight's Prism project, an open-source
-    HTTP mock and validation-proxy server for API descriptions. The project grew out of
-    the OpenAPI-first tooling space around Stoplight: instead of treating an OpenAPI or
-    Swagger file only as documentation, Prism turns it into a running service that can
-    mock endpoints, validate traffic, and help teams exercise a contract before or
-    alongside backend implementation.
-  - >
-    Its adoption followed the spread of API-design workflows based on OpenAPI v2,
-    OpenAPI v3, and Postman collections. Prism occupies the local and CI-friendly side
-    of Stoplight's ecosystem: hosted mocks can be used from the Stoplight platform,
-    while the self-hosted CLI is installed as `@stoplight/prism-cli`, packaged for
-    Homebrew as `prism-cli`, and exposed through the `prism` executable.
-  - >
-    Practitioners use `prism mock` to serve an API specification on a local HTTP port
-    and get example or generated responses for frontend work, demos, and contract
-    discussion. They use `prism proxy` in front of an implementation to compare live
-    requests and responses against the API description, which makes the tool fit
-    naturally into contract-testing, OpenAPI linting, and CI pipelines.
+  adoption-history:
+    - >
+      Stoplight made Prism available as the `@stoplight/prism-cli` npm package, a
+      standalone command-line HTTP server, a Docker image and a component of its hosted
+      API-design products. Homebrew, Nix and WinGet packaging further expose the CLI
+      outside the Node.js package ecosystem.
+    - >
+      Prism’s adoption niche is API-first development: teams can stand up a mock before
+      backend implementation exists, place a validating proxy in front of an
+      implementation and run the same checks in continuous integration.
+  package-nerd-significance:
+    - >
+      Prism turns an OpenAPI or Postman description into an immediately runnable
+      development service. For package-manager users, it compresses schema parsing,
+      example generation, content negotiation, request validation and proxying into one
+      reproducible CLI installation.
+  project-history:
+    - >
+      Stoplight developed Prism as a collection of packages for API mocking and contract
+      testing. The project supports OpenAPI 2, OpenAPI 3.x and Postman collections, with
+      a self-hosted HTTP server providing mock responses, request validation and content
+      negotiation.
+    - >
+      The 3.0 generation reached general release in July 2019 after a
+      TypeScript-oriented refactoring and introduced a Docker image during its beta
+      cycle. Later releases expanded schema support, validation behavior, content
+      handling and deterministic dynamic example generation.
+  related-projects:
+    - Stoplight Platform and Stoplight Studio integrate hosted mocking powered by Prism.
+    - >
+      OpenAPI specifications and Postman collections are the primary contract inputs
+      consumed by Prism.
+  sources:
+    - https://docs.stoplight.io/docs/prism/beeaad4dc0227-prism-cli
+    - https://github.com/stoplightio/prism#readme
+    - https://github.com/stoplightio/prism/blob/main/CHANGELOG.md
+  summary:
+    - >
+      Prism CLI is Stoplight’s self-hosted HTTP server for generating mock APIs from
+      contracts and validating real API traffic against those contracts.
+  timeline:
+    - '2019: Prism 3.0 reached general release after an extended alpha and beta cycle.'
+    - >
+      2023: The 5.x release line continued improvements to OpenAPI handling and
+      validation behavior.
+    - >
+      Later development: The CLI added deterministic seeding for dynamically generated
+      examples.
+  usage:
+    - >
+      `prism mock` starts an interactive mock server from an OpenAPI document, allowing
+      clients to integrate before a backend is complete. `prism proxy` forwards traffic
+      to a real API while checking requests and responses against the contract; both
+      modes can be used locally or in CI.
+related-packages:
+  - id: brew:wiremock-standalone
+    reason: >
+      Choose WireMock Standalone for stub-mapping, recording and broad HTTP-service
+      virtualization workflows; choose Prism when an OpenAPI or Postman contract should
+      directly drive mocking and validation.
+    rel: alternative
+    sources:
+      - https://wiremock.org/docs/
+      - https://github.com/stoplightio/prism#readme
+  - id: cask:mockoon
+    reason: >
+      Choose Mockoon when a desktop interface for designing and running mock APIs is
+      useful; choose Prism CLI for contract-driven terminal and CI workflows.
+    rel: alternative
+    sources:
+      - https://mockoon.com/docs/latest/
+      - https://github.com/stoplightio/prism#readme
 category: developer-tools
 package-manager:
   brew: prism-cli
