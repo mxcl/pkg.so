@@ -5,28 +5,79 @@ repo: https://github.com/plp13/qman
 docs:
   - https://github.com/plp13/qman#readme
   - https://github.com/plp13/qman/blob/main/man/qman.1.md
-config-file-location: null
+config-file-location:
+  unix:
+    - $XDG_CONFIG_HOME/qman/qman.conf
+    - ~/.config/qman/qman.conf
+    - /etc/xdg/qman/qman.conf
+    - /etc/qman/qman.conf
 credentials-file-location: null
 history:
-  - >
-    qman is a small terminal manual-page viewer by plp13, built around the idea that
-    Unix manual pages remain useful but the traditional pager experience can be
-    improved. The project presents man pages with hyperlinks, browser-like navigation,
-    per-page tables of contents, incremental search, mouse support, online help, and
-    command-line options modeled after man, including apropos and whatis-style entry
-    points.
-  - >
-    Its ecosystem role is deliberately narrow: it does not replace the manual-page
-    corpus or the troff tooling that produces it, but provides a richer terminal reader
-    over the same documentation culture. The implementation choice, plain C with minimal
-    dependencies, matches its packaging goal of being fast, small, and suitable for
-    everyday terminal use.
-  - >
-    Package adoption is modest but concrete. Homebrew packages it as qman with
-    BSD-2-Clause licensing, Alpine also lists a qman package in the input metadata, and
-    the upstream repository carries the manual page and README documentation.
-    Practitioners use it when they want man-page browsing closer to a hypertext
-    documentation viewer while staying inside the terminal.
+  adoption-history:
+    - >
+      The project reports regular use since late 2023 and describes the application as
+      stable. Package-manager distribution gives users a terminal-native alternative to
+      the traditional man-and-pager interface while retaining access to the host's
+      existing manual-page corpus.
+  package-nerd-significance:
+    - >
+      Qman modernizes one of the oldest Unix documentation workflows without replacing
+      the underlying manual-page infrastructure. Its support for several man systems
+      makes it particularly interesting across Linux, BSD, macOS, and other package
+      ecosystems.
+  project-history:
+    - >
+      Pantelis Panayiotou created Qman as a small C program with minimal dependencies.
+      It grew into a full-screen manual-page browser with hyperlinks, generated tables
+      of contents, navigation history, incremental search, configurable themes, and
+      man-compatible apropos and whatis operations.
+    - >
+      Qman initially supported the mandb ecosystem and later added mandoc, FreeBSD, and
+      Darwin manual systems, broadening its usefulness beyond mainstream Linux
+      distributions.
+  related-projects:
+    - >
+      man-db and mandoc are manual-page systems that Qman can use to locate and render
+      installed documentation.
+  sources:
+    - https://github.com/plp13/qman
+    - https://github.com/plp13/qman/blob/main/config/README.md
+    - https://github.com/plp13/qman/blob/main/man/qman.1.md
+  summary:
+    - >
+      Qman is a modern interactive terminal viewer for installed Unix manual pages. It
+      adds hyperlinks, browser-like navigation, page indexes, tables of contents,
+      incremental search, mouse support, themes, and configurable key mappings.
+  timeline:
+    - 'Late 2023: The project reports that Qman entered regular use.'
+    - >
+      Later development: Qman expanded beyond mandb to support mandoc, FreeBSD, and
+      Darwin manual systems.
+  usage:
+    - >
+      Users can open a named manual page, browse an index of installed pages, perform
+      apropos or whatis searches, follow links between pages, search within rendered
+      text, and navigate page history.
+    - >
+      A command-line output mode allows formatted manual content to be redirected to
+      files or other commands.
+related-packages:
+  - id: brew:man-db
+    reason: >
+      Qman can use the mandb manual system, while man-db supplies the underlying man,
+      apropos, whatis, and indexed manual-page infrastructure.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/plp13/qman/blob/main/man/qman.1.md
+      - https://man-db.gitlab.io/man-db/
+  - id: brew:mandoc
+    reason: >
+      Qman supports mandoc-based systems, making mandoc the formatter and search backend
+      for Qman's interactive browsing workflow on those platforms.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/plp13/qman/blob/main/man/qman.1.md
+      - https://mandoc.bsd.lv/
 category: productivity
 package-manager:
   apk: qman
