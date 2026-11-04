@@ -4,26 +4,58 @@ homepage: https://github.com/msiemens/PyGitUp
 repo: https://github.com/msiemens/PyGitUp
 docs:
   - https://github.com/msiemens/PyGitUp#readme
-config-file-location: null
+config-file-location:
+  unix:
+    - .git/config
+    - ~/.gitconfig
+    - $XDG_CONFIG_HOME/git/config
+    - $(prefix)/etc/gitconfig
+  windows:
+    - .git/config
+    - '%USERPROFILE%/.gitconfig'
+    - C:\ProgramData\Git\config
 credentials-file-location: null
 history:
-  - >
-    PyGitUp is a Python reimplementation of the Ruby `git-up` workflow tool. Its
-    repository was created in January 2013, and the README describes it as a Python port
-    of `aanand/git-up` that aims to cover git-up's behavior while adding small
-    extensions.
-  - >
-    The package belongs to the class of Git workflow helpers that wrap several everyday
-    commands into one safer routine. Instead of using plain `git pull`, practitioners
-    run `git up` to fetch remotes, rebase local branches, update submodules, prune stale
-    branches, and keep working copies synchronized according to the tool's configured
-    behavior.
-  - >
-    Its adoption has been modest but durable because the problem is specific: developers
-    who like the original git-up behavior but prefer a Python-packaged command can
-    install PyGitUp from Homebrew, Linux distributions, Scoop, or Python packaging
-    channels. In av.db terms it is best understood as a developer convenience CLI around
-    Git, not as a replacement for Git itself.
+  adoption-history:
+    - >
+      PyGitUp found a durable niche among users who liked the original Ruby git-up
+      workflow but preferred a Python implementation, wanted Windows support, or did not
+      want to install a Ruby toolchain. The official README documents distribution
+      through Python packaging and Homebrew.
+  package-nerd-significance:
+    - >
+      PyGitUp is an example of package-manager culture translating a small but
+      opinionated developer workflow across language ecosystems. It packages a rebasing,
+      multi-branch update policy as a memorable Git subcommand while storing its
+      preferences in ordinary Git configuration.
+  project-history:
+    - >
+      PyGitUp is a Python port of Aanand Prasad's Ruby git-up. The project reached 1.0
+      in September 2013, later removed its Python 2 compatibility layer in the 2.0
+      release, and continued adding worktree, auto-push, and configurable
+      conflict-handling behavior.
+  related-projects:
+    - git
+    - aanand/git-up
+    - GitPython
+  sources:
+    - https://git-scm.com/docs/git-config
+    - https://github.com/msiemens/PyGitUp#readme
+  summary:
+    - >
+      PyGitUp implements `git up`, an opinionated replacement for routine `git pull`
+      workflows that fetches and updates relevant local branches.
+  timeline:
+    - '2013-09-05: Version 1.0.0 was declared stable'
+    - '2020-08-15: Version 2.0.0 dropped Python 2 support'
+    - '2026-08-10: Version 2.5.0 added worktree and conflict-resolver support'
+  usage:
+    - >
+      From a Git working tree, run `git up` to fetch remote changes and update local
+      branches, normally by rebasing. Behavior such as pruning, fetching all remotes,
+      automatic pushing, and rebase arguments is controlled through `git-up.*` keys in
+      Git configuration.
+related-packages: []
 category: developer-tools
 package-manager:
   brew: pygitup

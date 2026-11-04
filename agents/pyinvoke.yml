@@ -16,30 +16,61 @@ config-file-location:
     - invoke.json
 credentials-file-location: null
 history:
-  - >
-    Invoke grew out of the Python automation culture around Make, Rake, shell scripts,
-    and Fabric. Its documentation describes it as a library for managing shell-oriented
-    subprocesses and organizing executable Python code into CLI-invokable tasks,
-    explicitly drawing inspiration from `make`, `rake`, and Fabric 1.x. The project
-    separated the local task-running ideas from Fabric's SSH-oriented deployment
-    concerns, giving Python projects a small task runner without requiring a
-    remote-execution framework.
-  - >
-    Adoption has centered on repositories that want project automation written in Python
-    rather than Makefile syntax or ad hoc shell scripts. A typical workflow defines
-    decorated functions in `tasks.py`, then runs them with `invoke` or `inv` for jobs
-    such as cleaning build artifacts, running tests, formatting code, generating
-    documentation, building releases, or wrapping multi-step development commands.
-    Because tasks are regular Python functions, teams can reuse project code,
-    conditionally compose commands, and keep cross-platform quirks in one file.
-  - >
-    Invoke's ecosystem role is deliberately modest: it is not a package builder, CI
-    system, or deployment platform by itself. It sits in the developer-tooling layer as
-    glue around subprocess execution, command options, collections of tasks, and
-    configuration files such as `invoke.yaml`, `invoke.yml`, or `invoke.json`. Its
-    Homebrew formula and PyPI package make it convenient as a developer dependency or
-    workstation tool, while the `inv` alias keeps command invocations short in
-    day-to-day use.
+  adoption-history:
+    - >
+      Invoke has been adopted primarily by Python repositories that want automation
+      expressed as normal decorated Python functions instead of Make syntax or ad hoc
+      shell scripts. Common task collections wrap testing, linting, documentation,
+      release, and development-environment commands behind the short `inv` entry point.
+  package-nerd-significance:
+    - >
+      Invoke represents the extraction of a reusable local task engine from a larger
+      deployment tool. Its split from Fabric separated lightweight subprocess and task
+      concerns from SSH and cryptographic dependencies, while its layered configuration
+      system made the task runner suitable as both a project tool and a library embedded
+      by downstream applications.
+  project-history:
+    - >
+      Invoke grew from the task-execution half of Fabric 1.x. Fabric had combined local
+      tasks and shell commands with remote SSH operations; during planning for Fabric 2,
+      those concerns were separated, with Invoke focusing on local and abstract task
+      execution and Fabric becoming a layer built partly on Invoke's APIs.
+  related-projects:
+    - Fabric
+    - Make
+    - Rake
+    - Paramiko
+  sources:
+    - https://docs.pyinvoke.org/en/latest/concepts/configuration.html
+    - https://www.pyinvoke.org/
+    - https://www.pyinvoke.org/changelog.html
+    - https://www.pyinvoke.org/faq.html
+  summary:
+    - >
+      Invoke is a Python library and CLI for shell-oriented subprocess execution and
+      Python-defined task collections.
+  timeline:
+    - '2014: Early 0.x releases established task discovery and execution'
+    - '2015-03-17: Version 0.10 overhauled the layered configuration system'
+    - '2018-05-09: Version 1.0 was released'
+    - '2026-04-05: Version 3.0 was released'
+  usage:
+    - >
+      Define decorated functions in `tasks.py`, then invoke them with `invoke` or `inv`.
+      Configuration can be layered through collection settings, system, user, and
+      project files, environment variables, a runtime file selected with `-f` or
+      `INVOKE_RUNTIME_CONFIG`, and command-line options.
+related-packages:
+  - id: brew:fabric
+    reason: >
+      Use Fabric alongside Invoke when the same Python task workflow must execute
+      commands over SSH: Fabric builds on Invoke's command-running and task APIs while
+      adding remote orchestration through Paramiko.
+    rel: adjacent_workflow
+    sources:
+      - https://www.pyinvoke.org/faq.html
+      - https://www.fabfile.org/
+      - https://www.fabfile.org/installing.html
 tags:
   - automation
   - cli
@@ -65,12 +96,10 @@ provenance:
   docs-sources:
     - Official Invoke documentation is hosted at https://docs.pyinvoke.org/.
   history-sources:
+    - https://docs.pyinvoke.org/en/latest/concepts/configuration.html
     - https://www.pyinvoke.org/
+    - https://www.pyinvoke.org/changelog.html
     - https://www.pyinvoke.org/faq.html
-    - https://pypi.org/project/invoke/
-    - source_facts.executables
-    - source_facts.config-file-location
-    - source_facts.package-manager
   repo-sources:
     - >
       Official Invoke development page says the Git repository is maintained on GitHub

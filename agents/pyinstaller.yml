@@ -8,42 +8,64 @@ config-file-location:
     - '*.spec'
 credentials-file-location: null
 history:
-  - >
-    PyInstaller belongs to the Python 'freezer' lineage: tools that turn a Python
-    program plus its interpreter, extension modules, libraries, and data files into a
-    redistributable application bundle. Its own project history credits Gordon
-    McMillan's original Python Installer as the ancestor of the codebase, with William
-    Caban's early development and maintenance work helping turn that foundation into
-    PyInstaller. That origin explains both the command-line feel of the tool and its
-    enduring concern with platform-specific loader behavior, binary dependency
-    discovery, and packaging applications for machines that do not already have the
-    right Python environment installed.
-  - >
-    The project became one of the default answers to a recurring Python distribution
-    problem: how to ship a desktop or command-line application to users who should not
-    have to install Python, pip, virtual environments, or the application's import
-    graph. PyInstaller's documentation describes the central promise as bundling a
-    Python application and all dependencies into a single package that can run without a
-    separately installed Python interpreter or modules. Over time, it accumulated hooks
-    and compatibility knowledge for large parts of the Python application ecosystem,
-    including GUI stacks and scientific packages that are hard to freeze because they
-    load plugins, shared libraries, or data files dynamically.
-  - >
-    Practitioners usually start with the `pyinstaller` command against an entry-point
-    script, then move to a generated `.spec` file when they need reproducible control
-    over collected files, hidden imports, icons, one-file versus one-folder output, or
-    platform-specific packaging details. The companion executables listed by downstream
-    packages, such as `pyi-bindepend`, `pyi-archive_viewer`, and version-resource
-    helpers, reflect its role as both a packager and an inspection toolkit for frozen
-    applications.
-  - >
-    Distribution through PyPI, Homebrew, Debian, and other operating-system package
-    channels made PyInstaller useful in two directions: developers install it as build
-    tooling, while release pipelines use it to produce artifacts for non-Python users.
-    Its ecosystem role is narrower than modern Python packaging standards such as
-    wheels, but important in the application layer: wheels distribute Python packages to
-    Python environments, while PyInstaller produces application bundles that carry their
-    own runtime assumptions.
+  adoption-history:
+    - >
+      PyInstaller became a common answer to distributing Python desktop and command-line
+      applications to users who should not need Python, pip, or the application's
+      modules installed separately. Its maintained hook collection encodes compatibility
+      knowledge for GUI, scientific, and plugin-heavy packages that static import
+      analysis alone cannot fully discover.
+  package-nerd-significance:
+    - >
+      PyInstaller occupies the application-distribution layer rather than the
+      library-distribution layer: wheels deliver packages into Python environments,
+      while PyInstaller creates OS-specific application bundles carrying an interpreter
+      and dependencies. Its hooks, bootloader, binary inspection utilities, and
+      executable spec files make platform packaging behavior explicit and reproducible.
+  project-history:
+    - >
+      PyInstaller descends from Gordon McMillan's original Python Installer, with early
+      development and maintenance credited to William Caban. The modern project retained
+      the freezer model—analyzing imports, collecting Python and native dependencies,
+      and launching them through a platform-specific bootloader—while steadily expanding
+      platform and package compatibility.
+  related-projects:
+    - Gordon McMillan's Python Installer
+    - Nuitka
+    - cx_Freeze
+    - Python wheels
+  sources:
+    - https://pyinstaller.org/en/stable/
+    - https://pyinstaller.org/en/stable/CHANGES.html
+    - https://pyinstaller.org/en/stable/operating-mode.html
+    - https://pyinstaller.org/en/stable/spec-files.html
+  summary:
+    - >
+      PyInstaller freezes a Python application, its interpreter, and its dependencies
+      into a distributable one-folder or one-file application bundle.
+  timeline:
+    - "Early lineage: The project was based on Gordon McMillan's Python Installer"
+    - '2021: The 4.x line added broader contemporary platform and Python support'
+    - '2022: The 5.x line revised core analysis and bootloader behavior'
+    - '2023: The 6.x line began a new major release series'
+  usage:
+    - >
+      Run `pyinstaller your_program.py` for a basic build. PyInstaller writes a
+      generated `.spec` file plus `build` and `dist` directories; edit or generate a
+      spec file when the bundle needs data files, hidden imports, runtime options,
+      multiple programs, or platform-specific application metadata. Builds are
+      OS-specific, so artifacts should normally be produced on the target operating
+      system.
+related-packages:
+  - id: brew:nuitka
+    reason: >
+      Choose Nuitka when you want Python translated through a C toolchain with
+      standalone or one-file deployment modes; choose PyInstaller for its established
+      freezer, bootloader, spec-file, and hook workflow without source-to-C compilation.
+    rel: alternative
+    sources:
+      - https://pyinstaller.org/en/stable/operating-mode.html
+      - https://nuitka.net/user-documentation/user-manual.html
 tags:
   - application-bundler
   - cli
@@ -71,12 +93,10 @@ provenance:
   docs-sources:
     - Official PyInstaller manual is hosted at https://pyinstaller.org/.
   history-sources:
-    - https://pyinstaller.org/
-    - https://github.com/pyinstaller/pyinstaller.github.io/blob/source/development.rst
-    - https://pypi.org/project/pyinstaller/3.0/
-    - source_facts.package-manager
-    - source_facts.executables
-    - source_facts.config-file-location
+    - https://pyinstaller.org/en/stable/
+    - https://pyinstaller.org/en/stable/CHANGES.html
+    - https://pyinstaller.org/en/stable/operating-mode.html
+    - https://pyinstaller.org/en/stable/spec-files.html
   repo-sources:
     - >
       Official PyInstaller GitHub organization controls pyinstaller.org and pins
