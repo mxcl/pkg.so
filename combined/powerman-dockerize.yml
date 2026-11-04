@@ -7,27 +7,66 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    dockerize is a small container-entrypoint utility maintained in the
-    `powerman/dockerize` repository and packaged by Homebrew as `powerman-dockerize` to
-    distinguish it from similarly named software. It belongs to the early Docker-era
-    class of helper binaries that made twelve-factor-style container startup less
-    awkward: render configuration from environment variables, wait for dependent
-    services, tail logs, and then exec the main process.
-  - >
-    The tool's README describes the canonical use case as an application with
-    configuration files whose values should be controlled by container environment
-    variables. That placed dockerize alongside utilities such as `docker-gen`, `gosu`,
-    and wait-for scripts: not an orchestrator, but glue code for images that need a
-    predictable startup sequence before Kubernetes init containers, Compose health
-    checks, or application-native readiness handling are enough.
-  - >
-    Practitioners use dockerize in Dockerfiles and entrypoint commands to template
-    config files, block startup until TCP, HTTP(S), Unix-socket, or database endpoints
-    are reachable, and forward multiple log files to stdout or stderr. Packaging through
-    Homebrew, Alpine, and MacPorts makes the binary easy to install for local image
-    builds and CI jobs, while container image distribution supports direct use inside
-    Docker-based workflows.
+  adoption-history:
+    - >
+      The maintained fork is distributed through Homebrew, Alpine, and MacPorts-oriented
+      package workflows, as well as its own container image.
+    - >
+      It addresses recurring container-entrypoint needs for applications that cannot
+      natively consume environment variables, wait for dependencies, or write logs to
+      standard streams.
+  package-nerd-significance:
+    - >
+      dockerize packages several common entrypoint-shell patterns into one executable:
+      configuration templating, readiness waiting, log forwarding, and final process
+      execution.
+    - >
+      It is useful packaging glue for adapting conventional applications to container
+      conventions without modifying the applications themselves.
+  project-history:
+    - >
+      The powerman/dockerize repository describes itself as a community-maintained
+      replacement for the unmaintained original dockerize project.
+    - >
+      The fork retained the original container-startup model while expanding protocols,
+      template functions, environment-file handling, and execution controls.
+  related-projects:
+    - The project is a maintained fork of the original `jwilder/dockerize` utility.
+    - >
+      It uses Go templates and Sprig functions to generate application configuration
+      from container environment data.
+  sources:
+    - https://github.com/powerman/dockerize#readme
+    - source_facts.package-manager
+  summary:
+    - >
+      dockerize is a container-startup helper that renders configuration templates,
+      waits for dependencies, forwards file logs, and starts an application.
+  timeline:
+    - 'Original project era: dockerize emerges as reusable Docker entrypoint glue.'
+    - >
+      Fork era: powerman/dockerize is established as a community-maintained continuation
+      of the unmaintained original.
+  usage:
+    - >
+      A container entrypoint wraps its main command with `dockerize`, adding `-template`
+      mappings, `-wait` endpoints, timeouts, and optional `-stdout` or `-stderr` log
+      files.
+    - >
+      Readiness checks support files, sockets, HTTP(S), AMQP, MySQL, and other
+      endpoints. Templates can read environment variables, while `-exec` can replace
+      dockerize with the target process after preparation.
+related-packages:
+  - id: brew:wait4x
+    reason: >
+      Choose Wait4X when dependency readiness is the main task and you need
+      service-specific, parallel, or inverted checks; choose dockerize when startup also
+      requires template generation or file-log forwarding.
+    rel: alternative
+    sources:
+      - https://github.com/powerman/dockerize#readme
+      - https://wait4x.dev/
+      - https://wait4x.dev/docs/
 category: developer-tools
 package-manager:
   apk: dockerize

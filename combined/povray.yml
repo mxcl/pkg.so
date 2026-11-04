@@ -6,47 +6,80 @@ docs:
   - https://www.povray.org/documentation
   - https://www.povray.org/documentation/current
   - https://github.com/POV-Ray/povray#readme
-config-file-location: null
+config-file-location:
+  unix:
+    - $POVINI
+    - ./povray.ini
+    - ~/.povray/3.6/povray.ini
+    - $PREFIX/etc/povray/3.6/povray.ini
+    - ~/.povray/3.6/povray.conf
+    - $PREFIX/etc/povray/3.6/povray.conf
 credentials-file-location: null
 history:
-  - >
-    POV-Ray, the Persistence of Vision Raytracer, descends from the late-1980s
-    public-domain and shareware ray-tracing culture around bulletin boards, Amiga
-    systems, and early cross-platform graphics experimentation. Its immediate ancestor
-    was DKBTrace, written by David Kirk Buck and later extended with Aaron A. Collins,
-    with further influence from Alexander Enzmann's Polyray work. In 1991 Buck and
-    Collins allowed DKBTrace source code to become the basis for a new
-    community-developed renderer, and the project name evolved into POV-Ray.
-  - >
-    The project grew around a distinctive workflow: users describe cameras, lights,
-    materials, geometry, and procedural textures in a text scene-description language,
-    then the renderer computes an image. That made POV-Ray both a graphics tool and a
-    programming environment. Artists, educators, demo-scene experimenters, and
-    mathematically inclined users could version scenes as text, generate complex
-    geometry procedurally, and share examples without exchanging a proprietary modeling
-    file.
-  - >
-    During the 1990s and 2000s POV-Ray became one of the best-known free ray tracers.
-    Its documentation, sample scenes, and cross-platform builds gave students and
-    hobbyists a practical entry into ray tracing before physically based renderers and
-    GPU path tracers became common. The program occupied a niche between academic
-    rendering systems and commercial 3D packages: scriptable, portable, precise, and
-    suited to still-image rendering from declarative scene files.
-  - >
-    Licensing and distribution also shaped its ecosystem position. POV-Ray was long
-    available as source-available freeware under its own license terms; the project
-    later moved to the AGPL-3.0-or-later license for the 3.7 generation, making it align
-    more clearly with open-source distribution norms. Package managers including
-    Homebrew, Debian/Ubuntu, Fedora, MacPorts, Nix, Arch, and openSUSE-family
-    repositories distribute the `povray` executable, while the upstream GitHub
-    repository gives contributors and packagers a conventional source-control home.
-  - >
-    Practitioners use POV-Ray to render scripted 3D scenes, generate diagrams and
-    synthetic imagery, test ray-tracing concepts, and preserve older scene collections.
-    Its strongest fit is work where exact reproducibility and inspectable scene text
-    matter more than interactive modeling. Even when it is not the center of modern
-    production rendering, it remains a recognizable reference point for text-driven ray
-    tracing and the culture of free 3D graphics tools.
+  adoption-history:
+    - >
+      POV-Ray grew through the bulletin-board and CompuServe graphics communities, where
+      users and volunteer programmers exchanged text-defined scenes and extended the
+      renderer across computing platforms.
+    - >
+      Its free availability, extensive manual, sample scenes, and declarative scene
+      language made it a durable teaching and hobbyist renderer before interactive GPU
+      renderers became commonplace.
+  package-nerd-significance:
+    - >
+      POV-Ray is a landmark text-driven graphics package: scenes are programs that can
+      be versioned, generated, and rendered reproducibly from a command line.
+    - >
+      It remains culturally significant as a long-lived descendant of Amiga and early
+      Internet ray-tracing culture and as an example of a community renderer distributed
+      across many Unix package ecosystems.
+  project-history:
+    - >
+      David K. Buck began DKBTrace on the Amiga in the late 1980s. Aaron A. Collins
+      later ported and extended it, helping turn it into a portable renderer.
+    - >
+      In 1991, Buck and Collins allowed DKBTrace 2.12 to become the basis of a
+      team-developed renderer. Early names included STAR-Light and PV-Ray before the
+      project adopted POV-Ray, short for Persistence of Vision Raytracer.
+  related-projects:
+    - DKBTrace is POV-Ray's direct ancestor.
+    - >
+      Blender has historically provided a POV-Ray integration add-on capable of
+      importing or exporting scene data and invoking POV-Ray as a render engine.
+  sources:
+    - https://www.povray.org/documentation/view/3.6.0/795/
+    - https://www.povray.org/documentation/view/3.60/7/
+    - https://www.povray.org/documentation/view/3.7.0/56/
+    - https://www.povray.org/documentation/view/8.2.0/10/
+    - https://www.povray.org/sch/
+  summary:
+    - >
+      POV-Ray is a free, cross-platform ray tracer whose scene-description language
+      defines cameras, geometry, lighting, materials, textures, and procedural behavior
+      in text files.
+  timeline:
+    - 'Late 1980s: David K. Buck develops and releases DKBTrace.'
+    - '1991: DKBTrace 2.12 becomes the basis of the community-developed POV-Ray project.'
+    - '1991-07-29: An early team release appears under the STAR-Light name.'
+    - '2013: POV-Ray 3.7.0 is officially released.'
+  usage:
+    - >
+      Users write `.pov` scene files and render them with the `povray` command,
+      supplying output, quality, dimensions, and other settings through command-line
+      switches or INI files.
+    - >
+      INI files make render settings reproducible; `POVINI` can select a default file,
+      while per-scene INI files can accompany scene sources. A separate `povray.conf`
+      controls Unix I/O restrictions.
+related-packages:
+  - id: cask:blender
+    reason: >
+      Use Blender alongside POV-Ray when you want interactive scene construction and
+      import/export integration before rendering through POV-Ray.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.blender.org/manual/en/3.3/addons/render/povray.html
+      - https://www.povray.org/
 category: media
 package-manager:
   brew: povray
