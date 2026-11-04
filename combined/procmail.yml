@@ -12,34 +12,85 @@ config-file-location:
     - /etc/procmail.conf
 credentials-file-location: null
 history:
-  - >
-    Procmail is one of the classic Unix mail delivery and filtering tools. It was
-    written by Stephen R. van den Berg starting in 1990 and became widely known as a
-    message delivery agent and programmable mail filter for Unix-like systems. Its core
-    idea is simple and durable: read an RFC-822-style message, apply recipes from a
-    `.procmailrc`, and either deliver, forward, pipe, transform, or discard the message.
-  - >
-    During the 1990s and 2000s, procmail became a common part of personal and system
-    mail setups built around Sendmail, ZMailer, smail, MMDF, mail retrieval agents, and
-    local Unix mailboxes. Philip Guenther coordinated development for a period, and the
-    package's companion utilities became part of its identity: `formail` for
-    autoreplies, digest splitting, and header manipulation; `lockfile` for shell-level
-    mailbox locking; and `mailstat` for summarizing procmail logs.
-  - >
-    Its ecosystem role is different from webmail filters or server-side Sieve: procmail
-    is a local, file-and-pipe oriented automation language for mail delivery. That made
-    it useful for sorting mailing lists into folders, invoking SpamAssassin or other
-    filters, building simple autoresponders, running mailing-list workflows through
-    SmartList, and integrating mail delivery with arbitrary shell commands. Its recipe
-    syntax is famously terse, but it gave Unix users powerful control at the delivery
-    boundary.
-  - >
-    The maintained BuGlessRB repository distributes procmail 3.24 dated 2022-03-02 and
-    describes it as suitable for any Unix-like or POSIX-compliant system with a
-    compatible mailer. Practitioners install the package from system package managers
-    such as Homebrew, Debian, Fedora, MacPorts, Nix, Ubuntu, or openSUSE, configure
-    `~/.procmailrc` or a system procmailrc, and arrange for an MTA or `.forward` file to
-    invoke `procmail` automatically when mail arrives.
+  adoption-history:
+    - >
+      Procmail became a standard Unix mail-delivery and filtering component because
+      users could install personal recipes without administrator privileges while system
+      administrators could integrate it as a local delivery agent. Its recipes were
+      widely used for mailing-list sorting, spam handling, forwarding, and automated
+      processing.
+    - >
+      The supplied package facts show that it remains packaged by Homebrew,
+      Debian-family, Fedora-family, Nix, MacPorts, and openSUSE ecosystems despite
+      modern alternatives based on server-side Sieve or remote IMAP filtering.
+  package-nerd-significance:
+    - >
+      Procmail is emblematic of classic Unix mail plumbing: messages arrive on standard
+      input, compact recipes compose regular-expression matching with files and
+      subprocesses, and separate tools such as formail and lockfile handle message
+      rewriting and mailbox safety. Its long-lived configuration language also makes
+      compatibility and secure recipe handling important to packagers.
+  project-history:
+    - >
+      Stephen R. van den Berg developed the procmail and formail mail-processing package
+      beginning in 1990. Philip Guenther later contributed substantially, and the
+      package grew into a mail delivery agent, general filter, mailing-list tool, and
+      automation framework.
+    - >
+      After a long period associated with the historical procmail release line, the
+      maintained BuGless fork resumed releases and identifies its 2022 line as procmail
+      3.24.
+  related-projects:
+    - formail
+    - sendmail
+    - Fetchmail
+    - maildrop
+    - Dovecot LDA
+    - Sieve
+    - IMAPFilter
+  sources:
+    - https://github.com/BuGlessRB/procmail/blob/master/HISTORY
+    - https://github.com/BuGlessRB/procmail/blob/master/README
+    - https://github.com/BuGlessRB/procmail/tree/master/man
+    - source_facts.package-manager
+  summary:
+    - >
+      Procmail is a Unix mail delivery and filtering program that applies user-defined
+      recipes to sort, forward, transform, discard, or otherwise process incoming
+      messages.
+  timeline:
+    - '1990: Copyright history for the procmail and formail package begins.'
+    - >
+      1990s: Procmail became widely integrated with Unix mail-transfer and
+      local-delivery workflows.
+    - '2022: The maintained project identified its release line as procmail 3.24.'
+  usage:
+    - >
+      Users write recipes in `~/.procmailrc` to match message headers or bodies and
+      deliver mail to folders, forward it, invoke other programs, generate automated
+      actions, or discard unwanted mail. Administrators may provide a global
+      `/etc/procmailrc` and configure an MTA to invoke Procmail as the local delivery
+      agent.
+related-packages:
+  - id: brew:imapfilter
+    reason: >
+      Choose IMAPFilter when mail should be searched, moved, flagged, or deleted
+      directly on remote IMAP servers using Lua instead of being filtered during local
+      delivery.
+    rel: alternative
+    sources:
+      - https://github.com/lefcha/imapfilter#readme
+      - https://github.com/BuGlessRB/procmail/blob/master/README
+  - id: brew:fetchmail
+    reason: >
+      Use Fetchmail to retrieve messages from remote POP or IMAP servers and forward
+      them into a local delivery workflow where Procmail applies sorting and processing
+      recipes.
+    rel: adjacent_workflow
+    sources:
+      - https://www.fetchmail.info/fetchmail-man.html
+      - https://www.fetchmail.info/fetchmail-FAQ.pdf
+      - https://github.com/BuGlessRB/procmail/blob/master/README
 category: system
 package-manager:
   brew: procmail

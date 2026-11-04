@@ -8,32 +8,82 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Project Trellis is the YosysHQ project that documents the Lattice ECP5 bitstream
-    format and internal FPGA architecture. It follows the model established by Project
-    X-Ray for Xilinx 7-series devices: use reverse-engineered databases, fuzzers, and
-    tooling to make vendor bitstreams understandable enough for open-source
-    implementation.
-  - >
-    The project became one of the enabling pieces of the open FPGA toolchain for ECP5
-    devices. In that stack, Yosys performs Verilog synthesis, nextpnr handles place and
-    route, and Project Trellis supplies the ECP5 device database plus utilities for
-    bitstream creation and inspection. Its documentation set includes architecture
-    notes, tile and routing descriptions, bitstream format notes, and database
-    development process material.
-  - >
-    Adoption followed the availability of practical open ECP5 boards and workflows,
-    including boards such as the Lattice ECP5 Versa kits and the open-hardware ULX3S.
-    Packaging as `prjtrellis` on Homebrew, Alpine, Arch, and other systems, and as
-    `fpga-trellis` on Debian and Ubuntu, made it a normal dependency in reproducible
-    open-FPGA environments.
-  - >
-    Practitioners rarely treat Project Trellis as an end-user IDE. They encounter it
-    through commands and libraries such as `ecppack`, `ecpunpack`, `ecpbram`,
-    `ecpmulti`, `ecppll`, and libtrellis, usually as the bitstream side of a Yosys and
-    nextpnr flow. Developers use the repository's fuzzers and database machinery when
-    extending device knowledge, while hardware users rely on the packaged database and
-    tools to turn placed-and-routed ECP5 designs into loadable bitstreams.
+  adoption-history:
+    - >
+      Project Trellis became the device-database and bitstream component of the open
+      Yosys and nextpnr flow for Lattice ECP5 devices. Its availability in Homebrew,
+      Arch, Debian-family, Alpine, and other package ecosystems made that flow
+      installable without the proprietary vendor IDE for ordinary synthesis and
+      place-and-route work.
+  package-nerd-significance:
+    - >
+      Trellis demonstrates how reverse-engineered hardware knowledge can become a normal
+      package dependency. Its code, generated device database, and architecture
+      documentation collectively enable a reproducible open FPGA toolchain rather than a
+      single standalone command.
+  project-history:
+    - >
+      Project Trellis was created to document the Lattice ECP5 architecture and
+      bitstream format through black-box experiments and machine-readable databases. The
+      project explicitly followed the approach pioneered by Project X-Ray for Xilinx
+      Series 7 devices.
+    - >
+      Its scope grew beyond documentation to include libtrellis and command-line tools
+      for packing, unpacking, inspecting, and modifying ECP5 bitstreams. The 1.0 release
+      was identified by the project as its first stable release and covered the major
+      ECP5 logic, routing, memory, clocking, transceiver, and bitstream-tooling
+      capabilities.
+  related-projects:
+    - Yosys
+    - nextpnr
+    - Project X-Ray
+    - Project IceStorm
+    - openFPGALoader
+    - prjtrellis-db
+  sources:
+    - https://github.com/YosysHQ/nextpnr/blob/main/docs/faq.md
+    - https://github.com/YosysHQ/prjtrellis/blob/main/README.md
+    - https://github.com/YosysHQ/prjtrellis/releases
+    - https://prjtrellis.readthedocs.io/en/latest/
+    - source_facts.package-manager
+  summary:
+    - >
+      Project Trellis documents Lattice ECP5 FPGA architecture and bitstreams and
+      supplies the database, library, and utilities needed by an open
+      Verilog-to-bitstream toolchain.
+  timeline:
+    - >
+      Initial development: The project began documenting ECP5 devices through generated
+      test designs and bitstream correlation.
+    - >
+      1.0: Project Trellis published its first stable release with broad ECP5 database
+      and tooling coverage.
+    - >
+      Later development: The project expanded its database and continued supporting the
+      Yosys and nextpnr ECP5 flow.
+  usage:
+    - >
+      Toolchain users combine Yosys synthesis and nextpnr place-and-route with Trellis's
+      device database and bitstream tools. Developers also use libtrellis, fuzzers, and
+      database-rendering utilities to investigate device architecture and extend the
+      documentation.
+related-packages:
+  - id: brew:yosys
+    reason: >
+      Use Yosys to synthesize Verilog before nextpnr and Project Trellis turn the design
+      into an ECP5 bitstream.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/YosysHQ/prjtrellis/blob/main/README.md
+      - https://yosyshq.readthedocs.io/projects/yosys/en/latest/
+  - id: brew:openfpgaloader
+    reason: >
+      Use openFPGALoader after the Trellis flow to load or flash the generated bitstream
+      onto supported Lattice FPGA boards.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/YosysHQ/prjtrellis/blob/main/README.md
+      - https://github.com/trabucayre/openFPGALoader#readme
 category: developer-tools
 package-manager:
   apk: prjtrellis

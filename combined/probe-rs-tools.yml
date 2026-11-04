@@ -13,33 +13,81 @@ config-file-location:
     - .embed.local.toml
 credentials-file-location: null
 history:
-  - >
-    probe-rs Tools packages the command-line side of probe-rs, a Rust embedded-debugging
-    toolkit for communicating with microcontrollers through debug probes. The probe-rs
-    project was built to provide a reusable library plus user-facing tools for flashing,
-    memory access, halt/run/step debugging, and target introspection across ARM, RISC-V,
-    and Xtensa devices.
-  - >
-    Its adoption history is closely linked to Rust embedded development, where
-    Cargo-integrated flashing and debugging filled a gap between vendor IDEs, OpenOCD
-    scripts, and board-specific upload tools. The project supports probes such as
-    DAPLink, ST-Link, J-Link, FTDI-based probes, ESP32 USB JTAG, WLink, and Black Magic
-    Probe, and it uses target data and CMSIS-Pack flash algorithms to cover many
-    microcontroller families.
-  - >
-    The package's ecosystem role is both library and toolbox. Downstream tools can call
-    the Rust library, while practitioners install the packaged tools through Homebrew as
-    `probe-rs-tools`, Nix as `probe-rs-tools`, Arch as `probe-rs`, or Scoop as
-    `probe-rs`. The exposed executables, `probe-rs`, `cargo-flash`, and `cargo-embed`,
-    make it usable from plain shells, Cargo workflows, editor debug adapters, and CI
-    hardware rigs.
-  - >
-    Practitioners use `probe-rs list` and `probe-rs info` to discover probes and chips,
-    `probe-rs run` or `probe-rs attach` to flash or inspect a target, `cargo-flash` to
-    download a built Rust or ELF binary, and `cargo-embed` for richer embedded sessions
-    with RTT, GDB support, and `Embed.toml` configuration. The `probe-rs serve` mode
-    adds a remote server model for labs where the debug probe is attached to another
-    machine.
+  adoption-history:
+    - >
+      Although probe-rs originated in the Rust embedded community, the official
+      documentation emphasizes that its CLI and debugging support also work with C, C++,
+      Ada, and other native embedded binaries. Packaging the library together with
+      probe-rs, cargo-flash, and cargo-embed broadened it from a Rust API into an
+      everyday embedded tool suite.
+    - >
+      Package-manager and prebuilt-binary distribution reduced reliance on
+      vendor-specific probe utilities, while support for CMSIS-DAP, ST-Link, J-Link,
+      FTDI, and several target architectures widened its practical hardware coverage.
+  package-nerd-significance:
+    - >
+      probe-rs packages a traditionally fragmented embedded workflow—probe access,
+      flashing, RTT and defmt logging, GDB/DAP debugging, and target descriptions—into
+      one Rust-native project and a small set of related binaries.
+  project-history:
+    - >
+      probe-rs began as a Rust library for communicating with embedded debug probes and
+      ARM targets, then developed into a broader debugging and target-interaction
+      toolkit. It added RISC-V and other architecture support, CMSIS-Pack-based
+      flashing, RTT logging, GDB server support, and Debug Adapter Protocol integration.
+    - >
+      The command-line distribution consolidated probe-rs, cargo-flash, and cargo-embed
+      under the probe-rs-tools package, while the release history shows continuing
+      expansion of supported chips, probes, flashing algorithms, and debugging features.
+  related-projects:
+    - cargo-embed
+    - cargo-flash
+    - OpenOCD
+    - GDB
+    - CMSIS-DAP
+    - defmt
+  sources:
+    - https://github.com/probe-rs/probe-rs#readme
+    - https://github.com/probe-rs/probe-rs/releases
+    - https://probe.rs/docs/
+    - https://probe.rs/docs/tools/cargo-embed/
+    - https://probe.rs/docs/tools/cargo-flash/
+    - https://probe.rs/docs/tools/probe-rs/
+  summary:
+    - >
+      probe-rs Tools is a suite for flashing, running, inspecting, and debugging ARM,
+      RISC-V, and other embedded targets through common hardware debug probes.
+  timeline:
+    - 'Early project: probe-rs began as a Rust library for embedded debug-probe communication.'
+    - 'Tool-suite era: cargo-flash and cargo-embed joined the core probe-rs tooling.'
+    - >
+      2020s: The project expanded target, probe, RTT, GDB, DAP, and cross-language
+      debugging support.
+  usage:
+    - >
+      `probe-rs run` flashes firmware, starts it, and streams RTT or defmt logs;
+      `cargo-flash` provides a Cargo-oriented flashing workflow; and `cargo-embed`
+      combines building, flashing, RTT terminals, and optional GDB service. The suite
+      can also inspect memory, attach without resetting, erase targets, and expose GDB
+      or DAP debugging endpoints.
+related-packages:
+  - id: brew:open-ocd
+    reason: >
+      Choose OpenOCD when you need its established Tcl configuration ecosystem, board
+      and target scripts, or support for a workflow already built around an OpenOCD GDB
+      server.
+    rel: alternative
+    sources:
+      - https://openocd.org/doc/html/index.html
+      - https://probe.rs/docs/
+  - id: brew:gdb
+    reason: >
+      Use GDB with probe-rs's GDB server to debug an attached target from the terminal,
+      including breakpoints, stepping, and program restart.
+    rel: adjacent_workflow
+    sources:
+      - https://probe.rs/docs/tools/debugger/
+      - https://sourceware.org/gdb/current/onlinedocs/gdb.html
 category: developer-tools
 package-manager:
   brew: probe-rs-tools

@@ -10,32 +10,80 @@ config-file-location:
   windows: config.txt
 credentials-file-location: null
 history:
-  - >
-    Privoxy descends from Internet Junkbuster, an early web-filtering proxy from
-    Anonymous Coders and Junkbusters Corporation. Internet Junkbuster 2.0.2 was
-    published in 1998 and released under the GNU GPL, which allowed later maintainers to
-    continue the line after the original project stopped evolving. Stefan Waldherr
-    maintained an improved Junkbuster-derived version through 2.0.2-10 in 2000, adding
-    features such as banner replacement and early popup killing.
-  - >
-    The Privoxy project began when developers reworked that codebase into a more capable
-    privacy-enhancing proxy. Privoxy 3.0, its first stable release, was released in
-    August 2002. The rename avoided confusion with the original Junkbuster product and
-    signaled a broader role: not only ad removal, but also header filtering, cookie
-    control, content modification, and site-specific policy.
-  - >
-    Privoxy's adoption history is tied to users who want a local, configurable HTTP and
-    HTTPS proxy rather than a browser extension. It became widely packaged across
-    Unix-like systems and Windows package managers, including Homebrew, Debian, Fedora,
-    Arch, Nix, MacPorts, Scoop, Winget, and openSUSE. Its plain-text configuration and
-    action files made it attractive to users who wanted repeatable, auditable filtering
-    rules outside a single browser profile.
-  - >
-    Practitioners run the `privoxy` daemon with a main `config` file, point browsers or
-    other HTTP clients at `127.0.0.1:8118`, and tune `actionsfile` and `filterfile`
-    entries for local blocking and rewriting policy. Operators commonly validate
-    configuration with `privoxy --config-test`, run it under an unprivileged user on
-    Unix, and let OS packages install service files for boot-time startup.
+  adoption-history:
+    - >
+      Privoxy has been packaged across major Linux distributions, macOS package systems,
+      Windows package managers, and other Unix-like platforms. Its continued use
+      reflects demand for a locally controlled filtering proxy whose rules remain
+      inspectable and customizable.
+  package-nerd-significance:
+    - >
+      Privoxy is a classic package-manager daemon: small, configuration-heavy,
+      security-sensitive, and useful without a cloud service. Its separate action,
+      filter, and user-override files also make upgrades and downstream packaging more
+      involved than merely installing one executable.
+  project-history:
+    - >
+      Privoxy descends from the GPL-licensed Internet Junkbuster. After Junkbusters
+      Corporation's final 1998 release, Stefan Waldherr maintained an enhanced branch
+      through 2000; other developers then substantially reworked it into Privoxy.
+    - >
+      The first stable Privoxy release, 3.0, appeared in August 2002. The project
+      retained the local filtering-proxy model while adding HTTP improvements, flexible
+      per-site actions, content modification, browser-based controls, and later optional
+      HTTPS inspection.
+  related-projects:
+    - Internet Junkbuster
+    - Squid
+    - Tinyproxy
+    - mitmproxy
+  sources:
+    - https://www.privoxy.org/developer-manual/git.html
+    - https://www.privoxy.org/user-manual/configuration.html
+    - https://www.privoxy.org/user-manual/copyright.html
+    - https://www.privoxy.org/user-manual/introduction.html
+    - source_facts.package-manager
+  summary:
+    - >
+      Privoxy is a non-caching HTTP proxy that filters and modifies web traffic to
+      improve privacy, control access, remove advertising, and apply user-defined rules.
+  timeline:
+    - '1998: Internet Junkbuster 2.0.2 became its final official release.'
+    - "2000: The last release of Stefan Waldherr's enhanced Junkbuster branch appeared."
+    - '2002: Privoxy 3.0 became the first stable Privoxy release.'
+  usage:
+    - >
+      Users configure a browser or network client to send HTTP and HTTPS proxy traffic
+      through Privoxy, then control behavior with action and filter files. Common uses
+      include suppressing advertisements and tracking requests, rewriting headers or
+      content, applying per-site exceptions, and chaining Privoxy with another proxy.
+related-packages:
+  - id: cask:mitmproxy
+    reason: >
+      Choose mitmproxy when the primary need is interactive HTTP/HTTPS inspection,
+      capture, replay, and scripted modification rather than Privoxy's persistent
+      privacy-filtering rules.
+    rel: alternative
+    sources:
+      - https://docs.mitmproxy.org/stable/
+      - https://www.privoxy.org/user-manual/
+  - id: brew:squid
+    reason: >
+      Choose Squid when forward-proxy caching, traffic optimization, and centralized
+      access control matter more than Privoxy's client-side content and privacy
+      filtering.
+    rel: alternative
+    sources:
+      - https://www.squid-cache.org/Intro/
+      - https://www.privoxy.org/user-manual/
+  - id: brew:tinyproxy
+    reason: >
+      Choose Tinyproxy for a smaller general-purpose POSIX HTTP/HTTPS proxy when
+      advanced content filtering and Privoxy's action-file model are unnecessary.
+    rel: alternative
+    sources:
+      - https://tinyproxy.github.io/
+      - https://www.privoxy.org/user-manual/
 category: networking
 package-manager:
   apk: privoxy
