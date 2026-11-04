@@ -2,69 +2,64 @@
   "content": [
     {
       "artwork": {
-        "alt": "Three coding workstations send colored request paths through a glass gateway toward several abstract model constellations, with shared rule cards below.",
+        "alt": "A dark desktop instrument cluster layers compact status symbols, deep system telemetry, and flowing AI activity particles.",
         "attribution": "Generated with OpenAI image_gen for Package Manager Manager.",
         "boxColors": {
-          "backgroundEnd": "#123F55",
-          "backgroundStart": "#061B2D",
-          "foreground": "#FFF1D6"
+          "backgroundEnd": "#123C55",
+          "backgroundStart": "#06192B",
+          "foreground": "#F7F3E8"
         },
         "license": "AI-generated artwork; no third-party source artwork used.",
-        "path": "feed/assets/opencodex-routing-crossroads.png"
+        "path": "feed/assets/menu-bar-monitoring-scopes-20261104.png"
       },
-      "body": "## A gateway arrives between tool and model\n\nCoding agents usually begin with a simple pairing: one client, one vendor, one account. That simplicity erodes when a developer wants a local model for private work, a hosted model for difficult tasks, or the same provider behind several clients. OpenCodex inserts a local gateway at that boundary. Its documentation says it accepts the OpenAI Responses and Chat Completions APIs plus Anthropic Messages, then translates requests into the protocol a configured provider expects. Codex, Claude Code, Claude Desktop, and other supported tools can keep their familiar interfaces while the gateway manages providers and models.\n\nThe project is genuinely new rather than merely new to Homebrew. Its first upstream release, v0.1.0 in June 2026, called itself the initial release and documented the first proxy, adapters, configuration injection, model router, and dashboard. That history matters because the package is moving quickly: a wide support matrix today is evidence of ambition, not a substitute for long operational experience.\n\n## What the local hop actually changes\n\nThe documented personal workflow is short: install the CLI, run `ocx start`, and open the dashboard on the local port. `ocx service` moves the gateway into the background. From there, a user adds providers, chooses models, and lets OpenCodex maintain supported client configurations. The useful abstraction is not merely “another model picker.” It is a translation and routing layer that can keep multiple clients pointed at one locally managed endpoint.\n\nThat layer also becomes a trust boundary. Provider keys, prompts, tool calls, logs, and account state may pass through it. A local process is not automatically a harmless process. Before using it with production repositories, confirm where credentials are stored, which interface the service binds to, what the dashboard exposes, and whether logs retain sensitive request content. API compatibility deserves equally practical testing. Streaming, cancellation, reasoning traces, images, and tool calls can differ across clients and providers; the project itself qualifies support according to what each combination can carry.\n\nA disciplined trial can stay small:\n\n- Use a disposable repository and one provider account.\n- Route one supported client through the gateway and test plain chat, tool calls, cancellation, and a failed request.\n- Inspect the generated client configuration and the gateway logs.\n- Rotate the credential, restart the service, and verify what state persists.\n- Add a second model only after the first route behaves predictably.\n\nThese checks establish actual behavior without treating catalog installation activity as evidence of reliability or unique users.\n\n## Magpie chooses routes; rulesync carries intent\n\nMagpie tackles overlapping routing work through a broader cross-platform application. Its upstream guide describes desktop, terminal, web, TUI, Docker, and Termux surfaces. A user can select models for supported agents, configure provider accounts or subscription logins, and build fallback groups. When a quota is exhausted, Magpie can move to another account or route; with no fallback configured, the error reaches the agent. Optional local masking can replace keys, passwords, and email addresses before a request leaves the machine, but the documentation is explicit that masking is off by default.\n\nThat makes Magpie attractive for people who want a visible control plane and account failover. It also makes model identity less static. An automatic fallback can keep work moving while changing the model that completes it, which may affect style, tool behavior, cost, or reproducibility. Teams should record routing choices alongside important evaluations instead of assuming the client name identifies the model.\n\nRulesync works at a different layer. It does not proxy requests or manage provider credentials. It starts from unified rule files and generates configuration for multiple AI development tools. The outputs are ordinary files that teams can commit and review. Pairing rulesync with a gateway can therefore separate **what the agent should know** from **which model receives the request**. That separation is clean only if generated files are reviewed: different clients interpret instructions, scopes, and precedence differently, so identical source text does not guarantee identical behavior.\n\n## Choose the smallest boundary that solves the problem\n\nFor one client and one provider, direct configuration remains the easiest system to understand. OpenCodex becomes compelling when API translation and managed client configuration remove repeated work. Magpie fits users who value a graphical cross-platform control surface, multiple accounts, and explicit fallback routes. Rulesync helps when the recurring pain is duplicated repository guidance rather than model access.\n\nWhichever boundary is chosen, keep the failure path visible. Know how to stop the local service, revoke its credentials, bypass it, and reproduce a task against the provider directly. A gateway can make model choice flexible, but the durable engineering gain comes from making that choice observable, reviewable, and reversible.",
-      "deck": "OpenCodex, Magpie, and rulesync separate three concerns that are easy to blur: API translation, provider routing, and portable agent instructions.",
-      "id": "editorial:2026-11-01:who-chooses-the-model",
-      "primaryPackageID": "brew:cask:opencodex",
-      "publishedAt": "2026-11-01T06:24:37Z",
+      "body": "## One strip of pixels, three different jobs\n\nA menu-bar monitor earns its place by answering a question faster than opening a full application. The hard part is deciding which question. Status Trio, Stats, and Syrtis share a location on macOS, yet their documented workflows sit at three distinct depths. Status Trio asks whether the Mac is connected, charged, and audible. Stats asks what the machine is doing internally. Syrtis asks where coding-agent tokens and quota are going. Treating them as interchangeable because each displays compact indicators would miss the design boundary that makes each useful.\n\nStatus Trio is the newest of the three. Its upstream release history begins with stable v1.0.0 in September 2026. The project combines battery, Wi-Fi, and volume in one configurable symbol that can live in the menu bar, the Dock, or both. Opening its popover reveals nearby-network and link details, battery information, paired Bluetooth devices, and audio inputs or outputs. That makes it a **status-and-control surface**, not merely a decorative icon.\n\n## Glance: compress the everyday signals\n\nThe best Status Trio evaluation is mundane. Disconnect power, mute audio, change the output device, and move between strong and weak Wi-Fi. Check whether the combined icon remains readable without demanding attention. Then open the popover and confirm that the details you actually use are close at hand. The app can expose Bluetooth and Wi-Fi information, but macOS permissions and public platform interfaces define real boundaries. Network switching remains in System Settings, and some device or display controls depend on hardware support.\n\nThat narrow scope is an advantage when the goal is reducing clutter. One icon replaces several routine indicators, while deeper pages remain available on demand. It is less suitable when the question is why a fan accelerated, which process exhausted memory, or whether disk traffic has been climbing. For those questions, compression would hide the very evidence needed for diagnosis.\n\n## Diagnose: expose the machine underneath\n\nStats takes the broader route. Its upstream documentation lists CPU, GPU, memory, disk, network, battery, sensors, Bluetooth, and multiple clocks as separate monitoring areas. A practical trial should enable only the modules needed for a known investigation: watch memory pressure during a build, compare network traffic during a sync, or observe temperature and power while a sustained workload runs. The project explicitly notes that sensor and Bluetooth collection can cost energy, so adding every available widget is not automatically the most informative configuration.\n\nStats also documents optional remote monitoring. That can help with a Mac used as a workstation or service host, but it changes the trust model: account authorization, streaming, launch-at-login behavior, and network reachability now matter. Its fan-control feature is described as legacy and unmaintained, another reminder to distinguish observation from intervention. Use Stats when the menu bar should lead into investigation, and verify unusual readings against Activity Monitor or another independent tool before acting.\n\n## Account: follow work that the system monitor cannot name\n\nSyrtis measures a different resource. It reads session logs already written by supported coding agents and organizes tokens, estimated costs, models, quotas, daily activity, and agent-level breakdowns in a local menu-bar dashboard. The upstream project says the core parsing and aggregation happen locally, with no Syrtis account or cloud synchronization required for the basic workflow. Its quota cards can use provider access, so those integrations deserve separate review.\n\nAn actual evaluation should compare one short agent session against the source log and the provider's own usage page. Then repeat with a second supported tool, a cached prompt, and a subscription quota window. This tests parser coverage and accounting assumptions instead of merely admiring a graph. Estimated cost depends on current pricing data; quota information depends on provider interfaces; log formats can change without Syrtis controlling them. It is an accounting lens, not an authoritative invoice.\n\n## Pick a question before picking an icon\n\nA useful decision rule is simple:\n\n- Choose **Status Trio** when battery, connectivity, and sound should collapse into one calm glance.\n- Choose **Stats** when you need broad machine telemetry and are willing to tune polling and modules.\n- Choose **Syrtis** when the resource under scrutiny is coding-agent usage rather than CPU or battery.\n\nRunning more than one can make sense because their scopes barely overlap, but menu-bar space and background work are still finite. Start with one concrete question, enable the smallest useful surface, and observe its energy, privacy, and permission costs. A good monitor reduces uncertainty; an overgrown collection of monitors simply relocates it to the top edge of the screen.",
+      "deck": "Status Trio, Stats, and Syrtis all occupy the Mac menu bar, but they answer very different questions: glance, diagnose, or account.",
+      "id": "editorial:2026-11-04:choose-the-scope-of-your-menu-bar-monitor",
+      "primaryPackageID": "brew:cask:status-trio",
+      "publishedAt": "2026-11-04T12:28:37Z",
       "relatedPackageIDs": [
-        "brew:cask:opencodex",
-        "brew:cask:magpie",
-        "brew:rulesync"
+        "brew:cask:status-trio",
+        "brew:cask:stats",
+        "brew:cask:nanako0129/tap/syrtis"
       ],
       "selection": {
-        "firstStableReleaseAt": "2026-06-19T15:28:23Z",
-        "firstStableReleaseSourceURL": "https://github.com/lidge-jun/opencodex/releases/tag/v0.1.0",
+        "firstStableReleaseAt": "2026-09-13T11:23:33Z",
+        "firstStableReleaseSourceURL": "https://github.com/lingyired/status-trio/releases/tag/v1.0.0",
         "rationale": "newer"
       },
       "sources": [
         {
           "kind": "primary",
-          "title": "OpenCodex upstream repository",
-          "url": "https://github.com/lidge-jun/opencodex"
+          "title": "Status Trio upstream documentation",
+          "url": "https://github.com/lingyired/status-trio#readme"
         },
         {
           "kind": "primary",
-          "title": "OpenCodex documentation",
-          "url": "https://opencodex.me/"
+          "title": "Status Trio v1.0.0 release",
+          "url": "https://github.com/lingyired/status-trio/releases/tag/v1.0.0"
         },
         {
           "kind": "primary",
-          "title": "OpenCodex v0.1.0 initial release",
-          "url": "https://github.com/lidge-jun/opencodex/releases/tag/v0.1.0"
+          "title": "Stats upstream documentation",
+          "url": "https://github.com/exelban/stats#readme"
         },
         {
           "kind": "primary",
-          "title": "Magpie upstream repository",
-          "url": "https://github.com/yetone/magpie"
+          "title": "Stats upstream releases",
+          "url": "https://github.com/exelban/stats/releases"
         },
         {
           "kind": "primary",
-          "title": "Magpie documentation",
-          "url": "https://usemagpie.ai/docs"
+          "title": "Syrtis upstream documentation",
+          "url": "https://github.com/Nanako0129/syrtis#readme"
         },
         {
           "kind": "primary",
-          "title": "Rulesync documentation",
-          "url": "https://rulesync.dyoshikawa.com/"
-        },
-        {
-          "kind": "primary",
-          "title": "Rulesync upstream repository",
-          "url": "https://github.com/dyoshikawa/rulesync"
+          "title": "Syrtis architecture knowledge base",
+          "url": "https://github.com/Nanako0129/syrtis/blob/main/docs/knowledge/README.md"
         }
       ],
-      "title": "Who should choose the model?",
+      "title": "Choose the scope of your menu-bar monitor",
       "type": "editorial"
     },
     {
@@ -146,6 +141,8 @@
     {
       "id": "recently-updated",
       "packageIDs": [
+        "brew:cask:stats",
+        "brew:cask:status-trio",
         "brew:gridcraft-cli",
         "brew:cask:openframe-console",
         "brew:cask:solidcraft",
@@ -155,12 +152,77 @@
         "brew:cask:thinkrail",
         "brew:lovable-oj",
         "brew:cask:codeburn-app",
+        "brew:cask:opencodex"
+      ],
+      "title": "Recently Updated",
+      "type": "recentlyUpdated"
+    },
+    {
+      "artwork": {
+        "alt": "Three coding workstations send colored request paths through a glass gateway toward several abstract model constellations, with shared rule cards below.",
+        "attribution": "Generated with OpenAI image_gen for Package Manager Manager.",
+        "boxColors": {
+          "backgroundEnd": "#123F55",
+          "backgroundStart": "#061B2D",
+          "foreground": "#FFF1D6"
+        },
+        "license": "AI-generated artwork; no third-party source artwork used.",
+        "path": "feed/assets/opencodex-routing-crossroads.png"
+      },
+      "body": "## A gateway arrives between tool and model\n\nCoding agents usually begin with a simple pairing: one client, one vendor, one account. That simplicity erodes when a developer wants a local model for private work, a hosted model for difficult tasks, or the same provider behind several clients. OpenCodex inserts a local gateway at that boundary. Its documentation says it accepts the OpenAI Responses and Chat Completions APIs plus Anthropic Messages, then translates requests into the protocol a configured provider expects. Codex, Claude Code, Claude Desktop, and other supported tools can keep their familiar interfaces while the gateway manages providers and models.\n\nThe project is genuinely new rather than merely new to Homebrew. Its first upstream release, v0.1.0 in June 2026, called itself the initial release and documented the first proxy, adapters, configuration injection, model router, and dashboard. That history matters because the package is moving quickly: a wide support matrix today is evidence of ambition, not a substitute for long operational experience.\n\n## What the local hop actually changes\n\nThe documented personal workflow is short: install the CLI, run `ocx start`, and open the dashboard on the local port. `ocx service` moves the gateway into the background. From there, a user adds providers, chooses models, and lets OpenCodex maintain supported client configurations. The useful abstraction is not merely “another model picker.” It is a translation and routing layer that can keep multiple clients pointed at one locally managed endpoint.\n\nThat layer also becomes a trust boundary. Provider keys, prompts, tool calls, logs, and account state may pass through it. A local process is not automatically a harmless process. Before using it with production repositories, confirm where credentials are stored, which interface the service binds to, what the dashboard exposes, and whether logs retain sensitive request content. API compatibility deserves equally practical testing. Streaming, cancellation, reasoning traces, images, and tool calls can differ across clients and providers; the project itself qualifies support according to what each combination can carry.\n\nA disciplined trial can stay small:\n\n- Use a disposable repository and one provider account.\n- Route one supported client through the gateway and test plain chat, tool calls, cancellation, and a failed request.\n- Inspect the generated client configuration and the gateway logs.\n- Rotate the credential, restart the service, and verify what state persists.\n- Add a second model only after the first route behaves predictably.\n\nThese checks establish actual behavior without treating catalog installation activity as evidence of reliability or unique users.\n\n## Magpie chooses routes; rulesync carries intent\n\nMagpie tackles overlapping routing work through a broader cross-platform application. Its upstream guide describes desktop, terminal, web, TUI, Docker, and Termux surfaces. A user can select models for supported agents, configure provider accounts or subscription logins, and build fallback groups. When a quota is exhausted, Magpie can move to another account or route; with no fallback configured, the error reaches the agent. Optional local masking can replace keys, passwords, and email addresses before a request leaves the machine, but the documentation is explicit that masking is off by default.\n\nThat makes Magpie attractive for people who want a visible control plane and account failover. It also makes model identity less static. An automatic fallback can keep work moving while changing the model that completes it, which may affect style, tool behavior, cost, or reproducibility. Teams should record routing choices alongside important evaluations instead of assuming the client name identifies the model.\n\nRulesync works at a different layer. It does not proxy requests or manage provider credentials. It starts from unified rule files and generates configuration for multiple AI development tools. The outputs are ordinary files that teams can commit and review. Pairing rulesync with a gateway can therefore separate **what the agent should know** from **which model receives the request**. That separation is clean only if generated files are reviewed: different clients interpret instructions, scopes, and precedence differently, so identical source text does not guarantee identical behavior.\n\n## Choose the smallest boundary that solves the problem\n\nFor one client and one provider, direct configuration remains the easiest system to understand. OpenCodex becomes compelling when API translation and managed client configuration remove repeated work. Magpie fits users who value a graphical cross-platform control surface, multiple accounts, and explicit fallback routes. Rulesync helps when the recurring pain is duplicated repository guidance rather than model access.\n\nWhichever boundary is chosen, keep the failure path visible. Know how to stop the local service, revoke its credentials, bypass it, and reproduce a task against the provider directly. A gateway can make model choice flexible, but the durable engineering gain comes from making that choice observable, reviewable, and reversible.",
+      "deck": "OpenCodex, Magpie, and rulesync separate three concerns that are easy to blur: API translation, provider routing, and portable agent instructions.",
+      "id": "editorial:2026-11-01:who-chooses-the-model",
+      "primaryPackageID": "brew:cask:opencodex",
+      "publishedAt": "2026-11-01T06:24:37Z",
+      "relatedPackageIDs": [
         "brew:cask:opencodex",
         "brew:cask:magpie",
         "brew:rulesync"
       ],
-      "title": "Recently Updated",
-      "type": "recentlyUpdated"
+      "selection": {
+        "firstStableReleaseAt": "2026-06-19T15:28:23Z",
+        "firstStableReleaseSourceURL": "https://github.com/lidge-jun/opencodex/releases/tag/v0.1.0",
+        "rationale": "newer"
+      },
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "OpenCodex upstream repository",
+          "url": "https://github.com/lidge-jun/opencodex"
+        },
+        {
+          "kind": "primary",
+          "title": "OpenCodex documentation",
+          "url": "https://opencodex.me/"
+        },
+        {
+          "kind": "primary",
+          "title": "OpenCodex v0.1.0 initial release",
+          "url": "https://github.com/lidge-jun/opencodex/releases/tag/v0.1.0"
+        },
+        {
+          "kind": "primary",
+          "title": "Magpie upstream repository",
+          "url": "https://github.com/yetone/magpie"
+        },
+        {
+          "kind": "primary",
+          "title": "Magpie documentation",
+          "url": "https://usemagpie.ai/docs"
+        },
+        {
+          "kind": "primary",
+          "title": "Rulesync documentation",
+          "url": "https://rulesync.dyoshikawa.com/"
+        },
+        {
+          "kind": "primary",
+          "title": "Rulesync upstream repository",
+          "url": "https://github.com/dyoshikawa/rulesync"
+        }
+      ],
+      "title": "Who should choose the model?",
+      "type": "editorial"
     },
     {
       "artwork": {
@@ -810,76 +872,9 @@
       ],
       "title": "ActivityWatch: a private ledger for reflection",
       "type": "editorial"
-    },
-    {
-      "artwork": {
-        "alt": "A developer supervises four small robot work bays connected by glowing cyan paths, with one amber attention signal in a moonlit command room.",
-        "attribution": "Generated with OpenAI image_gen for Package Manager Manager.",
-        "boxColors": {
-          "backgroundEnd": "#123B49",
-          "backgroundStart": "#081D2C",
-          "foreground": "#F6F1E6"
-        },
-        "license": "AI-generated artwork; no third-party source artwork used.",
-        "path": "feed/assets/ccmux-attention-router.png"
-      },
-      "body": "## Parallelism creates an attention problem\n\nOpening another coding-agent session is easy. Remembering which of four sessions is compiling, waiting for approval, asking a question, or ready for review is harder. **ccmux treats that as a routing problem for human attention.** It runs alongside tmux, observes supported agent sessions, and presents their state in a single terminal interface. Instead of cycling through panes to rediscover what each agent is doing, the operator can start with the session that is blocked.\n\nThat boundary matters. ccmux does not replace the coding agents, Git, or tmux. Its documentation describes support for several agent CLIs and a daemon that watches existing sessions. The dashboard can group work by repository, show working or waiting state, surface diffs and pull-request checks, and send notifications. Worktree creation and spawning help start another task, while handoff features can pass context from one agent to another. The value is coordination around tools developers may already use.\n\n## A new project with a concrete workflow\n\nThe first tagged ccmux release, **v1.0.0, appeared on July 6, 2026**. That makes it genuinely new rather than an old project newly packaged by Homebrew. Its young age should shape expectations: agent output formats change, integrations can lag, and a status classifier that works well in the author's setup may meet unfamiliar prompts or terminal layouts elsewhere. A trial should use disposable branches before the dashboard becomes the team's control surface.\n\nThere is useful evidence beyond the feature list, though not yet evidence of broad adoption. An independent write-up describes coordinating three or four agents across multiple machines, checking sessions from a phone, and returning directly to those needing intervention. That is one practitioner's account, not a survey, but it identifies the real friction: parallel agents save elapsed time only when their questions do not sit unnoticed.\n\nThe model also makes failure visible. A green-looking overview cannot guarantee that an agent's changes are correct, and a waiting indicator cannot explain whether a permission request is reasonable. The dashboard shortens discovery; it does not transfer judgment.\n\n## Three layers for organizing the terminal\n\nccmux, workmux, and Zentty approach the same crowded workspace from different layers:\n\n- **ccmux** observes agent work already living in tmux and prioritizes sessions that need attention. It is the smallest change for an established tmux setup.\n- **workmux** owns more of the task lifecycle. It pairs branches and Git worktrees with terminal windows, applies setup hooks, and helps merge and clean up completed work.\n- **Zentty** is a native macOS terminal with persistent worklanes, a status-aware sidebar, task discovery, and an embedded CLI. It changes the terminal environment itself.\n\nThe tools can overlap, but they should not be stacked automatically. A developer satisfied with manual worktree creation may want only ccmux's overview. Someone repeatedly rebuilding the same task panes may gain more from workmux's opinionated automation. A Mac user who wants visual lanes without maintaining tmux configuration may prefer Zentty. The right layer is the one that removes a recurring coordination cost without hiding ownership of branches, processes, and credentials.\n\n## Isolation is not the same as supervision\n\nNeither a tmux pane nor a Git worktree is a security boundary. Concurrent agents can still share environment variables, cloud credentials, package caches, databases, and network services. They may edit separate directories while targeting the same external resource. ccmux can show where an agent is waiting, but it cannot determine whether the command awaiting approval is safe. workmux can create isolated checkouts and optionally connect sandbox workflows, but safe containment still depends on their configuration. Zentty organizes panes; it does not constrain what runs inside them.\n\nA cautious evaluation should therefore begin with a small routine:\n\n- create two disposable tasks with clearly different branches;\n- confirm that waiting, working, and completed states match what is actually on screen;\n- review notification destinations and every worktree or lifecycle command;\n- inspect diffs and test results outside the agent's summary;\n- verify what secrets and local services remain shared.\n\nThese checks test both the software and the operating habits around it. The goal is not a theatrical wall of autonomous workers. It is a legible queue in which a human can understand what changed and intervene at the right moment.\n\n## The dashboard should reduce uncertainty\n\nccmux is most compelling when developers already trust tmux but have outgrown serial navigation. Its attention-first view acknowledges that agent concurrency shifts the bottleneck: starting work becomes cheap, while review, clarification, and risk decisions remain scarce. workmux is stronger when workspace creation and cleanup are the repetitive burden. Zentty offers the broader native environment for users willing to move.\n\nWhichever layer wins, measure it by uncertainty removed. After glancing at the workspace, can the operator identify the blocked task, the branch it owns, the outstanding decision, and the path to review? If ccmux makes those answers immediate while leaving the underlying sessions inspectable, it earns its place as an attention router rather than merely another dashboard.",
-      "deck": "When several agents work in parallel, the scarce resource is no longer terminal space—it is knowing which session needs a human next.",
-      "id": "editorial:2026-09-22:ccmux-the-attention-router-for-coding-agents",
-      "primaryPackageID": "brew:ccmux",
-      "publishedAt": "2026-09-22T16:42:02Z",
-      "relatedPackageIDs": [
-        "brew:ccmux",
-        "brew:workmux",
-        "brew:cask:zentty"
-      ],
-      "selection": {
-        "firstStableReleaseAt": "2026-07-06T18:52:23Z",
-        "firstStableReleaseSourceURL": "https://github.com/epilande/ccmux/releases/tag/v1.0.0",
-        "rationale": "newer"
-      },
-      "sources": [
-        {
-          "kind": "primary",
-          "title": "ccmux repository and documentation",
-          "url": "https://github.com/epilande/ccmux"
-        },
-        {
-          "kind": "primary",
-          "title": "ccmux v1.0.0 release",
-          "url": "https://github.com/epilande/ccmux/releases/tag/v1.0.0"
-        },
-        {
-          "kind": "primary",
-          "title": "ccmux agent handoff documentation",
-          "url": "https://github.com/epilande/ccmux/blob/main/docs/handoff.md"
-        },
-        {
-          "kind": "independent",
-          "title": "Hands-on ccmux workflow review",
-          "url": "https://blog.skz.dev/ccmux-tmux-manager-for-ai-coding-agents"
-        },
-        {
-          "kind": "primary",
-          "title": "workmux documentation",
-          "url": "https://workmux.raine.dev/"
-        },
-        {
-          "kind": "independent",
-          "title": "Using worktrees and tmux as an IDE",
-          "url": "https://joe.sh/tmux-ide"
-        },
-        {
-          "kind": "primary",
-          "title": "Zentty documentation",
-          "url": "https://zentty.org/docs/"
-        }
-      ],
-      "title": "ccmux: The Attention Router for Coding Agents",
-      "type": "editorial"
     }
   ],
-  "generatedAt": "2026-11-03T10:50:27Z",
+  "generatedAt": "2026-11-04T12:28:37Z",
   "packages": {
     "brew:buildkite": {
       "agentSummary": "Buildkite's official CLI manages pipelines, builds, jobs, agents, and authentication from scripts or terminals, complementing the hosted platform while requiring account access and careful token handling.",
@@ -1942,6 +1937,100 @@
       "upstreamSummary": "Model gateway for AI coding agents",
       "version": "0.1.2500"
     },
+    "brew:cask:nanako0129/tap/syrtis": {
+      "agentSummary": "Syrtis reads local coding-agent session logs to show tokens, costs, quotas, model breakdowns, and activity trends in a privacy-conscious macOS menu-bar dashboard.",
+      "assessment": {
+        "alternatives": [
+          "Provider-specific usage dashboards",
+          "Command-line token accounting tools such as tokscale"
+        ],
+        "audiences": [
+          "Developers using several AI coding tools",
+          "Teams or individuals tracking token budgets and subscription quotas"
+        ],
+        "caveats": [
+          "Accuracy depends on changing local log formats, pricing data, and provider quota interfaces",
+          "OAuth quota cards introduce provider-specific account access",
+          "It measures AI activity, not general Mac health"
+        ],
+        "complements": [
+          "Provider billing and quota pages for authoritative account totals",
+          "A general system monitor for CPU, memory, and thermal behavior"
+        ],
+        "prerequisites": [
+          "An Apple Silicon Mac running macOS 14 or later",
+          "Local session logs from supported coding-agent tools"
+        ],
+        "useCases": [
+          "Compare token use and estimated cost across coding agents",
+          "Watch quota pace and live session activity",
+          "Review daily, monthly, model, and agent breakdowns"
+        ]
+      },
+      "category": null,
+      "discovery": {
+        "admittedAt": "2026-10-21",
+        "analytics": {
+          "30": {
+            "count": 84,
+            "endDate": "2026-11-03",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+            "startDate": "2026-10-04"
+          },
+          "365": {
+            "count": 140,
+            "endDate": "2026-11-03",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
+            "startDate": "2025-11-03"
+          },
+          "90": {
+            "count": 140,
+            "endDate": "2026-11-03",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
+            "startDate": "2026-08-05"
+          }
+        },
+        "firstObservedAt": "2026-10-17",
+        "lastVerifiedAt": "2026-11-04",
+        "recentlyDiscovered": false,
+        "status": "resolved",
+        "trend": {
+          "endDate": "2026-11-03",
+          "growthPercent": 200.0,
+          "installs30d": 84,
+          "previousMonthlyRate": 28.0,
+          "score": 5.282899,
+          "sources": [
+            "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+            "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
+          ],
+          "startDate": "2026-08-05"
+        }
+      },
+      "displayName": "Syrtis",
+      "docs": null,
+      "homepage": "https://github.com/Nanako0129/syrtis",
+      "id": "brew:cask:nanako0129/tap/syrtis",
+      "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Ananako0129%2Ftap%2Fsyrtis",
+      "lastUpdatedAt": null,
+      "manager": "homebrew",
+      "repository": "https://github.com/Nanako0129/syrtis",
+      "researchedAt": "2026-11-04T12:28:37Z",
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "Syrtis upstream documentation",
+          "url": "https://github.com/Nanako0129/syrtis#readme"
+        },
+        {
+          "kind": "primary",
+          "title": "Syrtis architecture knowledge base",
+          "url": "https://github.com/Nanako0129/syrtis/blob/main/docs/knowledge/README.md"
+        }
+      ],
+      "upstreamSummary": "Menubar dashboard for local AI token usage",
+      "version": "2.11.0"
+    },
     "brew:cask:opencodex": {
       "agentSummary": "OpenCodex is a local translation gateway that lets Codex, Claude Code, and other coding tools use multiple model providers through managed configurations.",
       "assessment": {
@@ -2451,6 +2540,193 @@
       "upstreamSummary": "Parametric 3D CAD modeller",
       "version": "0.30.1"
     },
+    "brew:cask:stats": {
+      "agentSummary": "Stats exposes broad Mac telemetry—including CPU, memory, disks, network, sensors, battery, and Bluetooth—through configurable menu-bar modules, with optional remote monitoring support.",
+      "assessment": {
+        "alternatives": [
+          "Status Trio for a compact battery, Wi-Fi, and volume summary",
+          "Activity Monitor and command-line observability tools"
+        ],
+        "audiences": [
+          "Mac users diagnosing performance or thermal behavior",
+          "Operators who want many system metrics in the menu bar"
+        ],
+        "caveats": [
+          "Frequent sensor and Bluetooth polling can increase energy use",
+          "Fan control is documented as a legacy, unmaintained feature",
+          "Remote monitoring expands the account and network trust boundary"
+        ],
+        "complements": [
+          "Activity Monitor for process-level investigation",
+          "A narrow glanceable status tool for everyday controls"
+        ],
+        "prerequisites": [
+          "macOS 12 or later",
+          "Administrative approval for optional helpers or remote setup where required"
+        ],
+        "useCases": [
+          "Track CPU, GPU, memory, disk, and network activity",
+          "Inspect temperatures, power, batteries, and Bluetooth devices",
+          "Monitor an authorized Mac remotely"
+        ]
+      },
+      "category": "system",
+      "discovery": {
+        "admittedAt": "2026-10-17",
+        "analytics": {
+          "30": {
+            "count": 12080,
+            "endDate": "2026-11-03",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+            "startDate": "2026-10-04"
+          },
+          "365": {
+            "count": 146004,
+            "endDate": "2026-11-03",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
+            "startDate": "2025-11-03"
+          },
+          "90": {
+            "count": 30531,
+            "endDate": "2026-11-03",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
+            "startDate": "2026-08-05"
+          }
+        },
+        "firstObservedAt": "2026-10-17",
+        "lastVerifiedAt": null,
+        "recentlyDiscovered": false,
+        "status": "official",
+        "trend": {
+          "endDate": "2026-11-03",
+          "growthPercent": 30.9,
+          "installs30d": 12080,
+          "previousMonthlyRate": 9225.5,
+          "score": 3.091711,
+          "sources": [
+            "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+            "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
+          ],
+          "startDate": "2026-08-05"
+        }
+      },
+      "displayName": "Stats",
+      "docs": "https://github.com/exelban/stats#readme",
+      "homepage": "https://github.com/exelban/stats",
+      "id": "brew:cask:stats",
+      "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Astats",
+      "lastUpdatedAt": "2026-11-04T10:59:39Z",
+      "manager": "homebrew",
+      "repository": "https://github.com/exelban/stats",
+      "researchedAt": "2026-11-04T12:28:37Z",
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "Stats upstream documentation",
+          "url": "https://github.com/exelban/stats#readme"
+        },
+        {
+          "kind": "primary",
+          "title": "Stats upstream releases",
+          "url": "https://github.com/exelban/stats/releases"
+        }
+      ],
+      "upstreamSummary": "System monitor for the menu bar",
+      "version": "3.0.24"
+    },
+    "brew:cask:status-trio": {
+      "agentSummary": "Status Trio compresses battery, Wi-Fi, and volume into one configurable macOS menu-bar or Dock icon, with deeper controls available from its native popover.",
+      "assessment": {
+        "alternatives": [
+          "Stats for broad CPU, memory, disk, network, and sensor telemetry",
+          "Separate built-in macOS status icons"
+        ],
+        "audiences": [
+          "Mac users who want essential status at a glance",
+          "People trying to reduce menu-bar clutter"
+        ],
+        "caveats": [
+          "It is a focused status surface rather than a full performance monitor",
+          "Some Bluetooth, display-audio, Wi-Fi, and charging controls depend on hardware, permissions, or macOS capabilities"
+        ],
+        "complements": [
+          "System Settings for network switching and platform controls",
+          "A deeper monitor when diagnosis requires historical resource data"
+        ],
+        "prerequisites": [
+          "A supported macOS system",
+          "Optional Bluetooth and location permissions for corresponding details"
+        ],
+        "useCases": [
+          "Combine battery, network, and audio state in one icon",
+          "Inspect Wi-Fi, Bluetooth, charging, and audio details",
+          "Place live status in the menu bar, Dock, or both"
+        ]
+      },
+      "category": "system",
+      "discovery": {
+        "admittedAt": "2026-10-20",
+        "analytics": {
+          "30": {
+            "count": 1070,
+            "endDate": "2026-11-03",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+            "startDate": "2026-10-04"
+          },
+          "365": {
+            "count": 1071,
+            "endDate": "2026-11-03",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
+            "startDate": "2025-11-03"
+          },
+          "90": {
+            "count": 1071,
+            "endDate": "2026-11-03",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
+            "startDate": "2026-08-05"
+          }
+        },
+        "firstObservedAt": "2026-10-20",
+        "lastVerifiedAt": null,
+        "recentlyDiscovered": true,
+        "status": "official",
+        "trend": {
+          "endDate": "2026-11-03",
+          "growthPercent": null,
+          "installs30d": 1070,
+          "previousMonthlyRate": 0.5,
+          "score": 46.630265,
+          "sources": [
+            "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+            "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
+          ],
+          "startDate": "2026-08-05"
+        }
+      },
+      "displayName": "Status Trio",
+      "docs": "https://github.com/lingyired/status-trio#readme",
+      "homepage": "https://github.com/lingyired/status-trio",
+      "id": "brew:cask:status-trio",
+      "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Astatus-trio",
+      "lastUpdatedAt": "2026-11-03T17:12:31Z",
+      "manager": "homebrew",
+      "repository": "https://github.com/lingyired/status-trio",
+      "researchedAt": "2026-11-04T12:28:37Z",
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "Status Trio upstream documentation",
+          "url": "https://github.com/lingyired/status-trio#readme"
+        },
+        {
+          "kind": "primary",
+          "title": "Status Trio v1.0.0 release",
+          "url": "https://github.com/lingyired/status-trio/releases/tag/v1.0.0"
+        }
+      ],
+      "upstreamSummary": "Menu bar and Dock monitor for Wi-Fi, battery, and volume",
+      "version": "1.9.2"
+    },
     "brew:cask:thinkrail": {
       "agentSummary": "ThinkRail wraps the pi coding agent in an IDE with isolated Git worktrees, concurrent chats, editable plans, durable specifications, skills, and MCP integrations.",
       "assessment": {
@@ -2757,126 +3033,6 @@
       ],
       "upstreamSummary": "Open-source code editor",
       "version": "1.141.0-insider,1791051985777,429a4ec703266abbd31f6886764e4127955bdc9d"
-    },
-    "brew:cask:zentty": {
-      "agentSummary": "Zentty is a native macOS terminal for agent-heavy development, combining scrolling worklanes, persistent panes, status-aware sidebars, task discovery, and a scriptable embedded CLI.",
-      "assessment": {
-        "alternatives": [
-          "Terminal.app or iTerm2 with tmux",
-          "Ghostty",
-          "ccmux layered over existing tmux sessions"
-        ],
-        "audiences": [
-          "macOS developers wanting agent-aware terminal organization",
-          "Users who prefer a native graphical shell around terminal sessions"
-        ],
-        "caveats": [
-          "macOS only",
-          "Active development can bring interface or behavior changes",
-          "An integrated terminal changes more of the daily environment than a small tmux companion"
-        ],
-        "complements": [
-          "Git worktrees",
-          "Command-line coding agents",
-          "Shell scripts using the embedded CLI"
-        ],
-        "prerequisites": [
-          "A supported macOS system",
-          "Comfort evaluating an actively developed terminal application"
-        ],
-        "useCases": [
-          "Grouping panes into persistent worklanes",
-          "Seeing task and agent status from a sidebar",
-          "Restoring multi-pane terminal workspaces"
-        ]
-      },
-      "category": "developer-tools",
-      "displayName": "Zentty",
-      "docs": "https://zentty.org/docs",
-      "homepage": "https://zentty.org/",
-      "id": "brew:cask:zentty",
-      "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Azentty",
-      "lastUpdatedAt": "2026-09-22T11:05:40Z",
-      "manager": "homebrew",
-      "repository": "https://github.com/dedene/zentty",
-      "researchedAt": "2026-09-22T16:42:02Z",
-      "sources": [
-        {
-          "kind": "primary",
-          "title": "Zentty repository",
-          "url": "https://github.com/dedene/zentty"
-        },
-        {
-          "kind": "independent",
-          "title": "Zentty documentation",
-          "url": "https://zentty.org/docs/"
-        }
-      ],
-      "upstreamSummary": "Terminal for agent-driven development",
-      "version": "0.3.4"
-    },
-    "brew:ccmux": {
-      "agentSummary": "ccmux monitors coding agents already running in tmux, surfaces sessions needing attention, and adds worktree spawning, diff review, notifications, and agent-to-agent handoffs.",
-      "assessment": {
-        "alternatives": [
-          "Native tmux session navigation and status lines",
-          "workmux for opinionated worktree lifecycle automation",
-          "Zentty for a native macOS terminal workspace"
-        ],
-        "audiences": [
-          "Developers running several terminal-based coding agents",
-          "tmux users coordinating parallel repositories or worktrees"
-        ],
-        "caveats": [
-          "Young project with a rapidly evolving workflow",
-          "Monitoring depends on supported agent output and tmux sessions",
-          "Coordination features do not sandbox agents or their credentials"
-        ],
-        "complements": [
-          "Git worktrees",
-          "Desktop or mobile notification delivery",
-          "Pull-request and continuous-integration workflows"
-        ],
-        "prerequisites": [
-          "tmux and Git",
-          "One of the supported coding-agent command-line tools",
-          "Willingness to run a local monitoring daemon"
-        ],
-        "useCases": [
-          "Finding sessions blocked on approval or user input",
-          "Reviewing diffs and handing context between agents",
-          "Starting isolated agent worktrees from one dashboard"
-        ]
-      },
-      "category": null,
-      "displayName": "ccmux",
-      "docs": null,
-      "homepage": "https://github.com/epilande/ccmux",
-      "id": "brew:ccmux",
-      "installURL": "pkgmgrmgr://install?package=brew%3Accmux",
-      "lastUpdatedAt": "2026-09-22T05:11:02Z",
-      "manager": "homebrew",
-      "repository": "https://github.com/epilande/ccmux",
-      "researchedAt": "2026-09-22T16:42:02Z",
-      "sources": [
-        {
-          "kind": "primary",
-          "title": "ccmux repository and documentation",
-          "url": "https://github.com/epilande/ccmux"
-        },
-        {
-          "kind": "independent",
-          "title": "Hands-on ccmux workflow review",
-          "url": "https://blog.skz.dev/ccmux-tmux-manager-for-ai-coding-agents"
-        },
-        {
-          "kind": "primary",
-          "title": "ccmux v1.0.0 release",
-          "url": "https://github.com/epilande/ccmux/releases/tag/v1.0.0"
-        }
-      ],
-      "upstreamSummary": "Run all your AI coding agents in tmux",
-      "version": "1.4.2"
     },
     "brew:ccusage": {
       "agentSummary": "ccusage reads local coding-agent usage files and produces terminal or JSON reports across days, sessions, models, costs, and active usage blocks.",
@@ -5495,69 +5651,6 @@
       "upstreamSummary": "Extremely fast Python package installer and resolver, written in Rust",
       "version": "0.13.4"
     },
-    "brew:workmux": {
-      "agentSummary": "workmux pairs Git worktrees with terminal windows, automating isolated task setup, agent status, review, merging, and cleanup while preserving familiar multiplexer workflows.",
-      "assessment": {
-        "alternatives": [
-          "Manual git worktree and tmux commands",
-          "ccmux for observing agents in existing tmux sessions",
-          "Graphical integrated agent workspaces"
-        ],
-        "audiences": [
-          "Developers who organize concurrent tasks with Git worktrees",
-          "Terminal-multiplexer users running coding agents"
-        ],
-        "caveats": [
-          "Hooks and copy rules can touch sensitive project files",
-          "Worktree separation is not a security boundary",
-          "Pre-1.0 configuration and behavior can change quickly"
-        ],
-        "complements": [
-          "Coding-agent command-line tools",
-          "Container or virtual-machine sandboxes",
-          "Pull-request review workflows"
-        ],
-        "prerequisites": [
-          "Git",
-          "A supported terminal multiplexer or terminal backend",
-          "Reviewed project configuration and lifecycle hooks"
-        ],
-        "useCases": [
-          "Creating a branch, worktree, and terminal workspace together",
-          "Applying repeatable project setup hooks",
-          "Reviewing, merging, and removing finished task workspaces"
-        ]
-      },
-      "category": "developer-tools",
-      "displayName": "workmux",
-      "docs": "https://github.com/raine/workmux#readme",
-      "homepage": "https://workmux.raine.dev",
-      "id": "brew:workmux",
-      "installURL": "pkgmgrmgr://install?package=brew%3Aworkmux",
-      "lastUpdatedAt": "2026-09-21T11:50:46Z",
-      "manager": "homebrew",
-      "repository": "https://github.com/raine/workmux",
-      "researchedAt": "2026-09-22T16:42:02Z",
-      "sources": [
-        {
-          "kind": "primary",
-          "title": "workmux repository",
-          "url": "https://github.com/raine/workmux"
-        },
-        {
-          "kind": "independent",
-          "title": "Using worktrees and tmux as an IDE",
-          "url": "https://joe.sh/tmux-ide"
-        },
-        {
-          "kind": "independent",
-          "title": "Community workmux discussion",
-          "url": "https://www.reddit.com/r/tmux/comments/1p7bszd/workmux_git_worktrees_tmux_windows_for/"
-        }
-      ],
-      "upstreamSummary": "Git worktrees + tmux windows for zero-friction parallel dev",
-      "version": "0.1.264"
-    },
     "brew:worktrunk": {
       "agentSummary": "Worktrunk streamlines Git worktrees for parallel development and coding agents with branch-oriented switching, status views, lifecycle hooks, merge workflows, and shared build caches.",
       "assessment": {
@@ -5728,7 +5821,7 @@
   },
   "schemaVersion": 1,
   "source": {
-    "generatedAt": "2026-11-03T10:48:57Z",
+    "generatedAt": "2026-11-04T12:26:58Z",
     "url": "https://www.automicvault.com/db.json"
   }
 }
