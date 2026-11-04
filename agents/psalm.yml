@@ -8,38 +8,68 @@ config-file-location:
     - psalm.xml
 credentials-file-location: null
 history:
-  - >
-    Psalm began at Vimeo as Matt Brown's PHP static-analysis tool for preventing
-    production bugs in a large PHP codebase. Brown later described its creation as a
-    result of work on developer tooling at Vimeo, and the Psalm repository identifies
-    him as the original builder while crediting later maintainers and Vimeo engineering
-    support.
-  - >
-    Early public writing about Psalm emphasized practical static analysis rather than
-    academic type theory: Vimeo ran it in continuous integration, required passing
-    checks before production, and used it to catch fatal issues and infer types across a
-    large PHP codebase. That origin explains Psalm's emphasis on finding real
-    application errors, supporting gradual adoption, and working with PHP code that was
-    not originally written for strict static typing.
-  - >
-    Psalm's adoption grew alongside the broader normalization of static analysis in PHP,
-    sharing the ecosystem with PHPStan while developing its own strengths in type
-    inference, annotations, taint analysis, plugins, automatic fixes, refactoring
-    support, and language-server integration. The v3 announcement described faster
-    analysis, a Composer-based plugin framework, generated baselines, and IDE support,
-    all features aimed at making static analysis practical for existing applications.
-  - >
-    Practitioners use Psalm as a CLI in local development and CI, usually with a
-    `psalm.xml` configuration file checked into the project. It analyzes PHP source,
-    reports type and correctness issues, can model project-specific types through
-    annotations and stubs, and can be integrated with editors through language-server
-    support.
-  - >
-    Although the input package is distributed through Homebrew and pacman, Psalm's
-    natural PHP ecosystem distribution is tied to its documentation and
-    Composer-oriented plugin and installation story. In package indexes such as av.db it
-    appears as a developer-tool executable, while in PHP projects it functions as part
-    of the quality gate for tests, review, and release automation.
+  adoption-history:
+    - >
+      Psalm grew from Vimeo's internal quality gate into a widely packaged PHP analysis
+      tool. Composer-oriented installation, generated baselines, plugins, editor
+      support, and continuous-integration use made gradual adoption practical for
+      existing applications.
+  package-nerd-significance:
+    - >
+      Psalm helped make whole-program type analysis and taint tracking routine parts of
+      PHP development. Package enthusiasts value its Composer integration, XML
+      configuration, plugin API, standalone CLI tools, language server, automated fixes,
+      and refactoring support.
+  project-history:
+    - >
+      Matt Brown created Psalm to analyze Vimeo's large PHP codebase and prevent
+      production defects. Vimeo open-sourced it after a year of internal use; the
+      official repository continues to credit Brown as its creator and Vimeo's
+      engineering team for supporting its development.
+    - >
+      The 2019 Psalm 3 release improved performance and added a Composer-based plugin
+      framework, generated baselines, and IDE support. Subsequent development expanded
+      its type system, security analysis, automated fixes, and language-server workflow.
+  related-projects:
+    - >
+      PHPStan addresses the same PHP static-analysis problem through its own rule-level,
+      extension, and baseline model.
+    - >
+      Composer is Psalm's documented project-local installation mechanism and supplies
+      its plugin-oriented PHP ecosystem workflow.
+  sources:
+    - https://github.com/vimeo/psalm
+    - https://psalm.dev/articles/announcing-psalm-v3
+    - https://psalm.dev/docs/
+    - https://psalm.dev/docs/running_psalm/installation/
+  summary:
+    - >
+      Psalm is an open-source static-analysis engine for PHP that finds type errors,
+      correctness defects, and security vulnerabilities without executing the analyzed
+      application.
+  timeline:
+    - "Internal origin: Psalm was created to analyze Vimeo's PHP codebase."
+    - 'Public release: Vimeo open-sourced Psalm after a year of internal use.'
+    - '2019: Psalm 3 added faster analysis, baselines, plugins, and IDE support.'
+  usage:
+    - >
+      Projects commonly install Psalm as a Composer development dependency, run `psalm
+      --init` to generate `psalm.xml`, and invoke the analyzer locally or in continuous
+      integration. Baselines and issue-level configuration allow teams to introduce
+      stricter analysis gradually.
+    - >
+      Psalm also supports taint analysis, project-specific stubs and annotations,
+      automated fixes, refactoring commands, plugins, and language-server integration.
+related-packages:
+  - id: brew:phpstan
+    reason: >
+      Choose PHPStan when its graduated rule levels and extension ecosystem better fit
+      the project; choose Psalm when built-in taint analysis, automated fixes,
+      refactoring, or language-server support is important.
+    rel: alternative
+    sources:
+      - https://phpstan.org/user-guide/getting-started
+      - https://psalm.dev/docs/
 tags:
   - cli
   - language-server
@@ -70,14 +100,9 @@ provenance:
       annotations, plugins, and security analysis.
   history-sources:
     - https://github.com/vimeo/psalm
-    - https://psalm.dev
-    - https://psalm.dev/docs
-    - https://psalm.dev/articles/fixing-code-that-aint-broken
-    - https://medium.com/vimeo-engineering-blog/announcing-psalm-v3-76ec78e312ce
-    - https://muglug.medium.com/my-incredible-journey-with-php-df45d72ba2a5
-    - source_facts.description
-    - source_facts.package-manager
-    - source_facts.repo
+    - https://psalm.dev/articles/announcing-psalm-v3
+    - https://psalm.dev/docs/
+    - https://psalm.dev/docs/running_psalm/installation/
   repo-sources:
     - >
       source_facts.repo is already set to https://github.com/vimeo/psalm, so repo was
