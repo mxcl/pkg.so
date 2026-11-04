@@ -15,29 +15,112 @@ credentials-file-location:
   unix: ~/.pgpass
   windows: '%APPDATA%\postgresql\pgpass.conf'
 history:
-  - >
-    PostgreSQL's project history starts with the Berkeley POSTGRES research system in
-    1986, then moves through Postgres95 and the 1996 PostgreSQL rename that reflected
-    SQL support. The project retained the original POSTGRES emphasis on extensibility
-    while becoming a community-run object-relational database with regular major
-    releases, a large extension ecosystem, and broad packaging across Unix-like systems,
-    Windows, and developer package managers.
-  - >
-    PostgreSQL 15 is the Homebrew versioned formula for the 15 major release line,
-    released on October 13, 2022. The 15.0 release notes call out SQL MERGE support, row
-    and column filtering for logical replication publications, compression additions
-    including Zstandard support for pg_basebackup, JSON-format server logs, and
-    performance work on sorting and related query execution paths. The @15 package gives
-    operators and developers a stable major-version target for applications, extensions,
-    and backup/restore workflows that were validated against PostgreSQL 15.
-  - >
-    In practice, postgresql@15 packages the full PostgreSQL server and client toolchain:
-    postgres, psql, pg_ctl, initdb, pg_dump, pg_restore, pg_basebackup, pg_upgrade,
-    pgbench, and related maintenance commands. Developers use it for local databases and
-    CI matrices, while operations teams use the versioned package where a service must
-    stay on the 15 catalog and extension ABI until an explicit major-version upgrade.
-    Its configuration and credential conventions follow the standard PostgreSQL layout,
-    including postgresql.conf, pg_hba.conf, pg_ident.conf, and .pgpass.
+  adoption-history:
+    - >
+      PostgreSQL grew from a university research system into a community-maintained
+      open-source database used for research and production workloads. The project
+      describes PostgreSQL as having a strong reputation for reliability, data
+      integrity, extensibility, and standards-oriented SQL support.
+    - >
+      PostgreSQL 15 is a versioned major line released on October 13, 2022. PostgreSQL's
+      five-year major-version support policy and requirement for explicit major-version
+      upgrades encourage operating-system package collections to retain parallel,
+      versioned packages for applications that cannot immediately migrate.
+  package-nerd-significance:
+    - >
+      The versioned Homebrew formula gives administrators and developers a reproducible
+      PostgreSQL 15 toolchain rather than silently moving a cluster across incompatible
+      major storage formats. PostgreSQL major upgrades require dump/restore,
+      `pg_upgrade`, or logical replication, making the selected major line operationally
+      meaningful.
+    - >
+      The package includes the server, `psql`, cluster administration commands, backup
+      and restore utilities, upgrade tooling, replication helpers, benchmarking tools,
+      and maintenance commands. PostgreSQL 15 is particularly notable to packagers for
+      introducing SQL `MERGE`, JSON logging, and zstd support in `pg_basebackup` while
+      also changing the default security posture of the public schema for new clusters.
+  project-history:
+    - >
+      PostgreSQL descends from the POSTGRES project begun at the University of
+      California, Berkeley in 1986 under Michael Stonebraker. Andrew Yu and Jolly Chen
+      added an SQL interpreter in 1994 and released the result as Postgres95; the
+      community adopted the PostgreSQL name in 1996 to reflect both the POSTGRES lineage
+      and SQL support.
+    - >
+      PostgreSQL 15 added the SQL-standard `MERGE` command, row filters and column lists
+      for logical replication publications, JSON-formatted server logs, zstd compression
+      options, and sorting performance improvements.
+  related-projects:
+    - >
+      PostGIS extends PostgreSQL with spatial objects, indexes, and GIS processing.
+      pgAdmin provides graphical administration and development, pgcli supplies an
+      interactive terminal with contextual completion, and pgBackRest handles PostgreSQL
+      backup, WAL archiving, and restore workflows.
+  sources:
+    - https://www.postgresql.org/docs/15/app-psql.html
+    - https://www.postgresql.org/docs/15/history.html
+    - https://www.postgresql.org/docs/15/release-15.html
+    - https://www.postgresql.org/support/versioning/
+    - source_facts.executables
+    - source_facts.package-manager.brew
+  summary:
+    - >
+      PostgreSQL 15 is the 2022 major line of the open-source object-relational database
+      system, distributed with a broad server, client, administration, backup, and
+      development toolkit.
+  timeline:
+    - '1986: Implementation of the Berkeley POSTGRES project began.'
+    - '1994: Postgres95 added an SQL interpreter and was released as open source.'
+    - '1996: The project adopted the PostgreSQL name and version 6.0 numbering.'
+    - '2022-10-13: PostgreSQL 15 was released.'
+  usage:
+    - >
+      Initialize and operate a database cluster, connect with `psql`, run SQL
+      interactively or from scripts, and use bundled tools such as `pg_dump`,
+      `pg_restore`, `pg_basebackup`, `pgbench`, and `pg_upgrade`. Keep the current minor
+      release within the PostgreSQL 15 line and review compatibility notes before major
+      upgrades.
+related-packages:
+  - id: cask:pgadmin4
+    reason: >
+      Choose pgAdmin when you want a graphical PostgreSQL administration, monitoring,
+      and development environment alongside the server.
+    rel: adjacent_workflow
+    sources:
+      - https://www.pgadmin.org/
+      - https://www.pgadmin.org/docs/
+  - id: brew:pgcli
+    reason: >
+      Use pgcli as an enhanced interactive PostgreSQL terminal when contextual
+      completion and syntax highlighting are more important than staying with bundled
+      psql.
+    rel: adjacent_workflow
+    sources:
+      - https://www.pgcli.com/
+      - https://www.pgcli.com/completion
+  - id: brew:postgis
+    reason: >
+      Install PostGIS when the PostgreSQL database must store, index, and process
+      geographic and geometric data.
+    rel: adjacent_workflow
+    sources:
+      - https://postgis.net/docs/postgis-en.html
+  - id: brew:pgbackrest
+    reason: >
+      Use pgBackRest for production-oriented PostgreSQL backups, WAL archiving,
+      retention, and point-in-time restore workflows.
+    rel: adjacent_workflow
+    sources:
+      - https://pgbackrest.org/
+      - https://pgbackrest.org/user-guide.html
+  - id: brew:postgres-language-server
+    reason: >
+      Use Postgres Language Server to lint, format, type-check, and provide editor
+      assistance for PostgreSQL SQL and migration files.
+    rel: adjacent_workflow
+    sources:
+      - https://pg-language-server.com/
+      - https://pg-language-server.com/main/guides/ide_setup/
 category: data
 package-manager:
   brew: postgresql@15

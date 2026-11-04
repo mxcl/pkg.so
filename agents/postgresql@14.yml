@@ -16,31 +16,112 @@ credentials-file-location:
   windows:
     - '%APPDATA%\postgresql\pgpass.conf'
 history:
-  - >
-    PostgreSQL descends from the POSTGRES research project at the University of
-    California, Berkeley, which began in 1986 under Michael Stonebraker as a successor
-    to Ingres. The code line passed through Postgres95, when Andrew Yu and Jolly Chen
-    replaced the POSTQUEL query language with SQL support, and then became PostgreSQL in
-    1996 under the PostgreSQL Global Development Group. That origin explains the
-    package's blend of relational SQL, extensible types, functions, indexes, and a
-    permissive open-source license.
-  - >
-    PostgreSQL 14 is the Homebrew versioned formula for the 14 major release line,
-    released on September 30, 2021. Its release notes highlight stored procedures with
-    OUT parameters, SQL-standard SEARCH and CYCLE support for common table expressions,
-    broader subscripting support including jsonb and hstore, improvements to monitoring
-    and observability, and other planner, replication, and maintenance changes. In
-    packaging terms, the @14 suffix matters because PostgreSQL major versions have
-    on-disk catalog and extension compatibility boundaries, so package managers keep
-    parallel formulae for applications pinned to a tested major release.
-  - >
-    Practitioners install postgresql@14 when they need the 14 server, client tools, and
-    development utilities rather than an unversioned PostgreSQL package. The executable
-    set includes postgres and postmaster for the server, psql for interactive SQL,
-    pg_dump and pg_restore for logical backup workflows, pg_ctl and initdb for cluster
-    management, pg_upgrade for major-version migrations, and pgbench for benchmarking.
-    Configuration is centered on the data directory files postgresql.conf, pg_hba.conf,
-    and pg_ident.conf, while client password lookup commonly uses .pgpass.
+  adoption-history:
+    - >
+      PostgreSQL grew from a university research system into a community-maintained
+      open-source database used for research and production workloads. The project
+      describes PostgreSQL as having a strong reputation for reliability, data
+      integrity, extensibility, and standards-oriented SQL support.
+    - >
+      PostgreSQL 14 is a versioned major line released on September 30, 2021.
+      PostgreSQL's five-year major-version support policy and requirement for explicit
+      major-version upgrades encourage operating-system package collections to retain
+      parallel, versioned packages for applications that cannot immediately migrate.
+  package-nerd-significance:
+    - >
+      The versioned Homebrew formula gives administrators and developers a reproducible
+      PostgreSQL 14 toolchain rather than silently moving a cluster across incompatible
+      major storage formats. PostgreSQL major upgrades require dump/restore,
+      `pg_upgrade`, or logical replication, making the selected major line operationally
+      meaningful.
+    - >
+      The package is more than the server: it includes `psql`, cluster initialization
+      and control commands, backup and restore utilities, upgrade tooling, replication
+      helpers, benchmarking tools, and database maintenance commands. That unusually
+      complete toolkit is a major reason PostgreSQL packages are foundational components
+      in development and operations environments.
+  project-history:
+    - >
+      PostgreSQL descends from the POSTGRES project begun at the University of
+      California, Berkeley in 1986 under Michael Stonebraker. Andrew Yu and Jolly Chen
+      added an SQL interpreter in 1994 and released the result as Postgres95; the
+      community adopted the PostgreSQL name in 1996 to reflect both the POSTGRES lineage
+      and SQL support.
+    - >
+      PostgreSQL 14 added multiranges, JSONB subscripting, SQL-standard `SEARCH` and
+      `CYCLE` clauses for common table expressions, stored-procedure output parameters,
+      and performance improvements for concurrency, parallel queries, logical
+      replication, and vacuuming.
+  related-projects:
+    - >
+      PostGIS extends PostgreSQL with spatial objects, indexes, and GIS processing.
+      pgAdmin provides graphical administration and development, pgcli supplies an
+      interactive terminal with contextual completion, and pgBackRest handles PostgreSQL
+      backup, WAL archiving, and restore workflows.
+  sources:
+    - https://www.postgresql.org/docs/14/app-psql.html
+    - https://www.postgresql.org/docs/14/history.html
+    - https://www.postgresql.org/docs/14/release-14.html
+    - https://www.postgresql.org/support/versioning/
+    - source_facts.executables
+    - source_facts.package-manager.brew
+  summary:
+    - >
+      PostgreSQL 14 is the 2021 major line of the long-running open-source
+      object-relational database system, packaged with its server, interactive client,
+      administration tools, backup utilities, and development interfaces.
+  timeline:
+    - '1986: Implementation of the Berkeley POSTGRES project began.'
+    - '1994: Postgres95 added an SQL interpreter and was released as open source.'
+    - '1996: The project adopted the PostgreSQL name and version 6.0 numbering.'
+    - '2021-09-30: PostgreSQL 14 was released.'
+  usage:
+    - >
+      Initialize and run a database cluster, connect interactively with `psql`, execute
+      SQL from files or scripts, and use bundled tools such as `pg_dump`, `pg_restore`,
+      `pg_basebackup`, `pgbench`, and `pg_upgrade`. Keep the current minor release
+      within the PostgreSQL 14 line and plan major upgrades explicitly.
+related-packages:
+  - id: cask:pgadmin4
+    reason: >
+      Choose pgAdmin when you want a graphical PostgreSQL administration, monitoring,
+      and development environment alongside the server.
+    rel: adjacent_workflow
+    sources:
+      - https://www.pgadmin.org/
+      - https://www.pgadmin.org/docs/
+  - id: brew:pgcli
+    reason: >
+      Use pgcli as an enhanced interactive PostgreSQL terminal when contextual
+      completion and syntax highlighting are more important than staying with bundled
+      psql.
+    rel: adjacent_workflow
+    sources:
+      - https://www.pgcli.com/
+      - https://www.pgcli.com/completion
+  - id: brew:postgis
+    reason: >
+      Install PostGIS when the PostgreSQL database must store, index, and process
+      geographic and geometric data.
+    rel: adjacent_workflow
+    sources:
+      - https://postgis.net/docs/postgis-en.html
+  - id: brew:pgbackrest
+    reason: >
+      Use pgBackRest for production-oriented PostgreSQL backups, WAL archiving,
+      retention, and point-in-time restore workflows.
+    rel: adjacent_workflow
+    sources:
+      - https://pgbackrest.org/
+      - https://pgbackrest.org/user-guide.html
+  - id: brew:postgres-language-server
+    reason: >
+      Use Postgres Language Server to lint, format, type-check, and provide editor
+      assistance for PostgreSQL SQL and migration files.
+    rel: adjacent_workflow
+    sources:
+      - https://pg-language-server.com/
+      - https://pg-language-server.com/main/guides/ide_setup/
 tags:
   - cli
   - database
@@ -56,17 +137,12 @@ provenance:
   docs-sources:
     - Official PostgreSQL 14 documentation, file locations, and password file pages.
   history-sources:
-    - https://www.postgresql.org/docs/current/history.html
-    - https://www.postgresql.org/about/
-    - https://www.postgresql.org/about/news/postgresql-14-released-2318/
-    - https://www.postgresql.org/docs/release/14.0/
+    - https://www.postgresql.org/docs/14/app-psql.html
+    - https://www.postgresql.org/docs/14/history.html
+    - https://www.postgresql.org/docs/14/release-14.html
     - https://www.postgresql.org/support/versioning/
-    - https://www.postgresql.org/docs/14/index.html
-    - https://formulae.brew.sh/formula/postgresql@14
-    - source_facts.config-file-location
-    - source_facts.credentials-file-location
     - source_facts.executables
-    - source_facts.package-manager
+    - source_facts.package-manager.brew
   repo-sources:
     - >
       source_facts.repo is empty; official PostgreSQL gitweb page identifies

@@ -16,30 +16,113 @@ credentials-file-location:
   windows:
     - '%APPDATA%\postgresql\pgpass.conf'
 history:
-  - >
-    PostgreSQL descends from the POSTGRES research project begun at the University of
-    California, Berkeley in 1986 under Michael Stonebraker. After the Postgres95
-    transition brought SQL support, the project adopted the PostgreSQL name in 1996 and
-    developed into a permissively licensed, community-run object-relational database.
-    Its ecosystem role is broader than a server binary: the standard distribution
-    includes psql, backup and restore tools, base backup and WAL utilities,
-    benchmarking, upgrade, and cluster maintenance commands.
-  - >
-    PostgreSQL 17 was released on September 26, 2024. The 17.0 release notes call out a
-    new VACUUM memory management system, SQL/JSON expansion including JSON_TABLE(),
-    query and I/O performance work, logical replication upgrades, pg_createsubscriber,
-    preservation of logical replication state across pg_upgrade paths, incremental
-    pg_basebackup, and COPY error handling with ON_ERROR ignore. Those changes
-    positioned the 17 branch as a major upgrade for operators focused on maintenance
-    cost, replication continuity, and data loading workflows.
-  - >
-    The Homebrew formula postgresql@17 packages PostgreSQL as a major-version track.
-    That package role is important because PostgreSQL major releases can change catalog
-    and on-disk compatibility, while minor releases within a major branch carry fixes.
-    Practitioners install postgresql@17 to run a local PostgreSQL 17 service, test
-    migrations before production rollout, pin development environments to the same major
-    branch as a deployment, or use version-matched client utilities against remote
-    clusters.
+  adoption-history:
+    - >
+      PostgreSQL grew from a university research system into a community-maintained
+      open-source database used for research and production workloads. The project
+      describes PostgreSQL as having a strong reputation for reliability, data
+      integrity, extensibility, and standards-oriented SQL support.
+    - >
+      PostgreSQL 17 is a versioned major line released on September 26, 2024.
+      PostgreSQL's five-year major-version support policy and requirement for explicit
+      major-version upgrades encourage operating-system package collections to retain
+      parallel, versioned packages for applications that cannot immediately migrate.
+  package-nerd-significance:
+    - >
+      The versioned Homebrew formula gives administrators and developers a reproducible
+      PostgreSQL 17 toolchain rather than silently moving a cluster across incompatible
+      major storage formats. PostgreSQL major upgrades require dump/restore,
+      `pg_upgrade`, or logical replication, making the selected major line operationally
+      meaningful.
+    - >
+      The package includes the server, `psql`, cluster administration commands, backup
+      and restore utilities, upgrade tooling, replication helpers, benchmarking tools,
+      and maintenance commands. PostgreSQL 17 is notable for incremental
+      `pg_basebackup`, `JSON_TABLE`, logical-replication failover improvements, and new
+      utilities such as `pg_createsubscriber` and `pg_combinebackup`.
+  project-history:
+    - >
+      PostgreSQL descends from the POSTGRES project begun at the University of
+      California, Berkeley in 1986 under Michael Stonebraker. Andrew Yu and Jolly Chen
+      added an SQL interpreter in 1994 and released the result as Postgres95; the
+      community adopted the PostgreSQL name in 1996 to reflect both the POSTGRES lineage
+      and SQL support.
+    - >
+      PostgreSQL 17 introduced a new memory-management system for `VACUUM`, expanded
+      SQL/JSON support with `JSON_TABLE`, improved high-concurrency and sequential-read
+      performance, enhanced logical replication and upgrade continuity, and added
+      incremental backup support to `pg_basebackup`.
+  related-projects:
+    - >
+      PostGIS extends PostgreSQL with spatial objects, indexes, and GIS processing.
+      pgAdmin provides graphical administration and development, pgcli supplies an
+      interactive terminal with contextual completion, and pgBackRest handles PostgreSQL
+      backup, WAL archiving, and restore workflows.
+  sources:
+    - https://www.postgresql.org/docs/17/app-psql.html
+    - https://www.postgresql.org/docs/17/history.html
+    - https://www.postgresql.org/docs/17/release-17.html
+    - https://www.postgresql.org/support/versioning/
+    - source_facts.executables
+    - source_facts.package-manager.brew
+  summary:
+    - >
+      PostgreSQL 17 is the 2024 major line of the open-source object-relational database
+      system, distributed with its server and a broad suite of interactive,
+      administrative, backup, replication, and development tools.
+  timeline:
+    - '1986: Implementation of the Berkeley POSTGRES project began.'
+    - '1994: Postgres95 added an SQL interpreter and was released as open source.'
+    - '1996: The project adopted the PostgreSQL name and version 6.0 numbering.'
+    - '2024-09-26: PostgreSQL 17 was released.'
+  usage:
+    - >
+      Initialize and operate a database cluster, connect with `psql`, run SQL
+      interactively or from scripts, and use bundled tools such as `pg_dump`,
+      `pg_restore`, `pg_basebackup`, `pg_combinebackup`, `pgbench`, and `pg_upgrade`.
+      Keep the current minor release within the PostgreSQL 17 line and review
+      compatibility notes before major upgrades.
+related-packages:
+  - id: cask:pgadmin4
+    reason: >
+      Choose pgAdmin when you want a graphical PostgreSQL administration, monitoring,
+      and development environment alongside the server.
+    rel: adjacent_workflow
+    sources:
+      - https://www.pgadmin.org/
+      - https://www.pgadmin.org/docs/
+  - id: brew:pgcli
+    reason: >
+      Use pgcli as an enhanced interactive PostgreSQL terminal when contextual
+      completion and syntax highlighting are more important than staying with bundled
+      psql.
+    rel: adjacent_workflow
+    sources:
+      - https://www.pgcli.com/
+      - https://www.pgcli.com/completion
+  - id: brew:postgis
+    reason: >
+      Install PostGIS when the PostgreSQL database must store, index, and process
+      geographic and geometric data.
+    rel: adjacent_workflow
+    sources:
+      - https://postgis.net/docs/postgis-en.html
+  - id: brew:pgbackrest
+    reason: >
+      Use pgBackRest for production-oriented PostgreSQL backups, WAL archiving,
+      retention, and point-in-time restore workflows.
+    rel: adjacent_workflow
+    sources:
+      - https://pgbackrest.org/
+      - https://pgbackrest.org/user-guide.html
+  - id: brew:postgres-language-server
+    reason: >
+      Use Postgres Language Server to lint, format, type-check, and provide editor
+      assistance for PostgreSQL SQL and migration files.
+    rel: adjacent_workflow
+    sources:
+      - https://pg-language-server.com/
+      - https://pg-language-server.com/main/guides/ide_setup/
 tags:
   - cli
   - database
@@ -55,11 +138,12 @@ provenance:
   docs-sources:
     - Official PostgreSQL 17 documentation, file locations, and password file pages.
   history-sources:
-    - https://www.postgresql.org/docs/current/history.html
-    - https://www.postgresql.org/about/news/postgresql-17-released-2936/
-    - https://www.postgresql.org/docs/release/17.0/
+    - https://www.postgresql.org/docs/17/app-psql.html
+    - https://www.postgresql.org/docs/17/history.html
+    - https://www.postgresql.org/docs/17/release-17.html
     - https://www.postgresql.org/support/versioning/
-    - https://formulae.brew.sh/formula/postgresql@17
+    - source_facts.executables
+    - source_facts.package-manager.brew
   repo-sources:
     - >
       source_facts.repo is empty; official PostgreSQL gitweb page identifies

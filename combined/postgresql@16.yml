@@ -15,30 +15,112 @@ credentials-file-location:
   unix: ~/.pgpass
   windows: '%APPDATA%\postgresql\pgpass.conf'
 history:
-  - >
-    PostgreSQL descends from the POSTGRES research project begun at the University of
-    California, Berkeley in 1986 under Michael Stonebraker. The project moved from
-    POSTQUEL to SQL in the Postgres95 era, took the PostgreSQL name in 1996, and became
-    a community-governed open source database maintained by the PostgreSQL Global
-    Development Group. That lineage matters to package users because the command set in
-    this formula, including postgres, psql, pg_dump, pg_restore, pg_upgrade, and the
-    cluster administration tools, represents both the server and the operational toolkit
-    around it.
-  - >
-    PostgreSQL 16 was released on September 14, 2023. Its release emphasized query
-    planner and parallelism improvements, faster bulk loading, logical replication from
-    standby servers, SQL/JSON additions, pg_stat_io monitoring, and more flexible
-    authentication rule matching. In adoption terms, version 16 became the stable
-    major-version track for teams that wanted those replication, observability, and
-    performance changes while avoiding an immediate move to later major releases.
-  - >
-    The Homebrew formula postgresql@16 is a major-version package track rather than a
-    separate database project. It lets macOS users install and keep PostgreSQL 16
-    alongside other major tracks, matching the way PostgreSQL treats major versions as
-    compatibility boundaries and ships bug-fix minor releases inside each branch.
-    Practitioners use it for local development against production-like PostgreSQL 16
-    behavior, for pg_upgrade rehearsal, for client utilities such as psql and pg_dump,
-    and for running a local server with configuration under PGDATA.
+  adoption-history:
+    - >
+      PostgreSQL grew from a university research system into a community-maintained
+      open-source database used for research and production workloads. The project
+      describes PostgreSQL as having a strong reputation for reliability, data
+      integrity, extensibility, and standards-oriented SQL support.
+    - >
+      PostgreSQL 16 is a versioned major line released on September 14, 2023.
+      PostgreSQL's five-year major-version support policy and requirement for explicit
+      major-version upgrades encourage operating-system package collections to retain
+      parallel, versioned packages for applications that cannot immediately migrate.
+  package-nerd-significance:
+    - >
+      The versioned Homebrew formula gives administrators and developers a reproducible
+      PostgreSQL 16 toolchain rather than silently moving a cluster across incompatible
+      major storage formats. PostgreSQL major upgrades require dump/restore,
+      `pg_upgrade`, or logical replication, making the selected major line operationally
+      meaningful.
+    - >
+      The package includes the server, `psql`, cluster administration commands, backup
+      and restore utilities, upgrade tooling, replication helpers, benchmarking tools,
+      and maintenance commands. PostgreSQL 16 is especially relevant for operators
+      interested in `pg_stat_io`, logical replication from standbys, parallel
+      subscription apply, and improved vacuum freezing.
+  project-history:
+    - >
+      PostgreSQL descends from the POSTGRES project begun at the University of
+      California, Berkeley in 1986 under Michael Stonebraker. Andrew Yu and Jolly Chen
+      added an SQL interpreter in 1994 and released the result as Postgres95; the
+      community adopted the PostgreSQL name in 1996 to reflect both the POSTGRES lineage
+      and SQL support.
+    - >
+      PostgreSQL 16 added logical replication from standby servers, parallel application
+      of large replicated transactions, the `pg_stat_io` monitoring view, additional
+      SQL/JSON functions, and performance improvements in vacuuming and parallel joins.
+  related-projects:
+    - >
+      PostGIS extends PostgreSQL with spatial objects, indexes, and GIS processing.
+      pgAdmin provides graphical administration and development, pgcli supplies an
+      interactive terminal with contextual completion, and pgBackRest handles PostgreSQL
+      backup, WAL archiving, and restore workflows.
+  sources:
+    - https://www.postgresql.org/docs/16/app-psql.html
+    - https://www.postgresql.org/docs/16/history.html
+    - https://www.postgresql.org/docs/16/release-16.html
+    - https://www.postgresql.org/support/versioning/
+    - source_facts.executables
+    - source_facts.package-manager.brew
+  summary:
+    - >
+      PostgreSQL 16 is the 2023 major line of the open-source object-relational database
+      system, packaged with its server and extensive client, operations, backup, and
+      development utilities.
+  timeline:
+    - '1986: Implementation of the Berkeley POSTGRES project began.'
+    - '1994: Postgres95 added an SQL interpreter and was released as open source.'
+    - '1996: The project adopted the PostgreSQL name and version 6.0 numbering.'
+    - '2023-09-14: PostgreSQL 16 was released.'
+  usage:
+    - >
+      Initialize and operate a database cluster, connect with `psql`, run SQL
+      interactively or from scripts, and use bundled tools such as `pg_dump`,
+      `pg_restore`, `pg_basebackup`, `pgbench`, and `pg_upgrade`. Keep the current minor
+      release within the PostgreSQL 16 line and review compatibility notes before major
+      upgrades.
+related-packages:
+  - id: cask:pgadmin4
+    reason: >
+      Choose pgAdmin when you want a graphical PostgreSQL administration, monitoring,
+      and development environment alongside the server.
+    rel: adjacent_workflow
+    sources:
+      - https://www.pgadmin.org/
+      - https://www.pgadmin.org/docs/
+  - id: brew:pgcli
+    reason: >
+      Use pgcli as an enhanced interactive PostgreSQL terminal when contextual
+      completion and syntax highlighting are more important than staying with bundled
+      psql.
+    rel: adjacent_workflow
+    sources:
+      - https://www.pgcli.com/
+      - https://www.pgcli.com/completion
+  - id: brew:postgis
+    reason: >
+      Install PostGIS when the PostgreSQL database must store, index, and process
+      geographic and geometric data.
+    rel: adjacent_workflow
+    sources:
+      - https://postgis.net/docs/postgis-en.html
+  - id: brew:pgbackrest
+    reason: >
+      Use pgBackRest for production-oriented PostgreSQL backups, WAL archiving,
+      retention, and point-in-time restore workflows.
+    rel: adjacent_workflow
+    sources:
+      - https://pgbackrest.org/
+      - https://pgbackrest.org/user-guide.html
+  - id: brew:postgres-language-server
+    reason: >
+      Use Postgres Language Server to lint, format, type-check, and provide editor
+      assistance for PostgreSQL SQL and migration files.
+    rel: adjacent_workflow
+    sources:
+      - https://pg-language-server.com/
+      - https://pg-language-server.com/main/guides/ide_setup/
 category: data
 package-manager:
   apk: postgresql16

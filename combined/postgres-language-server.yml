@@ -5,29 +5,67 @@ repo: https://github.com/supabase-community/postgres-language-server
 docs:
   - https://github.com/supabase-community/postgres-language-server#readme
   - https://pg-language-server.com/
-config-file-location: null
+config-file-location:
+  unix: <project-root>/postgres-language-server.jsonc
+  windows: <project-root>\postgres-language-server.jsonc
 credentials-file-location: null
 history:
-  - >
-    Postgres Language Server is a Supabase-community project that brings the Language
-    Server Protocol to PostgreSQL SQL and database development. The project describes
-    itself as a collection of language tools and an LSP implementation for Postgres,
-    with the practical goal of giving editors reliable diagnostics, completion,
-    formatting, and SQL-aware behavior rather than treating database code as plain text.
-  - >
-    Its public launch followed roughly two years of work according to the
-    initial-release announcement shared by the maintainers. The adoption path mirrors
-    other language servers: a standalone binary for editor integration, a command-line
-    tool named postgrestools, an npm-distributed path for JavaScript tooling, editor
-    packaging for VS Code, and integration points used by Neovim users through LSP
-    package managers.
-  - >
-    The project fills a tooling gap in the PostgreSQL ecosystem. PostgreSQL has long had
-    strong server, client, and migration tooling, but SQL authoring inside editors has
-    often depended on generic syntax highlighting or database-specific plugins.
-    Practitioners use postgres-language-server to make schema and query editing feel
-    more like application-language development, especially in projects where migrations,
-    functions, policies, and SQL files live beside application code.
+  adoption-history:
+    - >
+      The official installation documentation supports package-manager,
+      standalone-binary, and editor-managed installation. The IDE guide documents
+      first-class LSP use in VS Code and Neovim, while the CLI supports CI-oriented
+      reporters including GitHub, GitLab, JUnit, and JSON.
+  package-nerd-significance:
+    - >
+      The project packages PostgreSQL-aware syntax checking, linting, type checking,
+      formatting, completion, and hover support behind both LSP and CLI interfaces. Its
+      use of PostgreSQL's parser through libpg_query makes it especially interesting to
+      developers who want SQL tooling aligned closely with PostgreSQL syntax rather than
+      a generic SQL dialect.
+  project-history:
+    - >
+      Postgres Language Server is developed in the Supabase Community organization as an
+      MIT-licensed collection of PostgreSQL language tools. The project combines a
+      transport-agnostic language server with a command-line interface, allowing the
+      same analysis engine to serve editors and automated checks.
+  related-projects:
+    - >
+      PostgreSQL defines the SQL dialect and database behavior targeted by the language
+      server. Editor clients consume its Language Server Protocol interface, while CI
+      systems can invoke the same checks through the command line.
+  sources:
+    - https://github.com/supabase-community/postgres-language-server/releases
+    - https://pg-language-server.com/
+    - https://pg-language-server.com/latest/reference/cli/
+    - https://pg-language-server.com/main/getting_started/
+    - https://pg-language-server.com/main/guides/ide_setup/
+  summary:
+    - >
+      Postgres Language Server is PostgreSQL-specific editor and command-line tooling
+      focused on reliable SQL analysis and developer experience.
+  timeline:
+    - >
+      The project established a combined LSP and CLI architecture for PostgreSQL-aware
+      development workflows.
+    - >
+      By 2026: Official documentation covered editor integration, standalone
+      installation, project configuration, and CI-friendly reporting.
+  usage:
+    - >
+      Create `postgres-language-server.jsonc` in a project's root, commonly with the
+      `init` command, then run the LSP proxy from a supported editor or use CLI checks
+      against SQL files. Database-independent checks can run with `--skip-db`;
+      database-aware analysis can use a configured connection.
+related-packages:
+  - id: brew:postgresql@18
+    reason: >
+      Use PostgreSQL as the database and SQL dialect that Postgres Language Server
+      analyzes, including optional database-aware linting and type information.
+    rel: adjacent_workflow
+    sources:
+      - https://pg-language-server.com/
+      - https://www.postgresql.org/docs/18/
 category: developer-tools
 package-manager:
   brew: postgres-language-server
