@@ -7,26 +7,91 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    python-yq is Andrey Kislyuk's yq, a Python command-line wrapper that brings jq-style
-    filtering to YAML, XML, and TOML by transcoding those formats through JSON and
-    invoking jq. It belongs to a family of tools named yq, but this implementation is
-    specifically the Python package documented at kislyuk.github.io/yq and packaged by
-    Homebrew as python-yq.
-  - >
-    The project gained its niche by reusing jq instead of inventing a separate query
-    language for each structured-data format. YAML-heavy infrastructure users can apply
-    jq filters to Kubernetes manifests, CI configuration, and application config; XML
-    users get the related xq interface; TOML users get tomlq. That positioning makes it
-    a bridge between Python packaging, jq's command language, and shell-oriented data
-    plumbing.
-  - >
-    Practitioners invoke yq with a jq filter and input files, often adding output flags
-    when they need YAML or TOML round-tripping rather than plain JSON. The package also
-    installs xq and tomlq, and the documentation notes python -m yq.tomlq as a way to
-    force a specific Python runtime. Distribution through Homebrew and multiple Linux
-    package managers reflects its practical role as a shell tool, even though its
-    implementation and release channel come from the Python ecosystem.
+  adoption-history:
+    - >
+      The project was adopted as a way to reuse jq filters for YAML by transcoding YAML
+      to JSON, invoking jq, and optionally converting the result back to YAML.
+    - >
+      Its scope expanded into adjacent structured-data formats: `xq` handles XML and
+      `tomlq` handles TOML.
+    - >
+      The official changelog records Homebrew availability beginning in the 2.7 line,
+      in-place editing in the 2.10 line, TOML support in the 2.12 line, and later YAML
+      round-trip and streaming improvements.
+  package-nerd-significance:
+    - >
+      This yq is the Python implementation whose defining feature is delegation to jq,
+      so users retain jq's mature expression language instead of learning a separate
+      query syntax.
+    - >
+      The name is package-manager-sensitive because multiple unrelated projects are
+      called yq; the official documentation explicitly says releases before its PyPI 2.0
+      series belonged to an unrelated project.
+  project-history:
+    - >
+      The current project's published release series begins at 2.0; the documentation
+      disclaims compatibility with an earlier unrelated yq project.
+    - >
+      The 2.x line added XML processing, Homebrew distribution, YAML round-tripping,
+      in-place editing, and TOML processing over time.
+    - >
+      Later development added YAML 1.2 behavior, safer XML handling, comment-preserving
+      round trips, YAML frontmatter support, and streaming-oriented processing.
+  related-projects:
+    - jq is the processing engine behind yq and must be installed before using it.
+    - >
+      The unrelated Go-based yq by Mike Farah solves a similar shell data-processing
+      problem with a standalone binary and its own expression implementation.
+  sources:
+    - https://kislyuk.github.io/yq/
+    - https://kislyuk.github.io/yq/changelog.html
+  summary:
+    - >
+      kislyuk/yq is a Python command-line wrapper that transcodes YAML, XML, or TOML and
+      applies jq filters.
+    - >
+      It installs the `yq`, `xq`, and `tomlq` interfaces and supports optional
+      round-trip output and in-place edits.
+  timeline:
+    - >
+      The published series for the current project starts at 2.0; earlier identically
+      named releases were unrelated.
+    - '2018: The 2.7 line documented Homebrew availability and XML/TOML-related work.'
+    - >
+      2019: YAML round-trip preservation and in-place editing arrived in the 2.9 and
+      2.10 lines.
+    - '2021: The 2.12 line added the `tomlq` CLI and ended Python 2.7 support.'
+    - '2022: The 3.0 line adopted YAML 1.2 parsing and rendering behavior.'
+  usage:
+    - Pipe YAML through `yq <jq-filter>` or pass input filenames as arguments.
+    - >
+      Use `-y` for YAML output, `-Y` when YAML tags and styles must survive a round
+      trip, and `--in-place` for file edits.
+    - >
+      Use `xq` for XML and `tomlq` for TOML; their format-specific output options
+      support round-trip conversion.
+    - >
+      Install jq separately because yq forwards filters and most command-line options to
+      that executable.
+related-packages:
+  - id: brew:jq
+    reason: >
+      jq is the documented query engine and required external dependency that python-yq
+      invokes after transcoding YAML, XML, or TOML to JSON.
+    rel: adjacent_workflow
+    sources:
+      - https://kislyuk.github.io/yq/
+      - https://jqlang.github.io/jq/manual/
+  - id: brew:yq
+    reason: >
+      Mike Farah's yq is a standalone Go-based alternative for reading, updating, and
+      converting YAML and other structured formats without wrapping an external jq
+      executable.
+    rel: alternative
+    sources:
+      - https://kislyuk.github.io/yq/
+      - https://github.com/mikefarah/yq
+      - https://mikefarah.gitbook.io/yq/
 category: developer-tools
 package-manager:
   apk: xq

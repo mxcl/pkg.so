@@ -4,35 +4,90 @@ homepage: https://www.python.org/
 repo: https://github.com/python/cpython
 docs:
   - https://docs.python.org/3.10
-config-file-location: null
+config-file-location:
+  unix: <virtual-environment>/pyvenv.cfg
+  windows: <virtual-environment>\pyvenv.cfg
 credentials-file-location: null
 history:
-  - >
-    CPython is the reference implementation of Python, a language created by Guido van
-    Rossum and first released in 1991. Its role grew from a readable scripting language
-    into the common runtime behind command-line tools, web services, data workflows,
-    build systems, test suites, and application glue code. The project is distributed by
-    the Python Software Foundation, developed in the public CPython repository,
-    documented at python.org, and mirrored into operating-system and language-package
-    ecosystems so developers can choose either a platform interpreter or a
-    version-pinned toolchain.
-  - >
-    Python 3.10 belongs to the annual-release era introduced by PEP 602, in which
-    feature releases are scheduled on a predictable October cadence. PEP 619 records
-    Python 3.10.0 as the October 4, 2021 feature release, and the 3.10 documentation
-    highlights structural pattern matching, clearer error messages, parenthesized
-    context managers, and typing improvements as major changes. Those features made 3.10
-    an adoption target for projects that wanted modern syntax while staying behind the
-    faster-moving newest CPython branch.
-  - >
-    In Homebrew, python@3.10 is packaged as a versioned formula rather than the
-    unversioned python3 command track. Practitioners use that split to keep older
-    applications, CI jobs, virtual environments, and dependency stacks on a known
-    interpreter while newer formulas move on. The package-manager mapping in the input
-    shows the same version-pinning pattern across Chocolatey, DNF, MacPorts, Scoop,
-    Winget, and zypper, with executables such as python3.10, pydoc3.10, idle3.10, and
-    python3.10-config exposing the interpreter, docs, IDLE shell, and build
-    configuration for native extensions.
+  adoption-history:
+    - >
+      Python 3.10 became an important compatibility baseline for projects adopting
+      structural pattern matching and the `X | Y` union-type syntax while remaining on
+      an established CPython branch.
+    - >
+      Version-specific executables and virtual environments let developers run 3.10
+      beside other interpreter branches for application compatibility, CI matrices, and
+      dependency testing.
+    - >
+      Its availability through multiple operating-system package ecosystems reflects the
+      common practice of pinning Python by major and minor version.
+  package-nerd-significance:
+    - >
+      Python 3.10 introduced structural pattern matching, precise debugger line numbers,
+      parenthesized context managers, and major typing syntax improvements.
+    - >
+      For package maintainers it represents a distinct ABI and compatibility target:
+      native extensions, wheels, dependency metadata, and test matrices commonly
+      distinguish CPython 3.10 from neighboring branches.
+  project-history:
+    - >
+      CPython is the reference implementation of Python and is developed in the official
+      python/cpython repository under the Python Software Foundation.
+    - >
+      Python 3.10.0 was released on October 4, 2021 during Python's annual
+      feature-release era.
+    - >
+      The 3.10 feature set prominently included structural pattern matching, `X | Y`
+      union annotations, parameter specification variables, precise source line numbers,
+      and optional strict length checking for `zip`.
+  related-projects:
+    - >
+      Neighboring CPython minor branches provide alternative runtime targets with
+      different language features, performance characteristics, and extension
+      compatibility.
+  sources:
+    - https://docs.python.org/3.10/whatsnew/3.10.html
+    - https://github.com/python/cpython
+    - https://www.python.org/doc/versions/
+  summary:
+    - Python 3.10 is a versioned CPython runtime branch released in October 2021.
+    - >
+      It is especially associated with structural pattern matching and substantial
+      typing and debugging improvements.
+  timeline:
+    - 'October 4, 2021: Python 3.10.0 was released.'
+    - >
+      The 3.10 branch subsequently received maintenance and security releases under
+      Python's documented lifecycle.
+  usage:
+    - >
+      Run `python3.10` for the version-specific interpreter and `python3.10 -m module`
+      to select the same runtime for modules and tools.
+    - >
+      Create an isolated environment with `python3.10 -m venv <directory>`; the
+      environment records its base interpreter in `pyvenv.cfg`.
+    - >
+      Use version-specific virtual environments when applications or native extensions
+      require a 3.10-compatible dependency set.
+related-packages:
+  - id: brew:python@3.11
+    reason: >
+      Python 3.11 is the next CPython feature branch and is an alternative when an
+      application can adopt its faster interpreter, exception groups, fine-grained
+      tracebacks, and newer typing features.
+    rel: alternative
+    sources:
+      - https://docs.python.org/3.11/whatsnew/3.11.html
+      - https://docs.python.org/3.10/whatsnew/3.10.html
+  - id: brew:python@3.12
+    reason: >
+      Python 3.12 is a newer runtime alternative for projects ready to validate
+      dependencies against its language, typing, performance, and standard-library
+      changes.
+    rel: alternative
+    sources:
+      - https://docs.python.org/3.12/whatsnew/3.12.html
+      - https://docs.python.org/3.10/whatsnew/3.10.html
 category: language-runtime
 package-manager:
   brew: python@3.10

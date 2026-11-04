@@ -4,34 +4,88 @@ homepage: https://www.python.org/
 repo: https://github.com/python/cpython
 docs:
   - https://docs.python.org/3.11
-config-file-location: null
+config-file-location:
+  unix: <virtual-environment>/pyvenv.cfg
+  windows: <virtual-environment>\pyvenv.cfg
 credentials-file-location: null
 history:
-  - >
-    CPython is the reference implementation of Python, a language created by Guido van
-    Rossum and first released in 1991. Its role grew from a readable scripting language
-    into the common runtime behind command-line tools, web services, data workflows,
-    build systems, test suites, and application glue code. The project is distributed by
-    the Python Software Foundation, developed in the public CPython repository,
-    documented at python.org, and mirrored into operating-system and language-package
-    ecosystems so developers can choose either a platform interpreter or a
-    version-pinned toolchain.
-  - >
-    Python 3.11 followed the PEP 602 annual cadence and reached its 3.11.0 release on
-    October 24, 2022 under the schedule in PEP 664. Its adoption story was strongly
-    shaped by performance and diagnostics: the official 'What's New' documentation
-    describes faster CPython work, improved error locations in tracebacks, exception
-    groups, task groups for asyncio, and typing changes. That made 3.11 a prominent
-    upgrade target for services and developer tooling that could absorb a new
-    interpreter after dependency wheels and test matrices caught up.
-  - >
-    The Homebrew python@3.11 formula gives macOS users a stable 3.11 command set
-    alongside other CPython tracks. The input records matching packages in Chocolatey,
-    DNF, MacPorts, Scoop, Winget, zypper, and a pacman fallback, reflecting how Python
-    adoption is often mediated by distribution channels rather than source builds.
-    Practitioners use python3.11 and python3.11-config for virtual environments, local
-    scripts, and compiling extension modules against the 3.11 ABI while leaving system
-    Python and newer Homebrew Python installs untouched.
+  adoption-history:
+    - >
+      Python 3.11 attracted upgrades through the Faster CPython work, with the official
+      release notes reporting substantial benchmark improvements over 3.10.
+    - >
+      Its richer tracebacks and exception notes improved diagnosis for application
+      developers, while exception groups and `except*` supported concurrent-task error
+      handling.
+    - >
+      Version-specific executables and virtual environments made the branch usable
+      alongside older Python installations for staged application and CI migration.
+  package-nerd-significance:
+    - >
+      Python 3.11 is remembered as a performance-focused CPython release and as the
+      branch that added exception groups, fine-grained traceback locations, and
+      standard-library TOML parsing through `tomllib`.
+    - >
+      For maintainers it is a separate wheel, ABI, dependency, and CI target, and its
+      compatibility boundary exposed projects relying on older interpreter or extension
+      behavior.
+  project-history:
+    - >
+      CPython is the reference implementation of Python and is developed in the official
+      python/cpython repository under the Python Software Foundation.
+    - Python 3.11.0 was released on October 24, 2022.
+    - >
+      The release continued the Faster CPython initiative and introduced exception
+      groups and `except*`, exception notes, fine-grained error locations, `tomllib`,
+      and multiple typing enhancements.
+  related-projects:
+    - >
+      Neighboring CPython minor branches provide alternative runtime targets with
+      different language features, performance characteristics, and third-party
+      extension compatibility.
+  sources:
+    - https://docs.python.org/3.11/whatsnew/3.11.html
+    - https://github.com/python/cpython
+    - https://www.python.org/doc/versions/
+  summary:
+    - Python 3.11 is a versioned CPython runtime branch released in October 2022.
+    - >
+      It combines notable interpreter speedups with improved diagnostics, exception
+      handling, typing, and TOML support.
+  timeline:
+    - 'October 24, 2022: Python 3.11.0 was released.'
+    - >
+      The 3.11 branch subsequently received maintenance and security releases under
+      Python's documented lifecycle.
+  usage:
+    - >
+      Run `python3.11` for the version-specific interpreter and `python3.11 -m module`
+      to select the same runtime for modules and tools.
+    - >
+      Create an isolated environment with `python3.11 -m venv <directory>`; the
+      environment records its base interpreter in `pyvenv.cfg`.
+    - >
+      Use version-specific environments to isolate packages and to test whether an
+      application and its native extensions support the 3.11 runtime.
+related-packages:
+  - id: brew:python@3.12
+    reason: >
+      Python 3.12 is the next CPython feature branch and is an alternative for projects
+      ready to validate its newer syntax, typing, performance, and compatibility
+      changes.
+    rel: alternative
+    sources:
+      - https://docs.python.org/3.12/whatsnew/3.12.html
+      - https://docs.python.org/3.11/whatsnew/3.11.html
+  - id: brew:python@3.10
+    reason: >
+      Python 3.10 is an older runtime alternative when an application or native
+      dependency has not yet adopted Python 3.11's interpreter and compatibility
+      changes.
+    rel: alternative
+    sources:
+      - https://docs.python.org/3.10/whatsnew/3.10.html
+      - https://docs.python.org/3.11/whatsnew/3.11.html
 category: language-runtime
 package-manager:
   brew: python@3.11
