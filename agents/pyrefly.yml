@@ -9,24 +9,75 @@ config-file-location:
     - pyproject.toml
 credentials-file-location: null
 history:
-  - >
-    Pyrefly is Meta's Rust-written Python type checker and language-server project. It
-    entered the Python tooling ecosystem as part of the growing second wave of
-    high-performance static analysis tools, positioned around fast feedback for large
-    Python codebases, editor integration, and checking code before execution.
-  - >
-    Its adoption story is tied to the broader normalization of gradual typing in Python
-    after type annotations, mypy, Pyre, Pyright, and LSP-powered editor workflows made
-    static checking part of everyday Python development. Pyrefly's ecosystem role is not
-    to provide a runtime library; it is a development-time analyzer and IDE backend
-    competing on speed, diagnostics, navigation, semantic highlighting, and
-    autocomplete.
-  - >
-    Practitioners run pyrefly from the command line, wire it into editor language-server
-    clients, and configure projects with pyrefly.toml or pyproject.toml. Package-manager
-    availability through Homebrew, Nix, and Scoop reflects the same distribution pattern
-    as other language tooling: install a single executable, point it at a Python
-    project, and use it in local checks or continuous integration.
+  adoption-history:
+    - >
+      Meta developed Pyrefly for large Python codebases and made it the default type
+      checker for Instagram's Python codebase. Official project materials also report
+      adoption by large open-source projects including PyTorch and JAX.
+  package-nerd-significance:
+    - >
+      Pyrefly is part of a newer generation of high-performance Python type checkers
+      implemented in Rust. It combines a CLI checker and language server, supports
+      migration from mypy and Pyright configurations, and is packaged across Homebrew,
+      Nix, Scoop, and WinGet.
+  project-history:
+    - >
+      Meta announced Pyrefly publicly as an open-source alpha in May 2025 after
+      developing a new checker around performance, IDE-first behavior, and
+      extensibility. A beta followed in November 2025, and the project declared its
+      stable 1.0 release in May 2026.
+  related-projects:
+    - >
+      mypy and Pyright are established Python type checkers with documented Pyrefly
+      comparison and migration paths.
+    - >
+      The Python typing specification defines the gradual-typing behavior these tools
+      implement.
+    - >
+      Pyrefly's language server supplies IDE navigation, completion, diagnostics, and
+      refactoring features.
+  sources:
+    - >
+      https://engineering.fb.com/2025/05/15/developer-tools/introducing-pyrefly-a-new-type-checker-and-ide-experience-for-python/
+    - https://github.com/facebook/pyrefly/blob/main/release_notes/release-notes-v1.0.0.md
+    - https://pyrefly.org/en/docs/
+    - https://pyrefly.org/en/docs/compare/
+    - source_facts.package-manager
+  summary:
+    - >
+      Pyrefly is Meta's high-performance static type checker and language server for
+      Python, implemented in Rust for command-line and IDE workflows.
+  timeline:
+    - '2025: Meta announced Pyrefly as an open-source alpha.'
+    - '2025: Pyrefly entered beta in November.'
+    - '2026: Pyrefly reached its stable 1.0 milestone in May.'
+  usage:
+    - >
+      Users run `pyrefly init` to create or update project configuration and `pyrefly
+      check` locally or in CI. The same analysis engine supports editor diagnostics and
+      language features; migration commands can translate nearby mypy or Pyright
+      settings.
+related-packages:
+  - id: brew:mypy
+    reason: >
+      Choose mypy for its mature, widely established Python typing workflow; Pyrefly
+      documents direct migration from mypy and emphasizes faster checking plus
+      integrated IDE features.
+    rel: alternative
+    sources:
+      - https://pyrefly.org/en/docs/compare/
+      - https://pyrefly.org/en/docs/migrating-from-mypy/
+      - https://mypy.readthedocs.io/
+  - id: brew:pyright
+    reason: >
+      Choose Pyright for its established TypeScript-based checker and language-server
+      ecosystem; Pyrefly provides a documented configuration migration path from
+      Pyright.
+    rel: alternative
+    sources:
+      - https://pyrefly.org/en/docs/compare/
+      - https://pyrefly.org/en/docs/migrating-from-pyright/
+      - https://github.com/microsoft/pyright/tree/main/docs
 tags:
   - cli
   - ide
@@ -60,9 +111,10 @@ provenance:
   history-sources:
     - >
       https://engineering.fb.com/2025/05/15/developer-tools/introducing-pyrefly-a-new-type-checker-and-ide-experience-for-python/
-    - https://pyrefly.org/
-    - https://github.com/facebook/pyrefly
-    - https://formulae.brew.sh/formula/pyrefly
+    - https://github.com/facebook/pyrefly/blob/main/release_notes/release-notes-v1.0.0.md
+    - https://pyrefly.org/en/docs/
+    - https://pyrefly.org/en/docs/compare/
+    - source_facts.package-manager
   repo-sources:
     - source_facts.repo is already populated, so repo is returned as null per instruction.
   tags-sources:
@@ -76,6 +128,6 @@ category-path:
   - static-analysis
 display-name-confidence: high
 docs-confidence: high
-history-confidence: medium
+history-confidence: high
 repo-confidence: high
 tags-confidence: high

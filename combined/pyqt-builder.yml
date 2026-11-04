@@ -10,23 +10,69 @@ config-file-location:
     - project.py
 credentials-file-location: null
 history:
-  - >
-    PyQt-builder is part of Riverbank Computing's PyQt tooling stack rather than an
-    end-user GUI framework. It was created to modernize how PyQt and PyQt extension
-    projects are built under Python packaging standards: it extends SIP's PEP 517 build
-    system and delegates Qt-specific compilation work to Qt tooling such as qmake.
-  - >
-    Its adoption follows the shift in Python packaging from setup.py-driven extension
-    builds toward pyproject.toml build backends. PyQt-builder occupies the packaging
-    layer between SIP, Qt, and Python package frontends such as pip and build, so most
-    users encounter it indirectly while installing or building PyQt-family bindings,
-    while maintainers use it to define binding projects with pyproject.toml and optional
-    project.py customization.
-  - >
-    The Homebrew package exposes helper commands such as pyqt-bundle and pyqt-qt-wheel,
-    reflecting its role in wheel production and Qt bundling rather than application
-    runtime. In practice, it is most important to distribution maintainers, downstream
-    packagers, and developers shipping Python bindings for Qt-based C++ libraries.
+  adoption-history:
+    - >
+      PyQt-builder is used by PyQt itself and by projects that extend PyQt. It fits
+      standard Python packaging workflows because it is PEP 517-compliant and can be
+      driven by frontends such as pip or build.
+  package-nerd-significance:
+    - >
+      The project exposes the less-visible build layer between SIP, qmake, Qt, and
+      Python wheels. It is especially relevant when maintaining Qt bindings,
+      constructing platform wheels, or bundling Qt libraries with a PyQt wheel.
+  project-history:
+    - >
+      PyQt-builder developed as the PyQt-specific extension to SIP's binding generator
+      and PEP 517 build system. It adds Qt-aware builder behavior and APIs while leaving
+      common build frontends and task-oriented SIP commands in place.
+  related-projects:
+    - SIP supplies the underlying binding generator and PEP 517 build system.
+    - PyQt provides the Qt bindings on which generated bindings are built.
+    - >
+      Qt's qmake performs the native compilation and installation work described by the
+      project.
+  sources:
+    - https://github.com/Python-PyQt/PyQt-builder
+    - https://pyqt-builder.readthedocs.io/en/stable/
+    - https://pyqt-builder.readthedocs.io/en/stable/introduction.html
+  summary:
+    - >
+      PyQt-builder is a PEP 517-compliant build system for PyQt and other Python
+      bindings for C++ libraries based on Qt.
+  timeline:
+    - >
+      Modern era: PyQt-builder became the Qt-aware extension of SIP's PEP 517 binding
+      build system.
+  usage:
+    - >
+      A simple binding project declares its build in `pyproject.toml`; more complex
+      projects may add `project.py`. Standard Python build frontends invoke the backend,
+      while `pyqt-bundle` can bundle Qt into a PyQt wheel.
+related-packages:
+  - id: brew:sip
+    reason: >
+      SIP is the underlying PEP 517 binding generator that PyQt-builder extends with
+      Qt-specific options and APIs.
+    rel: adjacent_workflow
+    sources:
+      - https://pyqt-builder.readthedocs.io/en/stable/introduction.html
+      - https://python-sip.readthedocs.io/en/stable/introduction.html
+  - id: brew:pyqt
+    reason: >
+      PyQt-builder is explicitly used to build PyQt and supports projects whose bindings
+      are layered on PyQt.
+    rel: adjacent_workflow
+    sources:
+      - https://pyqt-builder.readthedocs.io/en/stable/introduction.html
+      - https://www.riverbankcomputing.com/software/pyqt
+  - id: brew:qt
+    reason: >
+      PyQt-builder targets libraries using Qt and delegates native extension compilation
+      and installation to Qt's qmake tooling.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/Python-PyQt/PyQt-builder
+      - https://doc.qt.io/
 category: developer-tools
 package-manager:
   brew: pyqt-builder
