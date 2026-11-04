@@ -8,44 +8,74 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Prowler began in 2016 as an open-source AWS security assessment tool created by Toni
-    de la Fuente, a cloud security practitioner with AWS experience. Its original niche
-    was pragmatic: run checks against AWS accounts for security best practices, audits,
-    hardening, incident response, continuous monitoring, and forensics readiness, with
-    early emphasis on CIS-oriented AWS controls.
-  - >
-    The project grew with the cloud-security market. What started as an AWS-focused
-    command-line auditor expanded into a broader cloud security platform covering AWS,
-    Azure, Google Cloud, Kubernetes, Microsoft 365, and other environments. The GitHub
-    project describes hundreds of ready-to-use checks, remediation guidance, compliance
-    frameworks, reports, dashboards, and integrations, while Prowler's site frames the
-    same codebase as both an open-source platform and the basis for managed commercial
-    offerings.
-  - >
-    Prowler's adoption history reflects two overlapping communities: cloud practitioners
-    who wanted a scriptable alternative to commercial CSPM tools, and compliance teams
-    that needed repeatable evidence against benchmarks and frameworks. AWS educational
-    material describes Prowler as originally developed by Toni de la Fuente and
-    maintained by the open-source community, and third-party security writeups commonly
-    place it in AWS assessment, CIS Foundations Benchmark review, hardening, and
-    continuous-monitoring workflows.
-  - >
-    In the ecosystem, Prowler occupies the space between a one-off scanner and a full
-    cloud security posture management platform. It competes with manual console review
-    by encoding checks, and it complements ticketing, SIEM, dashboarding, and
-    remediation systems by producing structured findings. The open-source CLI remains
-    important because it lets engineers run targeted checks during account onboarding,
-    pre-audit preparation, incident triage, or scheduled compliance jobs without first
-    adopting a SaaS control plane.
-  - >
-    Practitioners generally use the prowler executable from a workstation, CI runner,
-    container, or automation host with cloud credentials scoped for assessment. Common
-    workflows include selecting providers, services, categories, severity levels, or
-    compliance frameworks; exporting reports; and feeding results into security
-    operations or governance processes. Distribution through Homebrew and Nix keeps the
-    CLI easy to install for local audits, while the upstream repository and docs anchor
-    the larger Prowler ecosystem.
+  adoption-history:
+    - >
+      Prowler grew from an AWS-focused open-source security tool into a multi-provider
+      platform covering major clouds, Kubernetes, GitHub, Microsoft 365, infrastructure
+      as code, and other services. The project now supports CLI, API, local-server,
+      dashboard, container, and GitHub Actions workflows.
+  package-nerd-significance:
+    - >
+      Prowler makes cloud posture and compliance checks inspectable and runnable as
+      ordinary open-source software rather than a closed scanning service. For package
+      users, one installation provides a large provider-aware check catalog, compliance
+      mappings, remediation guidance, and machine-readable reports suitable for local
+      audits and CI.
+  project-history:
+    - >
+      Toni de la Fuente started Prowler in 2016 to make cloud security assessment open
+      and accessible. It began in the AWS security-auditing niche and developed into an
+      Apache-licensed cloud security platform with checks and compliance frameworks
+      across numerous providers.
+    - >
+      The modern repository hosts both Prowler OSS CLI and Local Server. Its scope now
+      includes security assessments, compliance, reporting, dashboards, integrations,
+      attack-path analysis, and specialized providers such as IaC.
+  related-projects:
+    - >
+      Prowler's IaC provider delegates local and repository infrastructure-code scanning
+      to Trivy.
+    - >
+      The official GitHub Action runs Prowler scans in GitHub workflows using the
+      project's container image.
+    - >
+      Prowler Cloud and Prowler Local Server provide hosted and self-hosted graphical
+      workflows around the same project.
+  sources:
+    - https://docs.prowler.com/getting-started/basic-usage/prowler-cli
+    - https://docs.prowler.com/user-guide/providers/
+    - https://github.com/prowler-cloud/prowler#readme
+    - https://prowler.com/about
+  summary:
+    - >
+      Prowler is an open-source cloud security platform and CLI for assessments,
+      compliance audits, incident-response support, reporting, and remediation guidance
+      across cloud and infrastructure providers.
+  timeline:
+    - '2016: Toni de la Fuente started the Prowler open-source project.'
+    - >
+      Later releases expanded the original AWS workflow to multiple clouds, SaaS
+      providers, Kubernetes, and infrastructure-as-code scanning.
+    - >
+      Current project: Prowler OSS includes CLI and Local Server interfaces plus
+      official container and GitHub Actions workflows.
+  usage:
+    - >
+      Run `prowler <provider>` with credentials supplied through that provider's
+      supported environment, CLI, workload-identity, or configuration mechanism. Users
+      can select or exclude checks and services, apply compliance frameworks, target
+      accounts and regions, and generate CSV, JSON-OCSF, HTML, and provider-specific
+      reports.
+related-packages:
+  - id: brew:trivy
+    reason: >
+      Trivy is Prowler's documented scanner for the IaC provider, so installing it
+      supports Prowler workflows that assess Terraform, Kubernetes manifests, and other
+      infrastructure code.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.prowler.com/getting-started/basic-usage/prowler-cli
+      - https://trivy.dev/latest/docs/scanner/misconfiguration/
 tags:
   - audit
   - cli
@@ -80,14 +110,10 @@ provenance:
       Official prowler-cloud/prowler README is the source repository documentation entry
       point.
   history-sources:
-    - https://prowler.com/about
-    - https://github.com/prowler-cloud/prowler
-    - https://docs.prowler.com/
     - https://docs.prowler.com/getting-started/basic-usage/prowler-cli
-    - >
-      https://builder.aws.com/content/2bDuD98zjAPPfScGoDxfwINkyIP/strengthening-your-cloud-security-with-prowler
-    - https://www.cisecurity.org/partner/prowler
-    - https://formulae.brew.sh/formula/prowler
+    - https://docs.prowler.com/user-guide/providers/
+    - https://github.com/prowler-cloud/prowler#readme
+    - https://prowler.com/about
   repo-sources:
     - Official Prowler README identifies the project and matches source_facts.homepage.
     - >

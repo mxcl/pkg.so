@@ -11,27 +11,63 @@ credentials-file-location:
   macos:
     - ~/Library/Application Support/proton-pass-cli/.session/
 history:
-  - >
-    Proton Pass CLI is the command-line companion to Proton Pass, Proton AG's end-to-end
-    encrypted password and identity manager. Proton Pass itself launched in 2023 as part
-    of Proton's privacy-product suite, extending the Proton account ecosystem from mail,
-    calendar, VPN, and storage into password storage, aliases, vaults, and identity
-    data.
-  - >
-    The CLI was introduced after Proton Pass had established browser, mobile, desktop,
-    and web clients. Proton describes pass-cli as a way to manage vaults, items, and
-    secrets from terminal environments while preserving Proton Pass's encryption model.
-    Its official documentation and repository are intentionally terse, positioning the
-    project less as an independent password manager and more as an automation surface
-    for an existing Proton Pass account.
-  - >
-    Practitioners use pass-cli where a graphical password-manager client is awkward:
-    shell sessions, scripts, servers, containers, and CI/CD jobs. The commands cover
-    reading and managing items and vaults, and the package is distributed as a
-    standalone pass-cli executable through Homebrew, Nix, Winget, and Proton's own
-    installation documentation. Because the public sources emphasize product integration
-    more than independent community history, its history is best understood as an
-    extension of Proton Pass rather than as a long-running separate open-source project.
+  adoption-history:
+    - >
+      Proton launched the CLI in response to requests for terminal access to Proton Pass
+      data, targeting development, scripting, servers, containers, deployments, and
+      CI/CD. Official installation support and later Homebrew packaging brought it into
+      conventional developer package workflows.
+  package-nerd-significance:
+    - >
+      Proton Pass CLI turns an end-to-end encrypted consumer and team vault into a
+      scriptable Unix-style tool. Secret references, template and environment injection,
+      Personal Access Tokens, and SSH-agent support connect password-manager data to
+      deployment and automation workflows without requiring a graphical client.
+  project-history:
+    - >
+      Proton announced Proton Pass CLI on November 25, 2025 as a terminal interface for
+      retrieving and managing vaults, items, secrets, and permissions. Development then
+      broadened the developer workflow with Personal Access Tokens, SSH-agent
+      capabilities, improved session management, and additional automation features.
+  related-projects:
+    - >
+      Proton Pass supplies the encrypted vault service and graphical clients used with
+      the CLI.
+    - Proton's install-cli-action installs the CLI in GitHub Actions workflows.
+    - The CLI can act as an SSH agent or load vault-stored keys into an existing SSH agent.
+  sources:
+    - https://github.com/protonpass/pass-cli/blob/main/CHANGELOG.md
+    - https://proton.me/blog/proton-pass-cli
+    - https://protonpass.github.io/pass-cli/
+    - https://protonpass.github.io/pass-cli/get-started/configuration/
+  summary:
+    - >
+      Proton Pass CLI is Proton's command-line client for managing Proton Pass vaults,
+      items, permissions, and secrets from interactive shells and automated workflows.
+  timeline:
+    - '2025-11-25: Proton publicly introduced Proton Pass CLI.'
+    - >
+      2026-04: Personal Access Token support and a networking/session-management
+      overhaul arrived.
+    - >
+      2026: The CLI expanded its SSH-agent, automation, folder, export, and
+      agent-oriented capabilities.
+  usage:
+    - >
+      Authenticate with `pass-cli login`, then list and manage vaults and items or
+      reference fields with `pass://vault/item/field`. The CLI can inject secrets into
+      environments and templates, operate in headless automation, and expose
+      vault-stored SSH keys through its SSH-agent workflow.
+related-packages:
+  - id: brew:bitwarden-cli
+    reason: >
+      Choose Bitwarden CLI when you need Bitwarden Cloud or a self-hosted Bitwarden
+      server and its API-key/session workflow; choose Proton Pass CLI for Proton vaults,
+      pass:// secret references, secret injection, and Proton's SSH-agent integration.
+    rel: alternative
+    sources:
+      - https://protonpass.github.io/pass-cli/
+      - https://bitwarden.com/help/cli/
 tags:
   - cli
   - password-manager
@@ -48,11 +84,10 @@ provenance:
       source_facts.homepage=https://protonpass.github.io/pass-cli; official pass-cli
       docs configuration page
   history-sources:
-    - https://proton.me/blog/proton-pass-launch
+    - https://github.com/protonpass/pass-cli/blob/main/CHANGELOG.md
     - https://proton.me/blog/proton-pass-cli
-    - https://github.com/protonpass/pass-cli
     - https://protonpass.github.io/pass-cli/
-    - https://formulae.brew.sh/formula/proton-pass-cli
+    - https://protonpass.github.io/pass-cli/get-started/configuration/
   repo-sources:
     - >
       source_facts.repo already has https://github.com/protonpass/pass-cli; prompt
@@ -64,6 +99,6 @@ category-path:
   - security
 display-name-confidence: high
 docs-confidence: high
-history-confidence: medium
+history-confidence: high
 repo-confidence: high
 tags-confidence: high
