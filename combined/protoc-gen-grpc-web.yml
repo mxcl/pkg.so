@@ -45,6 +45,33 @@ history:
       Users place the plugin on PATH and invoke protoc with `--grpc-web_out`, selecting
       an import style and either binary `grpcweb` or text `grpcwebtext` transport mode.
       It is commonly paired with protoc-gen-js.
+related-packages:
+  - id: brew:protoc-gen-js
+    reason: >
+      The official gRPC-Web workflow runs protoc-gen-js alongside protoc-gen-grpc-web to
+      generate the protobuf message classes imported by browser service clients.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/grpc/grpc-web#readme
+      - https://protobuf.dev/protobuf-javascript/
+  - id: brew:envoy
+    reason: >
+      Envoy's gRPC-Web filter is the officially documented default proxy for translating
+      generated browser-client traffic to native gRPC services.
+    rel: adjacent_workflow
+    sources:
+      - https://grpc.io/blog/grpc-web-ga/
+      - https://github.com/grpc/grpc-web#readme
+      - >
+        https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/grpc_web_filter
+  - id: brew:protobuf
+    reason: >
+      Protocol Buffers supplies protoc, which invokes the gRPC-Web and JavaScript
+      plugins against shared .proto definitions.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/grpc/grpc-web#readme
+      - https://protobuf.dev/overview/
 category: developer-tools
 package-manager:
   brew: protoc-gen-grpc-web
