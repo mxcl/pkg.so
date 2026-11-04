@@ -10,24 +10,75 @@ config-file-location:
     - prest.toml
 credentials-file-location: null
 history:
-  - >
-    pRESTd is the command-line server for the pREST project, a Go tool that exposes
-    PostgreSQL data through RESTful HTTP APIs. The project describes itself as having
-    been born open source in November 2016 to speed up the work of providing fast, easy,
-    and secure data access through a REST interface.
-  - >
-    Its adoption story belongs to the Postgres API-generator niche rather than the
-    general web-framework mainstream. pREST competes in the same problem space as
-    PostgREST and custom CRUD services: turning database schemas, SQL, routes,
-    authentication, and permissions into a deployable data API with less application
-    code.
-  - >
-    Practitioners use `prestd` as a lightweight service in front of PostgreSQL,
-    configuring it with files such as `prest.conf` or `prest.toml` and relying on
-    generated endpoints, direct SQL query templates, custom routes, middleware, and
-    access-control features. Homebrew packaging gives macOS developers a simple install
-    path, while production use is typically tied to the upstream pREST service
-    configuration and deployment model.
+  adoption-history:
+    - >
+      pREST has been distributed as a standalone Go binary, container image,
+      Go-installable command, and Homebrew formula. Its scope grew from
+      PostgreSQL-oriented automatic CRUD APIs to multi-database routing, custom SQL
+      routes, authentication and table permissions, observability, vector-query
+      features, and agent-facing MCP access.
+  package-nerd-significance:
+    - >
+      pREST belongs to the small class of tools that converts an existing database
+      schema into a useful HTTP service without requiring a conventional application
+      backend. Package-oriented users value its single Go executable,
+      environment-variable or TOML configuration, container friendliness, and ability to
+      expose both REST and read-only MCP from the same service.
+  project-history:
+    - >
+      pREST began as a PostgreSQL-first low-code server that maps database schemas and
+      tables to REST endpoints while delegating data integrity and query work to the
+      database. Configuration and deployment centered on a standalone `prestd` process,
+      TOML or environment variables, and optional JWT authentication.
+    - >
+      The 2.x line broadened the project into a multi-database API platform. Version
+      2.1.0 added a read-only MCP endpoint for AI clients; later 2.x releases expanded
+      database routing, observability, vector search, security hardening, and native
+      MySQL support.
+  related-projects:
+    - >
+      PostgREST solves the same core problem for PostgreSQL with a database-centric
+      Haskell server and OpenAPI-oriented REST surface.
+    - >
+      The official prest-mcp adapter bridges stdio-only MCP clients to pREST's HTTP
+      `/_mcp` endpoint; it does not implement the database tools itself.
+  sources:
+    - https://docs.prestd.com/
+    - https://docs.prestd.com/get-started/configuring-prest
+    - https://github.com/prest/docs
+    - https://github.com/prest/docs/blob/main/ai/install-prest-mcp.md
+    - https://github.com/prest/docs/blob/main/releases/v2.1.0.md
+    - https://github.com/prest/prest
+  summary:
+    - >
+      pREST is an open-source server that generates REST and read-only MCP APIs from
+      existing SQL databases. It provides automatic CRUD routes, custom SQL endpoints,
+      authentication, access controls, and multi-database routing without requiring
+      users to write a conventional backend.
+  timeline:
+    - >
+      Early project: pREST established automatic PostgreSQL REST endpoints in a
+      standalone Go server.
+    - '2026-07-09: Version 2.1.0 added native read-only MCP over HTTP.'
+    - >
+      2026: Later 2.x releases added observability, vector-query features, additional
+      security hardening, and native MySQL support.
+  usage:
+    - >
+      Operators point `prestd` at a database through environment variables or a local
+      TOML configuration, then access tables through database/schema/table HTTP paths.
+      Optional JWT authentication, ACLs, custom SQL files, multiple database aliases,
+      and the `/_mcp` endpoint support more controlled or advanced deployments.
+related-packages:
+  - id: brew:postgrest
+    reason: >
+      PostgREST is the established PostgreSQL-only alternative with database-driven
+      authorization and generated OpenAPI metadata, while pREST also offers custom SQL
+      routes, read-only MCP, multi-database routing, and native MySQL support.
+    rel: alternative
+    sources:
+      - https://github.com/prest/prest
+      - https://github.com/PostgREST/postgrest
 category: data
 package-manager:
   brew: prestd

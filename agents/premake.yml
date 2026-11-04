@@ -8,25 +8,80 @@ config-file-location:
     - premake5.lua
 credentials-file-location: null
 history:
-  - >
-    Premake grew out of the long-running need in C and C++ projects to describe a build
-    once and generate native project files for several environments. Its distinguishing
-    choice was to use Lua as the project-description language, giving developers a
-    programmable but compact alternative to hand-maintained Visual Studio solutions, GNU
-    Makefiles, Xcode projects, and similar generated artifacts.
-  - >
-    The Premake 5 line formalized the tool around the `premake5` executable and
-    `premake5.lua` project script, while keeping `premake4.lua` as a fallback for older
-    projects. That transition reflects Premake's ecosystem position: it is less a
-    universal package/build orchestrator than a project generator used by teams that
-    want native IDE/build-system output without adopting heavier meta-build systems.
-  - >
-    Practitioners usually check a `premake5.lua` script into source control, run
-    `premake5 <action>` to generate platform-specific project files, and distribute the
-    small command-line executable through package managers or project bootstrap scripts.
-    The package appears across Homebrew, Fedora, MacPorts, Nix, Arch, and Scoop, which
-    matches its practical role as a developer workstation tool rather than a runtime
-    dependency.
+  adoption-history:
+    - >
+      Premake has remained available across Windows, macOS, Linux, and other POSIX
+      environments, with supplied package facts showing distribution through Homebrew,
+      dnf, MacPorts, Nix, pacman, and Scoop. Its long 5.0 development cycle continued to
+      receive community contributions for new compilers, architectures, exporters, and
+      IDE releases.
+  package-nerd-significance:
+    - >
+      Premake occupies a distinctive niche between handwritten native project files and
+      conventional build-language generators: the build description is ordinary Lua,
+      while the distributable tool is a small, self-contained executable. This appeals
+      to cross-platform C, C++, and C# projects that want one readable definition but
+      still want native Visual Studio, Xcode, Make, Ninja, or CodeLite output.
+  project-history:
+    - >
+      Premake evolved through the Premake 4 and Premake 5 generations as a Lua-scripted,
+      cross-platform project generator. Premake 5 renamed the executable to premake5 and
+      made premake5.lua the default project script while retaining premake4.lua as a
+      fallback.
+    - >
+      The 5.0 line spent an unusually long period in alpha and beta while its
+      configuration API, exporters, modules, platform support, and documentation were
+      modernized. Official community updates record the move into beta in 2021 and a
+      renewed roadmap toward a stable 5.0 release in 2024.
+  related-projects:
+    - >
+      CMake and Meson address the same broad cross-platform build-configuration problem
+      but use their own declarative languages and build-generation models rather than
+      Premake's embedded Lua scripting approach.
+  sources:
+    - https://github.com/premake/premake-core/releases
+    - https://premake.github.io/
+    - https://premake.github.io/blog/
+    - https://premake.github.io/docs/What-Is-Premake/
+    - https://premake.github.io/docs/Whats-New-in-5.0/
+    - source_facts.package-manager
+  summary:
+    - >
+      Premake is a cross-platform build-configuration and project-generation tool. A
+      project is described once in Lua, then Premake emits native files for environments
+      such as Visual Studio, Xcode, GNU Make, Ninja, and CodeLite.
+  timeline:
+    - >
+      Premake 4 era: premake4.lua and the premake4 executable established the earlier
+      scripting interface.
+    - '2021: Premake 5.0 moved from its long alpha cycle into beta.'
+    - '2024: The project published a renewed roadmap for completing the stable 5.0 line.'
+    - '2026: Premake 5 continued adding current IDE, architecture, and exporter support.'
+  usage:
+    - >
+      Users place a premake5.lua script in the project tree, define workspaces,
+      projects, configurations, files, and toolchain settings in Lua, then run an action
+      such as `premake5 vs2022`, `premake5 xcode4`, `premake5 gmake`, or `premake5
+      ninja` to generate native build files.
+related-packages:
+  - id: brew:cmake
+    reason: >
+      Choose CMake when you want its widely used CMake-language ecosystem and
+      multi-generator workflow; choose Premake when an embedded Lua build description
+      and a self-contained generator are more attractive.
+    rel: alternative
+    sources:
+      - https://premake.github.io/docs/What-Is-Premake/
+      - https://cmake.org/cmake/help/latest/
+  - id: brew:meson
+    reason: >
+      Choose Meson when you prefer a deliberately concise declarative build language and
+      Ninja-centered workflow; choose Premake when you need programmable Lua definitions
+      that generate several native project formats.
+    rel: alternative
+    sources:
+      - https://premake.github.io/docs/What-Is-Premake/
+      - https://mesonbuild.com/
 tags:
   - build-system
   - cli
@@ -58,11 +113,11 @@ provenance:
       Official Premake documentation site provides a dedicated docs section with Getting
       Started, Writing Premake Scripts, Extending Premake, and Reference.
   history-sources:
+    - https://github.com/premake/premake-core/releases
     - https://premake.github.io/
-    - https://premake.github.io/docs
-    - https://premake.github.io/docs/Using-Premake/
+    - https://premake.github.io/blog/
+    - https://premake.github.io/docs/What-Is-Premake/
     - https://premake.github.io/docs/Whats-New-in-5.0/
-    - https://github.com/premake/premake-core
     - source_facts.package-manager
   repo-sources:
     - >
@@ -79,6 +134,6 @@ category-path:
   - build-system
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high

@@ -10,39 +10,94 @@ config-file-location:
     - etc/node.properties
     - etc/jvm.config
     - etc/catalog/*.properties
-credentials-file-location: null
+credentials-file-location:
+  unix: /path/to/password.db
 history:
-  - >
-    Presto began at Facebook in 2012 as a distributed SQL query engine for interactive
-    analytics over very large Hadoop data warehouses. Facebook's analysts had been using
-    Hive, but Hive's MapReduce-oriented execution model was too slow for many
-    exploratory queries, so Martin Traverso, Dain Sundstrom, David Phillips, Eric Hwang,
-    and other engineers built a low-latency MPP engine that could parse SQL, plan work
-    on a coordinator, and execute parallel tasks on workers without materializing each
-    stage through MapReduce.
-  - >
-    Facebook open sourced Presto in November 2013, placing it in the center of the
-    SQL-on-data-lake ecosystem. Netflix described using Presto over data in Amazon S3 in
-    2014, Amazon Athena was announced in 2016 as a Presto-based interactive query
-    service, and vendors such as Teradata and Starburst helped commercialize the broader
-    Presto lineage. The ecosystem later split into PrestoDB and PrestoSQL, with
-    PrestoSQL rebranded as Trino in 2020, while PrestoDB continued under the Presto
-    name.
-  - >
-    Governance became part of PrestoDB's history. In September 2019, Facebook, Uber,
-    Twitter, and Alibaba formed the Presto Foundation under the Linux Foundation to
-    support the open-source project and give large-scale users a neutral venue for
-    coordination. That foundation context helped define PrestoDB as the branch
-    associated with the prestodb GitHub organization, the Presto Foundation, and the
-    `prestodb` distribution packaged by operating-system and developer package managers.
-  - >
-    Practitioners use PrestoDB as a query fabric rather than a storage engine. A Presto
-    cluster connects to Hive/HDFS, S3-backed data lakes, relational databases, Kafka,
-    Cassandra, MongoDB, and other systems through connectors, letting analysts and data
-    engineers run ANSI-style SQL across data sources. In day-to-day use it appears
-    behind BI tools, ad hoc analytics notebooks, ETL jobs, federated query services, and
-    command-line clients, with Homebrew and Debian/Ubuntu packages serving development
-    and administration workflows.
+  adoption-history:
+    - >
+      Presto moved from an internal Facebook analytics engine to a widely deployed
+      open-source query layer. Official project materials document use by organizations
+      including Meta, Uber, ByteDance, Adobe, Alibaba, IBM, Intel, Tencent, and Twilio,
+      with workloads spanning interactive analysis, scheduled pipelines, reporting, and
+      lakehouse queries.
+    - >
+      The Presto Foundation joined the Linux Foundation in September 2019, giving
+      PrestoDB a vendor-neutral governance structure. Continued investment has included
+      a native C++ execution path based on Velox alongside the established Java engine.
+  package-nerd-significance:
+    - >
+      Presto helped normalize the idea that an SQL engine need not own the data it
+      queries. Its connector architecture can federate data lakes, relational databases,
+      NoSQL systems, streaming systems, and other stores behind one distributed SQL
+      surface.
+    - >
+      For infrastructure and data-tooling enthusiasts, PrestoDB is also historically
+      important because its community split produced PrestoSQL, later renamed Trino. The
+      two projects share ancestry but have developed independently, making their
+      packaging, connector compatibility, configuration, and operational ecosystems
+      distinct choices.
+  project-history:
+    - >
+      Presto was created at Facebook in 2012 to provide low-latency interactive
+      analytics over a massive Hadoop data warehouse. It was released publicly under the
+      Apache License in 2013 and developed into a general distributed SQL engine with a
+      pluggable connector architecture.
+    - >
+      In 2019, Facebook, Uber, Twitter, and Alibaba helped establish the Presto
+      Foundation at the Linux Foundation. A separate community fork formed around the
+      original creators as PrestoSQL and was renamed Trino at the end of 2020; PrestoDB
+      continued under the Presto Foundation and Linux Foundation governance.
+  related-projects:
+    - >
+      Trino descends from the PrestoSQL fork of the original Presto codebase and remains
+      the closest alternative, but its releases, namespaces, connectors, and operational
+      details have diverged.
+    - >
+      Velox underpins PrestoDB's native C++ execution work, providing a reusable
+      execution engine for higher performance and efficiency.
+  sources:
+    - https://prestodb.io/
+    - >
+      https://prestodb.io/blog/2025/05/13/fueling-prestos-momentum-and-ibms-growing-role-in-the-open-source-sql-engine/
+    - https://prestodb.io/docs/current/overview/use-cases.html
+    - https://prestodb.io/join/
+    - https://prestodb.io/powered-by-presto/
+    - https://trino.io/blog/2020/12/27/announcing-trino.html
+  summary:
+    - >
+      PrestoDB is an open-source, distributed SQL query engine for interactive and batch
+      analytics across large, heterogeneous datasets. It separates compute from storage
+      and uses connectors to query data where it already resides rather than acting as a
+      general-purpose transactional database.
+  timeline:
+    - >
+      2012: Facebook engineers created Presto for low-latency interactive analytics over
+      the company's Hadoop warehouse.
+    - '2013: Presto was released publicly under the Apache License.'
+    - '2019-09: The Presto Foundation joined the Linux Foundation.'
+    - '2020-12: The separate PrestoSQL fork announced its rename to Trino.'
+    - >
+      2020s: PrestoDB expanded lakehouse connectors and developed a Velox-based native
+      C++ execution path.
+  usage:
+    - >
+      Administrators deploy a coordinator and one or more workers, configure each node
+      through files under `etc`, and define data-source connectors through catalog
+      property files. Analysts then submit standard SQL through the CLI, JDBC/ODBC
+      clients, BI tools, or application APIs for federated OLAP workloads over data
+      lakes and other systems.
+related-packages:
+  - id: brew:trino
+    reason: >
+      Trino is the independently developed descendant of the PrestoSQL fork and is the
+      closest alternative for distributed federated SQL; choose between them based on
+      connector, compatibility, governance, and operational requirements rather than
+      assuming current releases are interchangeable.
+    rel: alternative
+    sources:
+      - https://trino.io/blog/2020/12/27/announcing-trino.html
+      - https://trino.io/blog/2021/01/04/migrating-from-prestosql-to-trino.html
+      - https://prestodb.io/
 category: data
 package-manager:
   brew: prestodb
