@@ -7,30 +7,68 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    PyMuPDF grew out of MuPDF, Artifex Software's small, fast C engine for rendering and
-    manipulating PDF and related document formats. The older MuPDF internals used the
-    name Fitz for the graphics library, and PyMuPDF inherited that lineage in its Python
-    import history: many examples and older code use `fitz` even though the package
-    identity is PyMuPDF.
-  - >
-    The project became the Python-facing route into MuPDF's rendering, text extraction,
-    annotation, conversion, and page-manipulation APIs. That positioning gave it a
-    different role from pure-Python PDF libraries: PyMuPDF exposes a performant native
-    engine while still feeling like a Python library, with wheels and package-manager
-    builds hiding most of the C-toolchain cost from application developers.
-  - >
-    Adoption followed the practical needs of document-heavy Python work: PDF text
-    extraction, page rasterization, metadata inspection, image extraction, form
-    handling, document splitting, and conversion pipelines. Its ecosystem role widened
-    as PDF processing became part of search indexing, archival workflows, back-office
-    automation, and AI document ingestion.
-  - >
-    Practitioners usually use PyMuPDF as an importable library, often opening a
-    document, iterating pages, extracting text or images, or rendering pages to pixmaps.
-    The Homebrew formula also exposes a `pymupdf` executable, while Linux distributions
-    package it as `python3-fitz`; that split reflects both the modern project name and
-    the long-lived module-name compatibility inherited from MuPDF's Fitz history.
+  adoption-history:
+    - >
+      PyMuPDF is published as a Python package and packaged by Homebrew, Debian, and
+      Ubuntu according to the supplied facts. Its availability as prebuilt Python wheels
+      and its broad document-format support have made it a common choice for
+      programmatic PDF extraction and rendering.
+  package-nerd-significance:
+    - >
+      PyMuPDF exposes MuPDF's native rendering and document engine through a Pythonic
+      API, giving Python users unusually broad access to text and image extraction, page
+      rendering, annotations, redaction, document conversion, and low-level PDF objects.
+      Package users should also know that the historic import name `fitz` can collide
+      with an unrelated package.
+  project-history:
+    - >
+      PyMuPDF developed as Python bindings for the MuPDF engine and tracked MuPDF's
+      expanding support for PDF, XPS, EPUB, CBZ, images, and related formats.
+    - >
+      Early releases used `fitz` as the Python import name, reflecting MuPDF's
+      rendering-engine history. The project later adopted `pymupdf` as the preferred
+      import while retaining `fitz` as a compatibility fallback.
+  related-projects:
+    - MuPDF supplies the underlying rendering and document-processing engine.
+    - >
+      The PyMuPDF organization also maintains utilities, optional font resources, and
+      higher-level document-extraction projects built around the core binding.
+  sources:
+    - https://github.com/pymupdf/PyMuPDF
+    - https://pymupdf.readthedocs.io/en/latest/
+    - https://pymupdf.readthedocs.io/en/latest/changes.html
+    - https://pymupdf.readthedocs.io/en/latest/tutorial.html
+    - source_facts.package-manager
+  summary:
+    - >
+      PyMuPDF is a high-performance Python binding to MuPDF for reading, rendering,
+      extracting, converting, and modifying documents.
+  timeline:
+    - >
+      2016: The documented 1.9 series tracked MuPDF's contemporary rendering engine and
+      expanded document and annotation APIs.
+    - >
+      Later: `pymupdf` replaced `fitz` as the preferred Python import name while
+      compatibility was retained.
+  usage:
+    - >
+      Import `pymupdf`, open a document with `pymupdf.open(path)`, and iterate its pages
+      to extract text, render pixmaps, inspect images, or manipulate supported PDF
+      structures.
+    - >
+      Use PyMuPDF when document work must be embedded in Python applications. Many
+      non-PDF formats can be read and converted, while modification operations primarily
+      target PDF documents.
+related-packages:
+  - id: brew:mupdf
+    reason: >
+      Use MuPDF's `mutool` and viewer binaries for direct command-line inspection,
+      conversion, extraction, repair, or viewing; use PyMuPDF when the same engine needs
+      to be driven from Python code.
+    rel: adjacent_workflow
+    sources:
+      - https://pymupdf.readthedocs.io/en/latest/tutorial.html
+      - https://mupdf.readthedocs.io/en/latest/tools/index.html
 category: developer-tools
 package-manager:
   brew: pymupdf

@@ -17,45 +17,80 @@ config-file-location:
     - /etc/pylintrc
 credentials-file-location: null
 history:
-  - >
-    Pylint is one of the longest-lived Python static-analysis tools. The older Pylint
-    manual states that the project was born in 2003 at Logilab, which funded Sylvain
-    Thenault to lead its development. Its name follows the Python convention of a `py`
-    prefix and the older Unix/C tradition of `lint`: a program that points out
-    suspicious code, style violations, and possible mistakes before runtime.
-  - >
-    From the beginning, Pylint occupied a broader space than a simple style checker. Its
-    documentation describes checks for errors, coding-standard enforcement, code smells,
-    selected type errors, refactoring suggestions, and complexity information. It also
-    developed a scoring culture around the famous numeric rating, which made it
-    unusually visible in teams that wanted a coarse quality signal for Python codebases.
-    Companion tools such as `pyreverse` for UML-style diagrams and `symilar` for
-    duplicate-code detection show how Pylint became a small suite of Python
-    code-understanding tools rather than only one executable.
-  - >
-    Pylint's adoption history tracks the maturing of Python from scripting language to
-    application language. As larger Python services and libraries appeared, teams needed
-    static feedback for naming conventions, unused variables, import problems, broad
-    exception handling, too-complex functions, and other maintainability issues that
-    tests do not catch directly. Pylint became common in editor integrations, pre-commit
-    hooks, CI jobs, distribution QA, and organization-wide coding standards, even in
-    projects that tuned or disabled many of its more opinionated messages.
-  - >
-    The tool's ecosystem role changed as Python gained competing analyzers. Pyflakes and
-    pycodestyle kept narrower scopes, mypy and Pyright focused on type checking, Ruff
-    brought a fast Rust implementation for linting and formatting, and formatters such
-    as Black reduced bikeshedding around style. Pylint retained a place as a deep,
-    configurable analyzer with an extensive message catalog and project-level policy
-    knobs. Its support for `pylintrc`, `pyproject.toml`, `setup.cfg`, `tox.ini`,
-    user-level config files, and system config files reflects that role in teams with
-    layered policy.
-  - >
-    Practitioners use Pylint both as a strict gate and as a gradual-improvement
-    instrument. New projects may run it in CI with selected disables; older projects
-    often pin a threshold score, suppress legacy warnings, and ratchet checks over time.
-    Because Pylint analyzes code without executing it, it fits early in the feedback
-    loop: editor diagnostics while writing code, local `pylint` runs before commits, and
-    automated checks before merging.
+  adoption-history:
+    - >
+      Pylint became a long-lived component of the Python quality-tooling ecosystem and
+      is distributed by Homebrew, Debian, Fedora-family repositories, Nix, and Ubuntu
+      according to the supplied package facts. Its project documentation also describes
+      editor, IDE, and pre-commit integration.
+  package-nerd-significance:
+    - >
+      Pylint predates Python's modern type-hint ecosystem and uses Astroid to infer
+      runtime-like values from source. Package-tooling enthusiasts value its unusually
+      deep, configurable checks, plugin ecosystem, and bundled `pyreverse` and `symilar`
+      utilities, even where faster linters are used for routine checks.
+  project-history:
+    - >
+      Pylint originated at Logilab in the early 2000s and is now maintained by the
+      Pylint contributor community. Its documentation credits Logilab and contributors
+      from 2003 onward.
+    - >
+      The project grew from a conventional Python linter into an extensible
+      static-analysis suite that checks errors, conventions, code smells, and
+      refactoring opportunities without executing the analyzed program.
+  related-projects:
+    - Astroid supplies Pylint's internal inferred representation of Python code.
+    - >
+      The project recommends Ruff or Flake8 for complementary or alternative linting and
+      mypy, Pyright/Pylance, or Pyre for dedicated type checking.
+  sources:
+    - https://github.com/pylint-dev/pylint
+    - https://pylint.readthedocs.io/en/latest/
+    - https://pylint.readthedocs.io/en/latest/user_guide/usage/run.html
+    - source_facts.package-manager
+  summary:
+    - Pylint is a mature, highly configurable static analyzer and linter for Python.
+  timeline:
+    - '2003: Pylint documentation credits begin with Logilab and Pylint contributors.'
+    - >
+      Modern era: Maintenance moved to the community-run pylint-dev organization while
+      retaining the Astroid-based analysis model.
+  usage:
+    - >
+      Run `pylint` against modules, packages, directories, or files. For gradual
+      adoption in an existing codebase, upstream recommends starting with errors-only
+      output or disabling convention and refactor classes, then progressively enabling
+      checks.
+    - >
+      Configuration can be selected explicitly with `--rcfile` or discovered from
+      project TOML/INI files, user-level files, the `PYLINTRC` path, and
+      `/etc/pylintrc`.
+related-packages:
+  - id: brew:ruff
+    reason: >
+      Choose Ruff when lint speed, built-in fixes, and integrated formatting matter
+      most; Pylint remains useful for its deeper Astroid-based inference and more
+      opinionated checks.
+    rel: alternative
+    sources:
+      - https://github.com/pylint-dev/pylint
+      - https://docs.astral.sh/ruff/
+  - id: brew:mypy
+    reason: >
+      Use mypy alongside Pylint for gradual, annotation-based static type checking,
+      which Pylint's own project documentation identifies as a complementary workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/pylint-dev/pylint
+      - https://mypy.readthedocs.io/en/stable/
+  - id: brew:pyright
+    reason: >
+      Use Pyright alongside Pylint when a high-performance type checker and language
+      server are needed in addition to Pylint's lint and code-quality checks.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/pylint-dev/pylint
+      - https://microsoft.github.io/pyright/
 category: developer-tools
 package-manager:
   brew: pylint
