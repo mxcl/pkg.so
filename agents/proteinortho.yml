@@ -6,27 +6,85 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Proteinortho comes from the comparative-genomics need to identify orthologous and
-    co-orthologous genes across many species without making whole-genome analyses
-    prohibitively expensive. Its 2011 BMC Bioinformatics paper by Lechner and co-authors
-    presented it as an efficient orthology detector built around an extended
-    reciprocal-best-alignment heuristic, with attention to large-scale bacterial genome
-    comparisons and reduced memory use on ordinary hardware.
-  - >
-    The project gained its role in bioinformatics as a practical command-line pipeline
-    for turning protein sets from multiple organisms into orthologous groups. The
-    original evaluation applied Proteinortho to 717 eubacterial genomes available from
-    NCBI at the beginning of 2009, and bio.tools describes it as a widely used tool for
-    predicting co-orthologous groups for comparative and functional genomics.
-  - >
-    Practitioners use Proteinortho as a batch-oriented CLI in genome annotation,
-    pangenome, and comparative-genomics workflows: feed it proteomes, let it run
-    similarity searches and graph clustering, then post-process results with bundled
-    helpers for summaries, HTML/XML output, trees, graph cleanup, and singleton
-    handling. Its Homebrew, Debian, and Ubuntu packaging makes it installable outside
-    specialist bioinformatics distributions while preserving the upstream GPL-licensed
-    toolchain.
+  adoption-history:
+    - >
+      The original publication presented Proteinortho as a stand-alone approach designed
+      for large comparative-genomics datasets and demonstrated it across hundreds of
+      bacterial genomes.
+    - >
+      The official project documentation now describes use through native command-line
+      installation, Debian-family packages, Galaxy, and nf-core modules. It also
+      supports several sequence-search engines, allowing the orthology workflow to fit
+      different performance and sensitivity requirements.
+  package-nerd-significance:
+    - >
+      Proteinortho packages a multi-stage comparative-genomics workflow—similarity
+      searches, graph construction, and clustering—behind one command-line interface.
+      Bioinformatics package users value its ability to resume or reuse intermediate
+      work, scale across many species, switch search backends, and optionally
+      incorporate conserved gene order through PoFF.
+  project-history:
+    - >
+      Proteinortho was developed by Marcus Lechner and collaborators to identify
+      orthologs and co-orthologs efficiently in large collections of genomes. An early
+      public project page documents the tool in use by 2009, and the methodology was
+      formally published in BMC Bioinformatics in 2011.
+    - >
+      Later development expanded search-engine support, parallel clustering,
+      large-project handling, and the PoFF synteny extension. The maintained project
+      documents DIAMOND as its default similarity-search backend while retaining
+      alternatives such as BLAST and MMseqs2.
+  related-projects:
+    - >
+      Proteinortho orchestrates external similarity-search programs, including DIAMOND
+      and NCBI BLAST, before clustering the resulting relationship graph. Its PoFF
+      extension adds gene-order information to improve discrimination of orthologs.
+  sources:
+    - https://doi.org/10.1186/1471-2105-12-124
+    - https://gitlab.com/paulklemm_PHD/proteinortho/-/tree/master
+    - https://www.bioinf.uni-leipzig.de/~marcus/software/proteinortho/
+  summary:
+    - >
+      Proteinortho is a command-line comparative-genomics tool for finding orthologous
+      and co-orthologous genes across multiple species.
+  timeline:
+    - >
+      2009: An early public Proteinortho implementation was available from the
+      University of Leipzig bioinformatics group.
+    - '2011: The Proteinortho methodology was published in BMC Bioinformatics.'
+    - 'Later development: PoFF added synteny-aware orthology analysis.'
+    - >
+      2023: A new methodology paper documented the modern large-scale workflow and
+      algorithmic improvements.
+  usage:
+    - >
+      Provide at least two species-specific FASTA files. Proteinortho performs
+      all-against-all sequence comparison, constructs a similarity graph, and emits
+      ortholog groups plus pairwise relationship data.
+    - >
+      Use a search-backend option to select DIAMOND, BLAST, MMseqs2, or another
+      supported aligner. The synteny mode invokes PoFF when conserved gene order should
+      influence ortholog discrimination.
+    - >
+      Proteinortho writes intermediate databases and results near the working data, so
+      the selected working directory must be writable.
+related-packages:
+  - id: brew:diamond
+    reason: >
+      DIAMOND is Proteinortho's documented default sequence-similarity backend and
+      performs the all-against-all comparisons used before ortholog clustering.
+    rel: adjacent_workflow
+    sources:
+      - https://gitlab.com/paulklemm_PHD/proteinortho/-/tree/master
+      - https://github.com/bbuchfink/diamond
+  - id: brew:blast
+    reason: >
+      Proteinortho can use NCBI BLAST as an alternative similarity-search backend when a
+      BLAST-based comparative-genomics workflow is required.
+    rel: adjacent_workflow
+    sources:
+      - https://gitlab.com/paulklemm_PHD/proteinortho/-/tree/master
+      - https://blast.ncbi.nlm.nih.gov/doc/blast-help/
 tags:
   - bioinformatics
   - cli
@@ -58,12 +116,9 @@ provenance:
       description, and examples.
     - source_facts.homepage points to the official GitLab repository.
   history-sources:
-    - https://link.springer.com/article/10.1186/1471-2105-12-124
-    - https://pubmed.ncbi.nlm.nih.gov/21526987/
-    - https://bio.tools/proteinortho
-    - https://gitlab.com/paulklemm_PHD/proteinortho
-    - source_facts.package-manager
-    - source_facts.executables
+    - https://doi.org/10.1186/1471-2105-12-124
+    - https://gitlab.com/paulklemm_PHD/proteinortho/-/tree/master
+    - https://www.bioinf.uni-leipzig.de/~marcus/software/proteinortho/
   repo-sources:
     - >
       source_facts.repo already has https://gitlab.com/paulklemm_PHD/proteinortho, so

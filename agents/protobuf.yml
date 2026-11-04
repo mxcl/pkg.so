@@ -6,30 +6,95 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Protocol Buffers began inside Google as Proto1 in early 2001, where it evolved as an
-    internal serialization system for structured data. Google rewrote the system into
-    the releasable Proto2 line and published Protocol Buffers as open source on
-    2008-07-07, presenting it as a smaller, faster, simpler alternative to XML for
-    describing messages and generating efficient serialization code.
-  - >
-    The public project established the pattern that still defines the ecosystem:
-    developers write .proto interface-description files, run the protoc compiler, and
-    use generated code plus language runtimes to read and write the protobuf wire
-    format. The official documentation describes Protocol Buffers as language-neutral,
-    platform-neutral, and extensible, which helped it become common infrastructure for
-    RPC systems, storage formats, telemetry, APIs, and cross-language service contracts.
-  - >
-    Adoption expanded with Google's own infrastructure, the public C++, Java, and Python
-    tooling, and later language runtimes and plugins maintained in or around the
-    protocolbuffers organization. gRPC further increased protobuf's visibility by making
-    .proto files a common service-definition format, while the standalone protoc
-    compiler remained useful for projects that use protobuf without gRPC.
-  - >
-    The Homebrew `protobuf` formula packages the upstream compiler and related generator
-    binaries for local development, CI, and build systems. Practitioners install it when
-    they need protoc on PATH, when a language package expects a system compiler, or when
-    a repository checks generated sources against schemas as part of its build.
+  adoption-history:
+    - >
+      Protocol Buffers became Google's most commonly used structured-data format and is
+      used extensively for inter-server communication and durable storage. Google
+      open-sourced the technology in 2008 so external projects and public APIs could use
+      the same format.
+    - >
+      The ecosystem extends far beyond the compiler and core runtimes: RPC systems such
+      as gRPC use `.proto` schemas for service definitions, while tools such as Buf add
+      schema linting, compatibility checks, dependency management, and generation
+      workflows.
+  package-nerd-significance:
+    - >
+      Protocol Buffers is both a wire format and a schema-driven code-generation
+      ecosystem. Package enthusiasts care about `protoc`, its language runtimes and
+      plugin protocol, cross-language compatibility guarantees, compact encoding, and
+      the discipline required to evolve field numbers and types safely.
+    - >
+      It is a foundational package rather than merely a standalone CLI: many builds
+      install it to compile schemas into native source code, and mismatches between
+      compilers, runtimes, generated code, and plugins are an important part of
+      dependency management.
+  project-history:
+    - >
+      Google began developing the first internal Protocol Buffers implementation, later
+      called Proto1, in early 2001. As it accumulated features and internal
+      dependencies, the team concluded it was unsuitable for public release.
+    - >
+      Proto2 was a clean rewrite preserving much of the earlier design while removing
+      dependencies on closed Google libraries. It was released as open source in 2008.
+    - >
+      Proto3 arrived in 2016 with a simplified language model and broader cross-language
+      use. Editions were introduced later to replace coarse language-version transitions
+      with granular feature selection while preserving compatibility.
+  related-projects:
+    - >
+      gRPC uses Protocol Buffers by default as its interface-definition and message
+      format, invoking `protoc` with language-specific gRPC plugins.
+    - >
+      Buf builds a broader Protobuf development workflow around `.proto` files,
+      including formatting, linting, breaking-change detection, dependency management,
+      and code generation.
+  sources:
+    - https://protobuf.dev/history/
+    - https://protobuf.dev/overview/
+    - https://protobuf.dev/support/version-support/
+  summary:
+    - >
+      Protocol Buffers is Google's language-neutral, platform-neutral schema language,
+      binary serialization format, compiler, and set of generated-code runtimes.
+  timeline:
+    - '2001: Development of the internal Proto1 implementation began.'
+    - '2008: The rewritten Proto2 implementation was released as open source.'
+    - '2016: Proto3 was released.'
+    - '2023: Protobuf Editions were introduced to provide granular feature evolution.'
+  usage:
+    - >
+      Define messages and, optionally, services in `.proto` files. Run `protoc` with the
+      desired language generators or plugins during the build, then use the generated
+      APIs and language runtime to construct, serialize, parse, and evolve messages.
+    - >
+      Preserve field numbers and follow the documented schema-evolution rules because
+      serialized data and independently deployed producers and consumers may remain in
+      use for long periods.
+    - >
+      Protocol Buffers has no application-wide user configuration or credential file;
+      project behavior is expressed through schema files, compiler flags, build-system
+      rules, and plugin-specific configuration.
+related-packages:
+  - id: brew:buf
+    reason: >
+      Buf provides a Protobuf-specific workflow for building, formatting, linting,
+      checking schema compatibility, managing dependencies, and driving code generation
+      from `.proto` files.
+    rel: adjacent_workflow
+    sources:
+      - https://buf.build/docs/
+      - https://buf.build/docs/lint/
+      - https://protobuf.dev/programming-guides/
+  - id: brew:grpc
+    reason: >
+      gRPC uses Protocol Buffers by default for service definitions and message
+      serialization, with gRPC plugins generating client and server code alongside
+      ordinary Protobuf code.
+    rel: adjacent_workflow
+    sources:
+      - https://grpc.io/docs/what-is-grpc/introduction/
+      - https://grpc.io/docs/what-is-grpc/core-concepts/
+      - https://protobuf.dev/overview/
 tags:
   - cli
   - compiler
@@ -59,12 +124,8 @@ provenance:
     - Official Protocol Buffers documentation is hosted at https://protobuf.dev/.
   history-sources:
     - https://protobuf.dev/history/
-    - https://opensource.googleblog.com/2008/07/protocol-buffers-googles-data.html
-    - https://protobuf.dev/
-    - https://github.com/protocolbuffers/protobuf
-    - https://formulae.brew.sh/formula/protobuf
-    - source_facts.package-manager
-    - source_facts.executables
+    - https://protobuf.dev/overview/
+    - https://protobuf.dev/support/version-support/
   repo-sources:
     - >
       source_facts.repo already has https://github.com/protocolbuffers/protobuf, so repo
