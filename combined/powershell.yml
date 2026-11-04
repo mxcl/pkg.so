@@ -18,34 +18,92 @@ config-file-location:
     - $HOME\Documents\PowerShell\Microsoft.PowerShell_profile.ps1
 credentials-file-location: null
 history:
-  - >
-    PowerShell began inside Microsoft as a Windows administration shell and scripting
-    language built on .NET, pairing an interactive command line with a pipeline that
-    passes structured objects rather than only text. Its first major adoption path was
-    Windows system administration: Exchange, SharePoint, SQL Server, Active Directory,
-    and later Azure exposed task-oriented cmdlets, which made PowerShell the standard
-    automation surface for many Microsoft server and desktop operations.
-  - >
-    The project changed shape in August 2016 when Microsoft released PowerShell as an
-    open source project on GitHub and made alpha builds available for Linux and macOS.
-    That move separated the cross-platform line from Windows PowerShell and tied it to
-    .NET Core, giving Unix-oriented operators and DevOps teams a Microsoft-supported
-    shell that could run the same scripts across Windows, macOS, and Linux.
-  - >
-    PowerShell Core 6.0 reached general availability in January 2018 with the `pwsh`
-    executable on macOS and Linux, and PowerShell 7.0 followed in March 2020 on .NET
-    Core 3.1 with improved compatibility for existing Windows PowerShell modules. The
-    result was a practical bridge between the older Windows-only automation ecosystem
-    and heterogeneous infrastructure managed through Git repositories, CI systems,
-    containers, and cloud APIs.
-  - >
-    In package-manager terms, PowerShell is distributed like a normal developer tool
-    rather than only as a Windows component: this package exposes `pwsh`, Homebrew ships
-    it as `powershell`, Windows package managers publish it through Chocolatey, Scoop,
-    and winget, and Linux-oriented systems include packages such as apk, Nix, and
-    MacPorts entries. Practitioners use it daily for ad hoc shell work, profile-driven
-    interactive environments, Azure and Microsoft 365 automation, cross-platform release
-    scripts, JSON/API plumbing, and repeatable administrative runbooks.
+  adoption-history:
+    - >
+      PowerShell became a central Windows administration interface through its
+      integration with Microsoft operating systems and server products. Its module
+      ecosystem expanded the object-oriented command model across Windows, Azure,
+      Exchange, SQL Server, and third-party platforms.
+    - >
+      Microsoft open-sourced PowerShell and introduced Linux and macOS support in 2016.
+      The cross-platform line subsequently moved onto .NET Core and adopted the `pwsh`
+      executable, making the language usable in heterogeneous administration and CI/CD
+      environments.
+    - >
+      PowerShell is distributed through native and third-party package ecosystems across
+      Windows, macOS, Linux, and container workflows.
+  package-nerd-significance:
+    - >
+      PowerShell replaced the traditional text-only Unix pipeline assumption with
+      pipelines of structured .NET objects. Commands can pass typed values without
+      repeatedly serializing and reparsing columns of text.
+    - >
+      Its verb-noun cmdlet convention, discoverable help system, remoting, module
+      ecosystem, and object pipeline created a distinctive administration culture that
+      spans interactive shell use, scripts, infrastructure automation, and configuration
+      management.
+    - >
+      Package users should distinguish current cross-platform PowerShell, launched as
+      `pwsh`, from the Windows PowerShell 5.1 component that remains tied to Windows.
+  project-history:
+    - >
+      Development began in 2002 from Jeffrey Snover's automation vision, originally
+      described under the Monad name. Windows PowerShell 1.0 shipped in November 2006.
+    - >
+      Successive Windows releases expanded remoting, workflows, modules, Desired State
+      Configuration, and deep integration with Microsoft server products.
+    - >
+      In 2016 Microsoft made PowerShell open source and available on Linux and macOS.
+      PowerShell 6, released in 2018, established the cross-platform .NET Core-based
+      product line; PowerShell 7 continued that line on modern .NET.
+  related-projects:
+    - >
+      Windows PowerShell is the Windows-integrated predecessor and remains a distinct,
+      supported operating-system component.
+    - >
+      The PowerShell extension for Visual Studio Code supplies an editor, integrated
+      console, IntelliSense, and debugging workflow for PowerShell scripts.
+    - >
+      PowerShell Desired State Configuration extends the language into declarative
+      configuration management.
+  sources:
+    - https://devblogs.microsoft.com/powershell/powershell-on-linux-and-open-source-2/
+    - https://github.com/PowerShell/PowerShell
+    - >
+      https://learn.microsoft.com/en-us/powershell/scripting/install/powershell-support-lifecycle
+    - https://learn.microsoft.com/en-us/powershell/scripting/overview
+  summary:
+    - >
+      PowerShell is Microsoft's cross-platform command shell, scripting language, and
+      automation framework, distinguished by its pipeline of structured .NET objects.
+  timeline:
+    - '2002: Development of the technology that became PowerShell began.'
+    - '2006: Windows PowerShell 1.0 was released.'
+    - '2016: Microsoft open-sourced PowerShell and announced Linux and macOS support.'
+    - '2018: PowerShell 6.0 established the cross-platform .NET Core-based release line.'
+    - '2020: PowerShell 7.0 began the modern PowerShell 7 release line.'
+  usage:
+    - >
+      Users run `pwsh` interactively or execute `.ps1` scripts for system
+      administration, application deployment, testing, cloud operations, and CI/CD
+      automation.
+    - >
+      Profile scripts customize startup behavior by defining aliases, functions,
+      variables, modules, drives, and preferences. `$PROFILE` exposes the exact host-
+      and user-specific paths for the current session.
+    - >
+      Commands emit .NET objects into the pipeline, allowing later commands to filter,
+      sort, group, format, or modify structured values without parsing display text.
+related-packages:
+  - id: cask:visual-studio-code
+    reason: >
+      Visual Studio Code's official PowerShell extension provides language services, an
+      integrated PowerShell console, script debugging, and a host-specific PowerShell
+      profile for a complete editing workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://code.visualstudio.com/docs/languages/powershell
+      - https://learn.microsoft.com/en-us/powershell/scripting/learn/shell/creating-profiles
 category: developer-tools
 package-manager:
   apk: powershell
