@@ -6,31 +6,92 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Qt Canvas Painter is a newer Qt graphics module created to give Qt applications an
-    imperative 2D painting API designed around GPU rendering. Its lineage is explicitly
-    separate from QPainter: QPainter remains the long-standing general painting API for
-    widgets and software raster paint engines, while Canvas Painter was designed for
-    modern graphics APIs through Qt's Rendering Hardware Interface, QRhi. The module
-    documentation describes it as compact, QRhi-oriented, GPU-only, and outside Qt's
-    compatibility promises while it is a Technology Preview in Qt 6.11.
-  - >
-    The project grew out of Qt's attempts to preserve the productivity of immediate-mode
-    2D drawing without forcing application developers down to Vulkan, Metal, Direct3D,
-    or OpenGL-level code. The Qt introduction article traces the design to NanoVG and
-    QNanoPainter, then describes a rewrite in Qt C++ with a QRhi backend, text rendering
-    based on Qt Quick text facilities, and an API influenced by the HTML Canvas 2D
-    context. That background explains the module's name and its intended niche: fast
-    custom drawing for Qt Quick and QRhi render targets rather than a drop-in
-    acceleration layer for every existing QPainter call.
-  - >
-    Practitioners use the package for custom Qt Quick items through QCanvasPainterItem
-    and renderer classes, or for widget applications through QCanvasPainterWidget on top
-    of QRhiWidget. It is most relevant where a UI needs custom gauges, charts,
-    instrument displays, or other dynamic vector-like 2D content that benefits from
-    GPU-backed rendering. Homebrew packages it separately as qtcanvaspainter, depending
-    on qtbase, qtdeclarative, and qtshadertools, which reflects its add-on role above
-    the base and QML stacks.
+  adoption-history:
+    - >
+      Qt Canvas Painter entered Qt 6.11 as a technology preview and was explicitly
+      offered for early feedback rather than immediate API or ABI stability.
+    - >
+      In Qt 6.12, its core C++ API left technology-preview status after feedback and API
+      refinement. The associated Canvas2D QML element remained a technology preview.
+  package-nerd-significance:
+    - >
+      The separately packaged module marks Qt's move toward a GPU-native imperative 2D
+      API rather than another backend for the long-established QPainter abstraction.
+    - >
+      Its package boundary reflects its add-on role above Qt Base, Qt Quick, Widgets,
+      QRhi, and shader tooling, and lets packagers expose a new graphics API without
+      folding it silently into the foundational libraries.
+  project-history:
+    - >
+      Qt Canvas Painter was introduced for Qt 6.11 as a modern imperative 2D rendering
+      API built directly on Qt's Rendering Hardware Interface.
+    - >
+      Its design follows the HTML Canvas 2D context while adding Qt-specific facilities
+      and reducing abstractions to target GPU performance. Unlike QPainter, it has no
+      CPU rendering backend.
+    - >
+      Qt 6.12 promoted the core C++ API from technology preview and added the Canvas2D
+      QML element for JavaScript-driven drawing.
+  related-projects:
+    - >
+      QPainter is Qt's established general-purpose painting API and provides CPU-capable
+      backends.
+    - >
+      Qt Quick and Qt Widgets provide the two principal UI stacks into which Canvas
+      Painter integrates.
+    - QRhi is the lower-level rendering abstraction used by Canvas Painter.
+    - HTML Canvas 2D influenced the API's imperative drawing model.
+  sources:
+    - https://doc.qt.io/qt-6/qtcanvaspainter-index.html
+    - https://www.qt.io/blog/2d-rendering-introducing-qt-canvas-painter
+    - https://www.qt.io/blog/canvas2d-new-qml-canvas-element-using-qt-canvas-painter
+    - https://www.qt.io/blog/qt-6.12-released
+  summary:
+    - >
+      Qt Canvas Painter is Qt's GPU-accelerated imperative 2D painting module for Qt
+      Quick, Qt Widgets, and direct QRhi-based render targets.
+  timeline:
+    - '2026: Qt Canvas Painter is introduced as a technology preview in Qt 6.11.'
+    - '2026: The core C++ API leaves technology-preview status in Qt 6.12.'
+    - '2026: Qt 6.12 adds the Canvas2D QML element as a technology preview.'
+  usage:
+    - >
+      C++ projects locate the CanvasPainter component with find_package(Qt6 REQUIRED
+      COMPONENTS CanvasPainter) and link Qt6::CanvasPainter.
+    - >
+      Qt Quick applications use painter item and renderer classes; widget applications
+      can use QCanvasPainterWidget; lower-level applications can paint through
+      QRhi-backed drivers.
+    - >
+      The module is suited to dynamic custom graphics, gauges, charts, instrument
+      displays, paths, gradients, shadows, patterns, images, and text where GPU
+      acceleration is desirable.
+related-packages:
+  - id: brew:qtbase
+    reason: >
+      Qt Base supplies the Qt Core, GUI, Widgets, and QRhi-facing foundations with which
+      Canvas Painter's C++ and widget integrations operate.
+    rel: adjacent_workflow
+    sources:
+      - https://doc.qt.io/qt-6/qtcanvaspainter-index.html
+      - https://doc.qt.io/qt-6/qtmodules.html
+  - id: brew:cmake
+    reason: >
+      The official Canvas Painter workflow uses CMake to locate the CanvasPainter
+      component and link the Qt6::CanvasPainter target.
+    rel: adjacent_workflow
+    sources:
+      - https://doc.qt.io/qt-6/qtcanvaspainter-index.html
+      - https://doc.qt.io/qt-6/cmake-manual.html
+  - id: cask:qt-creator
+    reason: >
+      Qt Creator provides the integrated Qt project, CMake, QML, build, debugging, and
+      examples workflow used to develop and test Canvas Painter applications.
+    rel: adjacent_workflow
+    sources:
+      - https://doc.qt.io/qtcreator/creator-overview.html
+      - https://doc.qt.io/qtcreator/creator-project-cmake.html
+      - https://www.qt.io/blog/canvas2d-new-qml-canvas-element-using-qt-canvas-painter
 tags:
   - c-plus-plus
   - cli
@@ -49,11 +110,10 @@ provenance:
   docs-sources:
     - Official Qt Canvas Painter documentation.
   history-sources:
-    - https://www.qt.io/blog/2d-rendering-introducing-qt-canvas-painter
     - https://doc.qt.io/qt-6/qtcanvaspainter-index.html
-    - https://github.com/qt/qtcanvaspainter
-    - https://formulae.brew.sh/formula/qtcanvaspainter
-    - https://www.freshports.org/x11-toolkits/qt6-canvaspainter/
+    - https://www.qt.io/blog/2d-rendering-introducing-qt-canvas-painter
+    - https://www.qt.io/blog/canvas2d-new-qml-canvas-element-using-qt-canvas-painter
+    - https://www.qt.io/blog/qt-6.12-released
   repo-sources:
     - Official Qt code browser page for qt/qtcanvaspainter.git.
   tags-sources:
@@ -63,6 +123,6 @@ category-path:
   - developer-tools
 display-name-confidence: high
 docs-confidence: high
-history-confidence: medium
+history-confidence: high
 repo-confidence: high
 tags-confidence: high

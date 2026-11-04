@@ -4,51 +4,116 @@ homepage: https://www.qt.io/
 repo: https://code.qt.io/qt/qt5.git
 docs:
   - https://doc.qt.io/
-config-file-location: null
+config-file-location:
+  linux:
+    - ':/qt/etc/qt.conf'
+    - <application-executable-directory>/qt.conf
+    - <application-executable-directory>/qt6.conf
+  macos:
+    - ':/qt/etc/qt.conf'
+    - <application-bundle>/Contents/Resources/qt.conf
+    - <application-executable-directory>/qt.conf
+    - <application-executable-directory>/qt6.conf
+  windows:
+    - ':/qt/etc/qt.conf'
+    - <application-executable-directory>/qt.conf
+    - <application-executable-directory>/qt6.conf
 credentials-file-location: null
 history:
-  - >
-    Qt began as the C++ application framework created by Haavard Nord and Eirik
-    Chambe-Eng after their work on a cross-platform ultrasound-image database
-    application. Development started in 1991, Trolltech publicly released Qt 0.90 for
-    X11/Linux on 20 May 1995, and the toolkit's name combined an attractive letter Q
-    with a nod to Xt, the X Toolkit. From the beginning, the project was about writing
-    native-feeling graphical applications across operating systems with one C++
-    codebase.
-  - >
-    The framework's early adoption was tied closely to KDE. KDE's choice of Qt made the
-    toolkit central to the Linux desktop, but it also triggered licensing controversy
-    because early Qt free editions did not satisfy all free-software expectations. The
-    KDE Free Qt Foundation, the Q Public License, and the later GPL release of Qt/X11
-    2.2 in 2000 made Qt more acceptable to free-software distributions. Qt 4.0 in 2005
-    extended the GPL option across supported platforms, helping remove the split between
-    Unix free-software use and proprietary Windows use.
-  - >
-    Ownership and governance shifted several times while the ecosystem expanded. Nokia
-    acquired Trolltech in 2008 and announced LGPL licensing for Qt in 2009, making the
-    framework easier to adopt in commercial and open-source software. Nokia later sold
-    the commercial licensing business and then the Qt business to Digia, which released
-    Qt 5.0 in December 2012. The Qt Project's open-governance model gave outside
-    contributors a formal path for patch submission and review, while The Qt Company
-    later became the commercial steward of the framework.
-  - >
-    Qt 5 reshaped the framework around Qt Quick, QML, JavaScript, hardware-accelerated
-    graphics, and deeper modularization while keeping Qt Widgets for traditional desktop
-    applications. That series became important across consumer devices, in-flight
-    entertainment, smart TVs, automotive systems, medical devices, CAD tools, and
-    business analytics software, according to The Qt Company's retrospective on the Qt
-    5.15 support track. For package users, the Qt 5 era also preserved the familiar
-    toolchain of `qmake`, `moc`, `uic`, `rcc`, Designer, Linguist, Assistant, and QML
-    tools.
-  - >
-    Qt 6.0 was released in December 2020 as the next major series, with C++17 as a
-    foundation, a newer QML direction, a new graphics architecture, unified 2D and 3D
-    work for Qt Quick, and CMake build-system integration while still supporting qmake
-    for applications. In Homebrew the unversioned `qt` formula tracks this Qt 6 package
-    line and exposes tools such as `qmake6`, `qt-cmake`, QML linters and profilers,
-    shader and deployment helpers, Designer, Linguist, and DBus utilities. Practitioners
-    install it either as a full SDK dependency for building Qt applications or as a
-    provider of build tools needed by other packages that compile against Qt.
+  adoption-history:
+    - >
+      KDE's selection of Qt made the framework central to the Unix and Linux desktop
+      ecosystem. Subsequent QPL, GPL, and LGPL licensing changes broadened its
+      acceptance in free-software distributions and commercial applications.
+    - >
+      Qt expanded from desktop GUI development into embedded systems, mobile interfaces,
+      automotive software, appliances, and other cross-platform products. The Qt
+      Project's open-governance model also established a formal upstream contribution
+      process.
+  package-nerd-significance:
+    - >
+      Qt is a major package-management ecosystem rather than a single library:
+      distributions commonly divide its runtime libraries, headers, plugins, build
+      tools, QML modules, and development utilities into many packages.
+    - >
+      The unversioned Homebrew package represents the current Qt 6 line and supplies
+      both libraries and recognizable developer tools such as qmake, qt-cmake, Designer,
+      Linguist, QML utilities, and deployment helpers.
+  project-history:
+    - >
+      Haavard Nord and Eirik Chambe-Eng conceived Qt in 1990 while working on a
+      cross-platform C++ application. Trolltech publicly released Qt 0.90 for X11/Linux
+      in May 1995.
+    - >
+      Nokia acquired Trolltech in 2008 and introduced LGPL licensing for Qt in 2009.
+      Development later moved to the openly governed Qt Project, while Digia and
+      subsequently The Qt Company became its commercial stewards.
+    - >
+      Qt 5 arrived in 2012 with increased modularity, Qt Quick, QML, and
+      hardware-accelerated graphics. Qt 6 followed in December 2020 with C++17, a
+      revised graphics architecture, and CMake as the framework's own build system.
+  related-projects:
+    - KDE adopted Qt as the foundation of its desktop and applications.
+    - Qt Creator is the project's first-party IDE.
+    - >
+      CMake is the primary build-system integration for modern Qt, while qmake remains
+      supported for application projects.
+  sources:
+    - https://doc.qt.io/qt-6/cmake-manual.html
+    - https://doc.qt.io/qt-6/qt-intro.html
+    - https://doc.qt.io/qt-6/qt6-buildsystem.html
+    - https://wiki.qt.io/Qt_History
+  summary:
+    - >
+      Qt is a cross-platform C++ application and user-interface framework whose
+      ecosystem spans desktop, embedded, mobile, and device software. The current
+      unversioned package follows the Qt 6 generation.
+  timeline:
+    - '1990: Haavard Nord and Eirik Chambe-Eng conceive Qt.'
+    - '1995: Qt 0.90 receives its first public release.'
+    - '1996: KDE adopts Qt as its underlying library.'
+    - '2008: Nokia acquires Trolltech.'
+    - '2009: Qt becomes available under LGPL 2.1 and Qt Creator launches.'
+    - '2011: The openly governed Qt Project is established.'
+    - '2012: Qt 5.0 is released.'
+    - '2020: Qt 6.0 is released with C++17 and a CMake-based build system.'
+  usage:
+    - >
+      Developers use Qt Core for portable non-GUI facilities, Qt Widgets for traditional
+      desktop interfaces, and Qt Quick/QML for declarative and animated interfaces.
+    - >
+      Modern projects generally locate Qt components with CMake's find_package and link
+      imported Qt targets. qmake remains available for existing projects and simpler
+      workflows.
+    - >
+      The optional qt.conf or qt6.conf file can override compiled-in library, plugin,
+      translation, documentation, and QML import paths for a deployed application.
+related-packages:
+  - id: cask:qt-creator
+    reason: >
+      Qt Creator is the first-party IDE for editing, building, debugging, profiling, and
+      deploying Qt applications across desktop, embedded, mobile, and WebAssembly
+      targets.
+    rel: adjacent_workflow
+    sources:
+      - https://doc.qt.io/qtcreator/
+      - https://doc.qt.io/qtcreator/creator-overview.html
+  - id: brew:cmake
+    reason: >
+      CMake is Qt 6's primary documented build workflow and provides the find_package
+      and imported-target model used to configure Qt application builds.
+    rel: adjacent_workflow
+    sources:
+      - https://doc.qt.io/qt-6/cmake-manual.html
+      - https://doc.qt.io/qt-6/cmake-get-started.html
+  - id: brew:qt@5
+    reason: >
+      Qt 5 is the compatibility alternative for applications and dependencies that have
+      not yet migrated to Qt 6 APIs, modules, or deployment assumptions.
+    rel: alternative
+    sources:
+      - https://doc.qt.io/qt-6/qt-intro.html
+      - https://doc.qt.io/qt-6/portingguide.html
 category: developer-tools
 package-manager:
   brew: qt

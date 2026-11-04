@@ -4,46 +4,94 @@ repo: https://code.qt.io/cgit/qt/qt5.git
 docs:
   - https://doc.qt.io/qt-5
   - https://www.qt.io/
-config-file-location: null
+config-file-location:
+  linux:
+    - ':/qt/etc/qt.conf'
+    - <application-executable-directory>/qt.conf
+  macos:
+    - ':/qt/etc/qt.conf'
+    - <application-bundle>/Contents/Resources/qt.conf
+    - <application-executable-directory>/qt.conf
+  windows:
+    - ':/qt/etc/qt.conf'
+    - <application-executable-directory>/qt.conf
 credentials-file-location: null
 history:
-  - >
-    Qt 5 is the long-lived major line that followed the Qt 4 generation and the
-    governance changes around the Qt Project. It was released on 19 December 2012 after
-    Nokia's stewardship period and Digia's acquisition of Qt from Nokia. Qt 5 arrived
-    after the Qt Project opened development to external contributors, so the release
-    line became both a technical transition and an ecosystem transition from
-    company-controlled toolkit releases toward a more openly reviewed upstream.
-  - >
-    Technically, Qt 5 moved the center of gravity from a QWidget-only mental model
-    toward Qt Quick, QML, JavaScript, and hardware-accelerated scene-graph rendering,
-    while keeping the mature C++ widget stack available. The series also deepened Qt's
-    modular architecture, separating essential modules from add-ons and allowing package
-    managers and build systems to reason about a large framework as a collection of
-    components. This is why downstream packages often depend on particular Qt modules or
-    tools rather than on the marketing name alone.
-  - >
-    Adoption of Qt 5 was broad because it gave existing C++ desktop developers a
-    migration path while also serving embedded, mobile, automotive, media, and device UI
-    work. The Qt Company later described the Qt 5 series as influential in consumer
-    devices, in-flight entertainment, smart TVs, automotive systems, medical devices,
-    CAD applications, and business analytics software. Open-source projects also
-    standardized on Qt 5 for desktop clients, while commercial users relied on the LTS
-    tracks, especially Qt 5.12 and Qt 5.15, to hold product lines steady.
-  - >
-    The `qt@5` package exists because that major line became a compatibility track after
-    Qt 6 arrived. It preserves the Qt 5 command and build ecosystem: `qmake`, `moc`,
-    `uic`, `rcc`, `qmlscene`, `qmlplugindump`, `qmlimportscanner`, Designer, Linguist,
-    Assistant, DBus tools, Wayland scanner, and related utilities. Practitioners install
-    it when maintaining applications whose source, dependencies, plugins, or deployment
-    assumptions still target Qt 5 APIs and module behavior.
-  - >
-    Homebrew's versioned formula is one example of a wider packaging pattern. The input
-    metadata records Qt 5 entries across Homebrew, MacPorts, Nix, Debian and Ubuntu tool
-    packages such as `moc`, Fedora's `qt5-filesystem`, Scoop's `rcc`, and openSUSE's
-    `moc`. That split mirrors how distributions package Qt: developers may install the
-    full framework for application builds, while build systems may pull individual tools
-    such as the meta-object compiler or resource compiler as package dependencies.
+  adoption-history:
+    - >
+      Qt 5 offered existing C++ desktop applications a migration path while expanding Qt
+      Quick and QML for embedded, mobile, and device-interface development.
+    - >
+      Its long-lived maintenance lines made Qt 5 a durable target for commercial
+      products and open-source desktop applications. It consequently remains packaged as
+      a compatibility branch after the arrival of Qt 6.
+  package-nerd-significance:
+    - >
+      Versioned Qt 5 packages preserve an older but still widely encountered ABI and
+      tool ecosystem. They are important when dependencies, plugins, or application
+      source have not migrated to Qt 6.
+    - >
+      Distribution packaging frequently splits Qt 5 into runtime, development, module,
+      and tool packages; the Homebrew formula instead offers a convenient compatibility
+      installation with qmake, moc, uic, rcc, Designer, Linguist, and QML tools.
+  project-history:
+    - >
+      Qt 5.0 was released in December 2012 following the establishment of the openly
+      governed Qt Project and Digia's acquisition of Qt from Nokia.
+    - >
+      The generation increased modularity and moved Qt's center of gravity toward Qt
+      Quick, QML, JavaScript, and scene-graph rendering while retaining the mature Qt
+      Widgets API.
+    - >
+      Qt 6 succeeded the series in December 2020, turning Qt 5 into a compatibility line
+      for established applications and dependencies.
+  related-projects:
+    - >
+      Qt 6 is Qt 5's successor and maintains substantial source compatibility while
+      changing some APIs, modules, and build assumptions.
+    - qmake is the project-oriented build tool historically central to Qt 5 workflows.
+    - Qt Creator supports projects using different Qt versions and both qmake and CMake.
+  sources:
+    - https://doc.qt.io/qt-5/qmake-manual.html
+    - https://doc.qt.io/qt-5/qt-intro.html
+    - https://doc.qt.io/qt-6/portingguide.html
+    - https://wiki.qt.io/Qt_History
+  summary:
+    - >
+      Qt 5 is the compatibility package for the fifth major generation of the
+      cross-platform Qt application framework, first released in 2012.
+  timeline:
+    - '2011: The Qt Project introduces open governance for upstream development.'
+    - '2012: Qt 5.0 is released.'
+    - '2020: Qt 6.0 succeeds Qt 5 as the current major generation.'
+    - 'Post-2020: Package managers retain Qt 5 as a versioned compatibility package.'
+  usage:
+    - >
+      Developers install Qt 5 to build or maintain applications whose source,
+      third-party modules, plugins, or deployment environments still target Qt 5.
+    - >
+      Typical projects use qmake project files or CMake, link selected Qt modules, and
+      employ tools such as moc, uic, and rcc during builds.
+    - >
+      An optional qt.conf beside an executable, inside a macOS application's Resources
+      directory, or embedded in the resource system can override Qt's runtime paths.
+related-packages:
+  - id: brew:qt
+    reason: >
+      The current Qt package is the forward-looking alternative for new development,
+      with Qt 6 APIs, C++17 foundations, and the modern CMake-centered build workflow.
+    rel: alternative
+    sources:
+      - https://doc.qt.io/qt-6/qt-intro.html
+      - https://doc.qt.io/qt-6/portingguide.html
+  - id: cask:qt-creator
+    reason: >
+      Qt Creator can manage kits for different Qt installations and provides integrated
+      qmake and CMake workflows for maintaining Qt 5 applications.
+    rel: adjacent_workflow
+    sources:
+      - https://doc.qt.io/qtcreator/creator-overview.html
+      - https://doc.qt.io/qtcreator/creator-reference-build-systems.html
 tags:
   - application-framework
   - c-plus-plus
@@ -59,10 +107,10 @@ provenance:
   docs-sources:
     - Official Qt 5 documentation and Qt homepage.
   history-sources:
-    - https://wiki.qt.io/Qt_version_history
-    - https://www.qt.io/blog/qt-5.15-support-ends
-    - https://doc.qt.io/qt-5/
-    - https://formulae.brew.sh/formula/qt@5
+    - https://doc.qt.io/qt-5/qmake-manual.html
+    - https://doc.qt.io/qt-5/qt-intro.html
+    - https://doc.qt.io/qt-6/portingguide.html
+    - https://wiki.qt.io/Qt_History
   repo-sources:
     - Official Qt code browser page for qt/qt5.git.
   tags-sources:

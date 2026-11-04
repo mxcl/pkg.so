@@ -6,41 +6,107 @@ docs:
   - https://doc.qt.io/qt-6/qtcore-index.html
   - https://doc.qt.io/qt-6/qtgui-index.html
   - https://doc.qt.io/qt-6/qtwidgets-index.html
-config-file-location: null
+config-file-location:
+  linux:
+    - ':/qt/etc/qt.conf'
+    - <application-executable-directory>/qt.conf
+    - <application-executable-directory>/qt6.conf
+  macos:
+    - ':/qt/etc/qt.conf'
+    - <application-bundle>/Contents/Resources/qt.conf
+    - <application-executable-directory>/qt.conf
+    - <application-executable-directory>/qt6.conf
+  windows:
+    - ':/qt/etc/qt.conf'
+    - <application-executable-directory>/qt.conf
+    - <application-executable-directory>/qt6.conf
 credentials-file-location: null
 history:
-  - >
-    Qt began as a cross-platform C++ GUI toolkit developed by Haavard Nord and Eirik
-    Chambe-Eng at Trolltech, with the first public Qt 0.90 release for X11/Linux on 20
-    May 1995. Its adoption was tied early to KDE, whose use of Qt made the toolkit
-    central to the Unix and Linux desktop world and also exposed the licensing tension
-    around proprietary, source-available, QPL, GPL, LGPL, and commercial editions. Nokia
-    acquired Trolltech in 2008, Qt moved into open governance through the Qt Project in
-    2011, and Digia later acquired Qt from Nokia before the business became The Qt
-    Company.
-  - >
-    The package named qtbase is the foundation repository rather than a single end-user
-    widget set. It contains the low-level and general-purpose parts of Qt, including Qt
-    Core, Qt GUI, Qt Widgets, Qt Network, and build and deployment tools such as qmake,
-    qtpaths, Android deployment helpers, D-Bus code generators, and CMake integration
-    helpers. Qt documentation classifies these core modules as Qt Essentials: modules
-    that define the foundation of Qt on supported platforms and provide the API base
-    expected by most Qt applications.
-  - >
-    Practitioners use qtbase both directly and indirectly. A small command-line Qt
-    program may link only Qt Core for strings, containers, event loops, files,
-    processes, plugins, settings, and platform abstraction. A traditional desktop
-    application usually adds Qt GUI and Qt Widgets for windows, painting, input, fonts,
-    images, actions, menus, dialogs, and accessibility. QML, multimedia, WebEngine, 3D,
-    SVG, and other Qt add-ons build on qtbase rather than replacing it.
-  - >
-    In distribution packaging, qtbase is the anchor that other Qt 6 packages depend on.
-    Homebrew exposes it as the qtbase formula with binary bottles and source-build
-    dependencies such as CMake, Ninja, Vulkan headers, and platform graphics libraries.
-    Linux distributions commonly split the same source into multiple runtime,
-    development, and tool packages, so developers often install qmake6, Qt
-    Core/GUI/Widgets development files, or a metapackage rather than a monolithic
-    upstream tarball.
+  adoption-history:
+    - >
+      Qt Base inherits Qt's early adoption through KDE and its later expansion across
+      desktop, embedded, mobile, automotive, and device applications.
+    - >
+      Its modules became the common foundation beneath both traditional Qt Widgets
+      applications and higher-level Qt facilities such as QML, multimedia, WebEngine,
+      and specialized add-ons.
+  package-nerd-significance:
+    - >
+      Qt Base is the anchor source repository in modular Qt packaging. Distributions
+      commonly split its libraries, headers, plugins, utilities, and development files
+      into numerous binary packages.
+    - >
+      A dedicated qtbase package is useful when a build needs Qt's foundational modules
+      and tools without installing the entire set of Qt add-ons.
+  project-history:
+    - >
+      Qt began as a cross-platform C++ GUI toolkit and released publicly in 1995. As the
+      framework grew, its codebase was modularized into repositories with qtbase holding
+      the foundational modules.
+    - >
+      Qt Base now contains core facilities and major modules including Qt Core, GUI,
+      Widgets, Network, SQL, Test, XML, and platform integration, together with build
+      and deployment tools.
+    - >
+      The Qt 6 transition moved the framework's own build system from qmake to CMake
+      while retaining qmake for application development.
+  related-projects:
+    - Higher-level Qt repositories and modules build on Qt Base.
+    - >
+      Qt Creator consumes Qt installations and build-system metadata to provide an
+      integrated development workflow.
+    - CMake supplies the primary modern configuration model for Qt libraries and applications.
+  sources:
+    - https://code.qt.io/cgit/qt/qtbase.git/
+    - https://doc.qt.io/qt-6/qt6-buildsystem.html
+    - https://doc.qt.io/qt-6/qtmodules.html
+  summary:
+    - >
+      Qt Base is the foundational Qt source module containing Qt Core, GUI, Widgets,
+      Network, platform support, and essential build and deployment tools.
+  timeline:
+    - '1995: Qt receives its first public release.'
+    - '2012: The Qt 5 generation adopts a more modular repository structure.'
+    - "2020: Qt 6 moves Qt's own builds to CMake."
+    - 'Current era: qtbase remains the foundation for Qt Essentials and add-on modules.'
+  usage:
+    - >
+      Command-line applications can use Qt Core for event loops, files, processes,
+      settings, containers, and platform abstraction.
+    - >
+      Desktop applications commonly add Qt GUI and Qt Widgets for windows, painting,
+      input, images, layouts, dialogs, and accessibility.
+    - >
+      Higher-level Qt modules link against Qt Base facilities. Applications can use
+      qt.conf or qt6.conf to override runtime paths for plugins, translations,
+      libraries, and QML imports.
+related-packages:
+  - id: brew:qt
+    reason: >
+      The full Qt package is the broader alternative when an application needs Qt Base
+      together with QML, multimedia, WebEngine, or other add-on modules and developer
+      utilities.
+    rel: alternative
+    sources:
+      - https://doc.qt.io/qt-6/qtmodules.html
+      - https://doc.qt.io/qt-6/qt-intro.html
+  - id: cask:qt-creator
+    reason: >
+      Qt Creator discovers Qt installations through kits and provides integrated
+      editing, building, debugging, and deployment workflows for projects using Qt Base
+      modules.
+    rel: adjacent_workflow
+    sources:
+      - https://doc.qt.io/qtcreator/creator-overview.html
+      - https://doc.qt.io/qtcreator/creator-desktop-platforms.html
+  - id: brew:cmake
+    reason: >
+      CMake is the primary modern build-system companion for locating individual Qt Base
+      components and linking their imported targets.
+    rel: adjacent_workflow
+    sources:
+      - https://doc.qt.io/qt-6/cmake-manual.html
+      - https://doc.qt.io/qt-6/cmake-get-started.html
 category: developer-tools
 package-manager:
   brew: qtbase
