@@ -4,29 +4,78 @@ homepage: https://facelessuser.github.io/pyspelling/
 repo: https://github.com/facelessuser/pyspelling
 docs:
   - https://facelessuser.github.io/pyspelling
-config-file-location: null
+config-file-location:
+  unix:
+    - .pyspelling.yml
+    - .pyspelling.yaml
 credentials-file-location: null
 history:
-  - >
-    PySpelling grew out of a practical documentation and source-maintenance need:
-    automate spell checking for projects instead of treating spelling as an editor-only
-    concern. Its documentation describes it as a Python wrapper around Aspell and
-    Hunspell command-line spell checkers, with project-level configuration for different
-    file types, filters, dictionaries, and options.
-  - >
-    Its ecosystem role is small but useful: it turns spell checking into a repeatable
-    developer-tooling step. That made it attractive for documentation-heavy
-    repositories, static sites, notebooks, and CI workflows where a spelling error
-    should fail a build in the same way a lint or test failure would. The project also
-    uses its own spell-checking workflow during validation, reinforcing its role as a
-    CI-friendly automation tool rather than a text editor plugin.
-  - >
-    Practitioners use PySpelling by defining spelling jobs for Markdown,
-    reStructuredText, source comments, notebooks, or other text-bearing files, often
-    combining it with filters that strip markup before sending words to Aspell or
-    Hunspell. Distribution through PyPI and Homebrew gives it both Python-package and
-    system-package installation paths, while the command-line executable makes it easy
-    to wire into local scripts and pull-request checks.
+  adoption-history:
+    - >
+      PySpelling made repository-wide spell checking repeatable in local development and
+      continuous integration. Its documented pre-commit hook and project-level YAML
+      configuration let teams treat spelling failures like lint or test failures.
+  package-nerd-significance:
+    - >
+      PySpelling is an orchestration layer rather than another spelling engine: it
+      combines Aspell or Hunspell with markup-aware filters, globs, custom word lists,
+      dictionaries, and parallel tasks. That separation lets repositories standardize
+      policy while relying on mature system spell-checking packages.
+  project-history:
+    - >
+      PySpelling grew as a Python automation tool for checking documentation, source
+      comments, and other text-bearing files. Its changelog begins with an initial 0.1
+      alpha series and records the later addition of richer filters, Hunspell support,
+      pre-commit usage, parallel execution, and support for current Python releases.
+  related-projects:
+    - GNU Aspell and Hunspell are the supported spell-checking engines.
+    - pre-commit can install and invoke PySpelling automatically as a Git hook.
+  sources:
+    - https://facelessuser.github.io/pyspelling/
+    - https://facelessuser.github.io/pyspelling/about/changelog/
+    - https://facelessuser.github.io/pyspelling/configuration/
+  summary:
+    - >
+      PySpelling is a command-line spell-checking automation tool that applies
+      configurable pipelines to source code, documentation, markup, and other project
+      files using Aspell or Hunspell.
+  timeline:
+    - '0.1a1: The initial alpha release introduced the early automation workflow.'
+    - '0.2a2: Hunspell support was added.'
+    - '2.4: Missing or invalid configuration became an explicit error.'
+    - '2.10: Parallel spell-checking jobs were added.'
+    - '2.11: Support expanded to current Python releases and filters.'
+  usage:
+    - >
+      Create `.pyspelling.yml` or `.pyspelling.yaml`, define task matrices with source
+      globs, filters, dictionaries, and engine options, then run `pyspelling`. The
+      official hook can run the same configuration through pre-commit; users must
+      separately install an appropriate Aspell or Hunspell engine and dictionary.
+related-packages:
+  - id: brew:aspell
+    reason: >
+      Install Aspell as PySpelling’s default spell-checking backend when its suggestion
+      quality and Aspell dictionary ecosystem fit the project.
+    rel: adjacent_workflow
+    sources:
+      - https://facelessuser.github.io/pyspelling/
+      - http://aspell.net/man-html/Introduction.html
+  - id: brew:hunspell
+    reason: >
+      Use Hunspell as PySpelling’s backend when the project needs Hunspell dictionaries
+      or its morphology and compounding support.
+    rel: adjacent_workflow
+    sources:
+      - https://facelessuser.github.io/pyspelling/
+      - https://hunspell.github.io/
+  - id: brew:pre-commit
+    reason: >
+      Use pre-commit to install and run PySpelling’s officially documented hook
+      automatically during repository checks.
+    rel: adjacent_workflow
+    sources:
+      - https://facelessuser.github.io/pyspelling/
+      - https://pre-commit.com/
 category: developer-tools
 package-manager:
   brew: pyspelling

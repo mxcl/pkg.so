@@ -8,32 +8,77 @@ config-file-location:
   unix: pysidedeploy.spec
 credentials-file-location: null
 history:
-  - >
-    PySide began in 2009 as Nokia's LGPL-licensed Python binding for Qt. At the time Qt
-    already had PyQt, but PyQt's licensing did not satisfy Nokia's goal of offering Qt
-    bindings under terms closer to Qt's own LGPL availability. Nokia and INdT published
-    the early PySide work as a pre-release project and invited outside contributors
-    while the binding was still limited to Linux/X11.
-  - >
-    The project became important because it gave Python GUI developers an official
-    Qt-family path with LGPL licensing. That mattered for both open-source and
-    commercial desktop applications: developers could write Qt applications in Python
-    without adopting PyQt's GPL/commercial split. The name also reflects the project's
-    role: "side" is Finnish for binding, matching its purpose as Python glue to the Qt
-    C++ framework.
-  - >
-    PySide's history tracks Qt's own major-version transitions. PySide covered Qt 4,
-    PySide2 carried the binding into the Qt 5 era after renewed work around 2015 and a
-    Qt Project release in 2018, and PySide6 followed Qt 6 in 2020. Along that path,
-    Shiboken became the binding generator and remains visible to users through
-    command-line tools such as `shiboken6`.
-  - >
-    Practitioners use PySide through the Qt for Python distribution to build
-    cross-platform desktop applications, designer-driven interfaces, and Python tools
-    that need native widgets, signals and slots, model/view classes, and Qt's broader
-    application framework. Operating-system packages and Homebrew commonly expose both
-    PySide and Shiboken components, while Python users also install Qt for Python
-    packages from the Python package ecosystem.
+  adoption-history:
+    - >
+      PySide provided an LGPL-licensed route for building Qt applications in Python and
+      became the official Qt for Python binding. The Qt Company’s adoption of the Qt 5
+      port in 2016 restored first-party backing, followed by PySide2 for Qt 5 and
+      PySide6 for Qt 6.
+  package-nerd-significance:
+    - >
+      PySide joins two large ecosystems—Python and Qt—so packaging must coordinate
+      Python modules, Qt libraries, native ABI compatibility, plugins, and the Shiboken
+      binding generator. System packages frequently expose Shiboken tools even when
+      developers primarily consume the bindings from Python.
+  project-history:
+    - >
+      PySide began during the Qt 4 era as Nokia’s Python binding for Qt. PySide2 adapted
+      the project for Qt 5, and The Qt Company decided in April 2016 to support that
+      port officially. PySide6 subsequently became the Qt 6 generation under the broader
+      Qt for Python project.
+  related-projects:
+    - Qt is the underlying C++ application framework.
+    - >
+      Shiboken is the binding generator and support module shipped as a core Qt for
+      Python component.
+    - PyQt is Riverbank Computing’s independently developed Python binding for Qt.
+    - Nuitka is used internally by the official `pyside6-deploy` application-deployment tool.
+  sources:
+    - https://doc.qt.io/qtforpython-6/
+    - https://doc.qt.io/qtforpython-6/deployment/deployment-pyside6-deploy.html
+    - https://doc.qt.io/qtforpython-6/faq.html
+  summary:
+    - >
+      PySide is the official set of Python bindings for Qt, distributed as part of Qt
+      for Python alongside the Shiboken binding generator.
+  timeline:
+    - 'Qt 4 era: The original PySide module was developed for Qt 4.'
+    - '2016: The Qt Company formally adopted support for the Qt 5 port.'
+    - 'Qt 5 era: PySide2 carried the bindings to Qt 5.'
+    - 'Qt 6 era: PySide6 became the module name for Qt 6.'
+  usage:
+    - >
+      Developers import PySide6 modules to build cross-platform widget, Qt Quick,
+      multimedia, networking, and other Qt applications in Python. Shiboken can generate
+      bindings for additional C++ APIs, while `pyside6-deploy` packages applications and
+      stores deployment settings in `pysidedeploy.spec` or a `[tool.pyside6.deploy]`
+      table in `pyproject.toml`.
+related-packages:
+  - id: brew:pyqt
+    reason: >
+      Choose PyQt for Riverbank Computing’s mature Qt bindings and SIP-based tooling;
+      choose PySide for the Qt Project’s official bindings and LGPL-or-commercial
+      licensing options.
+    rel: alternative
+    sources:
+      - https://doc.qt.io/qtforpython-6/
+      - https://www.riverbankcomputing.com/software/pyqt/intro
+  - id: brew:qt
+    reason: >
+      Install and use Qt as the underlying C++ framework, libraries, Designer, QML
+      tools, and build utilities that PySide exposes to Python.
+    rel: adjacent_workflow
+    sources:
+      - https://doc.qt.io/qtforpython-6/
+      - https://doc.qt.io/
+  - id: brew:nuitka
+    reason: >
+      Nuitka is the compiler and bundling engine wrapped by the official
+      `pyside6-deploy` tool when producing distributable PySide applications.
+    rel: adjacent_workflow
+    sources:
+      - https://doc.qt.io/qtforpython-6/deployment/deployment-pyside6-deploy.html
+      - https://nuitka.net/user-documentation/user-manual.html
 category: developer-tools
 package-manager:
   brew: pyside

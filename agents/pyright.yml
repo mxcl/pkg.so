@@ -10,26 +10,65 @@ config-file-location:
     - pyproject.toml
 credentials-file-location: null
 history:
-  - >
-    Pyright is Microsoft's static type checker for Python, developed as a
-    high-performance, standards-oriented analyzer for typed Python code. It appeared
-    during the period when Python's type-hinting ecosystem was moving from optional
-    annotations into routine editor and CI workflows, and it emphasized fast incremental
-    analysis for large source trees.
-  - >
-    The project became especially influential because it is both a command-line checker
-    and the engine behind language-server-style Python editing workflows. The
-    pyright-langserver executable exposes diagnostics and editor features through LSP
-    clients, while the pyright CLI gives projects a package-manager-friendly checker
-    that can run outside an editor.
-  - >
-    In the ecosystem, Pyright sits alongside mypy, Pyre, and newer checkers as part of
-    Python's gradual typing toolchain. Practitioners configure it with
-    pyrightconfig.json or pyproject.toml, tune strictness by project or directory, use
-    it to catch type errors before runtime, and run it in continuous integration.
-    Distribution through npm-derived tooling, OS package managers, and Homebrew made it
-    easy for teams to standardize the same checker across local development and
-    automation.
+  adoption-history:
+    - >
+      Pyright gained adoption as both a command-line checker and a language-server
+      implementation. Its performance-oriented design suits large source trees, while
+      integration into Microsoft’s Pylance extension made the same analysis engine
+      familiar in editor workflows.
+  package-nerd-significance:
+    - >
+      Pyright is a prominent example of Python tooling distributed through the Node.js
+      ecosystem as well as native operating-system packages. Its separate CLI and
+      language-server executables let maintainers use the same analyzer in editors,
+      local checks, and continuous integration.
+  project-history:
+    - >
+      Microsoft developed Pyright as a fast, standards-based static type checker for
+      Python. The public project emerged in 2019 and was designed around Python’s
+      gradual type system, incremental analysis, and large codebases.
+  related-projects:
+    - Pylance uses Pyright’s type-checking functionality in Visual Studio Code.
+    - Typeshed supplies standard-library and third-party type stubs consumed by Pyright.
+    - mypy and ty are alternative standalone Python type checkers.
+  sources:
+    - https://github.com/microsoft/pyright
+    - https://github.com/microsoft/pyright/releases
+    - https://github.com/microsoft/pyright/tree/main/docs
+  summary:
+    - >
+      Pyright is Microsoft’s high-performance static type checker and language server
+      for Python.
+  timeline:
+    - '2019: Pyright’s public project and release line began.'
+    - >
+      Current: Pyright is distributed as a CLI and language server and supplies
+      type-checking functionality used by Pylance.
+  usage:
+    - >
+      Projects run `pyright` to detect type errors without executing Python code or
+      start `pyright-langserver` from an LSP-compatible editor. Configuration belongs in
+      a project-root `pyrightconfig.json` or the `[tool.pyright]` table of
+      `pyproject.toml`; the JSON file takes precedence when both exist.
+related-packages:
+  - id: brew:mypy
+    reason: >
+      Choose mypy for the longest-established Python-native checker and its plugin and
+      stub-tooling ecosystem; choose Pyright when fast incremental analysis and a
+      first-party language server are priorities.
+    rel: alternative
+    sources:
+      - https://github.com/microsoft/pyright#readme
+      - https://mypy.readthedocs.io/en/stable/
+  - id: brew:ty
+    reason: >
+      Choose ty for Astral’s newer Rust-based checker and language server; choose
+      Pyright for Microsoft’s mature standards-based analyzer and established Pylance
+      lineage.
+    rel: alternative
+    sources:
+      - https://docs.astral.sh/ty/
+      - https://github.com/microsoft/pyright#readme
 tags:
   - cli
   - developer-tools
@@ -58,9 +97,8 @@ provenance:
     - Official GitHub repository contains a docs directory.
   history-sources:
     - https://github.com/microsoft/pyright
-    - https://microsoft.github.io/pyright/
+    - https://github.com/microsoft/pyright/releases
     - https://github.com/microsoft/pyright/tree/main/docs
-    - https://formulae.brew.sh/formula/pyright
   repo-sources:
     - Official GitHub repository title identifies microsoft/pyright as Pyright.
     - source_facts.homepage is the official Microsoft Pyright GitHub repository.
