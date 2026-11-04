@@ -7,18 +7,52 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    QRKey is a focused Go command-line tool for turning files, especially private-key
-    backups, into printable or storable QR-code material and later reconstructing the
-    original file. Its README describes generation to PDF and recovery from scanned QR
-    data, including support for splitting larger files across multiple QR codes with
-    metadata for validation.
-  - >
-    Its ecosystem role is narrower than general QR encoders such as qrencode or qrtool:
-    it packages a security-adjacent paper-backup workflow instead of exposing a generic
-    QR library. Homebrew distribution makes that workflow a one-command install for
-    users who want an offline backup path for GPG keys or similar small secrets, while
-    the tool stays intentionally centered on generate/recover operations.
+  adoption-history:
+    - >
+      The official README documents distribution through a Homebrew tap, a container
+      image, and release binaries. Catalog input records a Homebrew formula, but broader
+      package-manager adoption is not documented.
+  package-nerd-significance:
+    - >
+      QRKey packages an air-gapped backup pattern into one command: split a file across
+      QR symbols, add recovery metadata, and emit a printable PDF. It is notable for
+      treating paper as an offline transport and archival medium for small high-value
+      files.
+  project-history:
+    - >
+      Christiaan de Die le Clercq published QRKey as a Go command-line utility for
+      generating and recovering printable QR backups. Its initial public release is
+      tagged 0.0.1, and the repository remains deliberately small and focused.
+  related-projects:
+    - >
+      QRKey builds a higher-level backup format around QR codes rather than acting as a
+      general-purpose single-symbol QR encoder.
+    - >
+      Its recovery workflow accepts a PDF scanned with a barcode scanner, a text file
+      containing scanned lines, or interactive scanner input.
+  sources:
+    - https://github.com/Techwolf12/qrkey#readme
+    - https://github.com/Techwolf12/qrkey/releases
+  summary:
+    - >
+      QRKey is a command-line utility for converting files—especially private-key
+      backups—into printable QR-code PDFs and later recovering the original bytes. It
+      can split larger input across multiple symbols and carries metadata for
+      reconstruction and validation.
+  timeline:
+    - 'Initial release: The project published its signed v0.0.1 release.'
+  usage:
+    - >
+      Run qrkey generate with an input file and PDF output path to create a printable QR
+      backup.
+    - >
+      Run qrkey recover with scanned line data, or interactively feed scans from a
+      barcode reader, to reconstruct the original file.
+    - >
+      QRKey does not manage private keys or accounts itself; sensitive files are
+      user-supplied input. Printed backups should be physically protected because anyone
+      who can decode them can recover their contents.
+related-packages: []
 category: security
 package-manager:
   brew: qrkey
