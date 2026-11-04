@@ -28,37 +28,74 @@ config-file-location:
     - .editorconfig
 credentials-file-location: null
 history:
-  - >
-    Prettier was created by James Long and released into the JavaScript ecosystem at the
-    beginning of 2017, during a period when teams were spending large amounts of review
-    and configuration energy on code style. Its core idea was borrowed from tools such
-    as gofmt but applied to JavaScript and adjacent web languages: parse source into an
-    AST, discard most original formatting, and print a consistent representation with
-    only a small option surface.
-  - >
-    Christopher Chedeau's 2018 retrospective described the first year as unusually
-    fast-moving: Prettier gained broad open-source adoption before it was ready for
-    Facebook's largest codebases, and that early usage produced bug reports, editor
-    integrations, TypeScript support, multi-language parsing infrastructure, and a large
-    contributor base. By the 1.10 release, the project had added support for formats
-    beyond JavaScript and was introducing a plugin API so language support could grow
-    without putting every parser and printer directly into the core package.
-  - >
-    Prettier's adoption changed the role of formatters in the JavaScript and web tooling
-    ecosystem. Instead of treating formatting as a lint rule set to be debated project
-    by project, teams began running an opinionated formatter from editors, pre-commit
-    hooks, package scripts, and CI checks. Its docs recommend exact local installation
-    so a repository pins the formatting behavior, plus `.prettierrc`, `.prettierignore`,
-    `prettier --write`, and `prettier --check` for repeatable team workflows.
-  - >
-    The package ecosystem around Prettier is broad: editor plugins call the local
-    package, linters commonly defer formatting concerns through configs such as
-    eslint-config-prettier, and external plugins add language support. Distribution
-    through npm is the canonical JavaScript path, while Homebrew, Alpine, Nix, and Arch
-    packages make the `prettier` CLI available in system package workflows.
-    Practitioners use it for JavaScript, TypeScript, JSX, CSS, HTML, JSON, GraphQL,
-    Markdown, YAML, and other supported syntaxes wherever deterministic formatting
-    reduces review noise.
+  adoption-history:
+    - >
+      Prettier spread through local development dependencies, editor integrations, Git
+      hooks, and continuous-integration checks. Its official documentation recommends
+      pinning an exact project-local installation and documents integrations with
+      editors, linters, and staged-file tooling.
+  package-nerd-significance:
+    - >
+      Prettier helped establish opinionated, deterministic formatting as a standard
+      component of JavaScript and web-development toolchains. Its parser-and-printer
+      model, deliberately small option surface, multi-language support, and plugin
+      interface shifted formatting away from large collections of stylistic lint rules.
+  project-history:
+    - >
+      James Long created Prettier as an opinionated JavaScript formatter, and the
+      project was publicly introduced in early 2017. Prettier 1.0 followed in April 2017
+      after rapid early adoption.
+    - >
+      The project expanded beyond JavaScript during 2017 and 2018, adding TypeScript,
+      CSS, GraphQL, JSON, Markdown, EditorConfig, YAML, HTML, Vue, Angular, MDX, and an
+      extensible plugin ecosystem. Prettier 3.0 moved the codebase to ECMAScript modules
+      and overhauled its public and plugin APIs.
+  related-projects:
+    - >
+      prettierd provides a persistent daemon around Prettier for lower-latency editor
+      formatting.
+    - >
+      ESLint complements Prettier: Prettier handles formatting, while ESLint retains
+      responsibility for code-quality rules.
+  sources:
+    - https://prettier.io/blog/2017/04/13/1.0.0
+    - https://prettier.io/blog/2023/07/05/3.0.0/
+    - https://prettier.io/blog/archive
+    - https://prettier.io/docs/editors
+    - https://prettier.io/docs/install
+    - https://prettier.io/docs/integrating-with-linters
+    - https://prettier.io/docs/precommit
+  summary:
+    - >
+      Prettier is an opinionated formatter that parses source code and prints a
+      consistent representation. It supports JavaScript and numerous adjacent web,
+      configuration, and prose formats.
+  timeline:
+    - '2017: Prettier was publicly introduced and reached its 1.0 release.'
+    - '2017–2018: Support expanded across major web languages and data formats.'
+    - '2023: Prettier 3.0 adopted ECMAScript modules and asynchronous public APIs.'
+  usage:
+    - >
+      Typical workflows run `prettier . --write` to rewrite files and `prettier .
+      --check` in CI. Prettier resolves configuration from the formatted file upward
+      through the directory tree and intentionally provides no global configuration.
+related-packages:
+  - id: brew:prettierd
+    reason: >
+      Choose prettierd when repeated editor formatting benefits from a persistent daemon
+      that avoids starting Prettier for every file.
+    rel: alternative
+    sources:
+      - https://github.com/fsouza/prettierd
+      - https://prettier.io/docs/editors
+  - id: brew:eslint
+    reason: >
+      Use ESLint alongside Prettier for code-quality rules while leaving deterministic
+      code formatting to Prettier.
+    rel: adjacent_workflow
+    sources:
+      - https://prettier.io/docs/integrating-with-linters
+      - https://eslint.org/docs/latest/use/core-concepts/
 tags:
   - cli
   - css
@@ -85,13 +122,13 @@ provenance:
   docs-sources:
     - Official Prettier documentation site under prettier.io/docs.
   history-sources:
-    - https://prettier.io/blog/2018/01/10/1.10.0
-    - https://prettier.io/docs/index.html
+    - https://prettier.io/blog/2017/04/13/1.0.0
+    - https://prettier.io/blog/2023/07/05/3.0.0/
+    - https://prettier.io/blog/archive
+    - https://prettier.io/docs/editors
     - https://prettier.io/docs/install
-    - https://prettier.io/blog/2023/07/05/3.0.0
-    - https://github.com/prettier/prettier
-    - https://archive.jlongster.com/
-    - source_facts.package-manager
+    - https://prettier.io/docs/integrating-with-linters
+    - https://prettier.io/docs/precommit
   repo-sources:
     - >
       Official Prettier GitHub organization verifies prettier.io and pins

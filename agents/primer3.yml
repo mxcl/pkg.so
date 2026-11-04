@@ -6,34 +6,72 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Primer3 is a long-running primer-design program for PCR and related
-    molecular-biology workflows. The canonical citation is Steve Rozen and Helen
-    Skaletsky's 2000 Methods in Molecular Biology chapter, "Primer3 on the WWW for
-    general users and for biologist programmers," which established the software as both
-    a web-accessible tool and a programmable engine for biologists who needed repeatable
-    primer selection.
-  - >
-    The Primer3 web documentation traces the project to a complete reimplementation of
-    the earlier Primer 0.5 program by Steve Lincoln, Mark Daly, and Eric S. Lander. That
-    origin matters historically because Primer3 carried an older genomics-lab need into
-    a more reusable form: parameterized selection of oligonucleotides for PCR,
-    sequencing primers, hybridization probes, STS creation, SNP discovery, and similar
-    assays.
-  - >
-    Adoption spread through direct command-line use, web interfaces such as Primer3Plus
-    and primer3.ut.ee, and incorporation into bioinformatics pipelines that generate
-    primers as one step in larger genome analysis or assay-design workflows. The package
-    exposes primer3_core plus supporting thermodynamic and masking utilities, so
-    practitioners often treat it as a small suite: the main engine designs candidate
-    primers, while companion tools evaluate melting temperature, dimers, and
-    amplicon-related constraints.
-  - >
-    In packaging terms Primer3 sits in the scientific-command-line layer of
-    bioinformatics rather than in a language-specific package ecosystem. Homebrew,
-    Debian, Fedora, and Ubuntu packages make the same core executables available to lab
-    users, pipeline authors, and reproducible-workflow systems that need a locally
-    installed primer-design engine.
+  adoption-history:
+    - >
+      Primer3 became a widely used primer-design engine for individual researchers,
+      laboratory pipelines, and downstream bioinformatics services. Officially
+      documented interfaces include Primer3Web and Primer3Plus, while NCBI Primer-BLAST
+      uses Primer3 to generate candidates before screening them for specificity with
+      BLAST.
+    - >
+      The manual explicitly distinguishes end users who pick primers from programmers
+      who embed Primer3 in scripts or software packages. Its Boulder-IO interface and
+      library-oriented design helped the same engine serve command-line, web, and
+      automated workflows.
+  package-nerd-significance:
+    - >
+      Primer3 is durable scientific infrastructure whose tagged text protocol acts as a
+      stable interchange format. Package maintainers deliver a suite containing the main
+      design engine plus thermodynamic, alignment, melting-temperature, masking, and
+      amplicon utilities, allowing reproducible primer design without depending on a
+      hosted service.
+  project-history:
+    - >
+      Helen Skaletsky and Steve Rozen originally wrote Primer3 at the Whitehead
+      Institute, building on the design of Primer 0.5 by Steve Lincoln, Mark Daly, and
+      Eric Lander. Lincoln Stein designed the Boulder-IO format and promoted Primer3 as
+      a reusable software component.
+    - >
+      Later work modernized melting-temperature calculations, added thermodynamic models
+      for secondary structure, primer dimers, and template mispriming, improved
+      performance and command-line behavior, and introduced new interfaces. These
+      advances were summarized in the project's 2007 and 2012 publications.
+  related-projects:
+    - Primer3Web and Primer3Plus provide official web interfaces around the engine.
+    - >
+      NCBI Primer-BLAST combines Primer3 candidate generation with BLAST and
+      global-alignment specificity screening.
+  sources:
+    - https://github.com/primer3-org/primer3
+    - https://primer3.org/
+    - https://primer3.org/manual.html
+    - https://primer3.org/webinterface.html
+    - https://www.ncbi.nlm.nih.gov/tools/primer-blast/primerinfo.html
+  summary:
+    - >
+      Primer3 is an open-source command-line program and library for designing PCR
+      primers, sequencing primers, and hybridization oligonucleotides under user-defined
+      sequence, size, melting-temperature, quality, and pairing constraints.
+  timeline:
+    - '2000: The canonical Primer3 methods chapter documented web and programmable use.'
+    - '2007: A publication described enhancements to the Primer3 design program.'
+    - '2012: The Primer3 project published its new capabilities and interfaces.'
+    - '2018: Primer3_masker was described as an integrated template-masking extension.'
+  usage:
+    - >
+      Run `primer3_core` with Boulder-IO records supplied through a file or standard
+      input and consume tagged output in scripts. Users tune design constraints with
+      input tags; pipelines may also use the library and companion tools for
+      thermodynamic calculations, masking, and related oligonucleotide analysis.
+related-packages:
+  - id: brew:blast
+    reason: >
+      Use BLAST after Primer3 to screen candidate primers against sequence databases for
+      unintended matches, as implemented by NCBI Primer-BLAST.
+    rel: adjacent_workflow
+    sources:
+      - https://www.ncbi.nlm.nih.gov/tools/primer-blast/primerinfo.html
+      - https://www.ncbi.nlm.nih.gov/books/NBK279690/
 tags:
   - bioinformatics
   - cli
@@ -59,12 +97,11 @@ provenance:
   docs-sources:
     - Official Primer3 manual is hosted on primer3.org and links the source code repository.
   history-sources:
-    - https://pubmed.ncbi.nlm.nih.gov/10547847/
+    - https://github.com/primer3-org/primer3
+    - https://primer3.org/
     - https://primer3.org/manual.html
-    - https://primer3.ut.ee/
-    - https://www.bioinformatics.nl/cgi-bin/primer3plus/primer3plusAbout.cgi
-    - source_facts.executables
-    - source_facts.package-manager
+    - https://primer3.org/webinterface.html
+    - https://www.ncbi.nlm.nih.gov/tools/primer-blast/primerinfo.html
   repo-sources:
     - >
       source_facts.repo already supplies https://github.com/primer3-org/primer3; per
