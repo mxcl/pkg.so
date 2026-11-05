@@ -8,29 +8,82 @@ config-file-location:
     - ./react-native.config.js
 credentials-file-location: null
 history:
-  - >
-    The `react-native-cli` Homebrew formula points at the older React Native
-    command-line experience built around a `react-native` executable for creating and
-    operating iOS and Android React Native projects. Early React Native workflows
-    commonly treated the CLI as a global bootstrapper paired with the `react-native`
-    package, so developers used commands such as project initialization, Metro startup,
-    and native platform build commands from terminal sessions.
-  - >
-    The CLI's project history changed during React Native's Lean Core effort. Callstack
-    described the CLI as having been extracted from the core React Native repository
-    into a separate GitHub module around late 2018, with the change released with React
-    Native 0.59 in 2019. The extraction made the CLI a community-maintained first-class
-    project, improved command startup time, unified logging, and began deprecating older
-    linking behavior.
-  - >
-    React Native practice moved away from globally installed `react-native-cli` packages
-    toward invoking the Community CLI through package-manager runners. React Native's
-    own documentation tells users who previously installed global `react-native-cli` or
-    global `@react-native-community/cli` packages to uninstall them, then create
-    framework-free React Native apps with `npx @react-native-community/cli@latest init`.
-    The CLI remains an ecosystem boundary between JavaScript project tooling and native
-    Android/iOS build systems, especially for teams that need direct native-project
-    control instead of an Expo-managed workflow.
+  adoption-history:
+    - >
+      The global react-native-cli package became part of the early React Native
+      development workflow: developers installed the small wrapper globally, then used
+      it to initialize projects whose framework code lived in a project-local
+      react-native dependency.
+    - >
+      React Native practice subsequently moved to project-scoped, package-runner
+      invocation. The current official guide warns that a globally installed
+      react-native-cli can cause unexpected issues and directs users to remove it before
+      invoking the Community CLI with npx.
+  package-nerd-significance:
+    - >
+      react-native-cli captures a major JavaScript packaging transition from globally
+      installed bootstrap commands to project-compatible, package-runner-based CLIs. Its
+      continued presence in package managers is historically interesting, but the
+      upstream-supported workflow has moved on.
+    - >
+      The CLI also sits at the boundary between JavaScript tooling and the native
+      Android and iOS build stacks, making it a recognizable example of a small package
+      orchestrating much larger platform toolchains.
+  project-history:
+    - >
+      React Native originally distributed its command-line experience through two npm
+      packages: the lightweight global react-native-cli wrapper and the project-local
+      react-native framework package. The wrapper delegated substantive work to the
+      framework installed in each application.
+    - >
+      The active CLI implementation later became the separately maintained React Native
+      Community CLI. Official React Native documentation now recommends npx
+      @react-native-community/cli for framework-free project creation and explicitly
+      advises removing the old global package.
+  related-projects:
+    - >
+      React Native is the application framework that the legacy wrapper installed and
+      operated.
+    - >
+      React Native Community CLI is the actively maintained successor command-line
+      project used by current framework-free React Native instructions.
+  sources:
+    - https://github.com/react-native-community/cli
+    - https://github.com/react-native-community/cli/blob/main/docs/projects.md
+    - https://reactnative.dev/docs/getting-started-without-a-framework
+    - https://reactnative.dev/docs/set-up-your-environment
+    - https://www.npmjs.com/package/react-native-cli
+  summary:
+    - >
+      React Native CLI is the legacy global command-line wrapper formerly used to create
+      and operate React Native applications for Android and iOS.
+  timeline:
+    - '2016: The legacy react-native-cli 2.0.1 package was published to npm.'
+    - >
+      2010s: React Native's CLI implementation moved into the separately maintained
+      React Native Community CLI.
+    - >
+      Current workflow: React Native documentation tells users to uninstall the global
+      package and invoke the Community CLI through npx.
+  usage:
+    - >
+      Historically, users installed react-native-cli globally and ran react-native
+      commands to initialize projects and delegate operations to the React Native code
+      installed inside each project.
+    - >
+      For current projects, upstream recommends removing the global package and using
+      npx @react-native-community/cli@latest init. Community CLI projects can define
+      project-specific behavior in a react-native.config.js file at the project root.
+related-packages:
+  - id: brew:watchman
+    reason: >
+      Use Watchman alongside React Native development for more efficient filesystem
+      change detection; React Native's official environment guide specifically
+      recommends installing it for better performance.
+    rel: adjacent_workflow
+    sources:
+      - https://reactnative.dev/docs/set-up-your-environment
+      - https://facebook.github.io/watchman/
 tags:
   - android
   - cli
@@ -58,12 +111,11 @@ provenance:
       Official React Native documentation is the dedicated docs surface for creating
       native Android and iOS apps
   history-sources:
-    - https://www.callstack.com/blog/the-react-native-cli-has-a-new-home
     - https://github.com/react-native-community/cli
+    - https://github.com/react-native-community/cli/blob/main/docs/projects.md
     - https://reactnative.dev/docs/getting-started-without-a-framework
-    - https://github.com/react-native-community/cli/blob/main/docs/init.md
-    - https://classic.yarnpkg.com/en/package/react-native-cli
-    - https://formulae.brew.sh/formula/react-native-cli
+    - https://reactnative.dev/docs/set-up-your-environment
+    - https://www.npmjs.com/package/react-native-cli
   repo-sources:
     - >
       Official react-native-cli npm metadata identifies github.com/facebook/react-native
