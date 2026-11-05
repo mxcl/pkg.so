@@ -14,33 +14,100 @@ credentials-file-location:
   windows:
     - '%USERPROFILE%\.aws\credentials'
 history:
-  - >
-    Rain is an AWS CloudFormation workflow CLI maintained under the aws-cloudformation
-    GitHub organization. The repository was created on 2019-05-09, and the project
-    presents itself with the line "Rain is what happens when you have a lot of
-    CloudFormation," framing the tool as a practical response to authoring, packaging,
-    deploying, formatting, and inspecting large CloudFormation estates.
-  - >
-    The tool occupies the space between raw AWS CLI CloudFormation commands and
-    higher-level infrastructure-as-code frameworks. Its documentation lists subcommands
-    for bootstrapping artifact buckets, building templates, fetching templates from
-    running stacks, using Cloud Control API operations, opening the AWS console,
-    deploying templates, diffing templates, formatting YAML or JSON, forecasting
-    deployment failures, streaming stack logs, listing stacks, merging templates,
-    working with modules, packaging artifacts, and deleting stacks.
-  - >
-    AWS CloudFormation sample-template documentation gives rain an ecosystem role beyond
-    its own README, presenting it as a CLI that improves authoring and deployment, with
-    Homebrew and Go installation examples. The rain README also describes rain fmt as a
-    formatter that preserves YAML comments, converts between JSON and YAML, and prefers
-    short intrinsic-function syntax where possible.
-  - >
-    Practitioners use rain as a CloudFormation developer-experience layer: formatting
-    templates before review, packaging local artifacts, interactively deploying stacks
-    and change sets, watching combined nested-stack logs, generating skeleton resources,
-    and pulling the deployed template from a stack for inspection. Its GitHub releases
-    show v1.20.2 on 2024-12-17, v1.21.0 on 2025-01-11, v1.23.0 on 2025-04-17, and
-    v1.24.4 on 2026-04-23, with Homebrew, Nix, and Scoop distribution in this dataset.
+  adoption-history:
+    - >
+      Rain was distributed as a standalone Go binary and through Homebrew, Go
+      installation, Nix, and Scoop, making it a convenient cross-platform layer over
+      CloudFormation development workflows.
+    - >
+      The AWS CloudFormation organization eventually deprecated Rain and archived its
+      repository, retaining existing source, documentation, binaries, and releases for
+      established users.
+  package-nerd-significance:
+    - >
+      Rain bundled several operations that otherwise require separate CloudFormation
+      commands or helper scripts: formatting and building templates, interactive
+      deployments, diffs, logs, stack watching, packaging, and dependency-tree
+      inspection.
+    - >
+      Its deprecation is also editorially important: the maintainers now direct users
+      toward the AWS CLI for CloudFormation operations, AWS CDK for reusable
+      infrastructure authoring, cfn-lint for validation, and CloudFormation Guard for
+      policy checks.
+  project-history:
+    - >
+      Rain was developed under the AWS CloudFormation GitHub organization as an
+      opinionated command-line workflow for CloudFormation templates, stacks, change
+      sets, stack sets, modules, and deployment feedback.
+    - >
+      In 2026 the maintainers declared the project deprecated and archived the
+      repository, ending planned releases, fixes, and feature work while leaving
+      existing artifacts available.
+  related-projects:
+    - AWS CloudFormation
+    - AWS CLI
+    - AWS CDK
+    - cfn-lint
+    - AWS CloudFormation Guard
+  sources:
+    - https://aws-cloudformation.github.io/rain/
+    - https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html
+    - https://github.com/aws-cloudformation/rain#readme
+  summary:
+    - >
+      Rain is a deprecated AWS CloudFormation workflow CLI that combines template
+      manipulation, deployment, inspection, and stack-management commands.
+  timeline:
+    - >
+      Before 2026: Rain developed a broad CloudFormation workflow covering templates,
+      stacks, stack sets, packaging, modules, diffs, logs, and interactive deployment.
+    - "2026: Official command documentation was generated for Rain's command set."
+    - >
+      2026: AWS CloudFormation deprecated Rain and archived its repository, with no
+      further releases or fixes planned.
+  usage:
+    - >
+      Users can format, build, merge, inspect, and package CloudFormation templates;
+      deploy or remove stacks; compare templates; follow stack events; and inspect
+      dependencies.
+    - >
+      Rain uses the standard AWS configuration and credential chain. The conventional
+      shared files are ~/.aws/config and ~/.aws/credentials on Unix-like systems and
+      their equivalents under %USERPROFILE%\.aws on Windows.
+related-packages:
+  - id: brew:awscli
+    reason: >
+      Rain's maintainers recommend the actively supported AWS CLI for ongoing
+      CloudFormation stack operations now that Rain is deprecated.
+    rel: alternative
+    sources:
+      - https://github.com/aws-cloudformation/rain#readme
+      - https://docs.aws.amazon.com/cli/latest/reference/cloudformation/
+  - id: brew:aws-cdk
+    reason: >
+      Choose AWS CDK when authoring reusable CloudFormation-backed infrastructure with
+      general-purpose programming languages and maintained constructs.
+    rel: alternative
+    sources:
+      - https://github.com/aws-cloudformation/rain#readme
+      - https://docs.aws.amazon.com/cdk/v2/guide/home.html
+  - id: brew:cfn-lint
+    reason: >
+      Use cfn-lint alongside or instead of Rain's template checks for actively
+      maintained CloudFormation template validation.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/aws-cloudformation/rain#readme
+      - https://github.com/aws-cloudformation/cfn-lint#readme
+  - id: brew:cloudformation-guard
+    reason: >
+      CloudFormation Guard adds policy-as-code validation for JSON or YAML
+      CloudFormation templates and is an officially recommended successor for policy
+      checks.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/aws-cloudformation/rain#readme
+      - https://github.com/aws-cloudformation/cloudformation-guard#readme
 tags:
   - aws
   - cli
@@ -68,13 +135,9 @@ provenance:
       Official GitHub README links to dedicated documentation at
       aws-cloudformation.github.io/rain.
   history-sources:
-    - https://github.com/aws-cloudformation/rain
     - https://aws-cloudformation.github.io/rain/
-    - https://github.com/aws-cloudformation/aws-cloudformation-templates
-    - https://api.github.com/repos/aws-cloudformation/rain
-    - https://api.github.com/repos/aws-cloudformation/rain/releases?per_page=10
-    - https://formulae.brew.sh/formula/rain
-    - source_facts.package-manager
+    - https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html
+    - https://github.com/aws-cloudformation/rain#readme
   repo-sources:
     - source_facts.repo is already populated; per instruction repo was not re-evaluated.
   tags-sources:

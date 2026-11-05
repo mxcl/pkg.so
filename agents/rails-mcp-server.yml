@@ -11,28 +11,66 @@ config-file-location:
     - '%APPDATA%\rails-mcp\projects.yml'
 credentials-file-location: null
 history:
-  - >
-    Rails MCP Server is a Ruby implementation of the Model Context Protocol for Rails
-    projects. The maquina-app/rails-mcp-server repository was created on 2025-03-20, and
-    its early public releases include v1.1.2 on 2025-04-27, v1.2.0 on 2025-06-03, v1.4.0
-    on 2025-12-11, and v1.5.1 on 2026-03-05. That makes it a young package in a
-    fast-moving AI tooling niche rather than a long-established Rails infrastructure
-    component.
-  - >
-    The project packages as a RubyGem and as a Homebrew formula. Its README describes a
-    server that lets LLM clients inspect Rails projects through MCP, including project
-    files, routes, model relationships, database schema, controller-view relationships,
-    environment configuration, sandboxed Ruby execution, and bundled
-    Rails/Turbo/Stimulus/Kamal documentation. Practitioners wire it into Claude Desktop,
-    GitHub Copilot coding-agent configuration, or an HTTP/SSE bridge when an MCP client
-    cannot speak directly over stdio.
-  - >
-    Because the package is tied to the post-2024 MCP ecosystem, its adoption history is
-    mostly package metadata and client-configuration guidance rather than years of
-    downstream framework integration. RubyGems lists rails-mcp-server as a Ruby
-    implementation of an MCP server for Rails projects, and Homebrew provides a
-    one-command macOS installation path; those distribution channels are the
-    best-supported evidence for its practical use.
+  adoption-history:
+    - >
+      The project initially targeted MCP clients such as Claude Desktop and later
+      documented GitHub Copilot coding-agent support, automatic Rails application and
+      engine detection, and both STDIO and HTTP transports.
+    - >
+      Homebrew distribution supplies a standalone executable, while the upstream project
+      also publishes it as a Ruby gem.
+  package-nerd-significance:
+    - >
+      Rails MCP Server packages Rails-specific introspection behind the standardized
+      Model Context Protocol, giving coding agents structured access to routes, schema,
+      models, controllers, files, environment configuration, and framework guides.
+    - >
+      Its evolution also records an important security lesson for developer-agent
+      tooling: version 2 removed arbitrary live Ruby execution and narrowed the server
+      to dedicated introspection analyzers.
+  project-history:
+    - >
+      Rails MCP Server began as a Ruby implementation of an MCP server for Rails code
+      analysis and exploration. Its first documented release provided eight core tools
+      and multi-project selection through projects.yml.
+    - >
+      Later releases expanded documentation resources, project detection, coding-agent
+      compatibility, and tool discovery. Version 2.0 removed execute_ruby after the
+      maintainers concluded arbitrary caller-supplied Ruby was outside the scope of a
+      safe introspection server.
+  related-projects:
+    - Ruby on Rails
+    - Model Context Protocol
+    - Claude Desktop
+    - GitHub Copilot coding agent
+  sources:
+    - https://github.com/maquina-app/rails-mcp-server#readme
+    - https://github.com/maquina-app/rails-mcp-server/blob/main/CHANGELOG.md
+    - https://github.com/maquina-app/rails-mcp-server/security
+  summary:
+    - >
+      Rails MCP Server is a Ruby MCP server that exposes structured Rails project
+      exploration and introspection tools to compatible AI clients.
+  timeline:
+    - >
+      2025: Version 1.0.0 introduced eight core Rails-analysis tools and
+      projects.yml-based multi-project support.
+    - >
+      2025: Later releases added documentation resources, context-efficient tool
+      discovery, and GitHub Copilot agent support.
+    - >
+      2026: Version 2.0.0 removed arbitrary Ruby execution and repositioned the server
+      as introspection-only.
+  usage:
+    - >
+      Users run the server over STDIO for a local MCP client or over HTTP/SSE, then let
+      the client call tools for files, routes, schema, models, controllers, environment
+      analysis, and project information.
+    - >
+      Projects can be selected from projects.yml, detected from the current Rails
+      directory, or supplied with RAILS_MCP_PROJECT_PATH. No independent credentials
+      file is documented.
+related-packages: []
 tags:
   - ai
   - cli
@@ -65,11 +103,9 @@ provenance:
       documentation.
     - source_facts.homepage is the official GitHub project.
   history-sources:
-    - https://github.com/maquina-app/rails-mcp-server
-    - https://api.github.com/repos/maquina-app/rails-mcp-server
-    - https://api.github.com/repos/maquina-app/rails-mcp-server/releases?per_page=10
-    - https://rubygems.org/api/v1/gems/rails-mcp-server.json
-    - https://formulae.brew.sh/formula/rails-mcp-server
+    - https://github.com/maquina-app/rails-mcp-server#readme
+    - https://github.com/maquina-app/rails-mcp-server/blob/main/CHANGELOG.md
+    - https://github.com/maquina-app/rails-mcp-server/security
   repo-sources:
     - >
       source_facts.repo already contains
@@ -84,6 +120,6 @@ category-path:
   - mcp
 display-name-confidence: high
 docs-confidence: high
-history-confidence: medium
+history-confidence: high
 repo-confidence: high
 tags-confidence: high

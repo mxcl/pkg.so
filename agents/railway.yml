@@ -14,36 +14,64 @@ credentials-file-location:
     - ~/.railway/config-dev.json
     - ~/.railway/config-staging.json
 history:
-  - >
-    Railway CLI is the command-line client for Railway's application deployment
-    platform. The railwayapp/cli repository was created on 2020-10-01, matching
-    Railway's emergence as a developer-oriented hosting platform that emphasized
-    low-configuration deployments, project environments, managed services, and
-    command-line workflows.
-  - >
-    The CLI's role is to connect local development, CI, and hosted Railway projects. The
-    official docs describe authentication, browserless login, project tokens, account or
-    workspace API tokens, project initialization and linking, deployments, service
-    management, variables, environments, local development commands, logs, SSH, and
-    agent/MCP setup. In practical terms, developers use railway login, railway link,
-    railway up, railway run, railway shell, railway logs, and related commands to move
-    between a local checkout and the Railway control plane.
-  - >
-    Distribution expanded beyond a single install script. Railway documents installation
-    through its shell installer, Homebrew on macOS, npm on macOS/Linux/Windows, Scoop on
-    Windows, pre-built GitHub binaries, and source builds. The repository also publishes
-    container images through GitHub Packages. The release stream visible through GitHub
-    shows continuing v5 releases through 2026, including v5.23.3 on 2026-06-30,
-    reflecting an actively maintained platform client with feature churn tied to the
-    hosted service.
-  - >
-    Practitioner adoption is bound to Railway projects rather than the CLI as a
-    general-purpose library. Teams use it for deployment from laptops and CI, injecting
-    RAILWAY_TOKEN or RAILWAY_API_TOKEN in automation, opening shells into deployed
-    services, checking logs and metrics, and configuring AI coding agents with
-    Railway-specific MCP and skill support. Its ecosystem role is therefore closest to
-    heroku, flyctl, or vercel-style CLIs: a thin but essential operational surface for a
-    hosted PaaS.
+  adoption-history:
+    - >
+      Railway distributes the CLI through its installation script, Homebrew, npm, Scoop,
+      prebuilt binaries, and source builds. The supplied package metadata additionally
+      records Alpine, Nix, and Arch packages.
+    - >
+      The CLI grew from deployment and project-management commands into Railway's
+      general terminal interface, including local development, service operations,
+      infrastructure-as-code workflows, and agent-oriented setup.
+  package-nerd-significance:
+    - >
+      The Railway CLI is the scriptable front end to Railway's platform and is commonly
+      used to connect a local repository to a Railway project, manage configuration, run
+      commands with service variables, and deploy from a terminal or CI system.
+    - >
+      Its single per-environment JSON file is both configuration and credential storage,
+      while CI users can avoid persistent login state by supplying RAILWAY_TOKEN or
+      RAILWAY_API_TOKEN.
+  project-history:
+    - >
+      Railway CLI is the official command-line client for the Railway application
+      platform. The current implementation is developed in Rust and maintained alongside
+      Railway's dedicated documentation.
+    - >
+      Its scope expanded beyond basic deployment to cover project linking, variables,
+      logs, shells, SSH, infrastructure-as-code operations, upgrades, MCP integration,
+      and cloud-agent workflows.
+  related-projects:
+    - Railway platform
+    - Railway MCP server
+  sources:
+    - https://docs.railway.com/cli
+    - https://github.com/railwayapp/cli#readme
+    - https://github.com/railwayapp/cli/blob/master/src/config.rs
+    - source_facts.package-manager
+  summary:
+    - >
+      Railway CLI is the official terminal client for developing, configuring,
+      operating, and deploying applications on Railway.
+  timeline:
+    - >
+      Early development: Railway established a standalone CLI for project linking and
+      deployment workflows.
+    - >
+      Later development: Distribution expanded across shell installation, Homebrew, npm,
+      Scoop, package repositories, and prebuilt binaries.
+    - >
+      Current development: The CLI also manages infrastructure-as-code and Railway's MCP
+      and cloud-agent workflows.
+  usage:
+    - >
+      A typical workflow authenticates with railway login, links a local directory to a
+      Railway project, and then uses commands for deployment, variables, logs, service
+      execution, shells, or SSH.
+    - >
+      Interactive login state is stored under ~/.railway. CI can instead provide
+      project, account, or workspace tokens through environment variables.
+related-packages: []
 tags:
   - cli
   - cloud
@@ -71,12 +99,9 @@ provenance:
   docs-sources:
     - Official Railway docs page for CLI redirects to https://docs.railway.com/cli.
   history-sources:
-    - https://github.com/railwayapp/cli
     - https://docs.railway.com/cli
-    - https://api.github.com/repos/railwayapp/cli
-    - https://api.github.com/repos/railwayapp/cli/releases?per_page=10
-    - https://github.com/orgs/railwayapp/packages/container/package/cli
-    - https://formulae.brew.sh/formula/railway
+    - https://github.com/railwayapp/cli#readme
+    - https://github.com/railwayapp/cli/blob/master/src/config.rs
     - source_facts.package-manager
   repo-sources:
     - >
@@ -91,6 +116,6 @@ category-path:
   - deployment
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high

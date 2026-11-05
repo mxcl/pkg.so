@@ -7,37 +7,73 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Ragel is Adrian Thurston's state-machine compiler, a tool that turns
-    regular-language descriptions into executable finite-state machines while allowing
-    user code to be embedded into transitions and states. Its user guide for version
-    6.10 is dated March 2017 and carries copyright years 2003-2007, anchoring Ragel in
-    the older Unix compiler-generator tradition alongside lex-style scanners rather than
-    in the package-manager era that later distributed it.
-  - >
-    The distinctive design is that Ragel keeps the formal regular-language model visible
-    while letting generated recognizers perform application work during recognition. The
-    project page describes targets for C, C++, and assembly, and the guide explains
-    table-driven and directly executable output styles, scanners with longest-match
-    behavior, priorities for resolving nondeterminism, graphable machines, and action
-    embedding before a pattern has fully terminated. Practitioners use it when regular
-    expressions are too opaque, hand-written parsers are too error-prone, and protocol
-    or input validation needs predictable generated code.
-  - >
-    Ragel's adoption history is unusually visible in the Ruby and web-server world.
-    Mongrel advertised a Ragel-based HTTP/1.1 parser as the reason it could be fast and
-    portable for Ruby web applications, and Hpricot's 0.1 announcement in 2006 credited
-    a Ragel scanner shared in spirit with Mongrel. The Cucumber community also discussed
-    Ragel in 2010 as a candidate for a faster Gherkin parser, citing Mongrel, Thin,
-    RedCloth, and Hpricot as evidence of a Ruby-community track record.
-  - >
-    Packaging broadened Ragel beyond that Ruby moment. Homebrew, Debian, Fedora, Arch,
-    MacPorts, Nix, Scoop, Ubuntu, and other systems distribute the ragel executable,
-    usually as a developer tool for generated parsers and protocol recognizers. The
-    GitHub repository under adrian-thurston/ragel was created on 2020-03-07 as a public
-    source mirror or continuation point and was archived on 2026-03-06 after development
-    moved into the colm-suite repository, while the older project pages and manuals
-    remain the core user-facing documentation.
+  adoption-history:
+    - >
+      Ragel has long been packaged by major developer-oriented distributions and package
+      managers. The supplied metadata records Homebrew, Debian, Ubuntu, Fedora, Arch,
+      Alpine, Nix, MacPorts, openSUSE, and Scoop packages.
+    - >
+      The project remains relevant in systems software because generated machines have
+      no runtime dependency and can be integrated into host-language programs.
+  package-nerd-significance:
+    - >
+      Ragel occupies an unusual middle ground between regular expressions, lexer
+      generators, and hand-written parsers: actions are attached directly to transitions
+      in deterministic finite-state machines.
+    - >
+      Package maintainers encounter Ragel both as a developer tool and as a build-time
+      generator embedded in source projects. Its Graphviz output is particularly useful
+      for inspecting generated automata and diagnosing unintended nondeterminism.
+  project-history:
+    - >
+      Adrian Thurston created Ragel as a compiler for executable finite-state machines
+      described with regular-language and state-chart operators. It became capable of
+      embedding host-language actions directly into generated machines.
+    - >
+      Ragel 6 remains the stable GPL-licensed line, while Ragel 7 moved into the unified
+      Colm Suite and uses an MIT-style license. The former standalone repository was
+      archived after development moved to colm-suite.
+  related-projects:
+    - Colm
+    - Graphviz
+  sources:
+    - https://github.com/adrian-thurston/colm-suite
+    - https://github.com/adrian-thurston/ragel
+    - https://www.colm.net/files/colm-suite/2026.08/ragel-guide.html
+    - https://www.colm.net/open-source/ragel/
+    - source_facts.package-manager
+  summary:
+    - >
+      Ragel is a compiler that turns regular-language and state-chart descriptions into
+      executable finite-state machines with embedded actions.
+  timeline:
+    - >
+      2009: Ragel 6.4 returned the project to a single executable after an earlier
+      frontend/backend split.
+    - >
+      2026: The standalone Ragel repository was archived after development moved to the
+      Colm Suite.
+    - >
+      2026: The official site listed Ragel 6.11 as stable and Ragel 7.1 as part of the
+      calendar-versioned Colm Suite.
+  usage:
+    - >
+      Developers embed Ragel specifications in host-language source, run the compiler,
+      and compile the generated C, C++, assembly, or other supported output as part of
+      their build.
+    - >
+      Typical applications include protocol implementations, data-format parsers,
+      lexical analyzers, and input validation. Ragel can also emit Graphviz DOT or XML
+      for inspection and downstream tooling.
+related-packages:
+  - id: brew:graphviz
+    reason: >
+      Ragel can emit Graphviz DOT output, making Graphviz useful for visualizing and
+      debugging generated state machines.
+    rel: adjacent_workflow
+    sources:
+      - https://www.colm.net/files/colm-suite/2026.08/ragel-guide.html
+      - https://graphviz.org/documentation/
 tags:
   - cli
   - code-generation
@@ -67,14 +103,10 @@ provenance:
     - Official Ragel homepage links ragel-guide-6.10.pdf as the stable guide.
     - source_facts.homepage is the official Ragel project page.
   history-sources:
-    - https://www.colm.net/open-source/ragel/
-    - https://www.colm.net/files/ragel/ragel-guide-6.10.pdf
+    - https://github.com/adrian-thurston/colm-suite
     - https://github.com/adrian-thurston/ragel
-    - https://api.github.com/repos/adrian-thurston/ragel
-    - https://github.com/mongrel/mongrel
-    - https://rubytalk.org/t/ann-hpricot-0-1-quick-cinchy-html-parsing/28624
-    - https://groups.google.com/g/cukes/c/usj_xgK0aKg
-    - https://formulae.brew.sh/formula/ragel
+    - https://www.colm.net/files/colm-suite/2026.08/ragel-guide.html
+    - https://www.colm.net/open-source/ragel/
     - source_facts.package-manager
   repo-sources:
     - >
