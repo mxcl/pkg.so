@@ -7,36 +7,85 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    GNU Recode is an older GNU text-conversion program and library for converting files
-    between character sets and surface encodings. The Recode NEWS file carries Free
-    Software Foundation copyright years beginning in 1993, and the AUTHORS file credits
-    Francois Pinard as the original program author, with assigned contributions from
-    Ulrich Drepper, Bruno Haible, Linus Walleij, Otfried Cheong, and Reuben Thomas.
-  - >
-    Recode's historical niche is broader than a simple iconv front end. Its
-    documentation says the library recognizes or produces more than 200 character sets,
-    or about 300 when combined with an iconv library, and can transliterate between many
-    pairs. When exact transliteration is not possible, it can drop offending characters
-    or use approximations. Earlier GNU documentation and GnuWin32 packaging described
-    roughly 150 character sets, showing how its coverage expanded over time.
-  - >
-    Version 3.7, with work attributed to Francois Pinard in March 2008 and Reuben Thomas
-    in January 2018, marked a significant maintenance refresh. The NEWS file records new
-    converters, removal of bundled libiconv in favor of an external iconv library when
-    available, removal of older conversion strategies, and many bug fixes. Later 3.7.x
-    releases focused on build-system modernization, Python 3 tests, file-handling fixes,
-    iconv transliteration behavior, diagnostics, and packaging cleanups; Homebrew
-    packages version 3.7.15 from the rrthomas GitHub releases.
-  - >
-    Practitioners use Recode when dealing with legacy text archives, localized data,
-    non-UTF-8 files, transliteration, and line-ending or surface transformations that
-    are awkward with plain iconv. Its command-line request syntax expresses a source and
-    destination encoding or surface, while the library form allows programs to embed the
-    same conversion machinery. Its distribution across GNU-era Unix systems, Debian and
-    Ubuntu library packages, Homebrew, MacPorts, Nix, Alpine, Fedora, Arch, and openSUSE
-    reflects a mature utility whose main relevance is compatibility with older or
-    heterogeneous text encodings.
+  adoption-history:
+    - >
+      Recode has long been distributed as both a command-line program and a reusable
+      conversion library. The supplied package facts record availability through
+      Homebrew, Alpine, Debian, Ubuntu, Fedora-family systems, Arch Linux, Nix,
+      MacPorts, and openSUSE.
+    - >
+      Modern maintenance restored and extended the historical package rather than
+      replacing its request-language model, preserving compatibility with established
+      scripts while integrating external iconv support.
+  package-nerd-significance:
+    - >
+      Recode is a classic text-processing package from the era when moving data among
+      regional encodings and presentation surfaces was routine package-maintenance work.
+      Its conversion request language and transliteration behavior remain useful when a
+      simple one-source, one-target iconv invocation is insufficient.
+  project-history:
+    - >
+      François Pinard wrote the Recode program and library, substantially reusing
+      character tables developed by Keld Simonsen. The project supports conversion among
+      hundreds of character sets and can combine its own tables with an installed iconv
+      library.
+    - >
+      After a long 3.6 line, Reuben Thomas completed and maintained the 3.7 series,
+      modernizing the build system, separating Recode from its historical GNU and Free
+      Recode names, and continuing portability and conversion fixes.
+  related-projects:
+    - >
+      GNU libiconv extends the set of conversions available to Recode when detected at
+      build time.
+    - >
+      Enca can detect an input encoding and documents GNU Recode as an optional
+      conversion backend.
+  sources:
+    - https://github.com/rrthomas/recode#readme
+    - https://github.com/rrthomas/recode/blob/master/NEWS
+    - https://github.com/rrthomas/recode/blob/master/doc/recode.texi
+    - source_facts.package-manager
+  summary:
+    - >
+      Recode is a command-line program and library for converting and transliterating
+      files among character sets and textual surfaces.
+  timeline:
+    - >
+      2001-01: Recode 3.6 integrated portable libiconv and substantially expanded Asian
+      character-set support.
+    - >
+      2018-01: Recode 3.7 modernized the build system and standardized the project name
+      as Recode.
+    - '2022-01: Recode 3.7.11 restored transliteration through iconv.'
+    - '2025-03: Recode 3.7.15 delivered library-lifetime and build-system fixes.'
+  usage:
+    - >
+      Users express a source and destination encoding or surface as a Recode request and
+      apply it to files or streams. The tool can transliterate, approximate, or discard
+      characters when exact conversion is unavailable, depending on the selected
+      options.
+    - >
+      Recode is especially useful for batch conversion of legacy text and for
+      transformations involving its broader request language. An installed iconv
+      implementation expands its available character-set coverage.
+related-packages:
+  - id: brew:libiconv
+    reason: >
+      Install GNU libiconv alongside Recode when additional character-set coverage is
+      needed, since Recode officially uses an available external iconv library to extend
+      its conversions.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/rrthomas/recode#readme
+      - https://www.gnu.org/software/libiconv/
+  - id: brew:enca
+    reason: >
+      Use Enca before or with Recode when unknown legacy text encodings must first be
+      detected; Enca officially documents GNU Recode as an optional conversion backend.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/Project-OSS-Revival/enca#readme
+      - https://github.com/rrthomas/recode#readme
 category: developer-tools
 package-manager:
   apk: recode
