@@ -6,28 +6,69 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Qt Serial Bus is the Qt module for industrial serial-bus protocols, chiefly CAN bus
-    and Modbus. The API appeared in the Qt 5 line as a technology preview: Qt 5.6
-    documentation described the serial-bus classes as introduced in Qt 5.6, and Qt 5.6
-    release material listed Qt Serial Bus as a technology-preview module for CAN and
-    Modbus backends. Later Qt 5 documentation describes the module as introduced in Qt
-    5.8, reflecting its transition from preview status into the regular module set.
-  - >
-    The module's ecosystem role is to give embedded, automotive, industrial, and
-    test-equipment applications a Qt-style abstraction over bus adapters. Rather than
-    writing directly to SocketCAN, vendor DLLs, or platform file descriptors, developers
-    use QCanBus, QCanBusDevice, QCanBusFrame, and Modbus classes behind plugin backends.
-    Qt documentation describes the module as supporting CAN and Modbus and shows both
-    CMake integration with Qt6::SerialBus and qmake integration through QT += serialbus.
-  - >
-    Practitioners use Qt Serial Bus to build GUI tools, telemetry applications,
-    diagnostics utilities, and embedded controllers that send and receive CAN frames or
-    Modbus messages while staying in Qt's event-driven signal/slot model. Development
-    often starts with a virtual or vendor CAN backend, then swaps backend names and
-    connection parameters for production hardware. Homebrew distributes the module
-    separately as qtserialbus and exposes canbusutil, which fits the Qt 6 packaging
-    model where many add-on modules are installable apart from qtbase.
+  adoption-history:
+    - >
+      The module continued from Qt 5 into Qt 6 with general source compatibility. Qt's
+      porting guidance says most existing users should require no changes or only minor
+      ones.
+  package-nerd-significance:
+    - >
+      Distribution packaging isolates this specialized Qt module from the framework's
+      base libraries, letting developers install CAN and Modbus support only where an
+      industrial or embedded application needs it.
+    - >
+      Its plugin-based CAN architecture matters for systems work because applications
+      can use a common Qt API while selecting an appropriate device backend at runtime.
+  project-history:
+    - >
+      Qt Serial Bus was created as Qt's common API layer for industrial serial buses.
+      Its documented scope centers on CAN bus and Modbus, distinct from the
+      RS-232-oriented Qt Serial Port module.
+    - >
+      During the Qt 6 transition, the module gained CMake support alongside qmake and
+      received targeted API changes to CAN factories, device configuration keys, and
+      Modbus client/server terminology.
+  related-projects:
+    - Qt Base supplies the core QObject and plugin infrastructure used by Qt Serial Bus.
+    - >
+      Qt Serial Port is a separate Qt module for hardware and virtual serial ports
+      rather than industrial CAN and Modbus protocols.
+  sources:
+    - https://doc.qt.io/qt-6/qcanbus.html
+    - https://doc.qt.io/qt-6/qtserialbus-changes-qt6.html
+    - https://doc.qt.io/qt-6/qtserialbus-index.html
+    - https://doc.qt.io/qt-6/topics-network-connectivity.html
+  summary:
+    - >
+      Qt Serial Bus is a Qt module for accessing industrial bus systems through C++ APIs
+      and plugins, with official support centered on CAN bus and Modbus.
+  timeline:
+    - 'Qt 5: Qt Serial Bus was available as an industrial-bus module.'
+    - >
+      Qt 6: The module added CMake support while retaining broad source compatibility
+      with its Qt 5 API.
+    - >
+      Qt 6.5: APIs were added for decoding signals from raw CAN frames and encoding user
+      data into frames.
+  usage:
+    - >
+      Developers link the `SerialBus` component into Qt applications, enumerate CAN
+      plugins and interfaces, create devices through `QCanBus`, and exchange CAN frames
+      or communicate with Modbus devices.
+    - >
+      The packaged `canbusutil` executable is useful for command-line CAN inspection and
+      testing, while application code uses the module's libraries and device-backend
+      plugins.
+related-packages:
+  - id: brew:qtbase
+    reason: >
+      Install Qt Base alongside Qt Serial Bus when building applications, because the
+      bus API uses Qt Core's QObject infrastructure and loads CAN implementations as
+      plugins.
+    rel: adjacent_workflow
+    sources:
+      - https://doc.qt.io/qt-6/qcanbus.html
+      - https://doc.qt.io/qt-6/qtcore-index.html
 tags:
   - c-plus-plus
   - can-bus
@@ -45,13 +86,10 @@ provenance:
   docs-sources:
     - Official Qt Serial Bus documentation.
   history-sources:
-    - https://wiki.qt.io/New_Features_in_Qt_5.6
-    - >
-      https://stuff.mit.edu/afs/athena/software/texmaker_v5.0.2/qt57/doc/qtserialbus/qtserialbus-module.html
-    - https://felgo.com/doc/qt5/qtserialbus-module/
+    - https://doc.qt.io/qt-6/qcanbus.html
+    - https://doc.qt.io/qt-6/qtserialbus-changes-qt6.html
     - https://doc.qt.io/qt-6/qtserialbus-index.html
-    - https://doc.qt.io/qt-6/qtcanbus-backends.html
-    - https://formulae.brew.sh/formula/qtserialbus
+    - https://doc.qt.io/qt-6/topics-network-connectivity.html
   repo-sources:
     - Official Qt code browser page for qt/qtserialbus.git.
   tags-sources:

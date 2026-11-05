@@ -8,36 +8,89 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Qt Tools is the distribution bundle for long-lived Qt developer utilities such as
-    Designer, Linguist, Assistant, qdbus tools, diagnostic utilities, and related
-    command-line helpers. Its history reaches back into the early Qt desktop-development
-    workflow rather than a single new module launch. Qt 3.0 release material described
-    Qt Designer as having grown from the pure dialog editor of Qt 2.2 into a fuller GUI
-    design tool, and it introduced Qt Linguist and Qt Assistant as separate applications
-    for translation and documentation browsing.
-  - >
-    The Qt 3.0 tooling model established patterns that remain recognizable: Designer
-    stores forms as .ui files and connects to programmed behavior through Qt's object
-    model; Linguist pairs the GUI translation editor with lupdate and lrelease to
-    extract translatable strings into .ts files and compile .qm message catalogs;
-    Assistant provides indexed, searchable help for Qt and application documentation.
-    These tools made Qt application development more than a library API: they formed a
-    workflow for designing widgets, localizing applications, and shipping documentation.
-  - >
-    In Qt 6 documentation, Qt Widgets Designer is still described as the WYSIWYG tool
-    for building Qt Widgets interfaces, while Qt Quick and Qt Design Studio serve
-    QML-first UI design. Qt Linguist documentation frames the tools for release
-    managers, translators, and developers translating C++ and Qt Quick applications. Qt
-    Assistant remains the help viewer used with Qt documentation collections and
-    application help systems.
-  - >
-    Practitioners install qttools when they need the classic desktop-development
-    utilities without treating them as part of qtbase. Homebrew packages qttools
-    separately and includes executables such as assistant, designer, linguist, lupdate,
-    lrelease, qdbusviewer, qtdiag, and qtplugininfo. The split is useful for CI images,
-    language-binding users, and developers who use Qt Designer or Linguist with PyQt,
-    PySide, C++, or mixed Qt projects.
+  adoption-history:
+    - >
+      The tools cover distinct roles across the Qt application lifecycle: developers
+      design widget forms, release managers extract and compile translations,
+      translators work in Linguist, and teams browse or embed Qt Help collections
+      through Assistant.
+    - >
+      Qt's localization tooling supports both C++ and Qt Quick projects, so the same
+      `lupdate`, Linguist, and `lrelease` workflow spans the framework's widget and QML
+      application styles.
+  package-nerd-significance:
+    - >
+      The Homebrew formula is a toolbox package rather than one narrowly scoped program.
+      It exposes GUI applications and numerous command-line utilities, allowing headless
+      build systems to use translation and diagnostic commands while desktop developers
+      use Designer, Assistant, and Linguist.
+    - >
+      Packaging these tools separately from Qt Base keeps application-development
+      utilities and build-host commands out of minimal Qt runtime installations.
+  project-history:
+    - >
+      Qt Tools collects mature utilities used to design, translate, inspect, document,
+      test, and deploy Qt applications. Its best-known components include Qt Widgets
+      Designer, Qt Linguist, and Qt Assistant.
+    - >
+      In the modern translation workflow, `lupdate` extracts translatable text into TS
+      files, translators edit them with Linguist, and `lrelease` compiles them into QM
+      files for applications. Designer produces widget UI forms, while Assistant reads
+      searchable Qt Help collections.
+  related-projects:
+    - >
+      Qt Base provides the Widgets, Core, GUI, and Help foundations used by Designer and
+      Assistant workflows.
+    - >
+      Qt Declarative provides Qt QML and Qt Quick; the Qt Tools localization commands
+      process QML strings as well as C++ strings.
+  sources:
+    - https://doc.qt.io/qt-6/linguist-creating-ts-files.html
+    - https://doc.qt.io/qt-6/qtassistant-index.html
+    - https://doc.qt.io/qt-6/qtdesigner-manual.html
+    - https://doc.qt.io/qt-6/qtlinguist-index.html
+    - https://doc.qt.io/tools.html
+  summary:
+    - >
+      Qt Tools is the Qt project's collection of application-development utilities,
+      including GUI design, localization, help viewing, D-Bus inspection, diagnostics,
+      and plugin inspection tools.
+  timeline:
+    - >
+      Qt 6: The tool collection continued Qt's Designer, Linguist, and Assistant
+      workflows under the framework's CMake-era development stack.
+    - >
+      Current workflow: Linguist tools support both Qt C++ and Qt Quick applications and
+      can process TS and XLIFF translation data.
+  usage:
+    - >
+      Use Designer to build Qt Widgets interfaces in `.ui` files, Assistant to browse or
+      embed documentation stored in Qt Help format, and Linguist to translate TS
+      catalogs.
+    - >
+      For automated localization, run `lupdate` to refresh TS files and `lrelease` to
+      generate the QM files loaded by applications. Other packaged commands inspect
+      D-Bus services, Qt installations, plugins, pixels, and distance fields.
+related-packages:
+  - id: brew:qtbase
+    reason: >
+      Use Qt Base with Qt Tools when Designer-created forms target Qt Widgets or
+      Assistant displays Qt Help content built on Qt's core GUI and help libraries.
+    rel: adjacent_workflow
+    sources:
+      - https://doc.qt.io/qt-6/qtdesigner-manual.html
+      - https://doc.qt.io/qt-6/qtassistant-index.html
+      - https://doc.qt.io/qt-6/qtwidgets-index.html
+  - id: brew:qtdeclarative
+    reason: >
+      Use Qt Declarative with Qt Tools when localizing QML and Qt Quick applications,
+      because `lupdate` and `lrelease` support the same translation workflow used for
+      C++ applications.
+    rel: adjacent_workflow
+    sources:
+      - https://doc.qt.io/qt-6/localization.html
+      - https://doc.qt.io/qt-6/qtlinguist-index.html
+      - https://doc.qt.io/qt-6/qtquick-index.html
 tags:
   - c-plus-plus
   - cli
@@ -55,12 +108,11 @@ provenance:
   docs-sources:
     - Official Qt Designer, Qt Linguist, and Qt Assistant documentation.
   history-sources:
-    - https://web.mit.edu/~firebird/arch/sun4x_59/doc/html/keyfeatures30.html
+    - https://doc.qt.io/qt-6/linguist-creating-ts-files.html
+    - https://doc.qt.io/qt-6/qtassistant-index.html
     - https://doc.qt.io/qt-6/qtdesigner-manual.html
     - https://doc.qt.io/qt-6/qtlinguist-index.html
-    - https://doc.qt.io/qt-6/linguist-manager.html
-    - https://doc.qt.io/qt-6/qtassistant-index.html
-    - https://formulae.brew.sh/formula/qttools
+    - https://doc.qt.io/tools.html
   repo-sources:
     - Official Qt code browser page for qt/qttools.git.
   tags-sources:

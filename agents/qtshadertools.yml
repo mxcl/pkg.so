@@ -6,33 +6,90 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Qt Shader Tools is the producer side of Qt's cross-platform shader pipeline. In Qt
-    6, Qt Quick and Qt Quick 3D run over graphics APIs such as Vulkan, Metal, Direct3D,
-    OpenGL, and OpenGL ES through Qt's Rendering Hardware Interface. Shader Tools
-    supplies the qsb command-line tool, CMake integration, QShader, and QShaderBaker so
-    shaders can be compiled, translated, reflected, serialized, and bundled before they
-    are consumed at run time.
-  - >
-    The module builds on the SPIR-V ecosystem. The qsb tool integrates glslang and
-    SPIRV-Cross, can invoke external tools such as fxc or spirv-opt, emits .qsb
-    packages, and can inspect those packages. The official overview describes the
-    workflow as producing serializable QShader containers, usually stored as .qsb files
-    in the Qt resource system; at run time, Qt chooses the shader variant appropriate
-    for the graphics API in use.
-  - >
-    Practitioners encounter Qt Shader Tools both directly and indirectly. In CMake
-    projects, qt6_add_shaders invokes qsb and adds the generated .qsb files to
-    resources. Qt Quick 3D uses the module internally for shader conditioning and can
-    pre-generate shaders to avoid shipping runtime shader compilers. Developers who
-    write custom ShaderEffect code or custom rendering paths use the toolchain to author
-    in Vulkan-style GLSL, package variants for multiple backends, and keep deployment
-    independent of one graphics API.
-  - >
-    Homebrew packages Qt Shader Tools as qtshadertools with qsb as the visible
-    executable, matching Qt 6's split-module distribution. That packaging matters
-    because many consumers install only the shader compiler pipeline needed by a Qt
-    Quick, Qt Quick 3D, or build-system workflow rather than a full monolithic Qt SDK.
+  adoption-history:
+    - >
+      Qt Quick's Qt 6 rendering model expects custom shaders to be preprocessed with Qt
+      Shader Tools instead of passing OpenGL-style GLSL strings at runtime. That made
+      the toolchain part of the normal custom-shader workflow for Qt Quick applications.
+    - >
+      Qt Quick 3D directly uses the module for runtime shader conditioning and can also
+      pregenerate shaders during builds.
+  package-nerd-significance:
+    - >
+      Qt Shader Tools is the bridge between Qt's high-level cross-platform promise and
+      incompatible native graphics APIs. One Vulkan-style GLSL source can be conditioned
+      into a package containing SPIR-V and suitable GLSL, HLSL, or Metal variants.
+    - >
+      The package exposes `qsb` independently, which is useful in build hosts and CI
+      jobs that generate shader assets without installing a complete Qt development
+      suite.
+  project-history:
+    - >
+      Qt Shader Tools debuted as a new module in Qt 6.0 to support Qt's unified graphics
+      pipeline across Vulkan, Metal, Direct3D, OpenGL, and OpenGL ES.
+    - >
+      The implementation builds on the SPIR-V ecosystem: glslang compiles Vulkan-style
+      GLSL to SPIR-V, SPIRV-Cross translates it to other shading languages, and Qt
+      records reflection data and variants in serialized `.qsb` packages.
+  related-projects:
+    - >
+      Qt Declarative consumes `.qsb` assets in Qt Quick `ShaderEffect` and custom
+      scene-graph materials.
+    - >
+      Qt Quick 3D uses Shader Tools internally for runtime conditioning and build-time
+      shader generation.
+    - SPIRV-Tools supplies `spirv-opt`, which `qsb` can invoke to optimize generated SPIR-V.
+  sources:
+    - https://doc.qt.io/qt-6/qtshadertools-overview.html
+    - https://doc.qt.io/qt-6/qtshadertools-qsb.html
+    - https://doc.qt.io/qt-6/quick-changes-qt6.html
+    - https://doc.qt.io/qt-6/whatsnew60.html
+  summary:
+    - >
+      Qt Shader Tools is Qt's shader-conditioning module and command-line toolchain for
+      converting Vulkan-compatible GLSL into portable shader packages used across Qt's
+      supported graphics APIs.
+  timeline:
+    - 'Qt 6.0: Qt Shader Tools was introduced as a new module for graphics and compute shaders.'
+    - >
+      Qt 6.0: Qt Quick moved custom shader handling to preprocessed `.qsb` packages for
+      graphics-API portability.
+    - >
+      Qt 6.3: The module's runtime library became available under LGPLv3 or GPLv2 as
+      free-software options.
+  usage:
+    - >
+      Run `qsb` directly or use Qt's CMake integration to compile shader sources into
+      `.qsb` files, then ship those files with a Qt Quick application.
+    - >
+      The tool can generate, inspect, extract, replace, or remove variants in a shader
+      package. It can optionally invoke platform tools or `spirv-opt` during
+      conditioning.
+related-packages:
+  - id: brew:qtdeclarative
+    reason: >
+      Use Qt Declarative with Shader Tools when Qt Quick `ShaderEffect` or custom
+      scene-graph materials consume the `.qsb` packages generated by `qsb`.
+    rel: adjacent_workflow
+    sources:
+      - https://doc.qt.io/qt-6/qtshadertools-overview.html
+      - https://doc.qt.io/qt-6/quick-changes-qt6.html
+  - id: brew:qtquick3d
+    reason: >
+      Use Qt Quick 3D with Shader Tools for 3D materials and effects, since Quick 3D
+      directly performs shader conditioning and can pregenerate shaders at build time.
+    rel: adjacent_workflow
+    sources:
+      - https://doc.qt.io/qt-6/qtshadertools-overview.html
+      - https://doc.qt.io/qt-6/qtquick3d-index.html
+  - id: brew:spirv-tools
+    reason: >
+      Install SPIRV-Tools when the `qsb -O` workflow should invoke `spirv-opt` to
+      optimize the SPIR-V stored in a Qt shader package.
+    rel: adjacent_workflow
+    sources:
+      - https://doc.qt.io/qt-6/qtshadertools-qsb.html
+      - https://github.com/KhronosGroup/SPIRV-Tools#readme
 tags:
   - c-plus-plus
   - cli
@@ -50,12 +107,10 @@ provenance:
   docs-sources:
     - Official Qt Shader Tools documentation.
   history-sources:
-    - https://doc.qt.io/qt-6/qtshadertools-index.html
     - https://doc.qt.io/qt-6/qtshadertools-overview.html
     - https://doc.qt.io/qt-6/qtshadertools-qsb.html
-    - https://doc.qt.io/qt-6/qtshadertools-build.html
-    - https://github.com/qt/qtshadertools
-    - https://formulae.brew.sh/formula/qtshadertools
+    - https://doc.qt.io/qt-6/quick-changes-qt6.html
+    - https://doc.qt.io/qt-6/whatsnew60.html
   repo-sources:
     - Official Qt code browser page for qt/qtshadertools.git.
   tags-sources:

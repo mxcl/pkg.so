@@ -7,55 +7,97 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    QuantLib is a free/open-source C++ library for quantitative finance, built for
-    modeling, trading, pricing, and risk management. The project was started in 2000 at
-    RiskMap, later StatPro Italia, after quantitative analysts who had left the
-    interest-rate derivatives desk of Caboto Banca Intesa faced the recurring problem of
-    building another financial library from scratch. Contemporary project histories
-    credit Ferdinando Ametrano's idea of a shared open-source framework, with Luigi
-    Ballabio and other RiskMap colleagues shaping the design and maintenance.
-  - >
-    The first public package appeared in December 2000 under a liberal BSD-style
-    license. That licensing choice became part of QuantLib's adoption story: banks,
-    consultancies, vendors, academics, and individual quants could inspect, extend,
-    benchmark, and embed the code without a copyleft obligation to publish proprietary
-    extensions. QuantLib's own license page explains the modified BSD license as a
-    deliberate way to allow free use of the source and commercial proprietary
-    extensions.
-  - >
-    By 2004, Wilmott Magazine described QuantLib, then approaching its fourth
-    anniversary, as the reference free/open-source C++ library for quantitative finance.
-    The same article emphasized its practical and academic breadth: market conventions,
-    yield-curve bootstrapping, interest-rate models, solvers, PDEs, Monte Carlo methods,
-    exotic options, and VaR. It also reported community signs of adoption, including
-    hundreds of thousands of site views, tens of thousands of downloads, a mailing-list
-    community, and registered developers across countries.
-  - >
-    QuantLib 0.3.7, released July 23, 2004, made Boost a requirement, and QuantLib 1.0.0
-    was released February 24, 2010. The library's long 1.x line continued through
-    regular source releases and language-binding releases, with Python wheels published
-    on PyPI under the QuantLib package name. The C++ core remains the reference
-    implementation, while SWIG-generated modules expose it to C#, Java, Python, and R;
-    related add-ins and external projects connect it to Excel, LibreOffice Calc, R,
-    Java, C#, Julia, Rust, Node.js, and AAD-enabled workflows.
-  - >
-    Practitioners use QuantLib as both production infrastructure and a reference model
-    library. A typical workflow combines calendars, day counters, indexes, term
-    structures, instruments, pricing engines, stochastic processes, and numerical
-    methods to value instruments or compute risk. In teaching and research it reduces
-    the low-level work needed to explore models; in banks and software companies it
-    often serves as base code, a benchmark against internal libraries, or the financial
-    engine under larger systems. Open Source Risk Engine explicitly grew from work
-    developed on QuantLib and describes using QuantLib heavily.
-  - >
-    The ecosystem around QuantLib reflects both C++ library practice and quant-finance
-    tooling. Builds support Unix-like systems, macOS, Windows, and CMake; package
-    managers distribute development libraries, command-line helpers such as
-    quantlib-config, and test executables such as quantlib-test-suite. Homebrew packages
-    QuantLib for macOS and Linux/Homebrew, Debian and Ubuntu expose it as
-    libquantlib0-dev, and PyPI provides Python bindings for users who want QuantLib
-    models from notebooks and Python analytics code.
+  adoption-history:
+    - >
+      By its fourth anniversary, the project described itself as an established
+      reference open-source C++ library for quantitative finance, intended for both
+      practitioners and academics.
+    - >
+      QuantLib developed a wider language ecosystem through a separate SWIG wrapper
+      project. The official site also points users to binary distributions for Python
+      and C#, while the C++ library remains the core implementation.
+    - >
+      Its permissive modified BSD license permits proprietary extensions, an important
+      factor for use in commercial financial software as well as research and education.
+  package-nerd-significance:
+    - >
+      QuantLib is a canonical example of a domain-heavy C++ library that package
+      managers make practical: it combines financial conventions, numerical methods,
+      pricing engines, calendars, term structures, and models that would be costly for
+      each application to reproduce.
+    - >
+      The package also demonstrates the layered nature of scientific packaging. The core
+      C++ library can be installed independently, while SWIG-generated bindings expose
+      it to Python, Java, C#, R, and other environments.
+    - >
+      For reproducible quantitative work, a system package provides shared headers and
+      libraries plus `quantlib-config`, while the test-suite executable gives
+      maintainers a direct post-build validation path.
+  project-history:
+    - >
+      QuantLib was born in 2000 after professionals left the interest-rate derivatives
+      desk at Caboto Banca Intesa to form RiskMap. Ferdinando Ametrano proposed sharing
+      repeated financial-model implementation work as a structured free-software
+      project; Luigi Ballabio became a co-founder and long-term maintainer.
+    - >
+      The project grew into a broad quantitative-finance framework covering instruments,
+      pricing engines, market conventions, yield curves, stochastic models, solvers,
+      Monte Carlo methods, partial differential equations, and risk calculations.
+    - >
+      The project chose a modified BSD license to encourage both open collaboration and
+      commercial adoption, including proprietary extensions.
+  related-projects:
+    - >
+      QuantLib-SWIG maintains language bindings generated with SWIG for using the C++
+      library from languages including Python, Java, C#, R, Ruby, and Perl.
+    - >
+      QuantLibXL is a related project that exposes QuantLib functionality to spreadsheet
+      users.
+  sources:
+    - https://github.com/lballabio/QuantLib-SWIG
+    - https://www.quantlib.org/
+    - https://www.quantlib.org/docs.shtml
+    - https://www.quantlib.org/download.shtml
+    - https://www.quantlib.org/license.shtml
+    - https://www.quantlib.org/press/WilmottQuantLib.pdf
+  summary:
+    - >
+      QuantLib is a free, permissively licensed C++ framework for quantitative finance,
+      created in 2000 to provide a shared implementation of financial instruments,
+      pricing methods, market conventions, numerical techniques, and risk analytics.
+  timeline:
+    - >
+      2000: QuantLib was founded by quantitative-finance professionals associated with
+      RiskMap.
+    - >
+      2004: Near its fourth anniversary, the project was described as an established
+      reference open-source C++ library for quantitative finance.
+    - '2011: The QuantLib Workshop helped inspire the later QuantLib User Meeting series.'
+    - >
+      Present: The core library and its separate SWIG language bindings remain actively
+      maintained.
+  usage:
+    - >
+      C++ applications include QuantLib headers and link the library to construct market
+      term structures, financial instruments, pricing engines, and risk calculations.
+      `quantlib-config` exposes build flags for shell-driven compilation.
+    - >
+      Users who prefer Python, Java, C#, R, and other languages generally consume the
+      separately maintained QuantLib-SWIG bindings or official binary distributions
+      rather than calling the C++ API directly.
+    - >
+      The bundled test suite is useful to package maintainers and source builders for
+      checking numerical behavior after compilation.
+related-packages:
+  - id: brew:swig
+    reason: >
+      Use SWIG when building QuantLib's official multi-language wrapper project, which
+      generates bindings for Python, Java, C#, R, Ruby, Perl, and other supported
+      targets.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/lballabio/QuantLib-SWIG
+      - https://www.swig.org/
 tags:
   - c-plus-plus
   - cli
@@ -88,17 +130,12 @@ provenance:
       Official QuantLib Documentation page links to the QuantLib reference manual on the
       official site.
   history-sources:
+    - https://github.com/lballabio/QuantLib-SWIG
     - https://www.quantlib.org/
+    - https://www.quantlib.org/docs.shtml
+    - https://www.quantlib.org/download.shtml
     - https://www.quantlib.org/license.shtml
-    - https://www.quantlib.org/extensions.shtml
-    - https://www.quantlib.org/install.shtml
     - https://www.quantlib.org/press/WilmottQuantLib.pdf
-    - >
-      https://www.jrvarma.in/papers/2015-08-09-CiSE-Computational-Finance-QuantLib-Python-Accepted-Version.pdf
-    - https://pypi.org/project/QuantLib/
-    - https://opensourcerisk.org/ufaqs/what-is-quantlib/
-    - https://formulae.brew.sh/formula/quantlib
-    - https://github.com/lballabio/QuantLib
   repo-sources:
     - >
       source_facts.repo already has https://github.com/lballabio/QuantLib; per

@@ -7,26 +7,60 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    QuadcastRGB is a small C utility for controlling the RGB lighting on HyperX QuadCast
-    S and Duocast microphones from Unix-like systems. The author's project page
-    describes it as a libusb and usbmon-based tool whose protocol was reverse-engineered
-    from HyperX's Ngenuity software, and the public project metadata dates the work to
-    September 10, 2022. Its scope is intentionally narrow: it fills the gap for users
-    who own the microphones but do not run the vendor's Windows-oriented control stack.
-  - >
-    The project is distributed under GPL-2.0-only and exposes a single command,
-    quadcastrgb. The upstream README and homepage describe it as a program, or
-    driver-like daemon in some modes, for setting microphone lighting modes. Supported
-    usage centers on choosing effects such as solid, blink, cycle, wave, lightning, and
-    pulse, with practical troubleshooting based on USB vendor/product IDs and lsusb
-    output.
-  - >
-    Adoption is niche but concrete: Homebrew packages quadcastrgb with a libusb
-    dependency, which gives macOS and Linux/Homebrew users a one-command install path
-    for a hardware-specific control utility. Practitioners use it in dotfiles, login
-    scripts, shell commands, or lightweight daemon setups to keep microphone lighting
-    consistent without opening vendor software.
+  adoption-history:
+    - >
+      The official installation documentation covers Homebrew, the Arch User Repository,
+      Debian and RPM packages, and standalone macOS binaries, reflecting use across
+      several Unix-like packaging communities.
+    - >
+      Linux and macOS are explicitly reported as tested. The project also describes a
+      FreeBSD build path but marks full FreeBSD testing as unfinished.
+  package-nerd-significance:
+    - >
+      QuadcastRGB fills a device-specific gap left by vendor RGB software on Unix-like
+      systems. It offers a small scriptable CLI and daemon instead of requiring a
+      proprietary desktop control suite.
+    - >
+      Its direct libusb approach and documented udev rule make it especially relevant to
+      Linux hardware-control packaging, where device permissions are part of making an
+      installed command usable without root.
+  project-history:
+    - >
+      QuadcastRGB was developed as a free-software substitute for controlling the
+      lighting features of supported HyperX QuadCast and DuoCast microphones on
+      Unix-like systems.
+    - >
+      Support grew beyond the original QuadCast S scope to include DuoCast, QuadCast 2,
+      and QuadCast 2S hardware, although the newer models have documented
+      lighting-control limitations.
+  related-projects:
+    - >
+      HyperX NGENUITY is the vendor application whose microphone-lighting function
+      QuadcastRGB aims to provide on Unix-like systems.
+    - >
+      libusb supplies the userspace USB communication layer used to access supported
+      microphones.
+  sources:
+    - https://github.com/Ors1mer/QuadcastRGB#readme
+    - https://ors1mer.xyz/quadcastrgb.html
+  summary:
+    - >
+      QuadcastRGB is a device-specific command-line program and daemon for controlling
+      RGB lighting or brightness on supported HyperX QuadCast and DuoCast microphones
+      from Unix-like systems.
+  timeline:
+    - 'Initial scope: The project provided Unix-like RGB control for the HyperX QuadCast S.'
+    - 'Later development: Support expanded to DuoCast, QuadCast 2, and QuadCast 2S devices.'
+  usage:
+    - >
+      Invoke `quadcastrgb` with modes such as solid, blink, cycle, wave, lightning, or
+      pulse and optional colors or brightness. Upper and lower lighting zones can be
+      controlled separately on supported hardware.
+    - >
+      On Linux, users may need an official documented udev rule and group membership for
+      non-root USB access. The program normally runs as a daemon; the macOS build is the
+      documented exception.
+related-packages: []
 tags:
   - cli
   - hyperx
@@ -57,11 +91,8 @@ provenance:
       Official repository README provides examples, installation, compilation, and FAQ
       documentation.
   history-sources:
-    - https://ors1mer.xyz/
+    - https://github.com/Ors1mer/QuadcastRGB#readme
     - https://ors1mer.xyz/quadcastrgb.html
-    - https://github.com/Ors1mer/QuadcastRGB
-    - https://gitlab.com/Ors1mer/QuadcastRGB
-    - https://formulae.brew.sh/formula/quadcastrgb
   repo-sources:
     - >
       Official QuadcastRGB homepage links to GitHub and GitLab mirrors; GitHub
