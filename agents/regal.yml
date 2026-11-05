@@ -11,26 +11,76 @@ config-file-location:
     - ~/.config/regal/config.yaml
 credentials-file-location: null
 history:
-  - >
-    Regal is the Open Policy Agent project's linter, debugger, and language server for
-    Rego. The GitHub repository was created on January 23, 2023, and its first alpha
-    release was published on May 23, 2023. Its introduction tied the tool to the
-    maturing policy-as-code ecosystem: Rego policy authors needed more than the opa
-    executable's parser and evaluator, especially when policy repositories grew into
-    shared libraries with style, correctness, and performance expectations.
-  - >
-    The project expanded the Rego authoring loop from batch linting to editor and
-    pipeline integration. Its rules cover bugs, idioms, imports, performance, style,
-    testing, and custom policies; the language server brings lint diagnostics,
-    completion, hover information, and go-to-definition into editors such as VS Code,
-    Neovim, Zed, and Helix. Regal's documentation also emphasizes CI/CD usage so
-    organizations can enforce rule sets on commits and pull requests.
-  - >
-    Packaging follows the cloud-native CLI pattern: release binaries from GitHub, a
-    container image under the Open Policy Agent namespace, and package-manager entries
-    including Homebrew. Practitioners usually run regal lint against policy directories,
-    introduce it into CI after tuning noisy style categories, and use the LSP when
-    writing Rego interactively.
+  adoption-history:
+    - >
+      Regal moved from a standalone Rego linter into the Open Policy Agent project and
+      broader Rego authoring workflow. Its official adopters page records use by
+      open-source projects, organizations, editor and CI integrations, and package
+      ecosystems including Homebrew, Nix, pkgsrc, Alpine Linux, and Mason.
+  package-nerd-significance:
+    - >
+      Regal gives Rego the kind of dedicated linting and language-server tooling
+      familiar from mature programming-language ecosystems. Package users get one binary
+      that supports local linting, machine-readable CI formats, editor diagnostics,
+      completion, navigation, formatting assistance, evaluation, and debugging.
+  project-history:
+    - >
+      Regal emerged in 2023 as a purpose-built linter for Rego and subsequently expanded
+      into a language server and debugging companion. Official release notes record its
+      move into the Open Policy Agent project, after which its documentation and
+      Homebrew distribution moved under the OPA namespace.
+  related-projects:
+    - >
+      Regal uses Open Policy Agent's Rego APIs and syntax model. It complements OPA's
+      evaluator and tools such as Conftest whose Rego policy repositories can be linted
+      by Regal.
+  sources:
+    - https://github.com/open-policy-agent/regal/releases
+    - https://www.openpolicyagent.org/ecosystem/by-feature/go-integration
+    - https://www.openpolicyagent.org/projects/regal
+    - https://www.openpolicyagent.org/projects/regal/adopters
+    - https://www.openpolicyagent.org/projects/regal/cicd
+  summary:
+    - >
+      Regal is the Open Policy Agent project's linter and language server for Rego,
+      covering correctness, idioms, performance, style, testing, editor assistance, and
+      CI enforcement.
+  timeline:
+    - >
+      2023: Regal was publicly introduced as a Rego linter and presented to the
+      cloud-native community.
+    - >
+      2025: Regal became part of the Open Policy Agent project and moved its
+      documentation and package guidance under OPA.
+    - >
+      Later development: The project expanded linting into language-server and
+      debug-adapter workflows.
+  usage:
+    - >
+      Run `regal lint` against Rego files or directories, commit project settings in
+      `.regal/config.yaml` or `.regal.yaml`, and use the user-level configuration for
+      personal defaults. Regal also runs as a language server in supported editors and
+      emits GitHub, SARIF, JUnit, JSON, and other formats for CI systems.
+related-packages:
+  - id: brew:opa
+    reason: >
+      Use OPA alongside Regal to evaluate and test the Rego policies that Regal lints;
+      OPA is the general-purpose policy engine, while Regal specializes in authoring
+      feedback and static analysis.
+    rel: adjacent_workflow
+    sources:
+      - https://www.openpolicyagent.org/projects/regal
+      - https://www.openpolicyagent.org/docs
+      - https://www.openpolicyagent.org/ecosystem/by-feature/go-integration
+  - id: brew:conftest
+    reason: >
+      Use Regal to lint the Rego policies consumed by Conftest, which applies those
+      policies to structured configuration and infrastructure files in local and CI
+      checks.
+    rel: adjacent_workflow
+    sources:
+      - https://www.openpolicyagent.org/projects/regal/adopters
+      - https://www.conftest.dev/
 tags:
   - cli
   - language-server
@@ -62,12 +112,11 @@ provenance:
       https://www.openpolicyagent.org/projects/regal and include language-server
       documentation.
   history-sources:
-    - https://github.com/open-policy-agent/regal
-    - https://api.github.com/repos/open-policy-agent/regal
     - https://github.com/open-policy-agent/regal/releases
+    - https://www.openpolicyagent.org/ecosystem/by-feature/go-integration
     - https://www.openpolicyagent.org/projects/regal
-    - https://www.openpolicyagent.org/projects/regal/language-server
-    - https://formulae.brew.sh/formula/regal
+    - https://www.openpolicyagent.org/projects/regal/adopters
+    - https://www.openpolicyagent.org/projects/regal/cicd
   repo-sources:
     - >
       source_facts.repo already contains https://github.com/open-policy-agent/regal; per
