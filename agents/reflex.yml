@@ -6,25 +6,77 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Reflex is a Go command-line file watcher by Caleb Spare. Its GitHub repository was
-    created on May 21, 2013, and the project describes itself as a small tool that
-    watches a directory and reruns a command when matching files change. That placed it
-    in the same developer-tool niche as language-specific reloaders, but with a
-    deliberately generic Unix-style interface: users provide a command, then select
-    files with globs or regular expressions.
-  - >
-    Practitioners use reflex for feedback loops that are too project-specific for a
-    framework reloader: rebuilding C code when .c files change, compiling CoffeeScript
-    or SCSS assets, rerunning tests, or restarting a long-lived development server with
-    the service mode. Its configuration-file support lets one reflex process supervise
-    several watch commands, which made it useful for polyglot web application
-    directories where build, lint, and server processes each react to different paths.
-  - >
-    Distribution has remained simple: binaries are published from GitHub releases, Go
-    users can install it with go install, and Homebrew packages it as the reflex
-    formula. The project is especially recognizable in Go and macOS/Linux development
-    workflows as a compact file-change runner rather than a build system or task runner.
+  adoption-history:
+    - >
+      Reflex is distributed through Homebrew and, according to the supplied metadata,
+      Alpine, Debian, Ubuntu, MacPorts, and Nix. Upstream also publishes binaries and
+      supports installation through Go tooling.
+    - >
+      Its language-neutral command interface helped it fit into polyglot development
+      directories without requiring a framework plugin or language-specific runtime.
+  package-nerd-significance:
+    - >
+      Reflex represents the compact Unix-style file-watcher category: a single
+      executable turns filesystem events into repeatable build, lint, test,
+      asset-compilation, or server-restart loops. Its configuration mode can supervise
+      several different watches without becoming a general build system.
+  project-history:
+    - >
+      Caleb Spare created Reflex as a small Go tool for watching a directory and
+      rerunning commands when selected files change. The public repository dates to
+      2013.
+    - >
+      The project remained deliberately generic. It added glob and regular-expression
+      filtering, event batching, filename substitution, service restart behavior,
+      simultaneous watches from a configuration file, and efficient native filesystem
+      watching on Linux and macOS.
+  related-projects:
+    - >
+      The official README explicitly lists entr and several other command rerunners as
+      competitors, emphasizing Reflex's dependency-free, language-neutral interface and
+      ability to pass the changed filename to commands.
+  sources:
+    - https://github.com/cespare/reflex#readme
+    - https://github.com/cespare/reflex/releases
+    - source_facts.package-manager
+  summary:
+    - >
+      Reflex is a Go command-line utility that watches a directory and reruns or
+      restarts commands when matching files change.
+  timeline:
+    - '2013: The public Reflex repository was established.'
+    - >
+      Reflex subsequently gained configuration-file support for running multiple watches
+      from one process.
+    - '2026: Upstream continued publishing packaged releases for Linux and macOS.'
+  usage:
+    - >
+      Use glob or regular-expression filters to choose relevant changes, then provide
+      the command to run. Service mode starts a long-running process immediately and
+      restarts it after matching changes.
+    - >
+      For multiple watches, pass an explicitly selected file with `--config` or `-c`.
+      The documentation does not define a default configuration-file location.
+related-packages:
+  - id: brew:entr
+    reason: >
+      Choose entr for a minimal stdin-driven kqueue/inotify workflow that composes with
+      `find` or `ls`; choose Reflex for recursive matching, changed-file substitution,
+      and multiple watches in one configuration.
+    rel: alternative
+    sources:
+      - https://github.com/cespare/reflex#readme
+      - https://github.com/eradman/entr#readme
+  - id: brew:watchexec
+    reason: >
+      Choose watchexec when Windows support, project ignore-file discovery, or advanced
+      process-group controls matter; choose Reflex for its simpler Linux/macOS interface
+      and multi-watch configuration files.
+    rel: alternative
+    sources:
+      - https://github.com/cespare/reflex#readme
+      - https://github.com/watchexec/watchexec#readme
+      - https://watchexec.github.io/docs/
 tags:
   - automation
   - cli
@@ -52,10 +104,9 @@ provenance:
       No dedicated official docs site was identified; official GitHub README provides
       installation, usage, options, examples, and notes.
   history-sources:
-    - https://github.com/cespare/reflex
-    - https://api.github.com/repos/cespare/reflex
+    - https://github.com/cespare/reflex#readme
     - https://github.com/cespare/reflex/releases
-    - https://formulae.brew.sh/formula/reflex
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo is already populated with https://github.com/cespare/reflex; per
@@ -71,6 +122,6 @@ category-path:
   - automation
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high

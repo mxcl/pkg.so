@@ -7,34 +7,69 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    redwax-tool is the certificate conversion utility in the Redwax Project, a Commons
-    Conservancy programme focused on modular web-security tools. Commons Conservancy
-    describes Redwax as small, modular security components for services such as
-    certificate authorities, SPKAC and SCEP issuance, CRLs, OCSP, and timestamping, with
-    a goal of keeping the security footprint and dependency count low.
-  - >
-    The tool's own documentation defines it as a universal certificate conversion tool:
-    read certificates, keys, and CRLs from selected sources, filter the material of
-    interest, and write certificates and keys to chosen destinations. The Bitbucket
-    project description says redwax-tool converts certificates and keys across formats
-    and crypto libraries, and the README emphasizes one-line conversion across as many
-    certificate databases and formats as possible.
-  - >
-    Practitioners use redwax-tool for PKI migration and operational certificate
-    handling. Official examples cover PEM to PKCS12, PEM to NSS database, PEM to PKCS11
-    smartcard, and combined output to PKCS12, NSS, and PKCS11 in one invocation. Inputs
-    include PEM files, PKCS12 files, and PKCS11 smartcards; outputs include PEM, NSS
-    certificate databases, PKCS12 files, PKCS11 smartcards, and metadata formats such as
-    YAML, XML, and JSON.
-  - >
-    The public distribution directory shows the 0.9.x release series appearing from
-    February 26, 2023 through February 27, 2025, followed by redwax-tool 1.0.0 on July
-    7, 2025. Source is hosted in Redwax's public Bitbucket with a Subversion repository
-    of record, Jira issue tracking, mailing lists, and Jenkins CI. Homebrew packages
-    version 1.0.0 with dependencies including APR, ldns, libical, NSS, OpenSSL 3,
-    p11-kit, and unbound, matching the tool's cross-library certificate-conversion
-    scope.
+  adoption-history:
+    - >
+      The official project news records Redwax Tool becoming available through MacPorts,
+      Homebrew, and Nix in 2025, followed by Fedora packaging. The supplied metadata
+      additionally records a DNF package.
+    - >
+      Its packaging reflects a specialist audience that needs repeatable certificate
+      movement between Unix files, NSS databases, and hardware or software PKCS#11
+      tokens.
+  package-nerd-significance:
+    - >
+      Redwax Tool is notable for treating certificate conversion as a
+      source-filter-destination pipeline rather than a collection of unrelated
+      format-specific commands. It covers PEM, PKCS#12, NSS, PKCS#11, structured
+      metadata, and trust-chain filtering in one CLI.
+  project-history:
+    - >
+      Redwax Tool was added to the Redwax Project in 2021 as a universal certificate
+      conversion utility. Its first public release followed later that year.
+    - >
+      Subsequent releases added certificate verification and ordering features, SSH and
+      DER output, macOS Keychain input, DANE TLSA verification, TLS endpoint retrieval,
+      and wider package-manager distribution.
+  related-projects:
+    - >
+      The tool operates across certificate ecosystems commonly handled separately by
+      OpenSSL, NSS utilities, PKCS#11 clients, and platform keychain tools.
+  sources:
+    - https://redwax.eu/
+    - https://redwax.eu/rt/
+    - https://source.redwax.eu/projects/RT/repos/redwax-tool/browse
+    - source_facts.package-manager
+  summary:
+    - >
+      Redwax Tool is a command-line certificate and key conversion pipeline maintained
+      by the Redwax Project.
+  timeline:
+    - '2021: Redwax Tool was introduced and its first release was published.'
+    - '2023: Output gained SSH public-key and DER certificate support.'
+    - '2024: macOS Keychain input and DANE TLSA verification were added.'
+    - >
+      2025: The 1.0 release added certificate retrieval from TLS endpoints and expanded
+      package distribution.
+  usage:
+    - >
+      Select one or more PEM, PKCS#12, PKCS#11, NSS, Keychain, or network inputs; apply
+      passthrough, search, or verification filters; then write certificates, keys, CRLs,
+      or metadata to the desired destinations.
+    - >
+      Passphrases and token PINs are requested interactively or supplied for the
+      selected input or output. Upstream does not document a fixed credentials-file
+      location.
+related-packages:
+  - id: brew:openssl@3
+    reason: >
+      Choose OpenSSL for ubiquitous PEM and PKCS#12 conversion commands; choose Redwax
+      Tool when one pipeline must also route or filter material through NSS databases
+      and PKCS#11 tokens.
+    rel: alternative
+    sources:
+      - https://redwax.eu/rt/
+      - https://docs.openssl.org/3.6/man1/openssl-pkcs12/
+      - https://docs.openssl.org/3.6/man1/openssl-x509/
 category: security
 package-manager:
   brew: redwax-tool

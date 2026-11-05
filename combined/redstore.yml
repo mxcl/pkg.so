@@ -8,31 +8,57 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    RedStore is Nicholas J. Humfrey's lightweight RDF triplestore written in C on top of
-    the Redland RDF libraries. Database of Databases records the project as originating
-    in the United Kingdom with a 2009 start year, and the GitHub repository was created
-    on July 3, 2010. The project belongs to the Semantic Web tooling generation that
-    exposed RDF stores through HTTP rather than through heavyweight database servers.
-  - >
-    The README defines RedStore as a built-in HTTP server supporting SPARQL 1.0 Query,
-    the SPARQL 1.1 Protocol for RDF, the SPARQL 1.1 Graph Store HTTP Protocol, and
-    SPARQL 1.1 Service Description. Its dependency model is deliberately old-school and
-    small: Redland is the only runtime dependency, with Raptor and Rasqal required
-    through the Redland stack.
-  - >
-    Practitioners use RedStore as a local or lightweight network triplestore. The
-    documented workflow starts a store on a port, optionally binds it to localhost,
-    chooses a Redland storage backend such as hashes, SQLite, MySQL, PostgreSQL, memory,
-    or Virtuoso, and then loads or deletes graphs with HTTP requests. Querying is done
-    over the SPARQL endpoint, making it useful for demos, small RDF services, and
-    Redland-compatible data experiments.
-  - >
-    Packaging history reflects niche but durable availability. RedStore tags run from
-    0.1 through 0.5.4, and Homebrew packages version 0.5.4 with raptor, rasqal, and
-    redland dependencies. Its Homebrew analytics are small compared with general-purpose
-    databases, which matches the project's role as a specialized RDF utility rather than
-    a broad application database.
+  adoption-history:
+    - >
+      The supplied metadata records RedStore packages for Homebrew and Nix. Its
+      deliberately small dependency footprint made it suitable for Unix package
+      collections needing a standalone RDF service without a larger application stack.
+  package-nerd-significance:
+    - >
+      RedStore packages a standards-oriented RDF server around the established Redland C
+      libraries. It is useful to package historians as an example of early Semantic Web
+      infrastructure exposed through conventional Unix tooling and an HTTP interface.
+  project-history:
+    - >
+      Nicholas J. Humfrey created RedStore as a lightweight RDF triplestore written in
+      C. It uses Redland for RDF storage and query functionality while supplying its own
+      built-in HTTP server.
+    - >
+      The project implements SPARQL query and protocol surfaces plus the SPARQL Graph
+      Store HTTP Protocol. Its storage layer can use Redland modules including hashes,
+      memory, SQLite, MySQL, PostgreSQL, and Virtuoso.
+  related-projects:
+    - >
+      Redland is RedStore's only documented runtime dependency and supplies its RDF
+      storage substrate. The repository also documents compatibility with Redland's
+      `rdfproc` utility for offline operations.
+  sources:
+    - https://github.com/njh/redstore#readme
+    - https://librdf.org/
+    - https://www.aelius.com/njh/redstore/
+    - source_facts.package-manager
+  summary:
+    - >
+      RedStore is a lightweight Redland-backed RDF triplestore with a built-in HTTP
+      server and SPARQL interfaces.
+  timeline:
+    - >
+      RedStore was published as a C server by Nicholas J. Humfrey; upstream materials
+      reviewed do not establish a reliable first-release date.
+  usage:
+    - >
+      Run `redstore` with a store name and optional bind address, port, storage type, or
+      initial RDF file. Clients can load, add, delete, and query graphs through HTTP,
+      curl, or a SPARQL query client.
+related-packages:
+  - id: brew:redland
+    reason: >
+      Redland is RedStore's documented runtime dependency and provides the RDF storage
+      modules plus `rdfproc` for offline operations.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/njh/redstore#readme
+      - https://librdf.org/
 category: data
 package-manager:
   brew: redstore
