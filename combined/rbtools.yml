@@ -9,33 +9,67 @@ config-file-location:
     - .reviewboardrc
     - ~/.reviewboardrc
   windows: '%APPDATA%\.reviewboardrc'
-credentials-file-location: null
+credentials-file-location:
+  unix:
+    - ~/.rbtools-cookies
+    - ~/.post-review-cookies.txt
+  windows:
+    - '%HOME%\.rbtools-cookies'
+    - '%HOME%\.post-review-cookies.txt'
 history:
-  - >
-    RBTools is the command-line and Python API companion to Review Board and RBCommons.
-    It began as tooling centered on `post-review`, a script for turning a source-control
-    diff into a Review Board review request, then expanded into a suite for posting,
-    updating, landing, patching, and querying review work from a developer's checkout.
-  - >
-    A major transition arrived with RBTools 0.5 on March 19, 2013. That release
-    introduced the `rbt` command as a git-like dispatcher with subcommands such as `rbt
-    post`, `rbt diff`, `rbt patch`, and `rbt status`, and it introduced a central Python
-    API for writing scripts and applications against Review Board's web API. The release
-    notes explicitly positioned `rbt post` as the successor to `post-review`.
-  - >
-    RBTools 0.6, released April 7, 2014, simplified Git and Mercurial posting by
-    accepting native revisions and revision ranges, added automatic guessing of review
-    summaries and descriptions for new review requests, and removed support for the old
-    `post-review` command. RBTools 1.0 followed on June 28, 2018, moving the project out
-    of the 0.x series with Python 3 support, better repository detection, improved Git
-    behavior, and expanded automation commands.
-  - >
-    Practitioners use RBTools where Review Board is the code-review system of record
-    rather than pull requests. A typical Git workflow creates a branch, runs `rbt post`
-    without pushing, iterates with `rbt post -u`, and uses `rbt land` when review is
-    approved. The tool also keeps compatibility with centralized systems such as
-    Perforce and Subversion, where generating a Review Board-compatible diff can depend
-    on SCM-specific command-line behavior.
+  adoption-history:
+    - >
+      RBTools became the standard command-line companion to Review Board and RBCommons.
+      Its repository adapters span centralized and distributed version-control systems,
+      allowing a common review workflow across Git, Mercurial, Perforce, Subversion,
+      ClearCase, Jujutsu, and other supported systems.
+  package-nerd-significance:
+    - >
+      RBTools is a mature example of a package that bridges local version-control
+      tooling and a server-side review system. Package enthusiasts value its combination
+      of a user-facing CLI, extensible command framework, repository adapters, and
+      reusable Python API.
+  project-history:
+    - >
+      RBTools began as a single utility for posting review requests. In 2013, the
+      project introduced the `rbt` command family and a Python API, broadening it into a
+      toolkit for posting, querying, patching, and automating reviews.
+    - >
+      The project reached its first stable major milestone in 2018. Later development
+      added multi-commit review workflows, improved repository detection, landing and
+      patching tools, and an extensible platform for custom commands and automation.
+  related-projects:
+    - >
+      Review Board is the server-side code and document review system with which RBTools
+      communicates.
+    - RBCommons is the hosted Review Board service supported by RBTools.
+  sources:
+    - https://www.reviewboard.org/docs/rbtools/latest/
+    - https://www.reviewboard.org/news/2013/?page=3
+    - https://www.reviewboard.org/news/2018/06/28/rbtools-1-0-is-here/
+    - https://www.reviewboard.org/news/2020/11/30/rbtools-2-0-ready-review-board-4-0/
+  summary:
+    - >
+      RBTools is the official command-line toolkit and Python API for creating,
+      updating, inspecting, applying, and landing code and document reviews on Review
+      Board and RBCommons.
+  timeline:
+    - '2013: The `rbt` command family and Python API were introduced.'
+    - '2018: RBTools reached its first stable major milestone.'
+    - '2020: Multi-commit review workflows were introduced.'
+    - >
+      2026: The command-line interface and support for Jujutsu and ClearCase were
+      substantially refreshed.
+  usage:
+    - >
+      Developers run `rbt setup-repo` to associate a checkout with a Review Board
+      server, `rbt post` to create or update review requests, and commands such as `rbt
+      diff`, `rbt status`, `rbt patch`, and `rbt land` throughout the review lifecycle.
+    - >
+      Repository and per-user defaults live in `.reviewboardrc` files. Authentication
+      can use a web login, username and password, or API token, with login sessions
+      retained in `.rbtools-cookies`.
+related-packages: []
 category: developer-tools
 package-manager:
   apk: rbtools

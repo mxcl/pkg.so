@@ -6,7 +6,15 @@ docs:
   - https://github.com/doy/rbw#readme
 config-file-location:
   unix: $XDG_CONFIG_HOME/rbw/config.json
-credentials-file-location: null
+credentials-file-location:
+  linux:
+    - $XDG_CACHE_HOME/rbw/<server>:<email>.json
+    - ~/.cache/rbw/<server>:<email>.json
+    - $XDG_DATA_HOME/rbw/device_id
+    - ~/.local/share/rbw/device_id
+  macos:
+    - ~/Library/Caches/rbw/<server>:<email>.json
+    - ~/Library/Application Support/rbw/device_id
 history:
   adoption-history:
     - >
@@ -55,6 +63,24 @@ history:
       Named profiles selected through `RBW_PROFILE` separate work, personal, or other
       vaults. rbw-agent can also expose Bitwarden-held SSH keys through an SSH-agent
       socket.
+related-packages:
+  - id: brew:bitwarden-cli
+    reason: >
+      Choose Bitwarden CLI for Bitwarden's official implementation; choose rbw when you
+      prefer a native client whose background agent retains unlock state for simpler
+      repeated commands.
+    rel: alternative
+    sources:
+      - https://github.com/doy/rbw
+      - https://bitwarden.com/help/cli/
+  - id: brew:pinentry
+    reason: >
+      Pair pinentry with rbw to provide the secure password-prompt program required by
+      rbw's documented installation and configuration workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/doy/rbw
+      - https://www.gnupg.org/related_software/pinentry/
 category: security
 package-manager:
   apk: rbw

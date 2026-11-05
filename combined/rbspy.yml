@@ -7,27 +7,54 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    rbspy is a sampling CPU profiler for Ruby, written in Rust and associated with Julia
-    Evans's 2017-2018 work on observing Ruby processes from outside the interpreter. By
-    February 6, 2018, Evans described rbspy as a new sampling profiler for Ruby with
-    macOS support and experiments around memory profiling; an April 16, 2018 talk
-    explained the core technical challenge: reading Ruby interpreter memory across
-    multiple Ruby versions without stopping the target process.
-  - >
-    The project's role is distinct from in-process profilers such as stackprof. rbspy
-    attaches to an already-running Ruby process by PID, samples its stack at intervals,
-    records raw data, and can generate flamegraphs or other reports later. That model
-    made it attractive for production investigations and stuck-process debugging, where
-    restarting a process with profiling instrumentation is not always practical.
-  - >
-    Distribution followed the habits of both the Ruby and Rust communities. Users can
-    install a standalone binary, use Homebrew on macOS, or build with Cargo, while the
-    GitHub repository and documentation describe Linux, macOS, Windows, and FreeBSD
-    support. Practitioners commonly run `rbspy record --pid PID` against a live Ruby
-    service, `rbspy record -- bundle exec ruby script.rb` for command-line workloads, or
-    grant `SYS_PTRACE` in containerized Linux deployments so the profiler can inspect
-    the target process.
+  adoption-history:
+    - >
+      rbspy is available through Homebrew and Alpine and also ships as precompiled
+      binaries for its supported platforms. Its external-process design made it useful
+      for inspecting existing Ruby services without adding a profiling library to their
+      code.
+  package-nerd-significance:
+    - >
+      The project is notable for implementing a Ruby profiler in Rust and reading
+      another process's memory instead of requiring instrumentation inside the Ruby
+      program. It helped establish a family of low-overhead external profilers and
+      directly inspired py-spy.
+  project-history:
+    - >
+      Julia Evans started rbspy and led its development through 2021. Initial
+      development was funded by a three-month Segment Open Fellowship that helped turn
+      an early prototype into a practical profiler; Adam Jensen later became the primary
+      maintainer.
+  related-projects:
+    - >
+      StackProf is an in-process Ruby sampling profiler that offers finer control over
+      which code is profiled.
+    - py-spy is a Python profiler whose design was heavily inspired by rbspy.
+  sources:
+    - https://github.com/benfred/py-spy
+    - https://github.com/rbspy/rbspy
+    - https://rbspy.github.io/faq.html
+    - https://rbspy.github.io/rbspy-vs-stackprof.html
+  summary:
+    - >
+      rbspy is a sampling CPU profiler that can attach to a running MRI Ruby process or
+      launch a Ruby command and report where execution time is spent.
+  timeline:
+    - >
+      Initial development: Julia Evans created the project with support from a
+      three-month Segment Open Fellowship.
+    - >
+      2021: Julia Evans's period leading development ended; Adam Jensen became the
+      primary maintainer.
+  usage:
+    - >
+      Users run `rbspy snapshot` for one stack trace or `rbspy record` to capture a
+      process over time. Recording can attach by PID or launch a new Ruby command.
+    - >
+      Captured samples can be rendered as flamegraph SVG, Speedscope data, Callgrind
+      data, or textual summaries. Raw recordings can be reprocessed later with `rbspy
+      report`.
+related-packages: []
 category: developer-tools
 package-manager:
   apk: rbspy
