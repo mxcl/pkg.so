@@ -10,45 +10,88 @@ config-file-location:
     - ~/.rizinrc
 credentials-file-location: null
 history:
-  - >
-    Rizin was announced on December 8, 2020 as a free and open-source
-    reverse-engineering framework forked from radare2. The announcement described it as
-    a project founded by core developers from radare2 and Cutter, with an explicit focus
-    on usability, stability, working features, and a welcoming developer and user
-    environment. That origin matters because Rizin inherited the UNIX-like,
-    many-small-tools model of radare2 while making governance and project culture part
-    of the fork's rationale.
-  - >
-    Technically, Rizin occupies the command-line reverse-engineering niche: it can
-    analyze binaries, disassemble code, debug programs, inspect binary formats, support
-    forensics workflows, and act as a scriptable hexadecimal editor. Its installed
-    toolset includes commands such as rizin, rz-bin, rz-asm, rz-diff, rz-hash, rz-find,
-    rz-run, and rz-sign, so practitioners use it both interactively and as a
-    pipeline-friendly toolbox for malware analysis, firmware work, exploit research,
-    CTFs, and binary triage.
-  - >
-    The Rizin organization built governance around multiple teams rather than a single
-    repository. Its Core team manages overall direction and the release schedule for
-    both Rizin and Cutter; the Cutter Core team coordinates the GUI reverse-engineering
-    platform; the Distributions team assists package maintainers; and a Package Manager
-    team coordinates the plugin ecosystem. This structure made packaging, documentation,
-    infrastructure, and plugin development visible project responsibilities rather than
-    incidental maintainer chores.
-  - >
-    Rizin also kept continuity with radare2's education and contributor pipeline. The
-    Rizin GSoC pages state that Rizin participated in Google Summer of Code as a fork in
-    2021 while continuing the radare2 tradition that began in 2015, then recorded the
-    second and third Rizin-era participations in 2022 and 2023. Cutter strengthened
-    Rizin's adoption path by using Rizin as its core engine, giving reverse engineers
-    both a terminal-first framework and a graphical interface backed by the same
-    analysis engine.
-  - >
-    Distribution spread has been important to Rizin's role in the security ecosystem.
-    The package appears across Homebrew, Alpine, Fedora, MacPorts, Nix, Arch, Scoop,
-    winget, and openSUSE channels, which lowers friction for analysts working across
-    Linux, macOS, and Windows. That breadth also reflects the project's practical
-    position: Rizin is not only a library or a GUI backend, but a portable command-line
-    suite that packaging systems can expose as discrete reverse-engineering tools.
+  adoption-history:
+    - >
+      Rizin retained experienced radare2 and Cutter contributors when it was established
+      and continued the community's participation in Google Summer of Code in 2021.
+      Cutter subsequently adopted Rizin as its analysis backend.
+    - >
+      Rizin is distributed across numerous Unix, Linux, macOS, and Windows package
+      ecosystems, including Homebrew, major Linux package managers, MacPorts, Scoop,
+      Winget, and Nix.
+  package-nerd-significance:
+    - >
+      Rizin is a prominent example of an open-source fork that deliberately changed both
+      governance and engineering direction. Package users gain a scriptable suite of
+      small Unix-style binary tools as well as an interactive reverse-engineering shell,
+      while distributors must distinguish its diverging command language, project
+      format, and libraries from their radare2 ancestry.
+  project-history:
+    - >
+      Rizin was founded in 2020 by former radare2 core contributors and members of the
+      Cutter team. The founders cited technical, community, and governance disagreements
+      and set out to improve stability, usability, code quality, and project governance.
+    - >
+      Early engineering changes included adopting Meson, enabling a redesigned shell,
+      removing poorly tested features, and replacing the old command-replay project
+      format with a serialized project system. The official handbook was initially
+      derived from the radare2 book and has since evolved with Rizin.
+  related-projects:
+    - >
+      radare2 is the upstream project from which Rizin was forked and remains the
+      clearest command-line alternative.
+    - >
+      Cutter is the graphical reverse-engineering platform maintained within the Rizin
+      organization and powered by the Rizin engine.
+  sources:
+    - https://book.rizin.re/
+    - https://github.com/rizinorg/rizin#readme
+    - https://rizin.re/gsoc/2021/
+    - https://rizin.re/posts/faq/
+    - https://rizin.re/posts/introducing-projects/
+    - source_facts.package-manager
+  summary:
+    - >
+      Rizin is a portable, Unix-like reverse-engineering framework and command-line tool
+      suite for disassembly, binary analysis, debugging, forensics, scripting, and
+      hexadecimal editing.
+  timeline:
+    - '2020: Former radare2 and Cutter maintainers founded Rizin as a radare2 fork.'
+    - >
+      2021: Rizin continued the contributor community's Google Summer of Code
+      participation and introduced major redesigned subsystems.
+    - '2021: Cutter transitioned from radare2 to Rizin as its backend.'
+    - '2021: Rizin documented its new serialized project format and redesigned shell direction.'
+  usage:
+    - >
+      Users commonly open a binary in the interactive rizin shell, run analysis, inspect
+      functions, strings, imports, sections, and control flow, patch data, or attach the
+      debugger. The companion rz-* executables support focused and scriptable tasks such
+      as assembly, binary inspection, hashing, searching, diffing, and signature work.
+    - >
+      At startup Rizin loads ~/.rizinrc, where users can place e commands to set
+      persistent preferences such as color, UTF-8 rendering, syntax, and themes.
+      Command-line -e options provide temporary overrides, while -N starts without
+      loading the startup configuration.
+related-packages:
+  - id: cask:cutter
+    reason: >
+      Use Cutter alongside Rizin when a graphical disassembly and analysis workflow is
+      preferable, because Cutter is maintained by the Rizin organization and uses Rizin
+      as its backend.
+    rel: adjacent_workflow
+    sources:
+      - https://rizin.re/posts/faq/
+      - https://cutter.re/
+  - id: brew:radare2
+    reason: >
+      Choose radare2 when you need the original framework and its established command
+      ecosystem; choose Rizin for the fork's redesigned governance, Meson build, shell
+      behavior, and project system.
+    rel: alternative
+    sources:
+      - https://rizin.re/posts/faq/
+      - https://radare.org/
 tags:
   - binary-analysis
   - cli
@@ -79,14 +122,12 @@ provenance:
       Official Rizin Handbook at book.rizin.re is a dedicated documentation/book site;
       official homepage and GitHub README are supporting official docs surfaces.
   history-sources:
-    - https://rizin.re/posts/announcing-rizin/
-    - https://github.com/rizinorg/rizin
-    - https://rizin.re/organization/
-    - https://rizin.re/gsoc/
-    - https://cutter.re/
-    - https://formulae.brew.sh/formula/rizin
+    - https://book.rizin.re/
+    - https://github.com/rizinorg/rizin#readme
+    - https://rizin.re/gsoc/2021/
+    - https://rizin.re/posts/faq/
+    - https://rizin.re/posts/introducing-projects/
     - source_facts.package-manager
-    - source_facts.executables
   repo-sources:
     - >
       source_facts.repo already populated with https://github.com/rizinorg/rizin; per

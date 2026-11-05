@@ -7,30 +7,66 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    River is a Rust reverse proxy created under Prossimo, the Internet Security Research
-    Group initiative that funds memory-safety work in critical Internet infrastructure.
-    Prossimo announced River on February 28, 2024, the same day Cloudflare announced the
-    open source release of Pingora, the Rust framework Cloudflare had used internally
-    for HTTP proxy services. The project was positioned as a memory-safe alternative to
-    the C and C++ reverse proxies that sit at the edge of many production deployments.
-  - >
-    The project began as an application built on Cloudflare's Pingora rather than as
-    another low-level proxy framework. Prossimo described an architectural plan produced
-    with James Munns of OneVariable before Pingora's public release, then implementation
-    work under ISRG contract starting in March 2024. That origin explains River's
-    practical design goals: reuse Pingora's network internals, add simple configuration,
-    support load balancing and rate limiting, and leave room for WASM-based
-    scriptability.
-  - >
-    River's adoption story is early-stage and infrastructure-focused. Its GitHub
-    repository describes the program as a command-line reverse proxy configured by file,
-    with no stability expectation attached to the v0 series. Prossimo recorded v0.5.0 on
-    August 30, 2024 with load balancing, rate limiting, KDL configuration, static-file
-    serving, graceful reloads, and CIDR-based blocking. Packaging in Homebrew, Nix,
-    Alpine, Fedora, Arch, and openSUSE ecosystems made it easy to try, but the project
-    remained best understood as a memory-safety infrastructure experiment rather than a
-    drop-in Nginx or HAProxy replacement.
+  adoption-history:
+    - >
+      River's early public releases were distributed as prebuilt binaries and through
+      Homebrew. The project remains explicitly pre-stable, and Prossimo states that
+      development is currently paused while resources are directed elsewhere.
+  package-nerd-significance:
+    - >
+      River is an unusual reverse-proxy package because it applies Rust memory safety to
+      Internet edge infrastructure while building on Cloudflare's Pingora framework. It
+      is interesting as a concrete test of whether a modern, multithreaded Rust stack
+      can displace established C-based proxies, but its paused, pre-1.0 status makes it
+      more appropriate for evaluation than conservative production standardization.
+  project-history:
+    - >
+      The Prossimo initiative commissioned James Munns to design River after
+      collaborating with Cloudflare before Pingora became open source. Cloudflare
+      released Pingora in February 2024, and implementation work on River began the
+      following month.
+    - >
+      The 2024 development cycle added load balancing, health checks, KDL configuration,
+      static-file serving, graceful reloads, rate limiting, CIDR filtering, and HTTP/2
+      support. Prossimo later paused active development.
+  related-projects:
+    - River is built on Cloudflare's Pingora networking framework.
+    - >
+      Prossimo presents River as a memory-safe response to widely deployed reverse
+      proxies such as Nginx.
+  sources:
+    - https://github.com/memorysafety/river
+    - https://github.com/memorysafety/river/blob/main/docs/roadmap.md
+    - https://github.com/memorysafety/river/releases
+    - https://www.memorysafety.org/initiative/reverse-proxy/
+  summary:
+    - >
+      River is an experimental Rust reverse proxy built on Cloudflare's Pingora
+      framework and sponsored by Prossimo to reduce memory-safety risk in edge
+      infrastructure.
+  timeline:
+    - 'February 2024: Cloudflare open-sourced Pingora.'
+    - "March 2024: James Munns began River's initial implementation under contract with ISRG."
+    - 'April 2024: The first implementation milestone produced a working Linux reverse proxy.'
+    - 'August 2024: Version 0.5.0 added major proxy, configuration, and operational features.'
+    - '2026: Prossimo describes development as paused.'
+  usage:
+    - >
+      Operators provide a KDL configuration file to define listeners, upstreams, load
+      balancing, health checks, rate limits, static-file services, and related proxy
+      behavior. The project documents no standard filesystem location for that file; the
+      repository supplies test-config.kdl as an example.
+related-packages:
+  - id: brew:nginx
+    reason: >
+      Choose Nginx for an established general-purpose HTTP server and reverse proxy;
+      choose River when evaluating a Rust/Pingora design focused on memory safety and
+      multithreaded connection reuse, while accounting for River's paused pre-stable
+      development.
+    rel: alternative
+    sources:
+      - https://www.memorysafety.org/initiative/reverse-proxy/
+      - https://nginx.org/en/
 category: networking
 package-manager:
   apk: river
