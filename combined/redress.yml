@@ -7,33 +7,65 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Redress is a Go reverse-engineering utility from the Go Reverse Engineering Tool Kit
-    organization. Its GitHub repository was created on July 19, 2019, and the README
-    defines the core problem narrowly: analyzing stripped binaries compiled by the Go
-    compiler, extracting embedded runtime data, reconstructing symbols, and performing
-    analysis so a stripped binary can be "re-dressed" with useful names and type
-    information.
-  - >
-    The project reflects a specific need in malware analysis and binary reversing. Go
-    binaries often retain metadata even when symbol tables are stripped, and Redress
-    turns that metadata into package lists, type definitions, module data, source-layout
-    estimates, function names, and line annotations. The README examples use the macOS
-    pplauncher malware sample and show commands such as info, packages, types, source,
-    and gomod.
-  - >
-    Practitioners use Redress either as a standalone CLI or inside radare2 through
-    r2pipe. In radare2 mode, Redress can initialize analysis, create flags for recovered
-    functions and types, annotate source lines, and print Go type definitions for
-    addresses. That puts it in the small ecosystem of language-aware binary analysis
-    tools that complement general disassemblers rather than replacing them.
-  - >
-    Distribution followed the security-tool pattern of source releases plus prebuilt
-    archives. The Homebrew formula builds from Go and lists redress 1.2.77 as the
-    packaged stable version, while GitHub release metadata for v1.2.77 on June 21, 2026
-    includes Linux, macOS, and Windows assets. The project is licensed under
-    AGPL-3.0-only, which matters for downstream integration in commercial reversing
-    workflows.
+  adoption-history:
+    - >
+      Redress is distributed as a standalone executable and through Homebrew. Its
+      radare2 mode also embeds it in a broader, scriptable reverse-engineering
+      environment rather than limiting it to one-shot reports.
+  package-nerd-significance:
+    - >
+      Redress is a compact example of language-aware binary tooling: it recovers useful
+      information from Go runtime metadata that remains after conventional symbols have
+      been stripped, then exposes that information through both a CLI and radare2
+      integration.
+  project-history:
+    - >
+      The Go Reverse Engineering Tool Kit organization introduced Redress in 2019 to
+      analyze stripped binaries produced by the Go compiler. The project focused on
+      reconstructing symbols, packages, types, source layout, and module information
+      from embedded Go runtime data.
+  related-projects:
+    - >
+      radare2 is a documented integration target through r2pipe. GoReSym is another
+      specialist tool for recovering symbols and metadata from Go binaries.
+  sources:
+    - https://github.com/goretk/redress#readme
+    - source_facts.package-manager
+  summary:
+    - >
+      Redress is a Go binary-analysis utility that reconstructs symbols and other
+      metadata from stripped executables.
+  timeline:
+    - '2019: The official Redress repository was established.'
+    - >
+      Later: The CLI expanded around commands for package, type, module, and
+      source-layout analysis.
+    - '2026: The supplied metadata records Redress in Homebrew.'
+  usage:
+    - >
+      Run commands such as `redress info`, `packages`, `types`, `source`, and `gomod`
+      against a Go executable. From radare2, use Redress through r2pipe to create
+      recovered function and type flags, annotate source lines, and initialize analysis.
+related-packages:
+  - id: brew:goresym
+    reason: >
+      Choose Redress for command-oriented Go binary inspection and direct radare2
+      integration; choose GoReSym for Go-runtime-derived recovery with JSON output and
+      import scripts for IDA Pro and Ghidra.
+    rel: alternative
+    sources:
+      - https://github.com/goretk/redress#readme
+      - https://github.com/mandiant/GoReSym#readme
+      - https://github.com/mandiant/GoReSym/blob/master/GhidraPython/goresym_rename.py
+  - id: brew:radare2
+    reason: >
+      Use radare2 as the interactive reverse-engineering environment in which Redress
+      can apply recovered Go function and type information through its documented r2pipe
+      mode.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/goretk/redress#using-redress-with-radare2
+      - https://github.com/radareorg/radare2/blob/master/USAGE.md
 category: security
 package-manager:
   brew: redress

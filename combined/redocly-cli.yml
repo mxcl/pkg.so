@@ -9,30 +9,78 @@ config-file-location:
   unix: PROJECT_ROOT/redocly.yaml
 credentials-file-location: null
 history:
-  - >
-    Redocly CLI grew out of the Redoc ecosystem for OpenAPI-generated API reference
-    documentation. Redocly's migration documentation records a rename from openapi-cli
-    to the redocly command, and the Redocly CLI 1.0 announcement on August 16, 2023
-    positioned the tool as a stable open source command-line utility for OpenAPI
-    projects. It kept the documentation-generation lineage of Redoc while adding broader
-    API lifecycle operations.
-  - >
-    The CLI's ecosystem role is OpenAPI workflow automation. It lints OpenAPI
-    descriptions against built-in or custom rulesets, bundles multi-file specifications
-    into single JSON or YAML artifacts for tools that cannot follow $ref trees, splits
-    large descriptions, builds static API documentation, joins API descriptions, reports
-    statistics, applies decorators, and integrates with Redocly's hosted and commercial
-    products. The repository also advertises support for OpenAPI 3.2, 3.1, 3.0, legacy
-    Swagger/OpenAPI 2.0, AsyncAPI, and Arazzo workflows.
-  - >
-    Practitioners commonly run Redocly CLI through npm, npx, Docker, CI jobs, and
-    Homebrew. A typical docs-like-code workflow keeps a redocly.yaml configuration in
-    the repository, validates pull requests with redocly lint, bundles or joins
-    specifications for downstream tooling, and uses build-docs or preview commands to
-    produce local or static API reference pages. Redocly's documentation explicitly
-    presents npm installation, npx runtime execution, and Docker images as supported
-    distribution paths, while Homebrew packages the command for users who prefer system
-    package management.
+  adoption-history:
+    - >
+      Redocly CLI is distributed through npm and npx, Docker, Homebrew, and Nix-oriented
+      packaging. Its command-oriented design also makes linting and bundling
+      straightforward to place in continuous-integration pipelines.
+  package-nerd-significance:
+    - >
+      The CLI packages a broad API-description workflow—governance, linting, bundling,
+      transformation, documentation generation, and related lifecycle operations—behind
+      one command and one project-level configuration file.
+  project-history:
+    - >
+      The project was originally named OpenAPI CLI. In May 2022, Redocly renamed the
+      product and command to Redocly CLI, deprecated the `@redocly/openapi-cli` package,
+      and moved users to `@redocly/cli` and the `redocly` command. It subsequently
+      developed stable 1.x and 2.x release lines.
+  related-projects:
+    - >
+      Redocly CLI belongs to the wider Redocly and Redoc documentation ecosystem and
+      overlaps with API-description linters such as Spectral. Its outputs also feed code
+      and SDK generators that consume OpenAPI descriptions.
+  sources:
+    - https://github.com/Redocly/redocly-cli#readme
+    - https://redocly.com/docs/cli
+    - https://redocly.com/docs/cli/guides/migrate-from-openapi-cli
+    - https://redocly.com/docs/cli/v1/changelog
+    - source_facts.package-manager
+  summary:
+    - >
+      Redocly CLI is an open-source command-line toolkit for linting, bundling,
+      transforming, documenting, and managing OpenAPI and other API-description formats.
+  timeline:
+    - >
+      2022-05: OpenAPI CLI was renamed Redocly CLI, and the npm package moved to
+      `@redocly/cli`.
+    - '2023: Redocly CLI entered its stable 1.x era.'
+    - 'Later: The 2.x line expanded the supported API lifecycle and documentation workflows.'
+    - '2026: The supplied metadata records Homebrew and Nix packages.'
+  usage:
+    - >
+      Keep `redocly.yaml` at the project root, then run commands such as `redocly lint`,
+      `redocly bundle`, and `redocly build-docs` locally or in CI. The CLI can also
+      split and join descriptions, apply decorators, preview documentation, and work
+      with formats beyond OpenAPI.
+related-packages:
+  - id: brew:spectral-cli
+    reason: >
+      Choose Spectral for a focused, highly flexible JSON/YAML ruleset linter; choose
+      Redocly CLI when linting should share one workflow with OpenAPI bundling,
+      transformation, and documentation generation.
+    rel: alternative
+    sources:
+      - https://redocly.com/docs/cli/guides/migrate-from-spectral
+      - https://docs.stoplight.io/docs/spectral/ZG9jOjYx-overview
+  - id: brew:openapi
+    reason: >
+      Choose Speakeasy's `openapi` CLI for Go-oriented tooling spanning OpenAPI,
+      Swagger, Arazzo, and Overlay documents; choose Redocly CLI for Redoc-based
+      documentation and Redocly governance workflows.
+    rel: alternative
+    sources:
+      - https://github.com/speakeasy-api/openapi#readme
+      - https://redocly.com/docs/cli
+  - id: brew:openapi-generator
+    reason: >
+      After Redocly CLI validates or bundles an OpenAPI description, OpenAPI Generator
+      can consume that description to produce clients, server stubs, schemas, and
+      documentation.
+    rel: adjacent_workflow
+    sources:
+      - https://redocly.com/docs/cli/guides/lint-and-bundle
+      - https://openapi-generator.tech/docs/usage
 category: developer-tools
 package-manager:
   brew: redocly-cli
