@@ -12,32 +12,68 @@ config-file-location:
   windows: '%APPDATA%\RHash\rhashrc'
 credentials-file-location: null
 history:
-  - >
-    RHash, expanded by upstream as Recursive Hasher, is a portable C utility and library
-    for calculating and verifying file hashes and magnet links. The GitHub mirror was
-    created on June 12, 2011, while the project home remains tied to SourceForge
-    distribution. Upstream describes the tool as a console utility for message digests
-    used to verify the integrity of large volumes of data during storage or transfer.
-  - >
-    The project sits in the checksum-tool family alongside programs such as md5sum,
-    sha1sum, and cksum, but with a broader algorithm matrix and file-set workflow. It
-    supports CRC32, CRC32C, MD4, MD5, SHA1, SHA256, SHA512, SHA3, AICH, ED2K, DC++ TTH,
-    BitTorrent BTIH, Tiger, GOST variants, RIPEMD-160, HAS-160, EDON-R, and Whirlpool.
-    Its feature set includes recursive directory processing, multiple digests in one
-    pass, predefined SFV and BSD-style output, custom output formats, magnet-link
-    calculation, and updating existing hash files.
-  - >
-    Practitioners use RHash to create and verify checksum manifests, audit transferred
-    directory trees, produce magnet links, and script integrity checks across Unix,
-    macOS, and Windows. The project exposes both the `rhash` command and LibRHash for
-    programs that need the same algorithms through an API.
-  - >
-    Distribution is broad for a checksum utility: Homebrew packages version 1.4.6 from
-    SourceForge source tarballs, while the package record for the batch also lists
-    Alpine, Debian/Ubuntu development packages, Fedora, MacPorts, Nix, Arch, Scoop,
-    winget, and openSUSE packaging. GitHub releases show a maintained 1.4.x line,
-    including v1.4.2 on July 14, 2021, v1.4.3 on June 14, 2022, v1.4.4 on July 14, 2023,
-    v1.4.5 on October 14, 2024, and v1.4.6 on May 13, 2025.
+  adoption-history:
+    - >
+      RHash evolved from a checksum utility into both a portable command-line program
+      and LibRHash. Its changelog records bindings for Java, Perl, Python, Ruby, PHP,
+      and .NET/Mono, while the program itself supports Linux, Unix, macOS, and Windows
+      workflows.
+  package-nerd-significance:
+    - >
+      RHash is unusually broad for a checksum utility: it combines conventional
+      cryptographic digests, legacy file-verification formats, peer-to-peer hashes,
+      magnet and eDonkey links, recursive traversal, checksum-file updating, and a
+      reusable C library. It is especially useful when one tool must interoperate with
+      several checksum ecosystems.
+  project-history:
+    - >
+      Aleksey Kravchenko began the code in 2005, first supporting CRC32, MD5, ED2K, and
+      SHA1 on Linux. The first public version followed in August 2005, and the project
+      adopted the RHash name in 2007. Subsequent development added verification formats,
+      a configuration system, LibRHash bindings, SHA-3-family support, additional GOST
+      algorithms, and modern cross-platform packaging.
+  related-projects:
+    - >
+      LibRHash exposes the hashing engine to applications and language bindings. The
+      installed helper names, such as `ed2k-link`, `magnet-link`, and algorithm-specific
+      hash commands, select specialized output or digest behavior from the same
+      implementation.
+  sources:
+    - https://github.com/rhash/RHash
+    - https://github.com/rhash/RHash/blob/master/ChangeLog
+    - https://rhash.sourceforge.io/
+    - https://rhash.sourceforge.io/manpage.php
+  summary:
+    - >
+      RHash, originally Recursive Hasher, is a portable command-line checksum verifier
+      and C library supporting cryptographic, legacy file-verification, and peer-to-peer
+      digest formats.
+  timeline:
+    - '2005-08-14: First public version released.'
+    - '2007-05-13: Project renamed to RHash.'
+    - '2007-12-14: Version 1.0 released with large-file support.'
+    - '2008-12-14: Persistent configuration-file support added.'
+    - '2011-09-14: LibRHash bindings added for Java, Perl, Python, and Ruby.'
+    - '2013-04-29: SHA-3 support added.'
+    - '2019: Project license changed to the BSD Zero Clause License.'
+  usage:
+    - >
+      Users compute one or several digests in a single pass, recursively hash
+      directories, verify or update checksum files, generate magnet and eDonkey links,
+      and select predefined or custom output formats. The same option names can be
+      stored as defaults in `rhashrc`. No credentials are involved.
+related-packages:
+  - id: brew:xxhash
+    reason: >
+      Choose xxHash and `xxhsum` for extremely fast non-cryptographic checksums on
+      non-adversarial data; choose RHash when cryptographic digests, multiple checksum
+      formats, magnet links, or broad verification compatibility are required.
+    rel: alternative
+    sources:
+      - https://rhash.sourceforge.io/
+      - https://github.com/rhash/RHash
+      - https://github.com/Cyan4973/xxHash
+      - https://xxhash.com/
 category: security
 package-manager:
   apk: rhash

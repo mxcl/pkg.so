@@ -8,28 +8,51 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    RgGen is a Ruby-based register-generation tool aimed at ASIC, IP, FPGA, and RTL
-    engineers. Its upstream repository was created on GitHub on April 10, 2019, and the
-    RubyGems package identifies Taichi Ishitani as author. The project packages the
-    common register-map automation workflow: engineers describe control and status
-    registers in a human-readable source, then generate implementation and collateral
-    files from that single specification.
-  - >
-    The tool's role is in the hardware-design automation niche around CSR/register-map
-    consistency. The upstream README describes generation of SystemVerilog RTL, UVM
-    register models, C headers, and Markdown documentation, with input formats including
-    Ruby DSL files, YAML, JSON, TOML, and spreadsheets. RgGen is modular: the main
-    package depends on subcomponents such as rggen-core, rggen-default-register-map,
-    rggen-systemverilog, rggen-c-header, rggen-markdown, and rggen-spreadsheet-loader,
-    while optional plugins add Verilog, Veryl, and VHDL writers.
-  - >
-    Practitioners use RgGen as a command-line generator in chip and IP projects,
-    typically invoking `rggen -c config.yml -o out register_map.yml` against a
-    checked-in register-map source. Distribution reflects that workflow: upstream
-    documents RubyGems installation with `gem install rggen`, a Docker image for
-    reproducible use, Homebrew installation on macOS and Linux, and a browser Web UI
-    that can generate RTL, UVM RAL, C headers, and Markdown without local installation.
+  adoption-history:
+    - >
+      RgGen is distributed through RubyGems, Docker, and Homebrew. Its official Homebrew
+      installation includes additional VHDL, Verilog, and Veryl plugins, while the
+      browser-based Web UI makes the generator usable without a local command-line
+      installation.
+  package-nerd-significance:
+    - >
+      Hardware register maps frequently have several consumers that must remain
+      synchronized. RgGen turns one human-readable specification into RTL, verification
+      models, software headers, and documentation, and its plugin architecture lets
+      engineering teams add buses, bit-field types, and output formats.
+  project-history:
+    - >
+      Taichi Ishitani developed RgGen as an open-source control-and-status-register
+      automation tool. The project is organized as a core generator plus maintained
+      loaders, register-map models, output generators, and optional language or format
+      plugins.
+  related-projects:
+    - >
+      The official RgGen organization maintains companion components for SystemVerilog,
+      C headers, Markdown, spreadsheets, SystemRDL, Verilog, Veryl, VHDL, Docker, and
+      the Web UI.
+  sources:
+    - https://github.com/rggen/rggen
+    - https://github.com/rggen/rggen/wiki
+    - https://github.com/rggen/rggen/wiki/Configuration-File
+    - https://github.com/rggen/rggen/wiki/Getting-Started
+  summary:
+    - >
+      RgGen generates control-and-status-register artifacts for ASIC, FPGA, RTL,
+      verification, firmware, and documentation workflows.
+  timeline:
+    - "2019: The project's official copyright range begins."
+    - "2020: The project's official GitHub discussion community was established."
+    - '2026: RgGen was presented as an open-source CSR automation tool at DVCon Japan.'
+  usage:
+    - >
+      Users describe common design settings in a Ruby, YAML, JSON, or TOML configuration
+      file and provide register maps in those formats, spreadsheets, or SystemRDL
+      through a plugin. The `rggen` command can then emit SystemVerilog RTL, UVM
+      register models, C headers, and Markdown documentation. Configuration paths are
+      supplied explicitly with `--configuration`; there is no documented fixed global
+      config-file location.
+related-packages: []
 category: developer-tools
 package-manager:
   brew: rggen

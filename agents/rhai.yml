@@ -7,44 +7,66 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Rhai is an embedded scripting language and evaluation engine for Rust. Its GitHub
-    repository was created on February 29, 2016, and its crates.io record was created on
-    March 14, 2016. The project grew in the Rust ecosystem as an embeddable language
-    rather than a standalone application language: the core promise is to let a Rust
-    program expose selected functions and types to scripts while keeping the host in
-    control of safety, limits, and integration.
-  - >
-    The language is intentionally familiar to Rust developers while borrowing
-    approachable syntax from dynamic scripting languages. Upstream describes Rhai as
-    JavaScript-plus-Rust-like with dynamic typing, built-in strings, arrays, object
-    maps, functions, closures, modules, operator overloading, and script-defined
-    functions callable from Rust. The engine supports compiling scripts to AST form for
-    repeated evaluation, optimizing scripts, and extending the engine through plugin
-    macros and custom syntax.
-  - >
-    Rhai's adoption story is tied to Rust's need for a lightweight extension language.
-    The README and Rhai Book emphasize tight integration with native Rust functions and
-    types, passing Rust values through a `Scope`, exposing getters, setters, methods,
-    indexers, and custom APIs, and using feature flags for smaller builds. The crate is
-    categorized for embedded, `no_std`, WebAssembly, and parser-implementation use on
-    crates.io, and upstream documents builds for common Rust targets including
-    WebAssembly and `no_std`.
-  - >
-    Practitioners use Rhai when a Rust application needs user-defined rules,
-    configuration logic, game or automation scripting, templated calculations, or a
-    small domain-specific language without embedding a heavyweight runtime. The safety
-    model is central to that usage: the engine offers sandboxing patterns, limits for
-    call depth, string size, operation count, progress tracking, and manual termination
-    of script runs so applications can accept scripts from less-trusted users while
-    bounding resource use.
-  - >
-    Packaging reflects both library and tool usage. The Rust crate is the main
-    distribution channel for embedding, while Homebrew packages the project as an
-    executable formula with `rhai-run`. The upstream repository publishes release tags
-    such as v1.25.0 on May 24, 2026, and provides a book, API documentation, an online
-    WebAssembly playground, editor integrations, and community channels around the
-    language.
+  adoption-history:
+    - >
+      Rhai is published as the official `rhai` Rust crate and is also packaged by
+      Homebrew with the `rhai-run` command. The official project highlights an online
+      playground, documentation generator, editor plugins, and an experimental language
+      server as its surrounding tooling.
+  package-nerd-significance:
+    - >
+      Rhai gives Rust applications a scripting engine whose types, functions, feature
+      flags, and build targets are designed around the Rust ecosystem. Package
+      maintainers value its configurable feature surface, limited dependency set,
+      sandboxing controls, and support for `no-std` and WebAssembly targets.
+  project-history:
+    - >
+      Rhai was created as a Rust-native embedded language and evaluation engine rather
+      than as bindings to an external interpreter. It has developed into a 1.x language
+      and library ecosystem with a book, Rust API documentation, plugin macros,
+      command-line tools, and editor integration.
+  related-projects:
+    - >
+      The Rhai organization maintains related tools including `rhai-doc` and a
+      language-server project. The main engine also supports procedural-macro plugin
+      modules for exposing native Rust APIs to scripts.
+  sources:
+    - https://formulae.brew.sh/formula/rhai
+    - https://github.com/rhaiscript/rhai/releases
+    - https://rhai.rs/
+    - https://rhai.rs/book/
+    - https://rhai.rs/book/about/features.html
+    - https://rhai.rs/book/about/targets.html
+  summary:
+    - >
+      Rhai is a small embedded scripting language and evaluation engine that integrates
+      directly with Rust applications.
+  timeline:
+    - >
+      1.x era: Rhai established a stable Rust crate, language book, command-line runner,
+      and extensible plugin system.
+    - >
+      Later 1.x development: Supported targets expanded across standard Rust platforms,
+      WebAssembly, and `no-std` environments.
+  usage:
+    - >
+      Rust programs create an `Engine`, register native functions and types, compile or
+      evaluate Rhai scripts, and optionally constrain language features or resource
+      limits. The Homebrew package exposes `rhai-run` for executing scripts outside an
+      embedding application. Rhai does not document a fixed global configuration or
+      credential file.
+related-packages:
+  - id: brew:lua
+    reason: >
+      Choose Lua when you need a long-established, portable C-based embedding API;
+      choose Rhai when tight Rust type integration, Cargo features, `no-std`, or
+      Rust-native plugin macros are the priority.
+    rel: alternative
+    sources:
+      - https://rhai.rs/
+      - https://rhai.rs/book/about/features.html
+      - https://www.lua.org/about.html
+      - https://www.lua.org/manual/5.4/manual.html
 tags:
   - cli
   - embedded
@@ -73,13 +95,12 @@ provenance:
       Official rhai.rs homepage links The Rhai Book; docs.rs page for the crate also
       points to the online documentation.
   history-sources:
-    - https://github.com/rhaiscript/rhai
-    - https://api.github.com/repos/rhaiscript/rhai
-    - https://api.github.com/repos/rhaiscript/rhai/releases?per_page=5
+    - https://formulae.brew.sh/formula/rhai
+    - https://github.com/rhaiscript/rhai/releases
     - https://rhai.rs/
     - https://rhai.rs/book/
-    - https://crates.io/api/v1/crates/rhai
-    - https://formulae.brew.sh/api/formula/rhai.json
+    - https://rhai.rs/book/about/features.html
+    - https://rhai.rs/book/about/targets.html
   repo-sources:
     - >
       source_facts.repo already contains https://github.com/rhaiscript/rhai; per
@@ -96,6 +117,6 @@ category-path:
   - embedded
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high
