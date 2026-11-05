@@ -7,44 +7,90 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    RetDec, short for Retargetable Decompiler, is an open-source machine-code decompiler
-    based on LLVM. Avast's launch article says the project began in 2011 as a joint
-    effort between the Faculty of Information Technology at Brno University of
-    Technology and AVG Technologies; Avast continued development after acquiring AVG in
-    2016. Avast released RetDec as open source on December 13, 2017 after seven years of
-    development, with the stated goal of helping the security community analyze
-    executable files without running them.
-  - >
-    The original public release positioned RetDec as a generic decompiler rather than a
-    single-platform reversing utility. At launch it handled formats such as ELF, PE,
-    Mach-O, COFF, AR archives, Intel HEX, and raw machine code, and focused on 32-bit
-    x86, ARM, MIPS, PIC32, and PowerPC. The repository documentation later lists both
-    32-bit and 64-bit targets, including x86-64 and ARM64, and describes analysis
-    features such as compiler and packer detection, DWARF and PDB use, library-code
-    signature removal, C++ demangling, call graph generation, and output as C or a
-    Python-like language.
-  - >
-    RetDec's adoption history is tied to malware analysis and reverse-engineering
-    workflows. Avast described internal use on malicious samples for platforms such as
-    x86/PE and ARM/ELF, and the public release turned an in-house analysis engine into a
-    tool researchers could build, inspect, and extend. Security press coverage in
-    December 2017 framed the release as a notable free alternative in a field where many
-    decompilers were proprietary or difficult to extend.
-  - >
-    The project evolved from a large pipeline of scripts and libraries toward reusable
-    components. The April 9, 2020 RetDec 4.0 announcement lists x64 support in 3.3, then
-    adds ARM64, JSON decompiler output, a new build system, and an initial retdec
-    library. That release also describes a practical workflow in which analysts
-    decompile interesting functions through IDA or Radare2 plugins instead of relying
-    only on one-shot whole-file decompilation.
-  - >
-    RetDec 5.0, released on December 8, 2022, made the decompiler available as a library
-    and removed several earlier script-stage tools. Packaging mirrors its heavyweight
-    security-tool role: Homebrew, MacPorts, Nix, and Scoop make it installable outside
-    Avast's prebuilt archives, while the upstream README documents source builds, Docker
-    builds, optional UPX and Graphviz integration, and CMake consumption of RetDec
-    components in other projects.
+  adoption-history:
+    - >
+      RetDec's public release made an Avast research decompiler available for offline
+      use on Linux, macOS, and Windows. Official packages, source builds, Docker
+      workflows, and integrations with IDA and radare2 broadened access beyond its
+      former hosted service.
+    - >
+      The project is packaged by Homebrew, MacPorts, Nix, and Scoop. Upstream now
+      describes it as being in limited maintenance mode, with basic maintenance
+      continuing but little active feature development.
+  package-nerd-significance:
+    - >
+      RetDec packages a substantial LLVM-based reverse-engineering stack behind
+      command-line tools and reusable libraries. Its support for several executable
+      formats and architectures makes it useful for repeatable binary-analysis pipelines
+      outside a proprietary GUI.
+    - >
+      Its large installed footprint, native build chain, bundled analysis components,
+      signatures, and optional graphing and unpacking tools make it an instructive but
+      demanding package for maintainers.
+  project-history:
+    - >
+      RetDec originated as a retargetable machine-code decompiler developed at Avast
+      with research funding from the Technology Agency of the Czech Republic. Avast
+      released the source publicly in 2017 under the MIT license.
+    - >
+      The project grew into a suite covering executable-file inspection, compiler and
+      packer detection, disassembly, unpacking, signature analysis, graph generation,
+      and reconstruction of C or Python-like source.
+    - >
+      The 2022 v5.0 redesign made RetDec usable as a library and replaced several Python
+      orchestration commands with compiled components.
+  related-projects:
+    - LLVM provides the compiler infrastructure on which RetDec is based.
+    - >
+      Official related repositories embed RetDec in IDA and radare2 and provide
+      regression and build-system tests.
+    - >
+      Capstone, YARA, and Graphviz participate in portions of its decoding, signature,
+      and graph-oriented workflows.
+  sources:
+    - https://github.com/avast/retdec#readme
+    - https://github.com/avast/retdec/blob/master/CHANGELOG.md
+    - https://github.com/avast/retdec/releases
+    - https://github.com/avast/retdec/wiki
+    - source_facts.package-manager
+  summary:
+    - >
+      RetDec is an LLVM-based, retargetable machine-code decompiler and binary-analysis
+      toolkit.
+  timeline:
+    - "2017: Avast publicly released RetDec's source code."
+    - '2022: RetDec 5.0 reorganized the decompiler as a reusable library.'
+    - '2023: Upstream documented that the project had entered limited maintenance mode.'
+  usage:
+    - >
+      Users pass executables, archives, or raw machine code to `retdec-decompiler` to
+      recover high-level representations and analysis artifacts.
+    - >
+      Companion commands inspect file metadata, unpack binaries, extract archives, build
+      signatures, and compile YARA rules. Optional UPX and Graphviz installations enable
+      additional preprocessing and graph output.
+    - >
+      `retdec-fileinfo` accepts a JSON configuration through an explicit option, but
+      upstream does not document a fixed persistent configuration-file location or
+      credentials file.
+related-packages:
+  - id: brew:radare2
+    reason: >
+      Use radare2 for an interactive, scriptable reverse-engineering framework; RetDec
+      officially documents a plugin that embeds its decompiler into radare2.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/avast/retdec#related-repositories
+      - https://book.rada.re/
+  - id: brew:ghidra
+    reason: >
+      Choose Ghidra when you want an integrated graphical reverse-engineering suite with
+      collaborative analysis and its own decompiler rather than RetDec's
+      command-oriented LLVM pipeline.
+    rel: alternative
+    sources:
+      - https://github.com/avast/retdec#readme
+      - https://github.com/NationalSecurityAgency/ghidra#readme
 tags:
   - binary-analysis
   - cli
@@ -78,13 +124,11 @@ provenance:
       Official GitHub wiki contains project documentation pages for decompiler outputs,
       repository overview, tools, and development.
   history-sources:
-    - https://blog.avast.com/avast-open-sources-its-machine-code-decompiler
-    - https://github.com/avast/retdec
-    - https://raw.githubusercontent.com/avast/retdec/master/CHANGELOG.md
-    - https://www.gendigital.com/blog/insights/research/retdec-v4-0-is-out
-    - >
-      https://www.securityweek.com/avast-open-sources-machine-code-decompiler-battle-against-malware/
-    - https://formulae.brew.sh/formula/retdec
+    - https://github.com/avast/retdec#readme
+    - https://github.com/avast/retdec/blob/master/CHANGELOG.md
+    - https://github.com/avast/retdec/releases
+    - https://github.com/avast/retdec/wiki
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo already has https://github.com/avast/retdec, so repo is returned

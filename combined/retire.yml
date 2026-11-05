@@ -5,31 +5,97 @@ repo: https://github.com/RetireJS/retire.js
 docs:
   - https://github.com/RetireJS/retire.js#readme
   - https://retirejs.github.io/retire.js
-config-file-location: null
+config-file-location:
+  unix:
+    - .retireignore
+    - .retireignore.json
 credentials-file-location: null
 history:
-  - >
-    Retire.js is a JavaScript software-composition-analysis scanner created by Erlend
-    Oftedal's RetireJS project. Its origin is closely tied to the 2013 addition of
-    "Using Components with Known Vulnerabilities" to the OWASP Top 10: the project
-    documentation says Retire.js was made to find vulnerable JavaScript library
-    versions, including files copied into source trees and therefore missed by
-    package-manifest scanners.
-  - >
-    The project first spread as a command-line scanner, browser extension, and Grunt
-    plugin, a shape captured in an October 31, 2013 Bekk article introducing Retire.js
-    for identifying vulnerable JavaScript libraries. By 2017, Red Hat's Node.js security
-    guidance grouped it with Snyk and the Node Security Platform but highlighted
-    Retire.js for scanning browser-side JavaScript libraries as well as Node modules.
-  - >
-    Practitioners use Retire.js in several modes: running `retire` inside an application
-    tree, scanning only Node dependencies or only JavaScript files, using custom
-    vulnerability repositories, integrating with Burp Suite or OWASP ZAP during web
-    testing, or scanning a site headlessly through retire-site-scanner. Later project
-    documentation also added CycloneDX SBOM output, making the CLI useful both as a
-    vulnerability gate and as lightweight inventory tooling. Homebrew packages the CLI
-    for system installation, while npm remains the natural distribution channel for
-    JavaScript workflows.
+  adoption-history:
+    - >
+      Retire.js expanded from a Node.js command-line scanner into browser, proxy,
+      build-tool, and headless-site workflows. The project documents integrations or
+      adaptations for Chrome, Firefox, Burp Suite, OWASP ZAP, Grunt, Gulp, and headless
+      scanning, although several older integrations are now deprecated.
+    - >
+      Its ability to find vendored JavaScript that is absent from package manifests
+      gives it a continuing role alongside lockfile-oriented dependency scanners. OWASP
+      ZAP officially supports a Retire.js add-on and includes it in weekly releases.
+  package-nerd-significance:
+    - >
+      Retire.js addresses a blind spot in package-centric security tooling: JavaScript
+      libraries copied directly into source trees or delivered as browser assets may
+      never appear in a package lockfile.
+    - >
+      Its curated vulnerability repository, CI-friendly exit behavior, ignore records
+      with justifications, OSV inclusion, and CycloneDX output connect source-tree
+      scanning with contemporary software-composition-analysis and SBOM workflows.
+  project-history:
+    - >
+      Retire.js was created to identify JavaScript libraries with known vulnerabilities,
+      especially copies downloaded and committed directly rather than declared in
+      package manifests.
+    - >
+      The project developed scanners for web and Node.js applications and accumulated
+      integrations for browsers, penetration-testing proxies, build tools, and headless
+      websites. It later added CycloneDX SBOM and VEX-oriented output formats and
+      optional OSV advisories.
+  related-projects:
+    - >
+      The Retire.js vulnerability repository supplies the component fingerprints and
+      advisories used by the scanner.
+    - OWASP ZAP maintains an official Retire.js add-on.
+    - >
+      CycloneDX provides the SBOM formats emitted by the command-line scanner, while OSV
+      supplies optional additional advisories.
+  sources:
+    - https://github.com/RetireJS/retire.js#readme
+    - https://github.com/RetireJS/retire.js/tree/master/node
+    - https://retirejs.github.io/retire.js/
+    - https://www.zaproxy.org/docs/desktop/addons/retire.js/
+  summary:
+    - >
+      Retire.js scans web and Node.js projects for JavaScript libraries with known
+      vulnerabilities and can emit CycloneDX SBOMs.
+  timeline:
+    - >
+      Early project: Retire.js focused on vulnerable JavaScript files and Node.js
+      modules, including dependencies copied outside package manifests.
+    - >
+      Later development: Browser, proxy, build-tool, and headless-site integrations
+      broadened scanning workflows.
+    - >
+      Current generation: The CLI supports CycloneDX SBOM and VEX output plus optional
+      OSV advisories.
+  usage:
+    - >
+      Run `retire` in a web or Node.js project, or select another tree with `--path`;
+      findings normally cause a nonzero exit suitable for CI enforcement.
+    - >
+      Use `.retireignore` for path or module exclusions and `.retireignore.json` for
+      structured exceptions with component, version, issue, path, and justification
+      fields.
+    - >
+      The scanner can emit text, JSON, Dependency-Check-like, CycloneDX, and VEX-bearing
+      results. It uses a temporary cache by default and requires no credentials file.
+related-packages:
+  - id: brew:osv-scanner
+    reason: >
+      Choose OSV-Scanner for broad lockfile, package, image, and SBOM vulnerability
+      scanning; Retire.js remains especially useful for JavaScript files copied outside
+      manifests and can optionally include OSV advisories.
+    rel: alternative
+    sources:
+      - https://github.com/RetireJS/retire.js/tree/master/node
+      - https://google.github.io/osv-scanner/usage/
+  - id: brew:syft
+    reason: >
+      Use Syft to inventory a project or image into a multi-ecosystem SBOM, then retain
+      Retire.js for JavaScript-specific source-tree vulnerability detection.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/RetireJS/retire.js#sbom-generation
+      - https://oss.anchore.com/docs/overview/sbom/
 category: security
 package-manager:
   brew: retire

@@ -12,45 +12,91 @@ config-file-location:
     - LICENSES/
 credentials-file-location: null
 history:
-  - >
-    REUSE is a Free Software Foundation Europe initiative for making copyright and
-    license metadata easy to read, easy to audit, and machine-readable. The project sits
-    on top of SPDX practice: it tells projects to place license texts in a root
-    LICENSES/ directory, annotate files with SPDX-License-Identifier and
-    SPDX-FileCopyrightText lines or adjacent .license files, and use a `.reuse/dep5`
-    file when per-file headers are impractical.
-  - >
-    The ecosystem problem REUSE addresses is older than the tool: source trees often
-    combine files from many authors and licenses, and a single top-level LICENSE file
-    cannot describe every file with enough precision for downstream reuse. FSFE's
-    documentation frames the method as three steps: choose and provide licenses, add
-    copyright and licensing information to each file, and confirm compliance. The SPDX
-    License List supplies the standardized identifiers that make those declarations
-    portable across source code, package metadata, and SBOM tooling.
-  - >
-    The `reuse` helper tool turned those recommendations into a developer workflow. Its
-    documentation and PyPI releases describe a Python CLI that can download license
-    texts, add headers, lint a repository, and generate an SPDX bill of materials. The
-    0.7 and 0.8-era documentation already targeted REUSE 3.0 and Python 3.6+, while
-    package-manager support expanded through PyPI, Linux distributions, Homebrew,
-    MacPorts, Nix, and other repositories. The project later moved its canonical source
-    to Codeberg under fsfe/reuse-tool, with a GitHub mirror for compatibility.
-  - >
-    Practitioners usually adopt REUSE as a repository hygiene and compliance gate rather
-    than as a legal-scanning suite. A maintainer adds SPDX headers or a
-    REUSE.toml/DEP5-style declaration, stores full license texts under LICENSES/, runs
-    `reuse lint`, and wires the check into CI. FSFE's reuse-action wraps the helper for
-    GitHub workflows, and project documentation points to CI/CD integration and SBOM
-    generation through `reuse spdx`.
-  - >
-    The specification and tool have continued to evolve with SPDX and package-compliance
-    practice. REUSE Specification 3.0 codified the core LICENSES/, SPDX tag, `.license`,
-    and DEP5 model. On November 14, 2024, FSFE announced REUSE Specification 3.3 and
-    REUSE tool 5.0.0, presenting the release as a way to make standards-compliant
-    licensing easier for developers who are not legal specialists. For package
-    ecosystems, REUSE's role is less about installing a runtime dependency and more
-    about making a repository's licensing facts durable enough for downstream
-    distributors, auditors, and automated metadata consumers.
+  adoption-history:
+    - >
+      The Free Software Foundation Europe started the REUSE initiative in 2017. FSFE
+      identifies KDE and Germany's Corona-Warn-App among its notable adopters.
+    - >
+      The helper tool is distributed through common Linux and macOS package managers,
+      PyPI and pipx, and an official container image. Upstream provides CI integration
+      guidance for GitHub, GitLab, Drone, and Travis.
+  package-nerd-significance:
+    - >
+      REUSE turns licensing metadata into repository-local, machine-readable data based
+      on SPDX identifiers. That makes license auditing reproducible for packagers
+      without inventing a project-specific manifest.
+    - >
+      Package maintainers care about the distinction between the REUSE specification and
+      the helper tool: the specification defines portable file conventions, while the
+      CLI annotates files, installs license texts, checks compliance, and generates SPDX
+      documents.
+  project-history:
+    - >
+      FSFE created the REUSE initiative to make copyright and licensing declarations
+      easier for humans and machines. Its recommendations center on supplying license
+      texts, attaching copyright and SPDX license information to files, and verifying
+      compliance.
+    - >
+      The Python helper tool developed alongside the recommendations. It added commands
+      for annotation, license downloading, linting, SPDX generation, and migration from
+      Debian-style `.reuse/dep5` metadata to `REUSE.toml`.
+    - >
+      Later releases formalized `REUSE.toml` as the modern global-licensing
+      configuration while retaining `.reuse/dep5` as a deprecated compatibility path.
+  related-projects:
+    - SPDX supplies the license identifiers and document conventions used throughout REUSE.
+    - The Debian copyright format inspired the legacy `.reuse/dep5` mechanism.
+    - >
+      VCS and CI systems help the tool select tracked project files and enforce
+      compliance on each change.
+  sources:
+    - https://fsfe.org/activities/20years/
+    - https://reuse.readthedocs.io/en/stable/history.html
+    - https://reuse.readthedocs.io/en/stable/readme.html
+    - https://reuse.software/
+    - source_facts.package-manager
+  summary:
+    - >
+      REUSE is FSFE's command-line helper for making project copyright and licensing
+      information machine-readable and checking compliance with the REUSE Specification.
+  timeline:
+    - '2017: FSFE started the REUSE initiative.'
+    - >
+      2024: `REUSE.toml` became the modern replacement for the deprecated `.reuse/dep5`
+      configuration path.
+    - >
+      2025: The helper tool's command-line interface and supported file types continued
+      to expand.
+  usage:
+    - >
+      Place license texts in `LICENSES/`, add SPDX copyright and license declarations to
+      files, and run `reuse lint` to verify compliance.
+    - >
+      Use `reuse annotate` to add declarations, `reuse download` to obtain license
+      texts, `reuse spdx` to generate an SPDX document, and `reuse convert-dep5` to
+      migrate legacy metadata.
+    - >
+      `REUSE.toml` stores project-wide annotations; `.reuse/dep5` remains supported as a
+      deprecated legacy configuration. The tool requires no credentials.
+related-packages:
+  - id: brew:licensee
+    reason: >
+      Use Licensee to detect the likely license represented by a repository's license
+      files, then use REUSE to record per-file SPDX declarations and enforce ongoing
+      compliance.
+    rel: adjacent_workflow
+    sources:
+      - https://licensee.github.io/licensee/what-we-look-at/
+      - https://reuse.software/tutorial/
+  - id: brew:license-eye
+    reason: >
+      Choose SkyWalking Eyes when the primary need is configurable license-header and
+      dependency-license checks in CI; choose REUSE for compliance with the standardized
+      REUSE file and SPDX conventions.
+    rel: alternative
+    sources:
+      - https://github.com/apache/skywalking-eyes#readme
+      - https://reuse.readthedocs.io/en/stable/readme.html
 category: developer-tools
 package-manager:
   apk: reuse
