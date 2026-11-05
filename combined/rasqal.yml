@@ -8,45 +8,71 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Rasqal is Dave Beckett's RDF query library in the Redland family of C RDF libraries.
-    Its news file records an initial project web site on August 12, 2003 and a first
-    public release, 0.9.0, on May 15, 2004. From the start it was positioned below
-    applications and above RDF parsers and stores: a library for parsing query
-    languages, constructing queries, executing them, and returning bindings, booleans,
-    RDF graphs, or triples.
-  - >
-    Rasqal developed in parallel with the standardization of SPARQL. Version 0.9.3 on
-    October 25, 2004 added initial support for the W3C SPARQL working draft; 0.9.6 on
-    February 6, 2005 added CONSTRUCT and ASK result forms; 0.9.12 on April 30, 2006
-    updated support for the SPARQL Candidate Recommendation and added JSON output based
-    on a SPARQL results draft. The project continued following W3C work through the
-    SPARQL 1.0 recommendation of January 15, 2008 and the SPARQL 1.1 recommendations of
-    March 21, 2013.
-  - >
-    Its ecosystem role is tightly defined. Redland provides the RDF API and triple-store
-    interfaces, Raptor parses and serializes RDF syntaxes, and Rasqal supplies the query
-    layer. Rasqal is separate from Redland and Raptor, but the Redland documentation
-    describes Redland querying with SPARQL and RDQL through Rasqal, and the Rasqal page
-    notes that Redland can execute complex queries faster by querying indexed Redland
-    stores instead of reading data through Rasqal's default in-memory Raptor-backed
-    store.
-  - >
-    The release history also tracks the decline of RDQL and the maturation of SPARQL
-    support. Version 0.9.17 in December 2009 added a query engine implementing SPARQL
-    algebra more closely. Version 0.9.21 in December 2010 added SPARQL 1.1 aggregate,
-    grouping, and update-draft parsing features. Version 0.9.29 in May 2012 passed all
-    approved SPARQL 1.0 tests, and 0.9.30 in January 2013 removed RDQL support with the
-    explicit recommendation to use SPARQL. Version 0.9.33 in December 2014 added boolean
-    result format support and other query-result fixes.
-  - >
-    Practitioners encounter Rasqal either as a C library or through roqet, the
-    standalone command-line RDF query utility shipped with the package. Library users
-    embed it for query parsing, query construction, execution, and result formatting in
-    SPARQL XML, SPARQL JSON, CSV, TSV, HTML, ASCII tables, RDF/XML, and Turtle/N3 forms.
-    Distribution packaging exposes both development headers and the roqet utility, so
-    Rasqal remains useful for Redland-based systems, native RDF applications, and
-    command-line checks against RDF files.
+  adoption-history:
+    - >
+      Rasqal followed SPARQL from early W3C working drafts through the SPARQL 1.0 and
+      1.1 recommendations. It remains packaged across several Unix ecosystems as both a
+      native development library and the roqet command-line utility.
+  package-nerd-significance:
+    - >
+      Rasqal represents a modular C-library approach to the Semantic Web stack: Raptor
+      handles RDF syntax, Rasqal supplies query parsing and execution, and Redland
+      connects those capabilities to indexed RDF stores. Packagers encounter it as a
+      mature native library with ABI, parser, and downstream integration concerns.
+  project-history:
+    - >
+      Dave Beckett created Rasqal within the Redland family of RDF libraries. The
+      project site appeared in 2003 and the first public release followed in 2004.
+    - >
+      Development tracked SPARQL standardization closely. Early releases implemented
+      working-draft syntax, later releases added result formats, aggregates, subqueries,
+      and SPARQL 1.1 features, and the project ultimately removed its older RDQL
+      language support in favor of SPARQL.
+  related-projects:
+    - Redland uses Rasqal to provide query APIs and execute queries over indexed RDF stores.
+    - >
+      Raptor supplies the RDF parsing used by Rasqal's default in-memory store and is a
+      required part of the surrounding library stack.
+  sources:
+    - https://librdf.org/rasqal/
+    - https://librdf.org/rasqal/NEWS.html
+    - https://librdf.org/rasqal/docs/api
+    - https://librdf.org/rasqal/roqet.html
+  summary:
+    - >
+      Rasqal is a portable C library for parsing, constructing, and executing RDF
+      queries, with the roqet command for querying local data and SPARQL services.
+  timeline:
+    - '2003: The initial Rasqal project website was created.'
+    - '2004: Rasqal 0.9.0 became the first public release.'
+    - '2004: Initial SPARQL working-draft support was added.'
+    - '2008: SPARQL 1.0 became a W3C Recommendation tracked by the project.'
+    - '2012: Rasqal passed all approved SPARQL 1.0 tests.'
+    - '2013: RDQL support was removed in favor of SPARQL.'
+    - '2014: Rasqal 0.9.33 added result-format and query-engine fixes.'
+  usage:
+    - >
+      C applications use Rasqal to parse query syntax, inspect query structures, form
+      execution plans, run queries, and format binding, boolean, graph, or triple
+      results. The roqet utility executes query files or inline queries against local
+      RDF, remote resources, or SPARQL protocol services.
+related-packages:
+  - id: brew:redland
+    reason: >
+      Redland uses Rasqal as its RDF query layer and can execute complex queries over
+      indexed Redland stores instead of Rasqal's default in-memory store.
+    rel: adjacent_workflow
+    sources:
+      - https://librdf.org/rasqal/
+      - https://librdf.org/
+  - id: brew:raptor
+    reason: >
+      Raptor parses RDF syntax for Rasqal's default store, making it the natural
+      companion when queries must ingest or serialize RDF documents.
+    rel: adjacent_workflow
+    sources:
+      - https://librdf.org/rasqal/
+      - https://librdf.org/raptor/
 category: data
 package-manager:
   apk: rasqal
