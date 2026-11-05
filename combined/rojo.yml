@@ -11,36 +11,64 @@ config-file-location:
     - default.project.json
 credentials-file-location: null
 history:
-  - >
-    Rojo is a Roblox development tool that moves project structure and scripts out of
-    Roblox Studio and into files that can be edited, reviewed, generated, and versioned
-    with conventional software-engineering tools. The upstream README describes it as a
-    way for Roblox developers to use tools such as Visual Studio Code and Git, aimed at
-    games, libraries, and plugins rather than only one-off Studio edits.
-  - >
-    The project formalized a filesystem-to-Roblox mapping around `.project.json` files.
-    Rojo documentation describes project files with a `tree` of Roblox Instances,
-    filesystem paths, properties, serve ports, and place/game identifiers. Its sync
-    rules map folders and Lua/Luau files to Roblox services, folders, ModuleScripts,
-    Scripts, and LocalScripts, which made it possible to treat a Roblox game as a source
-    tree instead of an opaque binary place file.
-  - >
-    Rojo's adoption is tied to the Roblox open-source tooling ecosystem. Roblox
-    developers use it with Git, editor plugins, CI scripts, package managers, and
-    compilers such as roblox-ts, whose documentation shows TypeScript compiling to Lua
-    output that is then consumed by Rojo through `rojo build` or `rojo serve` before
-    loading into Roblox Studio. Package metadata in this batch lists Homebrew, Nix, and
-    Windows winget distribution, while the official docs also support installation
-    through the Rojo CLI, GitHub releases, crates.io, and the VS Code extension.
-  - >
-    The release series documents the project maturing from early project-management
-    tooling into a synchronization and deployment layer. The documentation site
-    preserves v0.5, v6, and v7 docs, while the GitHub releases page records later 7.x
-    work such as `syncback`, JSONC support, and a move in 7.7.0 toward websockets and
-    MessagePack for the Studio sync protocol. For practitioners, Rojo's role is
-    practical and cultural: it lets Roblox teams apply code review, branching, editor
-    tooling, generated code, and command-line builds to a platform whose default
-    workflow centers on Roblox Studio.
+  adoption-history:
+    - >
+      Rojo became the de facto standard for synchronizing filesystem projects with
+      Roblox Studio. Its documentation presents it as the foundation for using external
+      editors, version control, linters, formatters, package managers, and documentation
+      tools in Roblox development.
+  package-nerd-significance:
+    - >
+      Rojo makes Roblox projects compatible with conventional source trees and
+      reproducible command-line workflows instead of treating Studio files as the sole
+      source of truth.
+  project-history:
+    - >
+      Rojo was created as a project-management and synchronization tool for Roblox
+      development. It can stream filesystem changes into Studio, build place and model
+      files, and deploy projects from the command line.
+  related-projects:
+    - >
+      The workflow includes a matching Roblox Studio plugin. Rojo documentation names
+      Wally, Selene, StyLua, and other file-oriented tools as part of its ecosystem,
+      while its alternatives guide documents Lune and rbxmk as post-processing tools for
+      built artifacts.
+  sources:
+    - https://github.com/rojo-rbx/rojo
+    - https://rojo.space/docs/v7/
+    - https://rojo.space/docs/v7/getting-started/installation/
+    - https://rojo.space/docs/v7/rojo-alternatives/
+  summary:
+    - >
+      Rojo is an open-source Roblox project-management tool connecting filesystem-based
+      source code and assets with Roblox Studio.
+  timeline:
+    - '2019: Rojo was presented at the Roblox Developers Conference.'
+    - >
+      2020s: Rojo 7 established the current project-file, build, and
+      live-synchronization workflow.
+  usage:
+    - >
+      Developers describe a project in a `.project.json` file, run the Rojo server, and
+      connect the corresponding Studio plugin for live synchronization. The CLI can also
+      build Roblox place or model artifacts and deploy projects.
+related-packages:
+  - id: brew:wally
+    reason: >
+      Wally adds manifest, dependency, registry, and lockfile management to
+      filesystem-based Roblox projects that Rojo then synchronizes into Studio.
+    rel: adjacent_workflow
+    sources:
+      - https://rojo.space/docs/v7/
+      - https://github.com/UpliftGames/wally
+  - id: brew:lune
+    reason: >
+      Lune can run Luau scripts that post-process the `.rbxl` or `.rbxm` artifacts
+      produced by Rojo when a build needs programmable transformations.
+    rel: adjacent_workflow
+    sources:
+      - https://rojo.space/docs/v7/rojo-alternatives/
+      - https://lune-org.github.io/docs
 category: developer-tools
 package-manager:
   brew: rojo

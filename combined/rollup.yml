@@ -11,57 +11,80 @@ config-file-location:
     - rollup.config.cjs
 credentials-file-location: null
 history:
-  - >
-    Rollup is a JavaScript module bundler created by Rich Harris around the moment when
-    ECMAScript modules were becoming a practical build target. The npm registry records
-    rollup 0.1.0 on May 14, 2015, with the package described as a "Next-generation ES6
-    module bundler" and with Harris as author. The early changelog labels 0.1.0 an
-    initial experiment and 0.2.0, published on May 17, 2015, the first release capable
-    of useful work.
-  - >
-    Rollup's distinctive historical role was to treat ES module syntax as the center of
-    the build graph rather than as syntax to be immediately lowered into CommonJS or
-    AMD. Its documentation explains the tool as compiling small JavaScript modules into
-    larger artifacts for libraries or applications, while preserving the ability to
-    output ES modules, CommonJS, UMD, SystemJS, AMD, IIFE, and other formats. This made
-    it attractive to library authors who wanted source organized as modules while still
-    publishing artifacts consumable by older runtimes and package consumers.
-  - >
-    The project also popularized tree-shaking as a mainstream JavaScript packaging
-    concern. Harris's December 21, 2015 essay described Rollup's tree-shaking as
-    including only the code a bundle actually needs, and webpack's own guide credits the
-    ES2015 module bundler Rollup with popularizing the name and concept in JavaScript.
-    Rollup's documentation frames the feature as a static analysis pass over imported ES
-    modules, excluding unused exports more effectively than post-bundle minification
-    alone.
-  - >
-    Rollup influenced npm publishing conventions during the transition from
-    CommonJS-only packages to dual-package or ES-module-aware packages. The Rollup wiki
-    page for pkg.module documented the package.json module field as a pointer to
-    ES2015-module source that tools such as Rollup and webpack could consume,
-    distinguishing it from the main field used by CommonJS tooling. This convention
-    became part of the library-author toolbox for publishing tree-shakeable packages.
-  - >
-    The package matured through major npm releases: 1.0.0 on December 28, 2018, 2.0.0 on
-    March 6, 2020, 3.0.0 on October 11, 2022, and 4.0.0 on October 5, 2023. Alongside
-    the core package, the Rollup organization maintains official plugins for resolving
-    Node packages, converting CommonJS, loading JSON, compiling TypeScript, and
-    integrating other asset types, which turned Rollup from a single bundler into a
-    small ecosystem of build pipeline components.
-  - >
-    Practitioners use Rollup both directly through the rollup CLI and programmatically
-    through its JavaScript API. A typical project adds a rollup.config.js,
-    rollup.config.mjs, or rollup.config.cjs file, chooses one or more entry points,
-    marks peer dependencies as external for library builds, and emits ESM plus CJS or
-    UMD artifacts for package consumers. It is especially common in reusable library
-    builds where predictable output, tree-shaking, and package format control matter
-    more than a batteries-included application dev server.
-  - >
-    Rollup is distributed primarily through npm, but operating-system package managers
-    also carry it for users who prefer system-level CLI installation. Homebrew, Debian,
-    Ubuntu, Alpine Linux, and openSUSE package metadata list rollup as a developer tool,
-    reflecting its role as a JavaScript build executable as well as a library in the
-    Node package ecosystem.
+  adoption-history:
+    - >
+      Rollup gained broad adoption among JavaScript library authors because its
+      ES-module-first design can emit compact packages in several module formats. Its
+      plugin conventions also influenced higher-level frontend tools, including Vite's
+      plugin API.
+  package-nerd-significance:
+    - >
+      Rollup helped make native ES modules and tree-shaking standard expectations for
+      JavaScript packaging. Package maintainers value its control over entry points,
+      external dependencies, chunking, and ESM, CommonJS, UMD, SystemJS, AMD, and IIFE
+      output.
+    - >
+      The project's early advocacy for the `package.json` `module` field also
+      contributed to the transition from CommonJS-only packages toward tree-shakeable
+      ES-module distributions.
+  project-history:
+    - >
+      Rich Harris created Rollup in 2015 as a next-generation JavaScript module bundler
+      centered on ES2015 modules. Its defining approach was whole-program static
+      analysis that could omit unused exports, popularizing the term tree-shaking in
+      mainstream JavaScript tooling.
+    - >
+      Rollup matured into both a command-line tool and JavaScript API with an official
+      plugin ecosystem for Node resolution, CommonJS conversion, JSON, TypeScript,
+      Babel, and other build steps. Successive major releases modernized its runtime
+      requirements, configuration system, and plugin API.
+  related-projects:
+    - >
+      The Rollup organization maintains a separate official plugins repository. Vite
+      adopted conventions based on Rollup's plugin API, while esbuild and webpack
+      address overlapping bundling tasks with different performance and ecosystem
+      tradeoffs.
+  sources:
+    - https://github.com/rollup/plugins
+    - https://github.com/rollup/rollup
+    - https://rollupjs.org/
+    - https://rollupjs.org/command-line-interface/
+    - https://rollupjs.org/faqs/
+  summary:
+    - >
+      Rollup is an ES-module-oriented JavaScript bundler known for tree-shaking, code
+      splitting, flexible output formats, and an extensible plugin API.
+  timeline:
+    - '2015: Rich Harris created Rollup.'
+    - '2018: Rollup reached its first major release line.'
+    - '2023: Rollup 4 began a new major release line with modernized platform support.'
+  usage:
+    - >
+      Developers invoke Rollup through its CLI or JavaScript API. Projects commonly
+      place inputs, outputs, external dependencies, and plugins in `rollup.config.*`.
+    - >
+      Rollup is especially common for reusable libraries that publish multiple module
+      formats, though its code-splitting and plugin facilities also support application
+      builds and higher-level tooling.
+related-packages:
+  - id: brew:esbuild
+    reason: >
+      esbuild is an alternative bundler emphasizing extremely fast native builds with
+      TypeScript, JSX, CSS, minification, and source maps built in, while Rollup
+      emphasizes output control and its mature plugin model.
+    rel: alternative
+    sources:
+      - https://esbuild.github.io/
+      - https://rollupjs.org/
+  - id: brew:webpack
+    reason: >
+      webpack is an alternative suited to applications that depend on its loader and
+      plugin ecosystem, built-in asset graph, or Module Federation, while Rollup offers
+      a leaner ES-module-centered pipeline.
+    rel: alternative
+    sources:
+      - https://webpack.js.org/concepts/
+      - https://rollupjs.org/
 category: developer-tools
 package-manager:
   apk: rollup
