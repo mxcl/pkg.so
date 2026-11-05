@@ -8,22 +8,87 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    RE/flex is Genivia's C++ scanner-generator and regular-expression toolkit aimed at
-    users who like Lex/Flex workflows but need a more C++-centric model. Its
-    documentation positions it as compatible with Lex/Flex and Bison/Yacc specifications
-    while adding features that classic Flex and Flex++ do not emphasize, including
-    Unicode input handling, lexer classes, thread-safe scanner instances, richer
-    regular-expression syntax, and Bison bridge, location, complete, C++, and reentrant
-    parser integration.
-  - >
-    The project occupies a specialized compiler-tooling niche rather than the broad
-    historical role held by lex, flex, yacc, or bison. Practitioners use the `reflex`
-    executable on `.l` lexer specifications to generate C++ scanner code, typically
-    `lex.yy.cpp`, then compile and link it with the RE/flex library and optional matcher
-    backends such as Boost.Regex or PCRE2. Its adoption evidence is strongest inside C++
-    parser and search-tool ecosystems: the project cites a RE/flex-generated tokenizer
-    in the Tiger Compiler and use of RE/flex regex engines by ugrep.
+  adoption-history:
+    - >
+      RE/flex occupies a specialized compiler-tooling niche rather than the broad
+      historical role of lex or flex. Its package mappings cover Homebrew and several
+      Linux and Unix-like distribution ecosystems.
+    - >
+      Adoption is strongest in modern C++ lexer and parser workflows: the project
+      accepts legacy Lex and Flex specifications, provides explicit Flex compatibility,
+      and generates glue for multiple Bison parser styles.
+  package-nerd-significance:
+    - >
+      RE/flex is attractive when an established Flex-style workflow needs Unicode input,
+      thread-safe C++ scanner classes, richer regular expressions, configurable matcher
+      engines, or more direct support for modern Bison interfaces.
+    - >
+      The package is both a code generator and a C++ regular-expression library, and
+      generated scanners may use RE/flex's native matcher, PCRE2, Boost.Regex, or
+      standard-library regular expressions.
+  project-history:
+    - >
+      Genivia developed RE/flex as a C++ regular-expression library and scanner
+      generator positioned as a modern extension of Flex++. Robert van Engelen's 2017
+      project overview presented it as an alternative for constructing fast C++ lexical
+      analyzers.
+    - >
+      The project evolved to support Unicode input normalization, multiple matcher
+      engines, direct-code finite-state machines, Lex and Flex compatibility,
+      thread-safe scanner generation, and several Bison integration modes.
+  related-projects:
+    - Flex is the principal compatibility reference and alternative scanner generator.
+    - >
+      GNU Bison is a documented parser companion; RE/flex can generate interfaces for
+      reentrant, bridge, location-aware, C++, and complete Bison parsers.
+  sources:
+    - https://genivia.com/reflex.html
+    - https://github.com/Genivia/RE-flex
+    - https://www.genivia.com/doc/reflex/html/
+    - https://www.genivia.com/get-reflex.html
+  summary:
+    - >
+      RE/flex is a high-performance C++ regular-expression library and lexical-analyzer
+      generator. It extends Flex++-style workflows with Unicode, richer patterns,
+      multiple matcher engines, and modern parser integration.
+  timeline:
+    - >
+      2017: Robert van Engelen published the official overview of RE/flex as a modern
+      C++ alternative to Flex.
+    - >
+      2020: The official overview was updated to reflect continued performance and
+      feature development.
+    - >
+      Ongoing development: Unicode handling, matcher backends, scanner customization,
+      and Bison integration have continued to expand.
+  usage:
+    - >
+      Developers supply a Lex or Flex-style lexer specification to `reflex`, which
+      generates C++ scanner source. The generated source is compiled into a standalone
+      tokenizer or linked into a parser or larger application.
+    - >
+      Command-line options or `%option` declarations inside the lexer specification
+      control generation. The official documentation does not define a separate
+      persistent configuration or credentials file.
+related-packages:
+  - id: brew:flex
+    reason: >
+      Choose flex for the established C and C++ Lex-compatible ecosystem; choose RE/flex
+      when Unicode, richer regex syntax, C++ scanner classes, alternative matcher
+      engines, or its additional Bison integration modes are important.
+    rel: alternative
+    sources:
+      - https://www.genivia.com/doc/reflex/html/
+      - https://westes.github.io/flex/manual/
+  - id: brew:bison
+    reason: >
+      RE/flex has documented generation modes for Bison's classic, reentrant, bridge,
+      location-aware, C++, and complete parser interfaces, so the two tools form a
+      lexer-and-parser generation workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://www.genivia.com/doc/reflex/html/
+      - https://www.gnu.org/software/bison/manual/
 category: developer-tools
 package-manager:
   apk: reflex
