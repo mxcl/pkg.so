@@ -7,20 +7,59 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    randomize-lines packages Arthur de Jong's `rl`, a small Unix filter for shuffling
-    line-oriented input. The upstream page describes it as a command-line program that
-    reads a file or standard input, randomizes the lines, and prints a requested number
-    of lines while using a single pass and little memory. De Jong also documents the
-    personal origin: the program was written to pick a random audio file from a script
-    and as an exercise in autoconf-based packaging.
-  - >
-    Its niche is the classic shell-pipeline gap between `sort`, `head`, and GNU `shuf`.
-    On systems without GNU coreutils as the default userland, especially macOS setups
-    using Homebrew, the package provides an `rl` command for random sampling or
-    shuffling without pulling in a larger workflow. The upstream page points to Debian
-    installation, and Homebrew distributes it as `randomize-lines`, which is why the
-    package name is descriptive while the executable remains the short filter name `rl`.
+  adoption-history:
+    - >
+      Randomize Lines was distributed as source and packaged by Debian and later
+      Homebrew. The author now recommends GNU coreutils `shuf`, which has provided the
+      same general operation since coreutils 6.0.
+  package-nerd-significance:
+    - >
+      `rl` is a compact artifact of early-2000s Unix utility culture: one executable,
+      standard-input composition, portable C, and a deliberately narrow job. Its
+      single-pass selection approach was intended to limit memory use while processing
+      streams.
+  project-history:
+    - >
+      Arthur de Jong created Randomize Lines in 2001 to select random input lines,
+      initially for choosing an audio file to play when toast was ready and as an
+      exercise in GNU Autotools. Public releases continued through 2008; the author
+      subsequently described development as maintenance-oriented while remaining open to
+      patches and important fixes.
+  related-projects:
+    - >
+      GNU coreutils `shuf` performs the same broad line-randomization task and is the
+      successor explicitly recommended by the author.
+  sources:
+    - https://arthurdejong.org/rl/
+    - https://arthurdejong.org/viewvc/rl/
+  summary:
+    - >
+      Randomize Lines, invoked as `rl`, reads a file or standard input, randomizes its
+      lines, and emits a requested number of them.
+  timeline:
+    - '2001-03-04: First published release, 0.1.0.'
+    - '2002-10-27: The 0.2 series began.'
+    - '2008-07-26: Release 0.2.7 was published.'
+    - >
+      Later maintenance: The author recommended GNU `shuf` for new users while
+      continuing to accept patches.
+  usage:
+    - >
+      Users pipe newline-delimited data into `rl` or supply input files, optionally
+      selecting only a specified number of randomized lines. The official examples
+      emphasize composition with ordinary Unix commands.
+    - >
+      The utility has no documented configuration or credentials file. Its random-number
+      generation is not intended to be cryptographically secure.
+related-packages:
+  - id: brew:coreutils
+    reason: >
+      Choose GNU coreutils for the maintained `shuf` command, which Randomize Lines' own
+      author explicitly recommends as the modern replacement for `rl`.
+    rel: alternative
+    sources:
+      - https://arthurdejong.org/rl/
+      - https://www.gnu.org/software/coreutils/
 category: developer-tools
 package-manager:
   brew: randomize-lines

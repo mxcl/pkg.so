@@ -8,32 +8,80 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Raptor is Dave Beckett's RDF parser and serializer toolkit from the Redland RDF
-    libraries family. The University of Bristol records the software as `Raptor RDF
-    Parser Toolkit for Redland` in 2001, and the project site expands the acronym as RDF
-    Parser Toolkit for Redland while noting that the library is separate from, but
-    designed to integrate with, Redland. Its role is low-level RDF syntax handling:
-    parsing RDF/XML, Turtle, N-Triples, N-Quads, TriG, RDFa, RSS and Atom variants,
-    GRDDL, and microformats, and serializing triples into formats such as RDF/XML,
-    Turtle, N-Triples, N-Quads, Atom, RSS, GraphViz DOT, HTML, JSON, and mKR.
-  - >
-    Raptor reached a 1.0.0 release on September 8, 2003; Beckett's release note says it
-    shipped as tar.gz sources, RPMs, and Debian packages. The NEWS file shows the
-    library evolving alongside Semantic Web standards and packaging systems: Raptor
-    1.4.x added GRDDL, RDFa, Atom, Turtle, JSON, GraphViz, and portability work; Raptor
-    1.9.0 on August 16, 2010 began the Raptor 2 beta series and switched version control
-    to GitHub-hosted Git; Raptor 2.0.0 was released on January 3, 2011 with an API break
-    and upgrade path from 1.4.x.
-  - >
-    The command-line face of the package is `rapper`, a parser utility that reads RDF
-    from a file, standard input, or a URI and emits triples in a selected syntax.
-    Library users embed Raptor where RDF syntax support is needed in C or in Redland
-    language bindings, while command-line users use `rapper` for validation, format
-    conversion, inspection, and test fixtures. Its ecosystem position is foundational
-    rather than fashionable: RDF stores, linked-data tooling, and packaging systems
-    depend on it because it provides portable, standards-tracking syntax support in a
-    small C library.
+  adoption-history:
+    - >
+      Raptor became the syntax layer in the Redland RDF library family and is also
+      usable independently. It has been packaged across Unix-like systems and supplies
+      both a C API and the standalone `rapper` command, allowing adoption by
+      applications as well as shell workflows.
+  package-nerd-significance:
+    - >
+      Raptor is a foundational semantic-web library from the period when RDF tooling was
+      being standardized into reusable native components. Package maintainers care about
+      it both as a shared-library dependency and as the provider of `rapper`, a durable
+      format-conversion and parser-diagnostics utility covering numerous RDF
+      serializations.
+  project-history:
+    - >
+      Dave Beckett developed Raptor as part of the Redland RDF ecosystem, with the first
+      public release appearing in January 2001 and the Raptor name adopted that July. It
+      accumulated RDF/XML, N-Triples, Turtle, RDFa, RSS/Atom, GRDDL, TriG, and N-Quads
+      support, alongside multiple serializers. The 2.x API reorganized the library
+      around world, parser, serializer, term, and iostream objects and moved development
+      to Git hosted on GitHub.
+  related-projects:
+    - >
+      Redland librdf uses Raptor for reading and writing RDF syntaxes and combines it
+      with storage and graph APIs.
+    - >
+      Rasqal complements Raptor with SPARQL query parsing and execution; Redland
+      integrates both libraries.
+  sources:
+    - https://librdf.org/
+    - https://librdf.org/raptor/
+    - https://librdf.org/raptor/NEWS.html
+    - https://librdf.org/raptor/RELEASE.html
+    - https://librdf.org/rasqal/
+  summary:
+    - >
+      Raptor is a portable C library for parsing RDF syntaxes into triples and
+      serializing triples into RDF and related formats. It also provides the `rapper`
+      command-line parser and converter.
+  timeline:
+    - '2001-01-22: Version 0.9.0 was released.'
+    - '2001-07-03: The project adopted the Raptor name.'
+    - '2003-02-13: The command-line utility was renamed from rdfdump to rapper.'
+    - '2006: The project moved its development workflow to Subversion.'
+    - >
+      Raptor 2 era: The API was substantially reorganized and development moved to
+      GitHub-hosted Git.
+    - '2023-03-01: Version 2.0.16 delivered security, portability, and large-input fixes.'
+  usage:
+    - >
+      Library users create a Raptor world and parser or serializer, then stream RDF
+      statements through callbacks or iostreams. Command-line users employ `rapper` to
+      parse, validate, count, and convert RDF data among supported syntaxes.
+    - >
+      Raptor has no documented runtime configuration or credentials file; parser and
+      serializer behavior is selected through API options or command-line arguments.
+related-packages:
+  - id: brew:redland
+    reason: >
+      Add Redland when parsed RDF must be manipulated through a graph API or stored
+      persistently; the official Redland stack uses Raptor as its syntax layer.
+    rel: adjacent_workflow
+    sources:
+      - https://librdf.org/
+      - https://librdf.org/raptor/
+  - id: brew:rasqal
+    reason: >
+      Add Rasqal when the workflow continues from Raptor parsing into SPARQL query
+      construction or execution; both projects officially document their integration
+      through Redland.
+    rel: adjacent_workflow
+    sources:
+      - https://librdf.org/rasqal/
+      - https://librdf.org/
 category: data
 package-manager:
   brew: raptor
