@@ -8,40 +8,99 @@ config-file-location:
   unix: redict.conf
 credentials-file-location: null
 history:
-  - >
-    Redict is a copyleft fork of Redis OSS 7.2.4, announced on 2024-03-22 after Redis
-    Ltd. changed future Redis releases from the BSD 3-Clause license to the RSALv2 and
-    SSPLv1 source-available licenses. Redict's announcement described the project as
-    independent, non-commercial, and based on the BSD-licensed Redis OSS code line, with
-    Redict changes licensed LGPL-3.0-only.
-  - >
-    The fork's governance choices were part of its public identity from the start. The
-    Redict announcement rejected a contributor license agreement that would give one
-    organization special relicensing power, leaving copyright held by individual
-    contributors and making another unilateral license change difficult. Hosting on
-    Codeberg also signaled a preference for free-software infrastructure while
-    preserving a GitHub-like forge workflow for Redis contributors.
-  - >
-    The first stable Redict release, Redict 7.3.0, was announced on 2024-04-03 as a
-    copyleft fork of Redis OSS 7.2.4. The release was distributed through Codeberg
-    source archives and official container images at `registry.redict.io`. Redict
-    documentation also published Redis compatibility notes, including container-image
-    mappings from common Redis tags to Redict images, which framed migration as a
-    package and deployment substitution rather than an application rewrite.
-  - >
-    Redict occupies a different branch of the post-Redis-license-change ecosystem than
-    Valkey. Public discussion on the Valkey issue tracker opened on 2024-03-23 shows
-    Redict maintainers exploring whether to merge efforts, while also raising
-    infrastructure, governance, and communication differences. Redict's niche has
-    remained the free-software, copyleft-compatible Redis lineage rather than a
-    vendor-neutral Linux Foundation project.
-  - >
-    Practitioners use Redict the way they use Redis-compatible servers: running
-    `redict-server`, connecting with `redict-cli` or Redis-protocol clients, and
-    deploying containers where Redis 7.2-era compatibility is more important than
-    adopting Redis Ltd.'s later license line. Its ecosystem role is therefore both
-    technical and political: a Redis-compatible datastore and a governance answer to the
-    2024 license change.
+  adoption-history:
+    - >
+      Redict's first stable release emphasized conservative compatibility with Redis OSS
+      7.2.4 so existing clients, modules, Lua code, configuration, and databases could
+      migrate with limited disruption.
+    - >
+      The supplied package metadata records Redict packages in Homebrew, Alpine, and
+      Fedora-family repositories. The project also distributes official containers and
+      hosts its code on the nonprofit Codeberg forge.
+  package-nerd-significance:
+    - >
+      Redict emerged from the 2024 Redis licensing dispute as the explicitly copyleft
+      branch of the Redis OSS family. Its LGPL policy, lack of contributor copyright
+      assignment, Codeberg hosting, and conservative compatibility strategy make
+      governance and packaging philosophy as important as its technical features.
+    - >
+      For operators, Redict preserves familiar Redis-era commands, data structures,
+      persistence, replication, Sentinel, Cluster, modules, and client protocols while
+      renaming its executables and establishing an independent free-software identity.
+  project-history:
+    - >
+      Drew DeVault announced Redict on March 22, 2024 after Redis changed its licensing
+      model. It began as an independent, noncommercial fork of the BSD-licensed Redis
+      OSS 7.2.4 code, with subsequent changes licensed under LGPL-3.0-only.
+    - >
+      Redict 7.3.0 became the project's first stable release on April 3, 2024. The
+      release deliberately limited disruptive changes, provided migration documentation,
+      and retained broad wire-protocol, client-library, Lua, and module compatibility
+      with Redis OSS through 7.2.4.
+  related-projects:
+    - >
+      Redis OSS 7.2.4 is the direct codebase from which Redict was forked; the official
+      compatibility guide documents migration of databases, configuration, clients,
+      scripts, and modules.
+    - >
+      Valkey is another Redis OSS successor created in the same licensing transition.
+      Redict distinguishes itself through LGPL copyleft and independent, noncommercial
+      governance, while Valkey uses a permissive BSD license and vendor-neutral project
+      governance.
+    - >
+      hiredict is Redict's fork of the Hiredis C client library and is the project's
+      native-name client for C integrations.
+  sources:
+    - https://redict.io/docs/community/
+    - https://redict.io/docs/redis-compat/
+    - https://redict.io/posts/2024-03-22-redict-is-an-independent-fork/
+    - https://redict.io/posts/2024-04-03-redict-7.3.0-released/
+  summary:
+    - >
+      Redict is an independent LGPL-licensed distributed key/value database forked from
+      Redis OSS 7.2.4 in March 2024. It was designed as a conservative,
+      free-software-compatible continuation with familiar Redis protocols, data
+      structures, persistence, replication, and clustering behavior.
+  timeline:
+    - '2024-03-22: Redict was announced as an independent copyleft fork of Redis OSS 7.2.4.'
+    - >
+      2024-03-26: The project published its first 7.3.0 release candidate for migration
+      testing.
+    - '2024-04-03: Redict 7.3.0 became the first stable release.'
+  usage:
+    - >
+      Redict can start with built-in defaults for testing, but production deployments
+      normally provide a redict.conf file or equivalent command-line directives. Runtime
+      settings can also be inspected and changed with CONFIG GET and CONFIG SET.
+    - >
+      Applications connect through Redis-compatible clients and use Redict as an
+      in-memory data store, cache, message broker, or stream-processing component.
+      Persistence can use RDB snapshots, append-only files, or both.
+    - >
+      Redis OSS deployments through 7.2.4 can generally migrate their configuration and
+      database, though service names and scripts commonly need to change from redis-* to
+      redict-* executables. The official guide warns that migration back to Redis is not
+      supported.
+related-packages:
+  - id: brew:redis
+    reason: >
+      Choose Redis when compatibility with its post-7.2 product and feature line is
+      required; Redict is a copyleft fork designed as a drop-in replacement specifically
+      for Redis OSS 7.2.4 and earlier.
+    rel: alternative
+    sources:
+      - https://redict.io/docs/redis-compat/
+      - https://redis.io/docs/latest/develop/get-started/
+  - id: brew:valkey
+    reason: >
+      Choose Valkey for a vendor-neutral BSD-licensed Redis OSS continuation with its
+      own active feature line; choose Redict when LGPL copyleft and conservative,
+      noncommercial governance are the priority.
+    rel: alternative
+    sources:
+      - https://redict.io/posts/2024-04-03-redict-7.3.0-released/
+      - https://valkey.io/topics/introduction/
+      - https://valkey.io/topics/migration/
 category: data
 package-manager:
   apk: redict

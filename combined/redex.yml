@@ -11,32 +11,91 @@ config-file-location:
     - config/default.config
 credentials-file-location: null
 history:
-  - >
-    ReDex is Facebook's Android bytecode optimizer, implemented mainly in C++ and opened
-    in a GitHub repository created on 2016-03-24. Facebook first described the project
-    publicly in 2015 as a pipeline for optimizing Android `.dex` bytecode before APK
-    packaging, with transformations such as minification, inlining, dead-code removal,
-    and layout-oriented optimizations.
-  - >
-    Facebook open-sourced ReDex on 2016-04-12 after deploying it to Facebook for
-    Android. The launch post reported that the first ReDex-optimized Facebook Android
-    build shipped in November 2015, produced a 25 percent smaller app, and improved
-    startup times by up to 30 percent. That origin explains the project's niche: it was
-    not a general Java optimizer, but a post-dexing tool aimed at whole-application
-    Android binaries where bytecode layout and cross-class transformations matter.
-  - >
-    The project became a reusable optimizer framework as well as a command-line tool.
-    Its documentation describes ReDex as a framework for reading, writing, and analyzing
-    `.dex` files, with configurable optimization passes selected through JSON
-    configuration and invoked with commands such as `redex.py -c default.config -o
-    output.apk input.apk`.
-  - >
-    In the Android ecosystem, ReDex fits beside build-time shrinkers and obfuscators,
-    but it works after bytecode has been translated into dex form. Practitioners use it
-    experimentally or in production pipelines to reduce APK size, improve cold-start
-    behavior, inspect intermediate dex/IR state, and tune pass lists or blocklists when
-    an optimization conflicts with application behavior. Homebrew packages it as
-    `redex`, exposing `redex.py` for macOS and Linux developer workflows.
+  adoption-history:
+    - >
+      Facebook first deployed Redex in its Android application in November 2015. Meta
+      reported that the optimized build reduced dex size by about 25 percent and
+      improved cold-start performance, with the greatest benefits on typical
+      memory-constrained devices.
+    - >
+      Facebook open-sourced Redex in April 2016. The project has remained an active
+      optimization framework, with official documentation for standalone APK processing
+      and integration into Buck-based Android builds.
+  package-nerd-significance:
+    - >
+      Redex occupies a specialized post-compilation position in the Android toolchain:
+      it reads already generated dex bytecode, applies a configurable pipeline of
+      whole-program analysis and transformation passes, and repackages the APK.
+    - >
+      Its extensible pass framework, feedback-directed layout work, ProGuard-rule
+      interoperability, and production origin at Facebook make it useful both as an
+      optimizer and as a platform for Android bytecode research and tooling.
+  project-history:
+    - >
+      Facebook publicly described Redex in October 2015 as a pipeline for optimizing
+      Android dex files between bytecode generation and APK assembly. Its architecture
+      used separately configurable passes so engineers could develop and combine
+      whole-program transformations.
+    - >
+      After deploying the optimizer in Facebook for Android, Facebook released Redex as
+      open source in April 2016. The open-source release included minification,
+      inlining, dead-code elimination, feedback-directed class layout, and an API for
+      adding optimization passes.
+    - >
+      The maintained project now describes itself as a framework for reading, writing,
+      and analyzing dex files plus a collection of optimization passes intended to make
+      APKs smaller and faster.
+  related-projects:
+    - >
+      Redex can consume ProGuard mappings and rules, allowing it to run after ProGuard
+      while retaining information about obfuscated symbols and code that must be
+      preserved.
+    - >
+      The official site documents deep Buck integration: a Redex configuration can be
+      passed through Buck's android_binary rule while generating an APK.
+  sources:
+    - https://engineering.fb.com/2015/10/01/android/optimizing-android-bytecode-with-redex/
+    - >
+      https://engineering.fb.com/2016/04/12/android/open-sourcing-redex-making-android-apps-smaller-and-faster/
+    - https://fbredex.com/
+    - https://fbredex.com/docs/getting_started/configuring/
+    - https://fbredex.com/docs/getting_started/usage/
+  summary:
+    - >
+      Redex is Meta's open-source Android dex optimizer and analysis framework. It
+      applies configurable whole-program optimization passes to an APK with the goal of
+      reducing size and improving runtime performance.
+  timeline:
+    - '2015-10-01: Facebook publicly introduced the Redex optimization pipeline.'
+    - '2015-11: Facebook first shipped a Redex-optimized Android application.'
+    - '2016-04-12: Facebook released Redex as open source.'
+    - >
+      2020s: The project continued publishing optimizer improvements and release notes
+      through its official site.
+  usage:
+    - >
+      The simplest workflow passes a built APK to redex.py and writes an optimized
+      output APK. Developers can supply Android SDK paths and a JSON configuration
+      selecting and tuning optimization passes.
+    - >
+      Redex includes a default configuration in the binary; developers who need
+      customization can copy the official example to default.config and select it with
+      -c.
+    - >
+      When Redex runs after ProGuard, its configuration can consume the ProGuard mapping
+      so analyses understand obfuscated names, while ProGuard rules can identify code
+      that optimization must preserve.
+related-packages:
+  - id: brew:proguard
+    reason: >
+      Use ProGuard before Redex when Java-bytecode shrinking or obfuscation is needed;
+      Redex officially accepts ProGuard mappings and rules so it can optimize the
+      resulting Android dex while preserving required code.
+    rel: adjacent_workflow
+    sources:
+      - https://fbredex.com/docs/getting_started/configuring/
+      - https://fbredex.com/docs/getting_started/usage/
+      - https://www.guardsquare.com/manual/home
 category: developer-tools
 package-manager:
   brew: redex
