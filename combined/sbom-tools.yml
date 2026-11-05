@@ -2,10 +2,109 @@ id: brew:sbom-tools
 display-name: sbom-tools
 homepage: https://sbom.tools
 repo: https://github.com/sbom-tool/sbom-tools
+docs:
+  - https://github.com/sbom-tool/sbom-tools/blob/main/README.md#documentation
+  - https://sbom.tools/
+config-file-location: null
+credentials-file-location: null
+history:
+  adoption-history:
+    - >
+      sbom-tools is distributed as a local-first Rust CLI through Homebrew, Cargo,
+      release binaries, source builds, and an official GitHub Action. These surfaces
+      make it usable on developer workstations and as a policy gate in CI.
+  package-nerd-significance:
+    - >
+      The project is notable to package specialists because it treats CycloneDX and SPDX
+      as inputs to a common analysis engine. It combines semantic comparison,
+      dependency-graph inspection, quality scoring, compliance checks, vulnerability
+      enrichment, VEX handling, and machine-readable reporting in one package.
+    - >
+      Its fleet comparison and timeline commands address a less common packaging
+      problem: comparing inventories across releases or products without treating every
+      version change as an unrelated component.
+  project-history:
+    - >
+      sbom-tools emerged as an open-source Rust application for interpreting existing
+      software, cryptographic, and AI bills of materials rather than generating an
+      inventory for only one language ecosystem. Its official materials describe a
+      progression from semantic SBOM comparison into quality, compliance, vulnerability,
+      CBOM, AI-BOM, and portfolio analysis.
+    - >
+      The project also publishes an official GitHub Action and documents signed-release
+      verification, reflecting adoption beyond interactive terminal use into
+      reproducible supply-chain automation.
+  related-projects:
+    - CycloneDX and SPDX are the principal BOM formats consumed by the tool.
+    - >
+      OSV, CISA KEV, VEX, NTIA minimum elements, the EU Cyber Resilience Act, NIST
+      guidance, and related standards supply data or policy models used by its analysis.
+  sources:
+    - https://github.com/sbom-tool/sbom-tools-action
+    - https://github.com/sbom-tool/sbom-tools/blob/main/README.md
+    - https://sbom.tools/
+    - https://sbom.tools/trust
+  summary:
+    - >
+      sbom-tools is an open-source Rust CLI for semantic comparison, inspection,
+      validation, scoring, enrichment, and reporting of CycloneDX and SPDX documents,
+      including SBOM, CBOM, and AI-BOM use cases.
+  timeline:
+    - >
+      2026: The 0.x release line documented SBOM, CBOM, AI-BOM, compliance, and
+      signed-release workflows.
+    - '2026: The official GitHub Action provided CI installation and policy-gating workflows.'
+  usage:
+    - >
+      Users pass CycloneDX or SPDX documents to commands such as `diff`, `view`,
+      `validate`, `quality`, `query`, `diff-multi`, and `timeline`. Output can be
+      interactive or emitted in formats suitable for CI and downstream processing.
+    - >
+      The tool is primarily an SBOM consumer and analyzer. A common workflow generates a
+      BOM elsewhere, then uses sbom-tools to compare releases, assess completeness,
+      enrich findings, or enforce a quality or compliance threshold.
+related-packages:
+  - id: brew:cyclonedx-cli
+    reason: >
+      Choose CycloneDX CLI for focused conversion, merging, validation, signing, and
+      verification of CycloneDX documents; choose sbom-tools when semantic diffing,
+      scoring, vulnerability enrichment, or multi-standard compliance analysis is
+      central.
+    rel: alternative
+    sources:
+      - https://github.com/CycloneDX/cyclonedx-cli/blob/main/README.md
+      - https://github.com/sbom-tool/sbom-tools/blob/main/README.md
+  - id: brew:syft
+    reason: >
+      Syft generates SBOMs from images and filesystems that sbom-tools can subsequently
+      inspect, compare, score, and validate.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/anchore/syft#readme
+      - https://github.com/sbom-tool/sbom-tools/blob/main/README.md
+  - id: brew:grype
+    reason: >
+      Grype provides dedicated vulnerability scanning for images, directories, and
+      SBOMs, complementing sbom-tools' broader BOM comparison, quality, and compliance
+      workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/anchore/grype#readme
+      - https://github.com/sbom-tool/sbom-tools/blob/main/README.md
+category: security
 package-manager:
   brew: sbom-tools
 package-manager-url: https://formulae.brew.sh/formula/sbom-tools
 license: MIT
+tags:
+  - cli
+  - compliance
+  - cyclonedx
+  - rust
+  - sbom
+  - software-supply-chain
+  - spdx
+  - vulnerability-analysis
 description: 'SBOM multi-tool: diff, quality, compliance, vulnerability tracking, VEXes, etc.'
 executables:
   - sbom-tools
