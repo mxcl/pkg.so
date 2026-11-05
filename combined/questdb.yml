@@ -9,53 +9,64 @@ config-file-location:
   unix: <questdb-root>/conf/server.conf
 credentials-file-location: null
 history:
-  - >
-    QuestDB is an Apache-2.0 time-series database whose origin story is tied to
-    low-latency operational data rather than to the PostgreSQL-extension branch of the
-    time-series database world. In QuestDB's Launch HN thread on July 28, 2020,
-    co-founder Vlad Ilyushchenko wrote that the project began in 2012, when an energy
-    trading company hired him to rebuild a real-time vessel-tracking system and existing
-    database options did not fit the workload or downtime constraints.
-  - >
-    The database was released as open source on December 4, 2019. In that announcement,
-    the team described it as a lightweight relational database with native time-series
-    support, SQL, Influx line protocol, PostgreSQL wire protocol, and HTTP interfaces,
-    originally developed for low-latency trading applications. The same discussion
-    explains the architectural premise that QuestDB uses Java for JIT and avoids garbage
-    allocation along data pipelines to prevent GC interruptions in latency-sensitive
-    ingestion and query paths.
-  - >
-    QuestDB's public adoption story accelerated through Y Combinator's Summer 2020
-    batch. The July 2020 Launch HN post presented QuestDB as an open source database for
-    time series, events, and analytical workloads with performance as the main design
-    goal. A 2021 Series A announcement described the project as having more than 10,000
-    developers in its community, growing deployed instances, and users such as Airbus,
-    Yahoo, and Kepler Cheuvreux, which positioned it as an open-source alternative to
-    proprietary real-time analytics systems.
-  - >
-    Technically, QuestDB sits in the columnar, append-heavy, SQL-facing part of the
-    time-series ecosystem. Its repository describes a storage engine built around
-    write-ahead logging, native columnar storage, and Parquet on object storage, with
-    vectorized execution, SIMD, SQL extensions such as ASOF JOIN, SAMPLE BY, LATEST ON,
-    and a PostgreSQL-compatible protocol surface. That makes it approachable for teams
-    that want SQL and Postgres drivers while still ingesting telemetry, market ticks,
-    events, or metrics at time-series rates.
-  - >
-    Practitioners use QuestDB as a single-node or clustered store for streaming
-    analytics, market data, telemetry, and dashboard backends. Official examples show
-    Kafka Connect feeding QuestDB, Grafana and Jupyter consuming it, data queried
-    through SQL or REST, and CSV uploads through the web console. The trading-data
-    materials emphasize tick storage, OHLC bars, order-book analysis, real-time
-    dashboards, and backtesting workflows, with Parquet and Python data tooling used for
-    historical analysis outside the hot ingestion path.
-  - >
-    Distribution reflects that mixed database and developer-tool identity. Homebrew
-    packages QuestDB as a command-line formula that depends on OpenJDK, while the
-    project also documents Docker-style and client-library workflows. In package indexes
-    it appears alongside databases and observability infrastructure rather than as an
-    application framework: users install the server, ingest via ILP, Kafka, REST, or
-    PostgreSQL-compatible clients, then query with SQL tools already present in data and
-    operations stacks.
+  adoption-history:
+    - >
+      QuestDB's adoption grew around workloads requiring rapid ingestion and low-latency
+      analysis of time-series data, especially financial-market and operational
+      telemetry. Its SQL interface, PostgreSQL wire compatibility, InfluxDB Line
+      Protocol support, client libraries, and Grafana integration let existing data
+      tooling participate in the ecosystem.
+  package-nerd-significance:
+    - >
+      QuestDB packages a purpose-built column-oriented and time-partitioned engine
+      behind familiar SQL and compatibility protocols. Database enthusiasts care about
+      its zero-GC Java core, memory-mapped storage, SIMD execution, and specialized
+      time-series operators such as SAMPLE BY, LATEST ON, and ASOF JOIN.
+  project-history:
+    - >
+      Vlad Ilyushchenko began QuestDB as a side project in 2014 after encountering
+      time-series performance limits in electronic-trading systems. The project was
+      open-sourced at the end of 2019 and developed into an open-source database with a
+      separate enterprise offering built on the same core.
+  related-projects:
+    - >
+      QuestDB integrates with Grafana through an official data-source plugin and can
+      also communicate with PostgreSQL-compatible clients through PGWire and with
+      InfluxDB-oriented collectors through ILP.
+  sources:
+    - https://questdb.com/about-us/
+    - https://questdb.com/docs/
+    - https://questdb.com/docs/connect/overview/
+    - https://questdb.com/docs/integrations/visualization/grafana/
+  summary:
+    - >
+      QuestDB is an open-source, low-latency time-series database designed for
+      high-throughput ingestion and analytical SQL queries.
+  timeline:
+    - '2014: Vlad Ilyushchenko began building QuestDB as a side project.'
+    - '2019: QuestDB was open-sourced at the end of the year.'
+    - >
+      Later development: The project added broad client, protocol, visualization, and
+      enterprise integrations around its open-source core.
+  usage:
+    - >
+      Operators ingest data through first-party clients, InfluxDB Line Protocol, REST,
+      Kafka-oriented connectors, or other supported integrations, then query it through
+      SQL, PGWire, REST, or the built-in web console.
+    - >
+      Server settings live in conf/server.conf beneath the QuestDB root and can be
+      overridden with QDB_ environment variables. Secret values may be read from
+      administrator-selected files through *_FILE settings, but there is no single fixed
+      credentials-file path.
+related-packages:
+  - id: brew:grafana
+    reason: >
+      Use Grafana to build dashboards over QuestDB through the officially recommended
+      QuestDB data-source plugin.
+    rel: adjacent_workflow
+    sources:
+      - https://questdb.com/docs/integrations/visualization/grafana/
+      - https://grafana.com/docs/grafana/latest/
 category: data
 package-manager:
   brew: questdb
