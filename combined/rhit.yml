@@ -8,31 +8,53 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Rhit is a Rust command-line explorer for nginx access logs by Canop. Its GitHub
-    repository was created on January 20, 2021, and the crates.io package was created on
-    January 29, 2021, matching the changelog's first public release, v1.0.0, on January
-    29, 2021.
-  - >
-    The tool was built for immediate local log inspection rather than long-running
-    observability storage. Upstream documentation says it reads standard nginx logs,
-    including gzipped files, from their usual locations, prints console tables, and
-    leaves no database, temporary file, or other persistent state behind. It filters
-    hits by date, status, referer, path, and related fields, and adds per-day histograms
-    and trend indicators.
-  - >
-    Rhit's usage pattern is interactive terminal analysis: run `rhit` or `sudo rhit`,
-    notice a status code or path pattern, then refine with filters such as status
-    selection or field selection. The README emphasizes speed of about one second per
-    million lines, making iterative questions against raw logs feasible without
-    importing logs into a separate service.
-  - >
-    The changelog shows fast early iteration in 2021 around trends, date filtering,
-    table fields, ISO 8601 dates, Windows compilation, narrow terminal rendering, and
-    multiple path arguments. Version 2.0.0 on August 30, 2023 added output modes for
-    summary tables, raw lines, CSV, and JSON, second-precision dates, time filters, a
-    time-of-day histogram, and broader official archive targets. Packaging followed Rust
-    CLI norms through crates.io, Homebrew, MacPorts, and Arch Linux.
+  adoption-history:
+    - >
+      Rhit is distributed as a standalone Rust binary and through Unix package managers.
+      Its zero-database approach suits administrators who want immediate analysis
+      without deploying a persistent analytics service.
+  package-nerd-significance:
+    - >
+      Rhit represents the lightweight, composable end of web-log analytics: it reads
+      existing and compressed logs directly, writes no database or temporary state, and
+      can emit summaries or selected lines as raw text, CSV, or JSON.
+  project-history:
+    - >
+      Denys Séguret created Rhit as a fast console explorer for standard Nginx access
+      logs. Its early releases developed filtering, trend analysis, flexible field
+      selection, and terminal tables; later work added multi-file input and
+      machine-readable output.
+  related-projects:
+    - >
+      Rhit overlaps with terminal web-log analyzers such as GoAccess, but emphasizes
+      iterative, stateless inspection of Nginx logs.
+  sources:
+    - https://dystroy.org/rhit/
+    - https://github.com/Canop/rhit
+    - https://github.com/Canop/rhit/blob/main/CHANGELOG.md
+  summary:
+    - >
+      Rhit is a terminal-based Nginx access-log explorer that produces tables,
+      histograms, filters, and trend analysis without storing imported data.
+  timeline:
+    - "2021: Rhit's first public release introduced direct Nginx log exploration."
+    - '2022: Rhit added support for analyzing several input paths.'
+    - '2023: Rhit added raw, CSV, and JSON output modes.'
+  usage:
+    - >
+      Run `rhit` against logs in their standard Nginx locations or pass one or more
+      paths. Users refine investigations by date, time, status, IP address, referrer,
+      path, and other fields, and can export matching lines for downstream processing.
+related-packages:
+  - id: brew:goaccess
+    reason: >
+      Choose GoAccess when you need real-time terminal analysis across several
+      web-server log formats or a generated browser dashboard; choose Rhit for
+      stateless, iterative exploration focused on Nginx logs.
+    rel: alternative
+    sources:
+      - https://dystroy.org/rhit/
+      - https://goaccess.io/features
 category: system
 package-manager:
   brew: rhit
