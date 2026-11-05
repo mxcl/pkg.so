@@ -7,27 +7,76 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    RecoverPy is a Python terminal UI for last-resort recovery by searching raw block
-    data rather than reconstructing filesystem metadata. The project describes deletion
-    as a case where metadata disappears before the underlying blocks are reused, and
-    RecoverPy responds by scanning raw partitions or disk images for byte patterns,
-    recording offsets, letting the user inspect adjacent blocks, and saving useful
-    fragments. It explicitly does not infer filenames or file boundaries.
-  - >
-    The public release history starts with v1.0 on 12 March 2021. In a September 2023
-    r/Python post about version 2.1.1, the author described the project as nearly three
-    years old, said it had incorporated community feedback, and said version 2 involved
-    an almost full rewrite to switch TUI libraries. That post also summarized the
-    practical implementation as using grep- and dd-like strengths to sift through
-    partition blocks behind a friendlier interface.
-  - >
-    RecoverPy's ecosystem role is small but distinct: it is not a general backup or
-    undelete suite, but an interactive byte-search tool for Linux systems, remote
-    servers without a GUI, and forensic or hacking-adjacent recovery scenarios where the
-    user remembers a unique string from the lost data. GitHub, PyPI-style installation
-    instructions, and the Homebrew formula all present it as a sudo-run terminal tool;
-    the Homebrew formula marks it Linux-only.
+  adoption-history:
+    - >
+      RecoverPy is distributed through Python-oriented installation methods documented
+      upstream and through Homebrew in the supplied package metadata. Its interactive
+      terminal interface makes raw block inspection approachable without turning the
+      tool into a filesystem repair suite.
+  package-nerd-significance:
+    - >
+      RecoverPy packages a low-level recovery technique—searching raw storage for
+      remembered byte sequences—behind a terminal UI. It occupies a useful niche between
+      manual block-device inspection and automatic signature-based file carving.
+  project-history:
+    - >
+      Pablo Lecoq developed RecoverPy as an interactive application for locating deleted
+      or overwritten content directly in raw disk blocks. Its design deliberately avoids
+      interpreting filesystem structures or promising filename restoration.
+    - >
+      The current scanner reads devices sequentially in fixed-size chunks, preserves
+      overlap for matches crossing chunk boundaries, records absolute offsets, and
+      provides adjacent-block navigation through a Textual-based interface.
+  related-projects:
+    - >
+      RecoverPy complements rather than replaces filesystem-aware undelete and
+      signature-based carving tools: it is designed for cases where the user remembers a
+      distinctive string and wants to inspect the surviving raw blocks around each
+      match.
+  sources:
+    - https://github.com/PabloLec/recoverpy
+    - source_facts.package-manager
+  summary:
+    - >
+      RecoverPy is an interactive Linux terminal application that searches raw
+      partitions or disk images for known byte sequences, lets users inspect neighboring
+      blocks, and saves surviving content.
+  timeline:
+    - >
+      Initial design: RecoverPy provides interactive content-based recovery from raw
+      block devices.
+    - >
+      Current design: The scanner uses read-only, streaming, memory-bounded searches
+      with exact offsets and adjacent-block navigation.
+  usage:
+    - >
+      Users run RecoverPy with permission to read the target device, select a partition,
+      enter a distinctive string from the missing content, inspect matching and adjacent
+      blocks, and save useful fragments elsewhere.
+    - >
+      The tool does not reconstruct files, infer boundaries, or restore filenames.
+      Upstream advises unmounting the target when possible and avoiding writes because
+      reused blocks cannot be recovered.
+related-packages:
+  - id: brew:testdisk
+    reason: >
+      Choose TestDisk for partition or filesystem-aware recovery and its bundled
+      PhotoRec for automatic multi-format carving; choose RecoverPy when a known text or
+      byte sequence can locate useful raw blocks interactively.
+    rel: alternative
+    sources:
+      - https://github.com/PabloLec/recoverpy
+      - https://www.cgsecurity.org/wiki/TestDisk
+      - https://www.cgsecurity.org/wiki/PhotoRec
+  - id: brew:foremost
+    reason: >
+      Choose Foremost when files should be carved automatically from configurable
+      signatures; choose RecoverPy when the search key is remembered content and manual
+      inspection of neighboring blocks is desirable.
+    rel: alternative
+    sources:
+      - https://github.com/PabloLec/recoverpy
+      - https://foremost.sourceforge.net/
 category: system
 package-manager:
   brew: recoverpy

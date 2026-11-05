@@ -7,45 +7,82 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    GNU Recutils is Jose E. Marchesi's GNU package for storing small to medium-sized
-    databases in human-editable plain text files called recfiles. Version 1.0 was
-    announced on the GNU info-gnu list on 3 December 2010, and the GNU FTP archive
-    records recutils-1.0.tar.gz with a 2010-12-03 timestamp. The 1.0 announcement
-    described the suite as a Texinfo manual for the Rec format, a C library named
-    librec, command-line utilities for shell and interactive use, and an experimental
-    Emacs mode.
-  - >
-    The project grew in the GNU ecosystem as a Unix-text answer to light relational
-    storage. The GNU homepage describes records as sequences of named fields and lists
-    features that would otherwise push users toward SQLite or ad hoc scripts: mandatory
-    and forbidden fields, unique fields and primary keys, auto-counters, timestamps,
-    typed fields, joins, foreign-key-like references, grouping, sorting, aggregate
-    functions, selective field encryption, CSV and MDB conversion, Vim syntax support,
-    Emacs rec-mode, org-mode integration, and templated reporting.
-  - >
-    The command set is intentionally composable. recsel queries and prints matching
-    records; recins inserts records; recdel deletes them; recset updates fields; recfix
-    checks and normalizes recfiles; recinf reports structure; recfmt formats reports;
-    csv2rec and rec2csv bridge recfiles with spreadsheet-style data. Practitioners use
-    recfiles where plain text matters: personal inventories, TODO databases, package
-    lists, small operational catalogs, and data that benefits from version control,
-    grep, awk, sed, and code review without losing typed constraints.
-  - >
-    Adoption followed the usual GNU route: source tarballs on ftp.gnu.org, Savannah
-    development, GNU mailing lists, an FSF Free Software Directory entry, and binary
-    packages across GNU/Linux and Unix-like systems. The GNU homepage links Debian,
-    Fedora/openSUSE-style package indexes, Arch AUR, FreeBSD, Termux, Void, Parabola,
-    OpenCSW, and other distribution channels, while Homebrew ships recutils for macOS
-    and Linux users.
-  - >
-    Recutils also had early community visibility beyond release tarballs. A FOSDEM 2011
-    GNU devroom talk by Marchesi introduced "your data in plain text" and covered both
-    the format and utilities. Later practitioner writeups emphasized the appeal for
-    command-line users: line-oriented, readable databases with relational operations,
-    field-level crypto, CSV conversion, and outputs that fit shell pipelines. Version
-    1.9, announced on 16 April 2022, added the %singular special field and fixed
-    utility, librec, documentation, gnulib, and CVE-related issues.
+  adoption-history:
+    - >
+      GNU Recutils entered GNU and Unix package collections as a lightweight middle
+      ground between ad hoc line-oriented text and a database server. The official
+      project lists binary packages for numerous Unix-like systems, while the supplied
+      metadata records APK, Homebrew, DNF, MacPorts, Nix, and Ubuntu coverage.
+  package-nerd-significance:
+    - >
+      Recutils embodies the Unix idea that structured records can remain transparent,
+      human-editable text while supporting types, constraints, keys, references,
+      aggregates, and queries. Its command suite composes in pipelines without requiring
+      a database daemon.
+  project-history:
+    - >
+      Jose E. Marchesi developed recutils as a set of tools and libraries for recfiles,
+      a human-readable record-oriented text format. The project became part of GNU and
+      grew to include a C library, a formal Texinfo manual, command-line editing and
+      query tools, conversion utilities, and an Emacs editing mode.
+    - >
+      An official 2010 release announcement already described types, integrity
+      constraints, record references, command-line utilities, CSV conversion, and
+      experimental Emacs support, showing that the central plain-text database model was
+      established early.
+  related-projects:
+    - >
+      GNU rec-mode provides Emacs navigation and editing for recfiles. csv2rec and
+      rec2csv bridge recfiles and CSV-oriented toolchains, while mdb2rec imports tables
+      from Microsoft Access database files.
+  sources:
+    - https://git.savannah.gnu.org/cgit/recutils.git
+    - https://lists.gnu.org/archive/html/info-gnu/2010-12/msg00019.html
+    - https://www.gnu.org/software/recutils/
+    - https://www.gnu.org/software/recutils/manual/recutils.html
+    - source_facts.package-manager
+  summary:
+    - >
+      GNU Recutils is a collection of command-line tools and libraries for creating,
+      querying, validating, transforming, and editing plain-text databases composed of
+      named fields and records.
+  timeline:
+    - >
+      2010: GNU announces recutils 1.1 with a C library, command-line suite, CSV
+      conversion, and experimental Emacs mode.
+    - '2012: Recutils is established as an official GNU package.'
+    - >
+      2024: The GNU manual documents the mature recfile format, type system,
+      constraints, joins, aggregates, and interoperability tools.
+  usage:
+    - >
+      Users store records in .rec files and compose commands such as recsel, recins,
+      recset, recdel, recfix, recfmt, and recinf to query, update, insert, delete,
+      validate, format, and inspect them.
+    - >
+      Record descriptors can declare types, keys, constraints, sorting, and
+      relationships. CSV converters integrate tabular pipelines, while rec-mode supports
+      editor-centered workflows.
+related-packages:
+  - id: brew:sqlite-utils
+    reason: >
+      Choose sqlite-utils when a binary SQLite database, SQL queries, indexes, full-text
+      search, migrations, or Python APIs are preferable; choose Recutils when
+      human-editable plain-text records and Unix-pipeline transparency are the priority.
+    rel: alternative
+    sources:
+      - https://www.gnu.org/software/recutils/
+      - https://www.gnu.org/software/recutils/manual/recutils.html
+      - https://sqlite-utils.datasette.io/
+  - id: brew:csvkit
+    reason: >
+      Use csvkit to clean, inspect, join, and convert CSV before csv2rec import or after
+      rec2csv export; Recutils provides the persistent typed-record and integrity layer
+      in that workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://www.gnu.org/software/recutils/manual/recutils.html
+      - https://csvkit.readthedocs.io/en/latest/
 category: data
 package-manager:
   apk: recutils
