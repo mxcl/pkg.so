@@ -8,41 +8,62 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    ripMIME is Paul L. Daniels' command-line MIME attachment extractor, written for the
-    messy end of email processing rather than for mail display. The project changelog
-    records version 0.1.1 on 2000-10-29, followed by rapid fixes for zero-byte outputs,
-    configurable prefixes, stdin handling, header dumping, boundary parsing, and
-    quoted-printable/base64 edge cases through late 2000 and early 2001. A 1.0.0
-    pre-release entry on 2001-01-28 notes support for sequential and nested email
-    attachment extraction and testing against several thousand real-life emails.
-  - >
-    The tool's early development history is a catalogue of mail-agent incompatibilities
-    and hostile or malformed payloads. Entries in 2001 added nested inline attachment
-    handling, ISO filename decoding, RFC822 embedded-message extraction, and performance
-    work in the base64 decoder. Later changelog entries added mailbox handling, MHT
-    disabling, nameless-attachment naming by content type, recursion limits,
-    qmail-bounce handling, timeout controls, TNEF and OLE decoding controls, and
-    filename paranoia options. The official page describes the program's primary purpose
-    as extracting attachments from MIME-encoded email packages and says it was released
-    under a revised BSD-style license suitable for commercial and GPL-compatible use.
-  - >
-    ripMIME's adoption was concentrated in mail filtering, anti-virus, and server-side
-    attachment processing pipelines. The project page describes it as a de facto tool
-    for extracting attachments from MIME sources and says it was used in dozens of email
-    filtering systems; the changelog supports that positioning with repeated references
-    to AV milter integration, qmail and Exim bounce behavior, Outlook-style attachment
-    oddities, virus-related base64 evasion, and donated real-world mailpacks. This made
-    ripMIME less of a general desktop mail utility and more of a small Unix component
-    that extracted files so scanners, filters, archival jobs, or shell scripts could
-    process them.
-  - >
-    Distribution has been old-school and conservative. The upstream page lists stable
-    tarball releases from the 1.2, 1.3, and 1.4 series, including 1.4.0.0 on 2004-08-17
-    and 1.4.0.10 on 2011-12-05, and later points users to the GitHub repository.
-    Homebrew, Debian, Ubuntu, Fedora, Alpine, MacPorts, Nix, and other package
-    collections package the `ripmime` executable, usually describing it narrowly as a
-    tool to extract attachments from MIME-encoded email packages.
+  adoption-history:
+    - >
+      The official project page describes ripMIME as a de facto MIME attachment
+      extractor used by dozens of email-filtering systems. Its changelog records work
+      driven by AV-milter integration, qmail behavior, Outlook-generated messages,
+      malformed encodings, and donated real-world mail samples.
+    - >
+      source_facts.package-manager records packaging across Homebrew, Alpine, Debian,
+      Fedora-family systems, MacPorts, Nix, and Ubuntu, reflecting the tool's
+      long-standing availability as a small Unix pipeline component.
+  package-nerd-significance:
+    - >
+      ripMIME is characteristic of focused Unix mail-processing packages: it converts
+      complicated, inconsistent MIME input into ordinary files that scanners, archival
+      scripts, and filters can process. Its unusually detailed changelog also preserves
+      a history of interoperability fixes for real-world email formats.
+  project-history:
+    - >
+      Paul L. Daniels created ripMIME to extract attachments from MIME-encoded email
+      packages. Its changelog traces development from early releases around 2000 through
+      support for nested messages, RFC 822 content, mailbox input, TNEF and OLE data,
+      filename normalization, recursion limits, and defensive handling of malformed
+      messages.
+    - >
+      The project later moved its source to the official inflex/ripMIME GitHub
+      repository while retaining the original project site as its detailed usage
+      surface.
+  related-projects:
+    - >
+      The source tree incorporates ripOLE and TNEF-related decoding functionality so
+      that attachments embedded in common Microsoft mail containers can be extracted as
+      part of the same pipeline.
+  sources:
+    - https://github.com/inflex/ripMIME#readme
+    - https://github.com/inflex/ripMIME/blob/master/CHANGELOG
+    - https://pldaniels.com/ripmime/
+    - source_facts.package-manager
+  summary:
+    - >
+      ripMIME is Paul L. Daniels' command-line extractor for attachments and other parts
+      of MIME-encoded email packages, intended especially for automated mail-processing
+      pipelines.
+  timeline:
+    - '2000: The official changelog records the early ripMIME release series.'
+    - '2004: A manual page and integration work for an antivirus milter were added.'
+    - '2016: The historical source was imported into the official GitHub repository.'
+    - '2020s: Maintenance continued with MIME correctness, safety, and portability fixes.'
+  usage:
+    - >
+      Pass a MIME message with `-i` and select an extraction directory with `-d`; `-`
+      reads the message from standard input. Directory input is processed recursively.
+    - >
+      The tool can process mailbox and form-data input, decode TNEF, OLE, uuencoded, and
+      quoted-printable content, dump headers, normalize filenames, avoid overwrites, and
+      limit recursion or CPU time.
+related-packages: []
 category: productivity
 package-manager:
   apk: ripmime

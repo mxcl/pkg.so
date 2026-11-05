@@ -62,6 +62,32 @@ history:
       supported execution environment or connect to a remote target. User initialization
       commands can be placed in the documented GDB init files; GDB checks different
       preferred locations on non-Apple and Apple hosts.
+related-packages:
+  - id: brew:open-ocd
+    reason: >
+      Use OpenOCD as the remote debug server between this target-aware GDB and
+      JTAG-connected RISC-V hardware; its official guide documents both the GDB protocol
+      and RV32/RV64 support.
+    rel: adjacent_workflow
+    sources:
+      - https://openocd.org/doc/html/GDB-and-OpenOCD.html
+      - https://openocd.org/doc/html/Architecture-and-Core-Commands.html
+  - id: brew:qemu
+    reason: >
+      Use QEMU to emulate a 64-bit RISC-V machine and expose its GDB stub, allowing this
+      cross-GDB to debug guest or bare-metal code without physical hardware.
+    rel: adjacent_workflow
+    sources:
+      - https://www.qemu.org/docs/master/system/target-riscv.html
+      - https://www.qemu.org/docs/master/system/gdb.html
+  - id: brew:riscv64-elf-gcc
+    reason: >
+      Pair it with the matching RISC-V ELF GCC package to compile the program and emit
+      the symbols and target code consumed by GDB.
+    rel: adjacent_workflow
+    sources:
+      - https://gcc.gnu.org/onlinedocs/gcc/Debugging-Options.html
+      - https://sourceware.org/gdb/current/onlinedocs/gdb.html/Files.html
 tags:
   - cli
   - cross-debugger
