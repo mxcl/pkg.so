@@ -10,30 +10,75 @@ config-file-location:
 credentials-file-location:
   unix: ~/.rancher/cli2.json
 history:
-  - >
-    Rancher CLI is the command-line companion to Rancher, the container and Kubernetes
-    management platform. In the Rancher 1.6 documentation it was described as a unified
-    tool for managing a Rancher server, with commands for environments, hosts, stacks,
-    services, and containers. That placed the CLI in the same operational layer as the
-    Rancher UI and API: administrators could script service deployment, scale services,
-    inspect containers, and select a Rancher environment without using the web console.
-  - >
-    The CLI followed Rancher's platform transition from its 1.x Docker-centered model to
-    Rancher 2.x's Kubernetes-centered model. Rancher Labs announced the Rancher 2.0
-    technical preview on September 26, 2017, describing a move toward managing
-    Kubernetes clusters under a single Rancher instance, including imported
-    cloud-provider clusters and self-managed clusters. The rancher/cli repository
-    distinguishes its 2.x CLI from the older 1.6.x documentation, reflecting that shift
-    in the server API and the operational objects exposed to users.
-  - >
-    Practitioners use rancher-cli as a lightweight automation surface for
-    Rancher-managed infrastructure. The 2.x documentation describes login with a Rancher
-    Server URL and API bearer token, storage of CLI state in cli2.json, project-context
-    selection, and direct binary downloads for Windows, macOS, and Linux. Site
-    documentation from NERSC also shows the tool being used for Rancher-specific
-    operations alongside `rancher kubectl`, which made it useful in environments where
-    users needed both Rancher project commands and Kubernetes subcommands from the same
-    shell workflow.
+  adoption-history:
+    - >
+      Rancher distributes the CLI alongside Rancher Manager and exposes downloads
+      through the Rancher UI, tying CLI adoption to Rancher-managed Kubernetes
+      environments. The same executable is also packaged independently for
+      administrators who prefer scripted or terminal-based operation.
+    - >
+      The CLI complements Rancher's browser interface by making project selection,
+      cluster operations, application management, and Rancher API-backed automation
+      available to shell workflows.
+  package-nerd-significance:
+    - >
+      The package gives Rancher administrators a stable executable and configuration
+      boundary for automation instead of requiring direct API calls or browser
+      interaction. Its persistent multi-server configuration also makes switching among
+      Rancher environments convenient, but the file must be handled as a secret because
+      it contains authentication material.
+  project-history:
+    - >
+      The current repository documents the Rancher 2.x CLI as a distinct line from the
+      legacy Rancher 1.6 CLI. It was built as a unified client for interacting with
+      Rancher Server and its project and cluster abstractions.
+    - >
+      Authentication through `rancher login` creates `~/.rancher/cli2.json`. The
+      official source defines server entries containing access keys, secret keys,
+      tokens, certificate data, projects, and Kubernetes credentials.
+  related-projects:
+    - Rancher Manager is the server and management interface controlled by the CLI.
+    - >
+      Kubernetes clusters are the principal managed resources, and Rancher provides both
+      Rancher CLI and kubectl-based access workflows.
+  sources:
+    - https://github.com/rancher/cli
+    - >
+      https://ranchermanager.docs.rancher.com/how-to-guides/new-user-guides/manage-clusters/access-clusters
+    - https://ranchermanager.docs.rancher.com/reference-guides/cli-with-rancher/rancher-cli
+    - https://raw.githubusercontent.com/rancher/cli/master/config/config.go
+  summary:
+    - >
+      Rancher CLI is Rancher Manager's terminal client for authentication, context
+      selection, and command-line operation of Rancher-managed projects, clusters,
+      workloads, and applications.
+  timeline:
+    - >
+      Rancher 2.x era: The current CLI repository became the supported line for Rancher
+      Manager, separate from the legacy 1.6 CLI.
+    - >
+      First login: The CLI creates a persistent `cli2.json` file containing server
+      context and authentication information.
+  usage:
+    - >
+      A typical workflow logs into a Rancher Server with an API bearer token, selects a
+      project using `rancher context switch`, and then runs Rancher or
+      Kubernetes-oriented commands in that context.
+    - >
+      Because `cli2.json` stores token and key material as well as server configuration,
+      it functions as both the configuration file and credentials file and should not be
+      shared or committed.
+related-packages:
+  - id: brew:kubernetes-cli
+    reason: >
+      kubectl complements Rancher CLI by operating directly on Rancher-managed
+      Kubernetes clusters using a downloaded kubeconfig, while Rancher CLI handles
+      Rancher-specific server, project, and context operations.
+    rel: adjacent_workflow
+    sources:
+      - >
+        https://ranchermanager.docs.rancher.com/how-to-guides/new-user-guides/manage-clusters/access-clusters
+      - https://kubernetes.io/docs/reference/kubectl/
 category: cloud-infrastructure
 package-manager:
   brew: rancher-cli

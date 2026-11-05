@@ -12,41 +12,90 @@ credentials-file-location:
   unix:
     - ~/.cloginrc
 history:
-  - >
-    RANCID, the Really Awesome New Cisco confIg Differ, grew out of the
-    network-operations need to treat router and switch configurations as versioned
-    infrastructure. Its upstream description is intentionally simple: log in to each
-    device listed in router.db, run vendor-specific commands, normalize the output, mail
-    diffs from the previous collection, and commit the result to a revision-control
-    system. Although its name references Cisco, the manual describes support for many
-    device families, including Cisco, Juniper, F5 BIG-IP, Fortinet, HP ProCurve, Arista,
-    Extreme, Foundry, and others.
-  - >
-    The tool's original ecosystem role was network configuration backup before
-    Git-centered infrastructure workflows became common. RANCID used Expect login
-    scripts such as clogin and jlogin to automate CLI sessions, then saved filtered
-    configuration output under per-group config directories. The resulting files were
-    meant to be readable, diffable, and in many cases suitable as restoration material
-    after sensitive or unstable data was filtered out. That made RANCID part backup
-    system, part change-detection system, and part audit trail.
-  - >
-    RANCID's distribution history mirrors older Unix network-management tooling. The
-    README notes that RANCID 2.3 introduced a directory layout aligned with FHS and
-    autoconf, with the explicit benefit of making packaging easier for systems such as
-    NetBSD pkgsrc, the FreeBSD ports tree, and Linux RPM-based distributions. The same
-    README and man pages describe rancid-cvs as the bootstrap command that creates group
-    directories, router.db files, and CVS, Subversion, or Git storage. This explains why
-    package records expose many small login and parser executables rather than a single
-    monolithic command.
-  - >
-    RANCID 3.x changed the internal shape of the project without changing its
-    operational contract. The README says RANCID 3.0 began converting device scripts
-    into Perl libraries used by a single `rancid` parser, and the UPGRADING notes say
-    RANCID 3.2 added Git SCM support based on an external patch while keeping separate
-    repositories per group. Practitioners use those pieces in scheduled runs, often from
-    cron, with credentials in .cloginrc and inventory in router.db; the daily value is
-    receiving a concise diff when a device configuration, module inventory, or OS
-    version changes.
+  adoption-history:
+    - >
+      RANCID became a long-lived network-operations utility because it turns
+      proprietary, interactive device CLIs into ordinary text history and email-visible
+      diffs. Its device-specific collectors expanded beyond Cisco equipment to cover
+      routers, switches, firewalls, load balancers, wireless controllers, and other
+      infrastructure from many vendors.
+    - >
+      The project evolved with administrators' revision-control practices: CVS was the
+      original default, while Subversion and Git support were added without discarding
+      the established group, router database, and scheduled-run workflow.
+  package-nerd-significance:
+    - >
+      RANCID is a classic Unix automation package: Expect-based login scripts, shell
+      configuration, cron-friendly batch execution, email reports, and text revision
+      control are composed into a durable network-backup system.
+    - >
+      Its name and file layout carry decades of operational culture. Package maintainers
+      must preserve permissions and paths carefully because `.cloginrc` contains live
+      device credentials while the generated repositories can reveal complete network
+      configurations.
+  project-history:
+    - >
+      RANCID expands to “Really Awesome New Cisco confIg Differ.” It was created to log
+      into network devices, collect configuration and hardware state, normalize volatile
+      output, email changes, and commit the results to a revision-control system.
+    - >
+      The distribution also includes looking-glass software derived from Ed Kern's
+      earlier Digex looking glass. RANCID extended that lineage with additional
+      commands, vendor support, and reuse of its automated login scripts.
+    - >
+      Before the 2.3 line, the main environment file was named `env` and lived in the
+      binary directory. It was renamed and moved to `rancid.conf` to follow more
+      conventional filesystem practices. Before the 3.0 line, `router.db` used colons as
+      field separators; semicolons were adopted so IPv6 addresses could be represented.
+  related-projects:
+    - >
+      CVS, Subversion, and Git are supported revision-control backends for archived
+      device configurations.
+    - Expect and vendor-specific login scripts automate interactive network-device sessions.
+    - The bundled looking glass shares RANCID's device access scripts and router inventory.
+  sources:
+    - https://shrubbery.net/pipermail/rancid-discuss/2016-September/009258.html
+    - https://shrubbery.net/rancid/man/cloginrc.5.html
+    - https://shrubbery.net/rancid/man/rancid.conf.5.html
+    - https://shrubbery.net/rancid/man/rancid_intro.7.html
+    - https://shrubbery.net/rancid/man/router.db.5.html
+    - https://www.shrubbery.net/rancid/
+  summary:
+    - >
+      RANCID is a network-device configuration collection and change-tracking system
+      that logs into devices, filters unstable output, reports differences, and commits
+      configuration snapshots to revision control.
+  timeline:
+    - >
+      Pre-RANCID lineage: The bundled looking glass grew from Ed Kern's Digex
+      looking-glass software.
+    - >
+      Before 2.3: The main environment file was named `env` and stored in the binary
+      directory.
+    - >
+      Before 3.0: `router.db` used colon separators; the format changed to semicolons
+      for IPv6 compatibility.
+    - >
+      2016: The official maintainer confirmed that stock RANCID supported Git in
+      addition to CVS and Subversion.
+  usage:
+    - >
+      Administrators define device groups in `rancid.conf`, list devices and types in
+      each group's `router.db`, and place login usernames, passwords, methods, and
+      optional SSH passphrases in `.cloginrc`. Scheduled `rancid-run` executions then
+      collect device state and record changes.
+    - >
+      The official manual requires `.cloginrc` to be protected from other users,
+      normally with mode 0600 or with carefully controlled group access using mode 0640.
+related-packages:
+  - id: brew:git
+    reason: >
+      Git is a supported RANCID revision-control backend for retaining and reviewing
+      successive network-device configuration snapshots.
+    rel: adjacent_workflow
+    sources:
+      - https://www.shrubbery.net/rancid/
+      - https://git-scm.com/docs
 tags:
   - cli
   - configuration-management
@@ -77,12 +126,12 @@ provenance:
       Official Shrubbery RANCID page includes getting started, FAQ link, online man
       pages, and source repository notes.
   history-sources:
+    - https://shrubbery.net/pipermail/rancid-discuss/2016-September/009258.html
+    - https://shrubbery.net/rancid/man/cloginrc.5.html
+    - https://shrubbery.net/rancid/man/rancid.conf.5.html
+    - https://shrubbery.net/rancid/man/rancid_intro.7.html
+    - https://shrubbery.net/rancid/man/router.db.5.html
     - https://www.shrubbery.net/rancid/
-    - https://linux.die.net/man/1/rancid_intro
-    - https://github.com/haussli/rancid/blob/master/README
-    - https://github.com/haussli/rancid/blob/master/UPGRADING
-    - https://www.mankier.com/1/rancid-cvs
-    - https://formulae.brew.sh/formula/rancid
   repo-sources:
     - >
       Official Shrubbery source repository section lists dev head and release tags at

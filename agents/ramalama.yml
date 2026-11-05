@@ -37,37 +37,95 @@ credentials-file-location:
     - ~/.config/ramalama/ramalama.conf.d/*.conf
     - $RAMALAMA_CONFIG
 history:
-  - >
-    RamaLama is a Containers organization project that applies container tooling
-    conventions to local AI model management. The GitHub repository was created on July
-    24, 2024, and the project describes its goal as making AI work simple and familiar
-    through OCI containers. Its documentation presents the tool as a way to manage and
-    serve AI models locally, inspecting GPU support on first run and falling back to CPU
-    execution when no supported accelerator is found.
-  - >
-    The project's ecosystem role is a bridge between model registries, local inference
-    engines, and container runtimes. RamaLama uses Podman or Docker to pull an OCI image
-    containing the software needed for the host's setup, then pulls AI models from
-    registries and runs them as chatbots or REST API services. Its README documents
-    support for Hugging Face, ModelScope, Ollama-style transports, OCI registries, and
-    shortnames for model aliases, with llama.cpp, vLLM, MLX, CUDA, ROCm, Vulkan, Intel
-    GPU, and other hardware paths represented in the surrounding documentation.
-  - >
-    RamaLama entered wider practitioner workflows through the Podman and Fedora
-    ecosystem. A SCALE 22x session on March 9, 2025 described the tool as a way to
-    eliminate host AI configuration by running model software in containers and treating
-    models similarly to container images. A Red Hat Developer article on June 3, 2025
-    explained the relationship between RamaLama and Podman AI Lab: Podman AI Lab uses
-    containers built by the RamaLama project, while RamaLama can run through local
-    inference software or containers.
-  - >
-    Distribution spans Python and system package channels. The README documents
-    installation through PyPI, Fedora dnf, a shell installer, macOS packages, and
-    Windows with Docker Desktop or Podman Desktop; the Homebrew formula packages it for
-    macOS and Linux and depends on llama.cpp. Practitioners use ramalama pull, run,
-    serve, bench, convert, containers, login, and related commands to fetch models,
-    convert models into OCI artifacts, serve APIs, run local chats, and isolate model
-    execution in rootless containers.
+  adoption-history:
+    - >
+      RamaLama entered distribution and language-package ecosystems as a way to make
+      local inference installation resemble ordinary container tooling. Its official
+      installation guidance covers system packages, Homebrew, PyPI, and self-contained
+      installers, while preserving a common CLI workflow.
+    - >
+      The project broadened beyond interactive model execution to include
+      OpenAI-compatible serving, model conversion, benchmarking, retrieval-augmented
+      generation, sandboxed agents, and OCI-based model distribution.
+  package-nerd-significance:
+    - >
+      RamaLama is notable for treating AI models much like container images: models can
+      be named through several registry transports, cached locally, converted to OCI
+      artifacts, and run through replaceable inference backends. This connects the
+      fast-moving local-AI ecosystem to familiar package-manager and container-engine
+      conventions.
+    - >
+      Its automatic accelerator detection and runtime-image selection move GPU-specific
+      user-space dependencies out of the host installation, making the package
+      particularly interesting on heterogeneous developer machines.
+  project-history:
+    - >
+      RamaLama was developed in the containers organization as an open-source,
+      container-first tool for simplifying local AI inference. The command manual
+      attributes its original compilation to Dan Walsh in August 2024.
+    - >
+      The project uses Podman or Docker to launch hardware-appropriate inference images
+      and supports runtimes including llama.cpp, vLLM, and MLX. It also supports models
+      from Hugging Face, ModelScope, OCI registries, URLs, and other transports.
+  related-projects:
+    - Podman and Docker provide RamaLama's container execution layer.
+    - llama.cpp, vLLM, and MLX provide selectable inference runtimes.
+    - Hugging Face, ModelScope, and OCI registries are supported model sources.
+  sources:
+    - https://github.com/containers/ramalama
+    - https://ramalama.ai/
+    - https://ramalama.ai/docs/commands/ramalama/
+    - https://ramalama.ai/docs/commands/ramalama/serve/
+    - https://ramalama.ai/docs/configuration/conf/
+  summary:
+    - >
+      RamaLama is a container-oriented command-line tool for acquiring, running,
+      converting, and serving AI models while automatically selecting an appropriate
+      inference environment for the host's available hardware.
+  timeline:
+    - >
+      2024-08: The command manual records the original RamaLama manual compilation by
+      Dan Walsh.
+    - >
+      Container-first era: The project expanded from model execution into serving,
+      conversion, RAG, benchmarking, and sandboxed-agent workflows.
+  usage:
+    - >
+      Users commonly run a named model as an interactive chatbot, expose it through a
+      REST service, or pull and convert model artifacts between supported registries.
+      RamaLama defaults to Podman when available, falls back to Docker, and can use
+      supported native runtimes without containers.
+    - >
+      Configuration files provide layered distribution, administrator, and user
+      defaults. They can also hold API keys, so any configuration containing credentials
+      should be protected with restrictive file permissions.
+related-packages:
+  - id: brew:podman
+    reason: >
+      Podman is RamaLama's preferred container engine and supplies the rootless
+      container and OCI-image workflow used to isolate and run model runtimes.
+    rel: adjacent_workflow
+    sources:
+      - https://ramalama.ai/docs/commands/ramalama/
+      - https://podman.io/docs
+  - id: brew:llama.cpp
+    reason: >
+      llama.cpp is RamaLama's default inference runtime, so install it directly when
+      host-native GGUF execution and low-level runtime control are preferable to
+      RamaLama's container and registry orchestration.
+    rel: adjacent_workflow
+    sources:
+      - https://ramalama.ai/docs/commands/ramalama/serve/
+      - https://github.com/ggml-org/llama.cpp
+  - id: brew:ollama
+    reason: >
+      Choose Ollama for a direct local model-library and localhost-API workflow; choose
+      RamaLama when OCI containers, multiple registry transports, or switchable
+      inference runtimes are more important.
+    rel: alternative
+    sources:
+      - https://ramalama.ai/docs/commands/ramalama/
+      - https://docs.ollama.com/
 tags:
   - ai
   - cli
@@ -97,14 +155,10 @@ provenance:
       documentation.
   history-sources:
     - https://github.com/containers/ramalama
-    - https://github.com/containers/ramalama/blob/main/docs/ramalama.1.md
-    - https://api.github.com/repos/containers/ramalama
-    - https://api.github.com/repos/containers/ramalama/releases
-    - https://pypi.org/pypi/ramalama/json
-    - https://formulae.brew.sh/formula/ramalama
-    - https://www.socallinuxexpo.org/scale/22x/presentations/ramalama-making-ai-boring/
-    - >
-      https://developers.redhat.com/articles/2025/06/03/podman-ai-lab-and-ramalama-unite-easier-local-ai
+    - https://ramalama.ai/
+    - https://ramalama.ai/docs/commands/ramalama/
+    - https://ramalama.ai/docs/commands/ramalama/serve/
+    - https://ramalama.ai/docs/configuration/conf/
   repo-sources:
     - >
       source_facts.homepage points to github.com/containers/ramalama; official docs and
