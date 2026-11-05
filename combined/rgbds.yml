@@ -7,43 +7,75 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    RGBDS, the Rednex Game Boy Development System, is an assembler/linker toolchain for
-    Nintendo Game Boy and Game Boy Color homebrew. The toolchain consists of `rgbasm`
-    for assembly, `rgblink` for linking, `rgbfix` for ROM header/checksum fixing, and
-    `rgbgfx` for converting PNG graphics into Game Boy tile data. Its upstream README
-    explicitly presents the maintained project as a Unix-like fork of the original
-    RGBDS.
-  - >
-    The documented lineage starts before the RGBDS name. On 1 October 1996, Carsten
-    Sorensen released xAsm, xLink, and RGBFix as a Game Boy SM83 assembler/linker system
-    for DOS and Win32. On 3 July 1997, he released ASMotor, packaging those programs
-    together and moving toward a more general assembler system. On 1 August 1999, Justin
-    Lloyd adapted ASMotor back toward SM83 assembly and released that version as RGBDS.
-  - >
-    The Unix-oriented line began on 11 June 2009, when Vegard Nossum adapted the code
-    and released it as `rgbds-linux`. Anthony J. Bentley forked that repository on 12
-    January 2010, and that fork became the reference implementation. The project then
-    moved through Rednex and GBDev stewardship: RGBGFX work began on 18 January 2015,
-    RGBGFX was integrated on 5 September 2016, the repository moved to the `rednex`
-    organization on 23 February 2017, the codebase was relicensed under MIT on 26
-    January 2018, and the repository moved to the `gbdev` organization on 15 September
-    2020.
-  - >
-    RGBDS became one of the standard low-level toolchains for Game Boy homebrew because
-    it matches the way cartridge projects are actually built: assembly source becomes
-    object files, objects are linked into a `.gb` ROM, and the ROM is fixed up with
-    valid header data. The manual gives the canonical one-file flow as `rgbasm -o game.o
-    game.asm`, `rgblink -o game.gb game.o`, and `rgbfix -v -p 0 game.gb`, with a
-    pipeline variant for users who want no intermediate object file.
-  - >
-    Its packaging footprint reflects both retrocomputing and normal Unix developer
-    expectations. Homebrew distributes bottles for macOS and Linux and depends on
-    `libpng` for the graphics converter; the upstream documentation also describes
-    `make` and CMake builds with install prefixes and suffixes for versioned binaries.
-    The GBDev site presents RGBDS as a long-running open-source project supporting a
-    large homebrew community, with documentation, tutorials, technical references,
-    examples, and community channels built around the toolchain.
+  adoption-history:
+    - >
+      The Unix-oriented reference implementation made RGBDS suitable for ordinary
+      package-manager and build-system workflows. It is distributed across Homebrew,
+      Nix, apk, Fedora-family, Arch-family, and openSUSE-family repositories and is
+      maintained within the GBDev community.
+  package-nerd-significance:
+    - >
+      RGBDS is one of the durable low-level toolchains of Game Boy homebrew culture. Its
+      assembler, linker, ROM header fixer, and graphics converter turn a historically
+      specialized cartridge-development workflow into a composable set of Unix-style
+      commands.
+  project-history:
+    - >
+      RGBDS traces its lineage to Carsten Sørensen's 1996 xAsm, xLink, and RGBFix tools
+      for DOS and Windows. They were packaged as ASMotor in 1997, then adapted by Justin
+      Lloyd back toward Game Boy SM83 development and released under the RGBDS name in
+      1999.
+    - >
+      Vegard Nossum produced the more Unix-like rgbds-linux line in 2009. Anthony J.
+      Bentley forked it in 2010, and that fork became the reference implementation.
+      RGBGFX development began in 2015 and entered the main repository in 2016; the
+      project later moved through the Rednex organization to GBDev and adopted the MIT
+      license.
+  related-projects:
+    - >
+      ASMotor is RGBDS's direct ancestor. The GBDev resource catalog lists WLA DX as
+      another assembler option and GBDK as a C-oriented development kit for users who do
+      not want an assembly-first workflow.
+  sources:
+    - https://gbdev.io/resources.html
+    - https://github.com/gbdev/rgbds
+    - https://rgbds.gbdev.io/docs/master
+    - source_facts.package-manager
+  summary:
+    - >
+      RGBDS, the Rednex Game Boy Development System, is an assembler, linker,
+      ROM-fixing, and graphics-conversion toolchain for Nintendo Game Boy and Game Boy
+      Color development.
+  timeline:
+    - '1996: xAsm, xLink, and RGBFix were released for Game Boy development.'
+    - '1997: The tools were packaged together as ASMotor.'
+    - '1999: The Game Boy-focused adaptation was released as RGBDS.'
+    - '2009: rgbds-linux introduced a more Unix-like adaptation.'
+    - "2010: Anthony J. Bentley's fork became the reference implementation."
+    - '2016: RGBGFX joined the main toolchain.'
+    - '2018: The codebase was relicensed under the MIT license.'
+    - '2020: The repository moved to the GBDev organization.'
+    - '2022: The dedicated RGBDS documentation website was published.'
+  usage:
+    - >
+      The canonical build flow assembles source with rgbasm, links object files into a
+      ROM with rgblink, and fixes cartridge header and checksum data with rgbfix. rgbgfx
+      separately converts PNG artwork into Game Boy tile and palette data.
+    - >
+      The commands are designed for scripting and build systems, and the official manual
+      also demonstrates a pipeline that produces a ROM without retaining an intermediate
+      object file.
+related-packages:
+  - id: brew:wla-dx
+    reason: >
+      Choose WLA DX when you need a cross-assembler spanning Game Boy and many other
+      classic CPU and console targets; choose RGBDS for a Game Boy-focused integrated
+      toolchain.
+    rel: alternative
+    sources:
+      - https://gbdev.io/resources.html
+      - https://github.com/vhelin/wla-dx
+      - https://github.com/gbdev/rgbds
 category: developer-tools
 package-manager:
   apk: rgbds
