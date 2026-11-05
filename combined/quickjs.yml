@@ -8,39 +8,70 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    QuickJS is a compact JavaScript engine by Fabrice Bellard and Charlie Gordon, first
-    published on 2019-07-09. Its upstream presentation emphasized a small, embeddable C
-    codebase with no external dependency, a command-line interpreter named `qjs`, and a
-    compiler named `qjsc` that can turn JavaScript sources into standalone executables.
-    That combination placed it in a different niche from browser engines and Node.js:
-    QuickJS is used when an application wants a standards-oriented JavaScript runtime
-    inside another program, test harness, appliance, or command-line workflow.
-  - >
-    The project adopted date-stamped releases and tracked ECMAScript conformance
-    closely. Early 2019 releases added ES2020-era features such as dynamic import,
-    nullish coalescing, optional chaining, public and private class fields, import
-    metadata, and BigInt-related support. Later releases added workers, cross-realm
-    support, top-level await, newer array and promise methods, JSON modules, import
-    attributes, and ES2025-era additions. The changelog shows a project maintained as a
-    language implementation rather than only a toy interpreter: each release combines
-    specification work, C API additions, runtime fixes, and conformance updates.
-  - >
-    Practitioners use QuickJS in two main ways. At the shell, `qjs` runs scripts and
-    expressions with optional access to its small `std` and `os` modules, while `qjsc`
-    compiles scripts or modules into C source or executable output. In embedded use, C
-    applications create runtimes and contexts, expose native functions with the C API,
-    and control memory or execution behavior; the documentation notes that bytecode is
-    version-linked and should not be loaded from untrusted sources, which shapes how
-    embedders package precompiled code.
-  - >
-    QuickJS entered ordinary package-manager channels as both a tool and a library.
-    Homebrew distributes the `quickjs` formula, Debian builds `quickjs` and `libquickjs`
-    binary packages from a source package tied back to Bellard's homepage, and the
-    upstream site offers source archives, binary releases, and Cosmopolitan builds. That
-    distribution pattern made QuickJS useful beyond language-implementation circles:
-    package maintainers expose the CLI, while library packages and language bindings let
-    other ecosystems treat the engine as a small embeddable component.
+  adoption-history:
+    - >
+      QuickJS moved beyond a language-implementation experiment through its combination
+      of a command-line interpreter, a compiler, and an embeddable C API. The supplied
+      package metadata records distribution through Homebrew and several other Unix and
+      Windows package ecosystems.
+  package-nerd-significance:
+    - >
+      QuickJS offers a compact, non-JIT alternative to the dominant browser-derived
+      JavaScript engines. Its small C codebase, low startup overhead, deterministic
+      reference-counting design, standalone executable generation, and embedding API
+      make it especially interesting for constrained applications, language bindings,
+      test tools, and runtime experimentation.
+  project-history:
+    - >
+      Fabrice Bellard and Charlie Gordon publicly released QuickJS in July 2019. The
+      project subsequently followed date-stamped releases that combined ECMAScript
+      conformance work, runtime fixes, C API development, and improvements to the `qjs`
+      interpreter and `qjsc` compiler.
+    - >
+      The upstream changelog documents a progression from ES2020-era additions such as
+      dynamic import, optional chaining, and nullish coalescing to workers, cross-realm
+      support, top-level await, newer collection and promise APIs, JSON modules, import
+      attributes, and later ECMAScript features.
+  related-projects:
+    - >
+      QuickJS-NG is a community fork designed as a near drop-in replacement. It retains
+      the lightweight interpreter, compiler, and embedding model while emphasizing open
+      community development, broader automated testing, cross-platform CMake builds, and
+      a regular release cadence.
+  sources:
+    - 'Official changelog: https://bellard.org/quickjs/Changelog'
+    - 'Official homepage and repository link: https://bellard.org/quickjs/'
+    - 'Official manual: https://bellard.org/quickjs/quickjs.html'
+    - 'Supplied package adoption metadata: source_facts.package-manager'
+  summary:
+    - >
+      QuickJS is a compact JavaScript engine with a command-line interpreter, a
+      bytecode-to-C compiler, and a C embedding API. It was created by Fabrice Bellard
+      and Charlie Gordon and first released publicly in 2019.
+  timeline:
+    - '2019-07-09: First public release.'
+    - >
+      2020: Workers, cross-realm support, and additional ECMAScript features arrived
+      across several releases.
+    - '2024: Added top-level await and newer array, promise, and grouping APIs.'
+    - '2025–2026: Continued ECMAScript, performance, and runtime development.'
+  usage:
+    - >
+      `qjs` runs JavaScript files, modules, and interactive expressions, while `qjsc`
+      turns JavaScript into C source or standalone executables. Native applications can
+      instead create runtimes and contexts through the C API, expose C functions, and
+      control memory and execution behavior. Upstream warns that its internal bytecode
+      is version-specific and should not be loaded from untrusted sources.
+related-packages:
+  - id: brew:quickjs-ng
+    reason: >
+      Choose QuickJS-NG when you need a near drop-in QuickJS replacement with
+      community-led development, CMake and first-class Windows support, extensive CI,
+      and a steadier release cadence.
+    rel: alternative
+    sources:
+      - https://bellard.org/quickjs/
+      - https://quickjs-ng.github.io/quickjs/diff/
 category: language-runtime
 package-manager:
   apk: quickjs

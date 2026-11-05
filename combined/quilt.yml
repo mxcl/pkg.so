@@ -10,36 +10,97 @@ config-file-location:
     - /etc/quilt.quiltrc
 credentials-file-location: null
 history:
-  - >
-    Quilt is a patch-stack manager for source trees. It grew out of Andrew Morton's
-    patch-management scripts and was reworked by Andreas Gruenbacher for SUSE Linux
-    kernel-source maintenance, where large vendor patch sets had to be kept ordered,
-    refreshed, and separable across upstream releases. The name fits its model: a source
-    package or working tree is treated as a base plus a sequence of patch pieces that
-    can be pushed, popped, refreshed, and inspected.
-  - >
-    The tool's basic abstraction is the `patches` directory, a `series` file, and a
-    `.pc` state directory. Patches listed in `series` are applied incrementally; `quilt
-    push` and `quilt pop` move through the stack; `quilt refresh` regenerates a patch
-    from the working tree; commands such as `quilt applied`, `quilt next`, `quilt top`,
-    `quilt diff`, and `quilt add` expose the state of the stack. This makes patches the
-    primary artifact rather than a side effect of a version-control commit.
-  - >
-    Quilt's adoption is strongly tied to distribution maintenance. Its own documentation
-    frames the original problem as maintaining many vendor patches, including
-    kernel-source packages with more than a thousand patches. Debian later standardized
-    a source package format named `3.0 (quilt)`, supported by `dpkg-source`, so Debian
-    and Ubuntu packaging workflows commonly store maintainer changes under
-    `debian/patches` in a quilt series. Tutorials for Debian contributors treat quilt
-    knowledge as part of serious source-package maintenance.
-  - >
-    Practitioners use Quilt when changes must remain as reviewable, reorderable,
-    upstreamable patch files rather than being absorbed into a single branch history.
-    Kernel packagers, distro maintainers, embedded build systems, and package rebuilders
-    use it to carry downstream fixes, add compatibility patches, update a patch after an
-    upstream release, or split a vendor delta into logical units. Its wide packaging
-    across Homebrew, Debian, Fedora, Alpine, MacPorts, Nix, Arch, Ubuntu, and openSUSE
-    reflects that infrastructure role rather than a fashion-driven CLI niche.
+  adoption-history:
+    - >
+      Quilt became closely associated with distribution and kernel maintenance, where
+      maintainers must preserve many downstream changes as separate, reviewable patches
+      across upstream releases. Debian institutionalized the model through its `3.0
+      (quilt)` source format, which stores modifications in `debian/patches` and applies
+      entries from `debian/patches/series` during source extraction.
+    - >
+      The supplied metadata records Quilt packages across Homebrew, Alpine, Debian,
+      Fedora-family, MacPorts, Nix, Arch, Ubuntu, and openSUSE ecosystems, reflecting
+      its durable infrastructure role.
+  package-nerd-significance:
+    - >
+      Quilt makes patches—not repository commits or modified source files—the primary
+      maintained artifacts. That model remains valuable to distribution packagers,
+      kernel maintainers, embedded build systems, and anyone carrying a reviewable
+      downstream delta across upstream releases. Its influence is visible in Debian
+      source-package terminology and in later Git-integrated patch-stack tools.
+  project-history:
+    - >
+      Quilt grew from Andrew Morton's `patch-scripts`. Andreas Grünbacher then rewrote
+      the approach, with help from other contributors, into a general tool for
+      maintaining ordered patch series over a source tree.
+    - >
+      The original problem was package and kernel maintenance at a scale where one large
+      vendor patch became unmanageable. Quilt instead keeps logically distinct patches
+      in a series so maintainers can push, pop, refresh, reorder, revise, or remove
+      individual changes as upstream evolves.
+  related-projects:
+    - >
+      StGit offers a closely related push, pop, and refresh workflow but stores patches
+      as Git commits inside a Git repository. patchutils complements Quilt by
+      inspecting, filtering, combining, splitting, comparing, and repairing patch files.
+  sources:
+    - 'Official Debian Quilt workflow: https://www.debian.org/doc/manuals/maint-guide/modify'
+    - >
+      Official Debian package man page:
+      https://manpages.debian.org/testing/quilt/quilt.1.en.html
+    - >
+      Official Debian source-format documentation:
+      https://www.debian.org/doc/manuals/maint-guide/dother.en.html
+    - 'Official upstream project: https://savannah.nongnu.org/projects/quilt'
+    - 'Supplied package adoption metadata: source_facts.package-manager'
+  summary:
+    - >
+      Quilt is a patch-stack manager for maintaining an ordered series of patches over a
+      source tree independently of any particular version-control system.
+  timeline:
+    - >
+      Early 2000s: Quilt evolved from Andrew Morton's kernel patch-management scripts
+      through Andreas Grünbacher's rewrite.
+    - >
+      2004: Andreas Grünbacher's Introduction to Quilt documented the multiple-patch
+      vendor-maintenance model.
+    - >
+      Later adoption: Debian standardized the `3.0 (quilt)` source-package format around
+      patch series in `debian/patches`.
+    - >
+      Current era: Quilt remains broadly packaged infrastructure for source and
+      distribution maintenance.
+  usage:
+    - >
+      A typical tree contains a patch directory, a `series` file defining order, and
+      Quilt's `.pc` state directory. `quilt push` and `quilt pop` move through the
+      stack, `quilt new` starts a patch, `quilt add` registers files before editing, and
+      `quilt refresh` regenerates the current patch from working-tree changes.
+      Inspection commands include `applied`, `next`, `top`, `diff`, and `series`.
+    - >
+      At startup Quilt reads `~/.quiltrc`, falling back to `/etc/quilt.quiltrc` when the
+      user file does not exist. `--quiltrc` can select another file or disable
+      configuration loading. Debian-oriented setups commonly set
+      `QUILT_PATCHES=debian/patches`.
+related-packages:
+  - id: brew:stgit
+    reason: >
+      Choose StGit when the patch stack should live as Git commits with Git-aware
+      merging and rebasing; choose Quilt when patches should remain ordinary files
+      independent of a version-control system.
+    rel: alternative
+    sources:
+      - https://stacked-git.github.io/
+      - https://stacked-git.github.io/guides/tutorial/
+      - https://savannah.nongnu.org/projects/quilt
+  - id: brew:patchutils
+    reason: >
+      Use patchutils alongside Quilt to inspect, filter, compare, combine, split, or
+      repair the patch files maintained in a Quilt series.
+    rel: adjacent_workflow
+    sources:
+      - https://cyberelk.net/tim/software/patchutils/
+      - https://manpages.debian.org/testing/quilt/quilt.1.en.html
 category: developer-tools
 package-manager:
   apk: quilt
