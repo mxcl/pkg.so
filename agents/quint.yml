@@ -7,29 +7,76 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Quint is an executable specification language and toolchain built around the
-    Temporal Logic of Actions. It was developed and incubated at Informal Systems by the
-    Apalache team for the problem of specifying and checking complex distributed systems
-    before production failures. Its language design is inspired by TLA+ while providing
-    a more regular syntax, static analysis, type checking, and developer tooling aimed
-    at engineers working on protocols, blockchains, databases, and peer-to-peer systems.
-  - >
-    The public changelog began at v0.3.0 on 2022-12-05, and v0.4.0 on 2022-12-22 renamed
-    the project to `quint` and established the npm package under
-    `@informalsystems/quint`. Subsequent releases added a REPL-oriented tutorial path,
-    C-like type signatures, multiple modules, unit tests, stateful simulation, ITF trace
-    output, imports, Apalache integration, automatic acquisition of the Apalache
-    distribution for verification, temporal property verification, TLC as an alternative
-    verification backend, and a Rust evaluator backend.
-  - >
-    Practitioners write `.qnt` specifications with state variables, actions, invariants,
-    nondeterministic choices, and tests. The `quint` CLI is the main interface: `parse`
-    and `typecheck` produce analyzed intermediate representations, `run` simulates a
-    specification in a property-based-testing style, `test` runs specification tests,
-    `verify` checks properties through Apalache or TLC, and `compile` can emit JSON or
-    TLA+. Distribution through npm, Homebrew, and Nix lets teams add Quint to local
-    shells and CI jobs without adopting the full TLA+ tooling stack.
+  adoption-history:
+    - >
+      Informal Systems introduced Quint to make executable specifications and model
+      checking more approachable to working software engineers, particularly those
+      building distributed systems. By 2023 it was already being used to design IBC
+      protocols, and later official case studies applied it to consensus systems, smart
+      contracts, and model-based testing.
+    - >
+      Quint supports both its built-in simulator and model checking through Apalache or
+      TLC. This lets teams begin with fast randomized exploration and move to exhaustive
+      checking while retaining the same specification language.
+  package-nerd-significance:
+    - >
+      Quint brings a research-heavy formal-methods workflow into a
+      package-manager-friendly CLI. It combines a typed specification language, REPL,
+      tests, simulator, model-checker integration, examples, editor tooling, and
+      reproducible counterexample seeds.
+    - >
+      Its relationship to TLA+ is especially relevant to formal-methods users: Quint
+      retains a Temporal Logic of Actions foundation while offering syntax and tooling
+      intended to feel more familiar to software engineers.
+  project-history:
+    - >
+      Quint originated at Informal Systems as an executable specification language for
+      distributed systems. Informal publicly described it as a more accessible language
+      built on TLA concepts and Apalache-powered verification by 2023.
+    - >
+      The project expanded from a CLI language and simulator into an ecosystem with
+      model checking, model-based testing, editor support, examples, and Quint Studio.
+      In 2026, Informal announced that Quint would operate as a separate company while
+      continuing its formal-verification mission.
+  related-projects:
+    - Apalache is Quint's default model-checking backend.
+    - TLC can be selected as an alternative backend for `quint verify`.
+    - TLA+ supplies the temporal-logic foundation that influenced Quint's design.
+  sources:
+    - https://github.com/quint-co/quint
+    - https://informal.systems/blog/informal-cosmos
+    - https://informal.systems/blog/reintroducing-informal-2026
+    - https://quint.sh/docs/what-does-quint-do
+  summary:
+    - >
+      Quint is an executable specification language and toolchain for modeling state
+      machines, testing behaviors, and checking safety properties, with an emphasis on
+      distributed systems.
+  timeline:
+    - >
+      2023: Informal Systems publicly describes Quint as a newly released specification
+      language already used for IBC protocol design.
+    - >
+      2023–2025: The project expands its simulator, Apalache integration, TLC backend,
+      model-based testing, examples, and editor tooling.
+    - '2026: Informal Systems announces that Quint will operate as a separate company.'
+  usage:
+    - >
+      Engineers write `.qnt` models with state variables, actions, runs, tests, and
+      invariants. They use `quint run` for randomized simulation, `quint test` for
+      executable tests, and `quint verify` with Apalache or TLC for model checking.
+      Property failures produce state-by-state counterexamples.
+related-packages:
+  - id: cask:tla+-toolbox
+    reason: >
+      TLA+ Toolbox is an alternative graphical formal-specification environment built
+      around TLA+ and TLC; choose it for the established TLA+ language and IDE workflow
+      rather than Quint's newer CLI-oriented syntax.
+    rel: alternative
+    sources:
+      - https://quint.sh/docs/what-does-quint-do
+      - https://docs.tlapl.us/using%3Atoolbox
+      - https://github.com/tlaplus/tlaplus
 tags:
   - cli
   - formal-methods
@@ -61,10 +108,9 @@ provenance:
       manual, and introductory docs.
   history-sources:
     - https://github.com/quint-co/quint
-    - https://github.com/quint-co/quint/blob/main/CHANGELOG.md
-    - https://github.com/quint-co/quint/blob/main/docs/content/docs/quint.md
-    - https://quint.sh/about
-    - https://formulae.brew.sh/formula/quint
+    - https://informal.systems/blog/informal-cosmos
+    - https://informal.systems/blog/reintroducing-informal-2026
+    - https://quint.sh/docs/what-does-quint-do
   repo-sources:
     - >
       source_facts.homepage points to the official GitHub repository

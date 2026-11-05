@@ -10,37 +10,88 @@ config-file-location:
 credentials-file-location:
   unix: ~/.qwen/settings.json
 history:
-  - >
-    Qwen Code is an open-source terminal coding agent from the QwenLM organization. The
-    project README describes it as an AI coding agent that lives in the terminal and
-    acknowledges Google Gemini CLI v0.8.2 as its original code base. Its public npm
-    package, `@qwen-code/qwen-code`, was created on July 22, 2025, and the project
-    published its 0.1.0 line on October 27, 2025. From that point the README frames the
-    project as independent development around a multi-protocol, multi-platform agent
-    framework rather than a continuing downstream sync.
-  - >
-    The tool entered a crowded command-line AI-coding ecosystem by emphasizing
-    open-source model and framework alignment, provider choice, and integration breadth.
-    Official documentation and the README document support for Qwen, OpenAI-compatible,
-    Anthropic, Gemini, local Ollama, and vLLM-style providers; MCP integration;
-    slash-command workflows; headless prompts; IDE integrations; daemon mode; SDKs; and
-    messaging-channel adapters. This made the package less a single chat client than a
-    shell entry point into a larger Qwen Code agent stack.
-  - >
-    Distribution follows the norms of developer CLIs in the JavaScript and
-    package-manager ecosystem. The primary package is published to npm as
-    `@qwen-code/qwen-code` and installs a `qwen` executable, with Node.js 22 or later
-    documented by upstream. Homebrew packages it as `qwen-code`, and the package
-    metadata in this batch also records Nix, Arch, and WinGet names. Users launch `qwen`
-    for an interactive terminal UI, run `qwen -p` for non-interactive scripting and
-    CI-style use, and store authentication and settings under `~/.qwen/settings.json`.
-  - >
-    Practitioners use Qwen Code in the same workflow slot as other agentic coding CLIs:
-    summarizing repositories, editing code, running tests, reviewing changes, delegating
-    work through MCP tools, or embedding headless prompts in automation. Its
-    open-provider stance is central to adoption because a team can run against hosted
-    Qwen models, OpenAI-compatible endpoints, or local model servers while keeping the
-    same command-line workflow.
+  adoption-history:
+    - >
+      Qwen Code is distributed as a standalone binary, an npm package, and a Homebrew
+      formula, placing it in both JavaScript and system-package workflows. Its
+      documentation subsequently expanded beyond the terminal to cover editor plugins,
+      desktop and browser interfaces, SDKs, daemon operation, and chat-channel
+      integrations.
+    - >
+      The project adopted a provider-neutral direction: current documentation supports
+      Qwen, OpenAI-compatible, Anthropic, Gemini, Alibaba ModelStudio, and local-model
+      routes. Credentials for declared providers are normally referenced through
+      environment-variable names rather than committed to settings files.
+  package-nerd-significance:
+    - >
+      Qwen Code illustrates how AI coding agents have become ordinary developer-tool
+      packages while still carrying unusual packaging concerns: fast releases, Node and
+      standalone distributions, model-provider authentication, sandboxing, MCP servers,
+      editor companions, and persistent per-user and per-project state.
+    - >
+      Its lineage is notable: it began from Gemini CLI but stopped tracking upstream at
+      Qwen Code 0.1, evolving into an independently maintained, multi-protocol and
+      multi-interface agent framework.
+  project-history:
+    - >
+      Qwen Code was originally based on Google Gemini CLI 0.8.2. The maintainers state
+      that synchronization stopped with Qwen Code 0.1, after which development proceeded
+      independently with deeper Qwen integration and support for multiple API protocols.
+    - >
+      The Qwen team formally introduced the tool in January 2026 as an open-source
+      terminal programming companion powered by Qwen models. During 2026, the project
+      broadened into desktop, web, editor, SDK, daemon, agent-team, skills, channel, and
+      computer-use workflows.
+  related-projects:
+    - >
+      Gemini CLI supplied Qwen Code's original codebase and remains an alternative
+      terminal agent.
+    - >
+      Qwen models provide the project's native model integration, while the current
+      provider layer can also route to other hosted or local models.
+    - >
+      MCP servers, agent skills, editor plugins, and Qwen Code Desktop extend the core
+      CLI into broader development workflows.
+  sources:
+    - https://github.com/QwenLM/qwen-code
+    - https://qwenlm.github.io/qwen-code-docs/en/blog/quickstart/thinks-like-a-programmer/
+    - https://qwenlm.github.io/qwen-code-docs/en/index
+    - https://qwenlm.github.io/qwen-code-docs/en/users/configuration/model-providers/
+  summary:
+    - >
+      Qwen Code is an open-source AI coding agent for repository exploration, code
+      editing, command execution, automation, and multi-agent development workflows.
+  timeline:
+    - >
+      Qwen Code 0.1: The project stops synchronizing with its Gemini CLI base and begins
+      independent development.
+    - >
+      2026-01-30: The Qwen team publicly introduces Qwen Code as an open-source
+      programming agent.
+    - >
+      2026: The project expands across terminal, editor, desktop, browser, SDK, daemon,
+      and messaging-channel interfaces.
+  usage:
+    - >
+      Developers start `qwen` inside a project and ask it to inspect code, explain a
+      repository, edit files, run commands, debug failures, or implement features.
+      Headless mode supports scripts and CI, while MCP, skills, subagents, agent teams,
+      IDE integrations, and daemon mode support larger workflows.
+    - >
+      Configuration is layered across system defaults, user settings, project settings,
+      system overrides, environment variables, and command-line arguments. The official
+      provider documentation recommends environment-variable references for API
+      credentials and warns against persisting credential overrides.
+related-packages:
+  - id: brew:gemini-cli
+    reason: >
+      Gemini CLI is the closest lineage-based alternative: Qwen Code began from Gemini
+      CLI 0.8.2, while current Qwen Code development emphasizes multi-provider and Qwen
+      integrations instead of tracking Gemini upstream.
+    rel: alternative
+    sources:
+      - https://github.com/QwenLM/qwen-code#acknowledgments
+      - https://github.com/google-gemini/gemini-cli
 category: ai
 package-manager:
   brew: qwen-code
