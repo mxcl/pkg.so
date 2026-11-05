@@ -8,28 +8,74 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Redka is Anton Zhiyanov's Redis-compatible experiment in putting Redis-like data
-    structures on a SQL storage engine. The project reimplements core Redis behavior in
-    Go, exposes the Redis Serialization Protocol so ordinary Redis clients can speak to
-    it, and can also be used as an in-process Go module. Its first GitHub releases in
-    2024 built up support for strings, hashes, sorted sets, lists, sets, key management,
-    transactions, and the Redis wire protocol.
-  - >
-    The project occupies a deliberately narrower niche than Redis: it trades Redis'
-    in-memory performance model for SQLite or PostgreSQL storage, ACID transactions,
-    simple SQL views for inspection, and lower operational overhead in small systems.
-    Practitioners use it when a Go application already embeds SQLite, when integration
-    tests need Redis-like semantics without a separate Redis container, or when a
-    PostgreSQL-first stack wants Redis-like data structures without adding another
-    service.
-  - >
-    Redka v0.6.0 added PostgreSQL support in July 2025, making the backend choice SQLite
-    or PostgreSQL. Redka v1.0.1, released on February 4, 2026, marked the project stable
-    for testing and non-critical production scenarios and put it into maintenance mode
-    with no new features planned. Homebrew distributes it as a small Go-built CLI/server
-    package named redka, while the upstream repository remains the primary documentation
-    and release channel.
+  adoption-history:
+    - >
+      Redka is distributed by Homebrew, MacPorts, and Nix according to the supplied
+      package metadata. Upstream describes it as stable for testing and non-critical
+      production scenarios, but also as a mostly one-person project now in maintenance
+      mode.
+  package-nerd-significance:
+    - >
+      Redka is interesting to package enthusiasts because it crosses normally separate
+      deployment models: Redis commands and RESP on the client side, with SQLite or
+      PostgreSQL and ACID transactions underneath. It can run as either a standalone
+      server or an in-process Go component.
+  project-history:
+    - >
+      Anton Zhiyanov created Redka as a Go reimplementation of core Redis behavior over
+      SQL. The project implements strings, lists, sets, hashes, sorted sets, key
+      management, transactions, and the RESP wire protocol.
+    - >
+      Early releases in 2024 developed the SQLite-backed command and server model.
+      PostgreSQL support arrived in the 0.6 release line in 2025. The 1.0.1 release in
+      February 2026 marked Redka stable for testing and non-critical production use and
+      placed the project in maintenance mode.
+  related-projects:
+    - >
+      Redis supplies the API and data-structure model. SQLite and PostgreSQL are Redka's
+      supported storage backends, while Redcon provides its RESP server foundation.
+  sources:
+    - https://github.com/nalgeon/redka
+    - https://github.com/nalgeon/redka/releases
+    - source_facts.package-manager
+  summary:
+    - >
+      Redka is a Go implementation of Redis-like data structures and RESP commands
+      backed by SQLite or PostgreSQL. It can operate in-process or as a standalone
+      Redis-compatible server.
+  timeline:
+    - '2024: Early public releases build out the SQLite-backed Redis-compatible implementation.'
+    - '2025: Redka 0.6 adds PostgreSQL as a storage backend.'
+    - >
+      2026: Redka 1.0.1 marks the project stable for testing and non-critical production
+      use and enters maintenance mode.
+  usage:
+    - >
+      Use Redka as an embedded cache or key-value store in Go, as an isolated substitute
+      for Redis containers in tests, or as a standalone RESP server backed by SQLite or
+      PostgreSQL.
+    - >
+      Redka favors SQL persistence, ACID behavior, and inspectable relational views over
+      Redis's specialized in-memory performance. Upstream explicitly cautions that it is
+      intended for testing and non-critical production scenarios.
+related-packages:
+  - id: brew:redis
+    reason: >
+      Choose Redis for the established high-performance server, broader command surface,
+      clustering, and production ecosystem; choose Redka for embedded tests or
+      SQL-backed Redis-like data structures.
+    rel: alternative
+    sources:
+      - https://github.com/nalgeon/redka
+      - https://redis.io/about/
+  - id: brew:sqlite
+    reason: >
+      SQLite is Redka's default embedded backend and is useful alongside it for directly
+      inspecting the relational database and views Redka creates.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/nalgeon/redka
+      - https://sqlite.org/cli.html
 category: data
 package-manager:
   brew: redka

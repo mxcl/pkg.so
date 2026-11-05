@@ -10,36 +10,102 @@ config-file-location:
     - redis-full.conf
 credentials-file-location: null
 history:
-  - >
-    Redis began in 2009 under Salvatore Sanfilippo, known as antirez, as the data store
-    for LLOOGG, a real-time web log analytics service that had outgrown a MySQL-backed
-    design. In June 2009 Sanfilippo described switching LLOOGG from MySQL to Redis and
-    reported low database server load, treating the result as evidence that Redis fit
-    the application domain for which it had been conceived. That origin shaped Redis as
-    an in-memory data structure server rather than a conventional relational database.
-  - >
-    Redis adoption grew from a small open source server into a widely packaged
-    infrastructure component because it combined a simple network protocol, persistence
-    options, replication, and native data structures. Practitioners use Redis strings
-    for counters and caches, lists for queues, hashes for object-like records, sorted
-    sets for rankings and scheduling, streams for event processing, and later JSON,
-    probabilistic, time-series, and vector-oriented structures for richer workloads. The
-    project became a default choice for application caches, session stores, rate
-    limiters, pub/sub systems, background job queues, and fast coordination data.
-  - >
-    Project governance changed on June 30, 2020, when Redis Ltd. announced that
-    Sanfilippo would step back from day-to-day maintenance after 11 years and that Yossi
-    Gottlieb, Oran Agra, and a community core team would guide the project. Redis 7.4
-    introduced RSALv2 and SSPLv1 licensing for Redis Community Edition, while Redis 7.2
-    and earlier releases remained under BSD-3-Clause. Redis 8 added AGPLv3 as another
-    licensing option and folded Redis Stack technologies into the main Redis line.
-  - >
-    The Redis 8.2 line reached general availability in August 2025. Its release notes
-    describe performance and memory-footprint work, stream command additions such as
-    XDELEX and XACKDEL, new BITOP operators, an SVS-VAMANA vector index type, new
-    metrics, and distribution through Docker images plus snap, Homebrew, RPM, and Debian
-    APT channels. The Homebrew redis@8.2 formula packages that version line for users
-    who need to pin Redis 8.2 rather than follow the moving redis formula.
+  adoption-history:
+    - >
+      Redis became widely packaged because it combines a small operational footprint and
+      broad client support with data structures useful for caching, sessions, queues,
+      pub/sub, streams, rate limiting, and shared application state. The versioned
+      Homebrew formula serves users who need to remain on the Redis 8.2 release line
+      rather than track the moving formula.
+  package-nerd-significance:
+    - >
+      The 8.2 formula is significant as a version-pinned infrastructure package: it lets
+      operators retain an extended-support Redis line while newer minor releases
+      continue. It also captures the unified Redis 8 distribution, where formerly
+      separate Redis Stack capabilities ship with the main server.
+  project-history:
+    - >
+      Redis originated in 2009 under Salvatore Sanfilippo as an in-memory data-structure
+      server. Its simple protocol, atomic commands, persistence options, replication,
+      Sentinel, and Cluster helped it become a common application-infrastructure
+      component.
+    - >
+      Redis 8 added AGPLv3 alongside RSALv2 and SSPLv1 and integrated search, JSON,
+      time-series, and probabilistic data structures into the main distribution.
+    - >
+      Redis 8.2 reached general availability in 2025. Official release documentation
+      highlights stream lifecycle commands, bitmap operators, cluster monitoring,
+      vector-search improvements, memory reductions, and numerous performance
+      optimizations. Redis classifies 8.2 as an extended-support release.
+  related-projects:
+    - >
+      Valkey continues the Redis OSS 7.2 lineage under vendor-neutral governance.
+      Memcached is a simpler cache alternative, while Garnet and Redka are distinct
+      RESP-compatible implementations with different storage and concurrency designs.
+  sources:
+    - https://redis.io/blog/redis-82-ga/
+    - https://redis.io/docs/latest/develop/whats-new/8-2/
+    - https://redis.io/docs/latest/operate/oss_and_stack/
+    - https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/
+    - https://redis.io/legal/licenses/
+  summary:
+    - >
+      Redis 8.2 is an extended-support release line of the Redis in-memory
+      data-structure server, packaged separately for installations that need to pin that
+      minor series.
+  timeline:
+    - '2009: Salvatore Sanfilippo creates Redis.'
+    - '2024: Redis 7.4 changes to RSALv2 and SSPLv1 licensing.'
+    - '2025: Redis 8 adds AGPLv3 and integrates Redis Stack technologies.'
+    - >
+      2025: Redis 8.2 reaches general availability as the second minor release in the
+      Redis 8 series.
+  usage:
+    - >
+      Use Redis 8.2 for low-latency caches, sessions, counters, streams, queues,
+      pub/sub, search, JSON, time-series, probabilistic, and vector-oriented workloads
+      when the 8.2 release line is required.
+    - >
+      Redis 8.2 ships redis.conf for the server and redis-full.conf for enabling all
+      bundled components. The latter includes redis.conf and adds the module-loading
+      directives documented for Redis 8.0 through 8.8.
+related-packages:
+  - id: brew:valkey
+    reason: >
+      Choose Valkey for a vendor-neutral, BSD-licensed Redis OSS continuation, but plan
+      a logical migration because Redis 8.2 persistence files are outside Valkey's
+      documented Redis 7.2 compatibility boundary.
+    rel: alternative
+    sources:
+      - https://valkey.io/topics/migration/
+      - https://redis.io/docs/latest/develop/whats-new/8-2/
+  - id: brew:memcached
+    reason: >
+      Choose Memcached when the workload only needs a simpler disposable distributed
+      cache and does not require Redis 8.2's richer data structures, persistence,
+      search, or messaging features.
+    rel: alternative
+    sources:
+      - https://redis.io/compare/memcached/
+      - https://docs.memcached.org/
+  - id: brew:garnet
+    reason: >
+      Choose Garnet to evaluate a thread-scalable RESP cache with tiered storage, while
+      checking its official compatibility guide for differences from Redis semantics and
+      modules.
+    rel: alternative
+    sources:
+      - https://microsoft.github.io/garnet/docs/
+      - https://microsoft.github.io/garnet/docs/welcome/compatibility
+  - id: brew:redka
+    reason: >
+      Choose Redka for lightweight embedded testing or small deployments that need
+      Redis-like structures backed by SQLite or PostgreSQL rather than the full Redis
+      8.2 feature set.
+    rel: alternative
+    sources:
+      - https://github.com/nalgeon/redka
+      - https://redis.io/docs/latest/develop/whats-new/8-2/
 tags:
   - cache
   - cli
@@ -55,15 +121,11 @@ provenance:
   docs-sources:
     - source_facts.homepage and official Redis docs include Redis 8.2 configuration files
   history-sources:
-    - https://groups.google.com/g/redis-db/c/DHBqQ7x4sOU
-    - https://redis.io/blog/thank-you-salvatore-sanfilippo/
-    - https://redis.io/blog/redis-adopts-dual-source-available-licensing/
+    - https://redis.io/blog/redis-82-ga/
+    - https://redis.io/docs/latest/develop/whats-new/8-2/
+    - https://redis.io/docs/latest/operate/oss_and_stack/
+    - https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/
     - https://redis.io/legal/licenses/
-    - https://redis.io/blog/agplv3/
-    - https://redis.io/docs/latest/develop/data-types/
-    - >
-      https://redis.io/docs/latest/operate/oss_and_stack/stack-with-enterprise/release-notes/redisce/redisos-8.2-release-notes/
-    - https://formulae.brew.sh/formula/redis@8.2
   repo-sources:
     - >
       source_facts.homepage is Redis; redis@8.2 Homebrew formula uses official Redis

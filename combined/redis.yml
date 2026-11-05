@@ -10,72 +10,106 @@ config-file-location:
     - redis-full.conf
 credentials-file-location: null
 history:
-  - >
-    Redis is an in-memory data structure server created by Salvatore Sanfilippo, known
-    as antirez, in 2009. The project began as a performance response to a real-time
-    analytics problem around LLOOGG, then grew into a standalone open-source database
-    whose name is commonly expanded as Remote Dictionary Server. Its early appeal came
-    from pairing a very small network protocol with data structures richer than a plain
-    string cache.
-  - >
-    The original Redis model was unusual for the database landscape of the late 2000s:
-    values could be strings, lists, sets, sorted sets, hashes, and later other
-    structures, all manipulated by atomic server-side commands. That made Redis useful
-    as a cache, but also as a queue, counter store, leaderboard engine, rate limiter,
-    pub/sub broker, session store, and coordination primitive. The server also offered
-    persistence through snapshotting and append-only files, so it sat between ephemeral
-    caches such as memcached and heavier disk-first databases.
-  - >
-    Sanfilippo led Redis for more than a decade, with sponsorship moving through VMware,
-    Pivotal, and Redis Labs. On 2020-06-30 he announced that he was stepping back as
-    maintainer, handing day-to-day project leadership to Yossi Gottlieb and Oran Agra
-    while staying connected through advisory work. Redis Labs framed the transition
-    around Redis 6 and a broader contributor model.
-  - >
-    Redis adoption spread because it was easy to install, easy to test with `redis-cli`,
-    and available in most operating-system and language ecosystems. The command-line
-    package exposes `redis-server`, `redis-cli`, `redis-benchmark`, persistence
-    checkers, and Sentinel tooling; client libraries exist for essentially every common
-    application language. Homebrew, Debian, Ubuntu, Chocolatey, Scoop, MacPorts, Nix,
-    and other package systems made the developer path short: install a server, run a
-    local daemon, then point application code at `localhost:6379`.
-  - >
-    Practitioners generally use Redis in one of three modes. The first is a fast cache
-    in front of a relational or document database. The second is a data-structure
-    service, where commands such as list pushes, sorted-set range queries, hash field
-    updates, stream reads, and HyperLogLog counts replace custom application code. The
-    third is infrastructure glue: pub/sub, queues, distributed locks, rate limits,
-    leaderboards, job metadata, and temporary state shared across horizontally scaled
-    workers.
-  - >
-    The project grew beyond a single-node cache. Redis Sentinel provided monitoring and
-    failover orchestration, Redis Cluster distributed keys across hash slots, and
-    modules expanded the server into search, JSON documents, time series, probabilistic
-    data structures, and other workloads. Redis Streams added an append-only log
-    abstraction for event processing, giving Redis a more durable message-processing
-    role than basic pub/sub.
-  - >
-    Redis's licensing history became a major ecosystem event in 2024. Redis Ltd.
-    announced on 2024-03-20 that Redis 7.4 and later would move from BSD 3-Clause
-    licensing to RSALv2 and SSPLv1. The company later described those licenses as
-    source-available and not OSI-approved, aimed especially at managed service
-    providers. The change triggered forks and redistribution decisions across Linux
-    distributions and cloud providers, including Redict and Valkey.
-  - >
-    On 2025-05-01 Redis announced Redis 8 with AGPLv3 as an additional OSI-approved
-    license option, alongside the source-available licenses, and folded several Redis
-    Stack technologies into the core distribution. That release line also added vector
-    sets from Sanfilippo after his return to Redis in an evangelist role. The package
-    history therefore has two intertwined tracks: the technical evolution of a fast
-    data-structure server, and the governance/licensing evolution of one of the most
-    widely deployed infrastructure databases.
-  - >
-    Surveys and practitioner material consistently place Redis among widely used
-    databases. Stack Overflow's 2025 technology survey described Redis growth in
-    database usage and tied that growth to high-speed in-memory caching and data
-    structures. In practical engineering discussions, Redis is less a competitor to a
-    primary SQL database than a companion piece used wherever latency, shared state,
-    counters, queues, or precomputed views are worth maintaining in memory.
+  adoption-history:
+    - >
+      Redis became a standard infrastructure package because it is easy to start
+      locally, has clients for major programming languages, and can serve as a cache,
+      database, message broker, streaming engine, and coordination service. Package
+      distributions commonly expose the server, redis-cli, benchmarking tools,
+      persistence checkers, and Sentinel tooling.
+  package-nerd-significance:
+    - >
+      Redis is a package-manager landmark: a small daemon whose protocol and
+      data-structure model produced a large ecosystem of clients, management tools,
+      compatible servers, and forks. Its 2024 licensing change and the later addition of
+      AGPLv3 also made it an important case study in how licensing affects downstream
+      distributions and infrastructure communities.
+  project-history:
+    - >
+      Salvatore Sanfilippo created Redis in 2009 as an in-memory data-structure server
+      for real-time applications. Its atomic operations over strings, hashes, lists,
+      sets, sorted sets, streams, and other structures let it cover substantially more
+      workflows than a simple string cache.
+    - >
+      Sanfilippo led the project for eleven years before stepping back from daily
+      maintenance in 2020, when Yossi Gottlieb and Oran Agra assumed leadership roles.
+      He returned to Redis in 2024 in a developer-evangelist role.
+    - >
+      Redis 7.4 moved from BSD-3-Clause to the source-available RSALv2 and SSPLv1
+      licenses. Redis 8 added AGPLv3 as an OSI-approved option and incorporated search,
+      JSON, time-series, and probabilistic capabilities that had previously been
+      distributed through Redis Stack.
+  related-projects:
+    - >
+      Valkey is a vendor-neutral continuation of the Redis OSS 7.2 codebase. Memcached
+      covers the narrower distributed-cache use case, while RESP-compatible
+      implementations such as Garnet and Redka reuse parts of the Redis client
+      ecosystem.
+  sources:
+    - https://redis.io/about/
+    - https://redis.io/blog/agplv3/
+    - https://redis.io/blog/thank-you-salvatore-sanfilippo/
+    - https://redis.io/docs/latest/operate/oss_and_stack/
+    - https://redis.io/legal/licenses/
+  summary:
+    - >
+      Redis is an in-memory data-structure server created in 2009. It is commonly
+      deployed as a cache, key-value database, session store, queue, pub/sub broker,
+      rate limiter, and shared coordination layer.
+  timeline:
+    - '2009: Salvatore Sanfilippo creates Redis.'
+    - '2020: Sanfilippo steps back from day-to-day maintenance after eleven years.'
+    - '2024: Redis 7.4 adopts the RSALv2 and SSPLv1 source-available licenses.'
+    - >
+      2025: Redis 8 adds AGPLv3 and integrates Redis Stack capabilities into the main
+      distribution.
+  usage:
+    - >
+      Developers commonly run redis-server and use redis-cli or a language client to
+      store low-latency application state. Typical workloads include caches, counters,
+      sessions, leaderboards, streams, queues, pub/sub, rate limits, and distributed
+      coordination.
+    - >
+      Redis can start with built-in defaults for development, but official documentation
+      recommends a redis.conf file for proper deployments. Persistence, replication,
+      Sentinel, and Cluster extend it beyond a disposable single-node cache.
+related-packages:
+  - id: brew:valkey
+    reason: >
+      Choose Valkey for a vendor-neutral, BSD-licensed continuation of Redis OSS 7.2
+      with documented protocol, configuration, and persistence compatibility for that
+      lineage.
+    rel: alternative
+    sources:
+      - https://valkey.io/topics/migration/
+      - https://valkey.io/topics/introduction/
+  - id: brew:memcached
+    reason: >
+      Choose Memcached for a deliberately simpler, non-persistent distributed cache;
+      choose Redis when richer data structures, persistence, messaging, or server-side
+      operations are required.
+    rel: alternative
+    sources:
+      - https://redis.io/compare/memcached/
+      - https://docs.memcached.org/
+  - id: brew:garnet
+    reason: >
+      Choose Garnet to evaluate Microsoft's thread-scalable, tiered-storage cache
+      architecture behind RESP clients, while checking its documented semantic
+      differences from Redis.
+    rel: alternative
+    sources:
+      - https://microsoft.github.io/garnet/docs/
+      - https://microsoft.github.io/garnet/docs/welcome/compatibility
+  - id: brew:redka
+    reason: >
+      Choose Redka for embedded Go tests or small systems that want a Redis-compatible
+      API backed by SQLite or PostgreSQL rather than Redis's in-memory-first
+      architecture.
+    rel: alternative
+    sources:
+      - https://github.com/nalgeon/redka
+      - https://redis.io/about/
 category: data
 package-manager:
   apk: redis

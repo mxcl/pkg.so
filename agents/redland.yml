@@ -7,36 +7,107 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Redland is one of the older C library families from the early Semantic Web period.
-    Dave Beckett created the Redland RDF library in June 2000, and the design was
-    presented at the WWW10 conference in May 2001. It provided a C API for the Resource
-    Description Framework at a time when RDF tooling was still coalescing around W3C
-    specifications and interoperable parsers, stores, and query engines.
-  - >
-    The Redland family is broader than a single library. librdf supplies the RDF API and
-    triple stores, Raptor handles parsing and serialization of RDF syntaxes such as
-    RDF/XML, N-Triples, Turtle, RSS, and Atom-related forms, and Rasqal supplies RDQL
-    and SPARQL query support. The libraries support storage in memory and through
-    persistent engines such as Berkeley DB, MySQL, PostgreSQL, SQLite, OpenLink
-    Virtuoso, files, and URIs, and expose language bindings for Perl, PHP, Python, Ruby,
-    Java, C#, Tcl, and related environments.
-  - >
-    Its ecosystem role has been that of a portable RDF substrate rather than an end-user
-    database product. Practitioners use Redland through rdfproc and library APIs to
-    parse RDF documents, build or update RDF graphs, serialize graphs, run SPARQL-style
-    queries, and embed RDF storage in applications. R packages such as redland and
-    higher-level wrappers such as rdflib have used the C libraries to give data-science
-    and archival workflows a bridge to RDF parsing, graph creation, conversion, and
-    querying.
-  - >
-    Packaging reflects that library-oriented role. Unix distributions split Redland into
-    runtime libraries, development headers, storage backends, language bindings, and
-    utilities; Homebrew packages redland with executables such as rdfproc,
-    redland-config, and redland-db-upgrade. The official site describes the libraries as
-    mature packages developed since 2000, with the librdf 1.0.17 release dated December
-    28, 2013, Raptor 2.0.16 dated March 1, 2023, and Rasqal 0.9.33 dated December 15,
-    2014.
+  adoption-history:
+    - >
+      Redland's role has been that of a portable RDF substrate rather than a standalone
+      end-user database. Unix distributions package its runtime library, headers,
+      command-line tools, storage modules, and language bindings, while applications
+      embed it for RDF graph storage and manipulation.
+    - >
+      The official project describes Redland, Raptor, Rasqal, and their bindings as
+      mature RDF packages developed since 2000. Its longevity reflects durable use in
+      Semantic Web, linked-data, archival, and metadata-processing software.
+  package-nerd-significance:
+    - >
+      Redland represents the classic Unix-library approach to Semantic Web tooling: a
+      small C API composed with separate parser and query libraries, multiple pluggable
+      storage engines, language bindings, and focused command-line utilities.
+    - >
+      It also preserves an important packaging family tree. librdf supplies RDF graphs
+      and stores, Raptor handles syntax parsing and serialization, and Rasqal supplies
+      SPARQL query processing; downstream packages often expose these as separately
+      versioned libraries and development packages.
+  project-history:
+    - >
+      Dave Beckett began developing Redland in 2000. Its design and implementation were
+      presented at the WWW10 conference in May 2001, during the early standardization
+      and adoption period for RDF tooling.
+    - >
+      The project evolved into a family of C libraries: librdf provides the RDF graph
+      API and triple stores, Raptor supplies RDF parsers and serializers, and Rasqal
+      supplies RDQL and SPARQL query functionality. Later releases separated Raptor and
+      Rasqal into external dependencies rather than bundling them with librdf.
+    - >
+      Redland 1.0.0 added experimental SQLite storage and improved SPARQL integration.
+      The official site lists librdf 1.0.17 from December 2013 while documenting
+      continued compatibility with separately maintained Raptor and Rasqal releases.
+  related-projects:
+    - >
+      Raptor is Redland's RDF syntax parser and serializer dependency. Rasqal provides
+      its query layer. RedStore builds a lightweight HTTP and SPARQL triplestore on the
+      Redland library stack.
+  sources:
+    - https://librdf.org/
+    - https://librdf.org/NEWS.html
+    - https://librdf.org/RELEASE.html
+    - https://librdf.org/docs/
+    - https://librdf.org/utils/rdfproc.html
+  summary:
+    - >
+      Redland is a mature C library for representing, storing, parsing, serializing, and
+      querying RDF graphs. The Homebrew package also provides rdfproc and
+      library-development utilities.
+  timeline:
+    - '2000: Development of the Redland RDF libraries begins.'
+    - "2001: Redland's design and implementation are presented at WWW10."
+    - '2005: Redland 1.0.0 adds experimental SQLite storage and improved SPARQL support.'
+    - '2009: Raptor and Rasqal become external build dependencies rather than bundled sources.'
+    - '2013: Redland librdf 1.0.17 is released.'
+  usage:
+    - >
+      Applications embed librdf to create and manipulate RDF graphs, use persistent or
+      in-memory triple stores, parse and serialize RDF, and execute queries through
+      Rasqal.
+    - >
+      Command-line users employ rdfproc to create stores, parse RDF into them, print or
+      serialize graphs, search triples, and run SPARQL or RDQL queries. Storage type and
+      connection options are supplied through command options or environment variables
+      rather than a project-wide configuration file.
+related-packages:
+  - id: brew:raptor
+    reason: >
+      Raptor is Redland's documented companion library for parsing and serializing RDF
+      syntaxes, and is required by the Redland library stack.
+    rel: adjacent_workflow
+    sources:
+      - https://librdf.org/
+      - https://librdf.org/raptor/
+      - https://librdf.org/INSTALL.html
+  - id: brew:rasqal
+    reason: Rasqal supplies the SPARQL and RDQL query layer used by Redland over indexed RDF stores.
+    rel: adjacent_workflow
+    sources:
+      - https://librdf.org/
+      - https://librdf.org/rasqal/
+      - https://librdf.org/INSTALL.html
+  - id: brew:redstore
+    reason: >
+      RedStore builds a lightweight HTTP and SPARQL triplestore directly on Redland,
+      turning the library stack into a network-accessible RDF service.
+    rel: adjacent_workflow
+    sources:
+      - https://www.aelius.com/njh/redstore/
+      - https://github.com/njh/redstore#readme
+      - https://librdf.org/
+  - id: brew:sqlite
+    reason: >
+      SQLite is one of Redland's documented persistent graph-storage backends and is
+      useful when an embedded SQL-backed RDF store is preferred.
+    rel: adjacent_workflow
+    sources:
+      - https://librdf.org/
+      - https://librdf.org/docs/api/redland-storage-module-sqlite.html
+      - https://sqlite.org/
 tags:
   - c
   - cli
@@ -65,11 +136,10 @@ provenance:
       at librdf.org/docs/.
   history-sources:
     - https://librdf.org/
+    - https://librdf.org/NEWS.html
+    - https://librdf.org/RELEASE.html
     - https://librdf.org/docs/
-    - https://github.com/dajobe/librdf
-    - https://linux.die.net/man/3/redland
-    - https://docs.ropensci.org/redland/reference/redland.html
-    - https://formulae.brew.sh/formula/redland
+    - https://librdf.org/utils/rdfproc.html
   repo-sources:
     - >
       source_facts.repo is empty; official INSTALL page at
