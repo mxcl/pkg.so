@@ -26,36 +26,86 @@ config-file-location:
     - '%APPDATA%\tmux\tmux.conf'
 credentials-file-location: null
 history:
-  - >
-    RMUX is a Rust terminal multiplexer project whose GitHub repository was created on
-    2026-05-15. Its README describes an async, typed terminal multiplexer engine that
-    implements more than 90 tmux commands and runs natively on Linux, macOS, and
-    Windows. The project positions itself not only as a standalone tmux-style CLI, but
-    also as an embeddable engine for Rust terminal applications and as an automation
-    backend exposed through Rust, Python, and TypeScript SDKs.
-  - >
-    The architecture centers on a local daemon that owns shells, panes, windows,
-    sessions, and scrollback. RMUX uses Unix PTYs and Unix-domain sockets on Linux and
-    macOS, and ConPTY with named pipes on Windows. Its configuration story is designed
-    for tmux users: RMUX reads rmux.conf locations and can parse standard tmux.conf
-    paths on a best-effort basis, giving terminal practitioners a familiar command
-    surface while allowing a Rust-native runtime and typed automation layer.
-  - >
-    Packaging mirrors the project's cross-platform pitch. The README documents Homebrew,
-    WinGet, Scoop, Chocolatey, Linux package setup guides, Nix, Cargo, direct archives,
-    and installer scripts. The Homebrew formula generated on 2026-07-02 packaged version
-    0.7.1 from crates.io, built with Rust, and installed rmux plus rmux-daemon. The same
-    generated Homebrew record listed 407 installs over the preceding 365-day window,
-    while the GitHub API listed 2,294 stargazers and 118 forks, showing unusually fast
-    attention for a young terminal tool.
-  - >
-    Practitioners use RMUX in three overlapping ways: as a tmux-compatible session
-    manager, as a programmable terminal control plane for tests and agents, and as a
-    shareable local terminal workspace. The README documents commands such as
-    list-commands, new-session, split-window, web-share, and diagnose, plus Web Share
-    for browser-visible sessions whose terminal execution remains local. Its SDK
-    examples and demos frame terminal automation as a first-class use case rather than
-    an afterthought.
+  adoption-history:
+    - >
+      RMUX is distributed through Homebrew, Nix, WinGet, Scoop, Cargo, and
+      project-maintained Linux package repositories. This cross-platform packaging
+      supports its goal of providing one multiplexer runtime across Linux, macOS, and
+      native Windows.
+    - >
+      Its adoption pitch is aimed at both interactive tmux users and software that needs
+      structured terminal automation through Rust, Python, or TypeScript SDKs.
+  package-nerd-significance:
+    - >
+      RMUX packages a terminal multiplexer as both an end-user CLI and an automation
+      engine. A local daemon owns sessions, windows, panes, and PTYs while typed SDKs
+      expose structured control without relying solely on terminal scraping.
+    - >
+      It is notable for pairing a tmux-compatible command surface with native Windows
+      support, explicit browser sharing, structured snapshots, and SDK-controlled
+      terminal workflows.
+  project-history:
+    - >
+      RMUX's initial public release presented a Rust terminal multiplexer with a
+      tmux-compatible command surface and Unix and Windows daemon/client support.
+    - >
+      The 0.6 line added the typed Rust SDK, encrypted Web Share, shell completions, and
+      broader tmux compatibility. Later releases hardened packaging, protocol
+      boundaries, Windows behavior, security, recovery, and compatibility while adding
+      Python and TypeScript SDK surfaces.
+  related-projects:
+    - >
+      tmux supplies the command and configuration conventions RMUX intentionally
+      mirrors. Zellij occupies the same modern terminal-workspace space but emphasizes
+      its own layout and plugin model rather than tmux command compatibility.
+  sources:
+    - https://github.com/Helvesec/rmux#readme
+    - https://github.com/Helvesec/rmux/blob/main/CHANGELOG.md
+    - https://rmux.io/
+    - https://rmux.io/docs/get-started/
+  summary:
+    - >
+      RMUX is a cross-platform Rust terminal multiplexer with a local daemon, a
+      tmux-style CLI, persistent sessions, typed automation SDKs, and explicit encrypted
+      browser sharing.
+  timeline:
+    - >
+      0.5.0: Initial public release as a tmux-compatible Rust multiplexer for Unix and
+      Windows.
+    - '0.6.0: Added the typed Rust SDK and end-to-end encrypted Web Share.'
+    - >
+      0.7.0–0.8.0: Introduced a faster packaged CLI layout and expanded compatibility
+      and reliability work.
+    - >
+      0.9.0–0.10.0: Broadened SDK recovery, protocol, security, packaging, and
+      terminal-compatibility capabilities.
+  usage:
+    - >
+      Interactive users create persistent sessions, windows, and panes, then detach and
+      reattach with familiar tmux-style commands and bindings.
+    - >
+      Applications and test harnesses can drive sessions through Rust, Python, or
+      TypeScript SDKs, capture structured pane state, wait for terminal output, and
+      explicitly expose selected panes or sessions through Web Share.
+related-packages:
+  - id: brew:tmux
+    reason: >
+      Choose tmux for the mature Unix standard and its extensive ecosystem; choose RMUX
+      when native Windows operation or typed Rust, Python, and TypeScript automation is
+      central.
+    rel: alternative
+    sources:
+      - https://rmux.io/
+      - https://github.com/tmux/tmux/wiki
+  - id: brew:zellij
+    reason: >
+      Choose Zellij for a batteries-included terminal workspace with discoverable
+      controls, KDL layouts, and WebAssembly plugins instead of RMUX's tmux-compatible
+      command and SDK model.
+    rel: alternative
+    sources:
+      - https://rmux.io/
+      - https://zellij.dev/documentation/
 category: developer-tools
 package-manager:
   brew: rmux
