@@ -7,7 +7,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from unittest import mock
 
-from scripts.bootstrap.lib.render import agent_record_from_json, merge_agent_layer, parse_simple_yaml, validate_curated_fields
+from scripts.bootstrap.lib.render import agent_record_from_json, merge_agent_layer, parse_simple_yaml, validate_curated_fields, validate_tree
 from scripts.bootstrap.lib.yaml_writer import yaml_text
 from scripts.enrichment import (
     agent_record_from_result,
@@ -68,7 +68,6 @@ class RelatedPackageTests(unittest.TestCase):
                     {"results": [sample_result(**{"related-packages": related})]}, {"brew:bat"})
                 self.assertTrue(errors)
                 self.assertEqual(normalized, [])
-
     def test_legacy_output_and_manual_recommendations_are_preserved(self):
         from scripts.enrichment import merge_result
         record = sample_record()
@@ -85,6 +84,22 @@ class RelatedPackageTests(unittest.TestCase):
         merge_result(record, {}, sample_result(**{"related-packages": [self.recommendation()]}),
                      "medium", preserve_existing_fields=True)
         self.assertEqual(record["related-packages"], [])
+
+
+class RenderValidationTests(unittest.TestCase):
+    def test_deprecated_metadata_key_does_not_match_prose(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "example.yml"
+            path.write_text(
+                "id: brew:example\n"
+                "package-manager:\n  brew: example\n"
+                "executables:\n  - example\n"
+                "history:\n  summary:\n    - 'Workflow dependencies: mutable tags should be pinned.'\n"
+            )
+            self.assertFalse(any("deprecated Homebrew metadata dependencies" in error for error in validate_tree(Path(tmp))))
+
+            path.write_text(path.read_text() + "dependencies:\n  - legacy\n")
+            self.assertTrue(any("deprecated Homebrew metadata dependencies" in error for error in validate_tree(Path(tmp))))
 
 
 class CategoryTests(unittest.TestCase):

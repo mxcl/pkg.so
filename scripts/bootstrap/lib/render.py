@@ -365,7 +365,7 @@ def validate_tree(root: Path) -> list[str]:
             "bottle:",
             "install-behavior:",
         ):
-            if deprecated in text:
+            if re.search(rf"(?m)^\s*{re.escape(deprecated)}", text):
                 failures.append(f"{path}: contains deprecated Homebrew metadata {deprecated.rstrip(':')}")
         if "executables:" not in text and "applications:" not in text:
             failures.append(f"{path}: missing executables or applications")
