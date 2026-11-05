@@ -6,26 +6,62 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Ratchet is a supply-chain security CLI by Seth Vargo for pinning mutable CI/CD
-    references to immutable identifiers. Its v0.1.0 release was published on May 13,
-    2022, and the project framed CI workflow files as an under-managed dependency
-    surface: GitHub Action tags, Docker tags, and similar labels can move, while commit
-    SHAs and image digests give reviewers a stable artifact to audit.
-  - >
-    The tool's design is deliberately analogous to lockfiles in package ecosystems. It
-    reads CI configuration, resolves unpinned references, rewrites them to commit SHAs
-    or container digests, and preserves the human-friendly constraint in a `ratchet:`
-    comment. Its parser coverage grew around common automation systems, including GitHub
-    Actions, GitLab CI, CircleCI, Google Cloud Build, Drone, and Tekton.
-  - >
-    Practitioners use Ratchet in two modes: as a local rewrite/update utility and as a
-    CI policy check. The `pin`, `unpin`, `update`, `upgrade`, and `lint` commands cover
-    the lifecycle from initial hardening to periodic refreshes; `lint` gives teams a
-    simple non-zero exit gate when workflow files drift back to tag-based references.
-    Distribution through GitHub releases, container images, `go install`, Homebrew,
-    MacPorts, and Nix made it easy to add to developer laptops and build pipelines
-    without introducing a service.
+  adoption-history:
+    - >
+      Ratchet is distributed as release binaries, a container image, a Go-installable
+      command, and through Homebrew, MacPorts, and Nix. Its parser coverage includes
+      GitHub Actions, GitLab CI, CircleCI, Google Cloud Build, Drone, and Tekton
+      workflow files.
+  package-nerd-significance:
+    - >
+      Ratchet applies the lockfile principle to CI/CD dependencies: mutable action tags
+      and container tags are resolved to immutable commit SHAs or image digests while a
+      readable constraint is retained in a comment. This makes workflow dependencies
+      easier to audit and update deliberately.
+  project-history:
+    - >
+      Seth Vargo published Ratchet in 2022 as a tool for securing CI/CD workflows
+      through version pinning. The project treats workflow references as dependencies
+      that should receive the same reproducibility controls as application packages.
+    - >
+      The command set grew around the pinning lifecycle: `pin` resolves mutable
+      references, `unpin` restores readable references, `update` refreshes pinned
+      identifiers within constraints, `upgrade` changes constraints for supported GitHub
+      Actions references, and `lint` enforces pinning in CI.
+  related-projects:
+    - >
+      GitHub Actions, GitLab CI, CircleCI, Google Cloud Build, Drone, and Tekton are
+      workflow formats parsed by Ratchet.
+    - >
+      Container registries and Git hosting APIs supply the immutable digests and commit
+      identifiers Ratchet records.
+  sources:
+    - https://github.com/sethvargo/ratchet#readme
+    - https://github.com/sethvargo/ratchet/releases
+    - source_facts.package-manager
+  summary:
+    - >
+      Ratchet is a command-line supply-chain security tool that rewrites mutable CI/CD
+      workflow references to immutable commit SHAs or container digests and can enforce
+      that policy during continuous integration.
+  timeline:
+    - '2022: Ratchet v0.1.0 was publicly released.'
+    - >
+      Later releases: Parser support and the pin, update, upgrade, unpin, and lint
+      workflows were expanded.
+    - >
+      2026: Ratchet added an optional bake delay for avoiding newly published commits,
+      releases, and images.
+  usage:
+    - >
+      Run `ratchet pin` against a workflow file to replace mutable references, then
+      commit the rewritten file for review. Use `ratchet update` or `ratchet upgrade`
+      for maintenance and `ratchet lint` as a CI gate that fails when unpinned
+      references are found.
+    - >
+      Ratchet is flag- and environment-variable-driven and does not document a
+      persistent application configuration or credentials file.
+related-packages: []
 tags:
   - ci-cd
   - cli
@@ -55,11 +91,9 @@ provenance:
       source_facts.homepage is the official GitHub repository; README contains
       installation, usage, examples, auth, exclusion, and terminology documentation.
   history-sources:
-    - https://github.com/sethvargo/ratchet
-    - https://github.com/sethvargo/ratchet/releases/tag/v0.1.0
-    - https://formulae.brew.sh/formula/ratchet
-    - https://ports.macports.org/port/ratchet/
-    - https://search.nixos.org/packages?show=ratchet
+    - https://github.com/sethvargo/ratchet#readme
+    - https://github.com/sethvargo/ratchet/releases
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo already provides https://github.com/sethvargo/ratchet, so repo

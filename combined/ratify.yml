@@ -4,33 +4,112 @@ homepage: https://ratify.dev
 repo: https://github.com/notaryproject/ratify
 docs:
   - https://ratify.dev/docs/what-is-ratify
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  unix: ~/.ratify/config.json
+credentials-file-location:
+  unix: ~/.docker/config.json
 history:
-  - >
-    Ratify is the Artifact Ratification Framework from the Notary Project ecosystem. Its
-    first alpha release, v0.1.0-alpha.1, was published on November 16, 2021. The project
-    describes itself as a verification engine that can run as a binary or in Kubernetes,
-    checking artifact security metadata and allowing deployment only when configured
-    policy is satisfied.
-  - >
-    Ratify's role grew out of the cloud-native supply-chain problem around OCI images
-    and related artifacts. In Kubernetes, it is used with admission-control flows so
-    clusters can verify signatures and attestations before workloads run. CNCF and
-    Notary Project material describes integrations around Notation signatures, OPA
-    Gatekeeper, Kyverno, Cosign, ORAS-backed stores, vulnerability reports, SBOMs,
-    provenance, and VEX-style metadata. That places Ratify between signing tools and
-    cluster policy systems: it evaluates evidence, then returns a result the admission
-    layer can enforce.
-  - >
-    The project moved toward neutral cloud-native governance during 2024, with CNCF
-    sandbox onboarding and a Notary Project GitHub home. Its packaging reflects its two
-    audiences. Platform teams install it into clusters through Helm charts and
-    controller-style components, while developers and release engineers use the CLI form
-    to verify artifacts and test policy behavior outside the cluster. The Homebrew
-    package provides the local binary path; the project documentation and release
-    process cover Kubernetes deployment, configuration, community meetings, and project
-    governance.
+  adoption-history:
+    - >
+      Ratify reached its production-oriented 1.0 release in 2023 after eighteen releases
+      over roughly two years. The project reports adoption through AKS Image Integrity
+      and AWS Signer, and it became a CNCF Sandbox project in 2024.
+    - >
+      Ratify serves two audiences: platform teams deploy it in Kubernetes
+      admission-control workflows, while developers and release engineers use its CLI to
+      test artifact-verification policy outside a cluster.
+  package-nerd-significance:
+    - >
+      Ratify occupies the enforcement layer between artifact-signing tools and
+      Kubernetes admission policy. It can retrieve OCI referrers, evaluate signatures,
+      SBOMs, vulnerability reports, provenance, and other supply-chain evidence, and
+      return a result that a deployment policy can enforce.
+    - >
+      Its extensible verifier and store model connects package-distribution
+      primitives—OCI registries, signatures, attestations, trust policies, and content
+      digests—to cluster admission decisions.
+  project-history:
+    - >
+      Ratify was created and open-sourced in December 2021 as an extensible
+      artifact-verification framework. It can run as a standalone binary or as a
+      Kubernetes service that admits artifacts only when configured security policy is
+      satisfied.
+    - >
+      The project reached version 1.0 in October 2023, with built-in support for
+      Notation and Cosign verification, ORAS-backed artifact discovery, Kubernetes
+      custom resources, Gatekeeper integration, and extensible plugins.
+    - >
+      In 2024 Ratify became a CNCF Sandbox project and subsequently moved into the
+      Notary Project GitHub organization, aligning its governance with the broader
+      cloud-native artifact-signing ecosystem.
+  related-projects:
+    - Notation and Cosign are built-in signature verifiers.
+    - >
+      ORAS is Ratify's built-in registry store for discovering and downloading OCI
+      referrer artifacts.
+    - OPA Gatekeeper supplies the Kubernetes admission-control workflow documented by Ratify.
+    - >
+      Notary Project provides signature specifications and the organizational ecosystem
+      that now hosts Ratify.
+  sources:
+    - https://ratify.dev/blog/ratify-v1.0.0-is-available/
+    - https://ratify.dev/blog/ratify-v1.3.0-is-available/
+    - https://ratify.dev/docs/plugins/store/oras/
+    - https://ratify.dev/docs/plugins/verifier/
+    - https://ratify.dev/docs/what-is-ratify/
+  summary:
+    - >
+      Ratify is a cloud-native verification engine that evaluates security metadata
+      attached to OCI and other reference artifacts. It can run as a CLI or participate
+      in Kubernetes admission control so that only artifacts satisfying configured
+      policy are deployed.
+  timeline:
+    - '2021: Ratify was created and open-sourced on December 9.'
+    - '2023: Ratify 1.0 was released for production use.'
+    - '2024: Ratify became a CNCF Sandbox project.'
+    - >
+      2025: Ratify 1.4 added certificate-revocation checking and expanded cloud-provider
+      support.
+  usage:
+    - >
+      CLI users provide an artifact subject and a JSON configuration describing the
+      registry store, verification policy, and verifier plugins. Ratify retrieves
+      associated evidence and reports whether policy succeeded.
+    - >
+      Kubernetes operators install Ratify with Helm and configure stores, verifiers,
+      certificates, and policies through custom resources. An admission controller can
+      then use Ratify's result to allow or reject deployments.
+    - >
+      The documented CLI configuration directory defaults to `~/.ratify`, with examples
+      using `~/.ratify/config.json`. The default ORAS authentication provider reads
+      registry credentials from `$HOME/.docker/config.json`; Kubernetes deployments can
+      instead use workload identities or Kubernetes secrets.
+related-packages:
+  - id: brew:notation
+    reason: >
+      Use Notation to create or inspect Notary Project signatures that Ratify's built-in
+      Notation verifier evaluates against trust policy.
+    rel: adjacent_workflow
+    sources:
+      - https://ratify.dev/docs/plugins/verifier/notation/
+      - https://notaryproject.dev/docs/
+  - id: brew:cosign
+    reason: >
+      Use cosign to produce Sigstore signatures and attestations that Ratify can
+      evaluate through its built-in Cosign verifier.
+    rel: adjacent_workflow
+    sources:
+      - https://ratify.dev/docs/plugins/verifier/
+      - https://ratify.dev/docs/plugins/verifier/cosign/
+      - https://docs.sigstore.dev/cosign/
+  - id: brew:oras
+    reason: >
+      Use the ORAS CLI to inspect and manage OCI artifacts in the registries from which
+      Ratify's built-in ORAS store discovers verification evidence.
+    rel: adjacent_workflow
+    sources:
+      - https://ratify.dev/docs/plugins/store/oras/
+      - https://oras.land/docs/
 category: security
 package-manager:
   brew: ratify
