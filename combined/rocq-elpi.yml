@@ -7,26 +7,65 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Rocq-Elpi began as Coq-Elpi, a plugin embedding ELPI, the Embeddable Lambda Prolog
-    Interpreter, into the Coq proof assistant. ELPI was designed as a fast OCaml
-    implementation of a lambda-Prolog dialect suited to elaboration problems in
-    interactive theorem provers, where programs need to manipulate syntax trees with
-    binders, metavariables, and higher-order unification.
-  - >
-    The plugin's purpose is to make Rocq extensible in a language that matches the shape
-    of proof-assistant metaprogramming. Rocq-Elpi represents Rocq terms in lambda-Prolog
-    using higher-order abstract syntax, exports Rocq primitives to Elpi programs, and
-    lets users define vernacular commands and tactics. Quotations and antiquotations let
-    Elpi code refer to Rocq syntax without manually constructing every abstract-syntax
-    node.
-  - >
-    Practitioners use Rocq-Elpi for metaprogramming tasks that are awkward in Ltac
-    alone: deriving boilerplate, inspecting or generating inductive definitions,
-    implementing custom commands, writing tactics that traverse binders, and prototyping
-    elaboration or type-inference experiments. Distribution follows the Rocq/OCaml
-    package ecosystem through opam packages such as rocq-elpi, with Homebrew packaging
-    exposing helper executables for version parsing and build integration.
+  adoption-history:
+    - >
+      Rocq-Elpi is distributed through the Rocq opam repository, where the official
+      installation instructions pair it with Rocq and offer optional extension packages.
+      Its documentation also recommends VSRocq and describes support in RocqIDE, Vim
+      integrations, and a dedicated Visual Studio Code extension.
+  package-nerd-significance:
+    - >
+      Rocq-Elpi is notable in proof-assistant packaging because it is both a language
+      embedding and a plugin API. It brings higher-order abstract syntax, quotations,
+      antiquotations, and access to Rocq internals into a package that must closely
+      track compatible Rocq and Elpi releases.
+  project-history:
+    - >
+      The project began under the Coq-Elpi name as a plugin embedding the Elpi dialect
+      of λProlog into Coq. It represents proof-assistant terms using higher-order
+      abstract syntax and exposes primitives for inspecting and extending the theorem
+      prover.
+    - >
+      As Coq became the Rocq Prover, the package adopted the Rocq-Elpi name. The
+      official changelog records the packaging rename to `rocq-elpi` in February 2025,
+      with `coq-elpi` retained as a transitional package.
+  related-projects:
+    - Rocq is the host proof assistant extended by Rocq-Elpi.
+    - Elpi is the embeddable λProlog implementation used as its extension language.
+    - >
+      Hierarchy Builder and other Rocq tools use Rocq-Elpi to implement commands and
+      proof-engineering automation.
+  sources:
+    - https://github.com/LPCIC/coq-elpi#readme
+    - https://github.com/LPCIC/coq-elpi/blob/master/Changelog.md
+    - https://lpcic.github.io/coq-elpi/refman/
+    - https://lpcic.github.io/elpi/
+  summary:
+    - >
+      Rocq-Elpi embeds the Elpi logic-programming language in the Rocq Prover, allowing
+      developers to implement commands, tactics, term transformations, and other
+      proof-assistant extensions.
+  timeline:
+    - 'Project origin: Developed as Coq-Elpi, embedding Elpi in the Coq proof assistant.'
+    - >
+      2025-02: The official changelog records the package rename from `coq-elpi` to
+      `rocq-elpi`.
+    - '2025-07: Rocq-Elpi 3.0 updated its workflow and documentation for Elpi 3.0.'
+  usage:
+    - >
+      Users load Rocq-Elpi in a Rocq development, then define or invoke commands and
+      tactics written in Elpi. Typical work includes traversing syntax with binders,
+      deriving boilerplate, inspecting the logical environment, prototyping elaboration
+      algorithms, and implementing custom proof automation.
+related-packages:
+  - id: brew:rocq
+    reason: >
+      Install Rocq as the host proof assistant in which Rocq-Elpi defines and runs
+      Elpi-based commands and tactics.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/LPCIC/coq-elpi#readme
+      - https://rocq-prover.org/
 category: science
 package-manager:
   brew: rocq-elpi

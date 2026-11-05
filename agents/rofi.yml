@@ -9,35 +9,71 @@ config-file-location:
     - ~/.config/rofi/config.rasi
 credentials-file-location: null
 history:
-  - >
-    Rofi is a keyboard-driven launcher and selector for Unix-like graphical desktops,
-    positioned by its own project as a window switcher, application launcher, run
-    dialog, SSH dialog, and dmenu-style menu. The project grew out of simpleswitcher, a
-    popup window switcher by Sean Pringle that was roughly based on superswitcher; Rofi
-    kept that selector model and expanded it into a more general tool for launching
-    applications, choosing windows, and feeding custom lists through scripts.
-  - >
-    The tool became part of the Linux tiling-window-manager ecosystem because it exposed
-    a simple textual choice interface without requiring a full desktop shell. Its
-    manpage describes X11 popup behavior, keyboard and mouse navigation, type-to-filter
-    search, tokenized matching, and dmenu mode. In practice, users bind Rofi to
-    window-manager shortcuts for `run`, `drun`, `window`, `ssh`, and `combi` modes, or
-    pipe arbitrary lines into `rofi -dmenu` to make small shell scripts interactive.
-  - >
-    Rofi's adoption followed the same path as many desktop utilities that matter most to
-    power users: first as source releases and distribution packages, then as a common
-    dependency for themes, pass/menu integrations, clipboard pickers, emoji pickers, and
-    custom launchers. Package metadata in this batch lists it across Homebrew, Debian,
-    Ubuntu, Fedora, Arch, Alpine, Nix, MacPorts, and openSUSE-style packaging,
-    reflecting a wider distribution footprint than a one-desktop application would
-    usually have.
-  - >
-    The project also tracks display-server changes in the Linux desktop stack. Rofi's
-    installation documentation lists Wayland dependencies, and the 2.0.0 release line
-    brought Wayland support into the main project after a period in which users often
-    chose separate Wayland forks. For practitioners, the important role is not only
-    launching applications: Rofi is a small UI primitive for scripts, window-manager
-    workflows, and text-list decisions that should happen without leaving the keyboard.
+  adoption-history:
+    - >
+      Rofi became a common component of keyboard-driven and tiling-window-manager
+      desktops because it works both as a native window or application launcher and as a
+      textual selector for shell scripts. The supplied package facts record packages
+      across Homebrew, Alpine, Debian, Fedora, MacPorts, Nix, Arch, Ubuntu, and openSUSE
+      ecosystems.
+    - >
+      The project later incorporated the long-maintained Wayland port into its main
+      codebase. Official project material states that Wayland became an officially
+      supported backend in 2025, alongside X11.
+  package-nerd-significance:
+    - >
+      Rofi is valuable to package-oriented desktop users because it occupies the space
+      between a full desktop shell and a minimal Unix menu. One package supplies window
+      switching, desktop-entry launching, SSH and run dialogs, script modes, theming,
+      and dmenu-compatible selection.
+    - >
+      Its transition from X11-only operation to selectable X11 and Wayland backends also
+      makes it a useful indicator of how desktop packages adapt to display-stack
+      changes.
+  project-history:
+    - >
+      Rofi started as a clone of Sean Pringle's simpleswitcher, itself a popup window
+      switcher roughly based on superswitcher. As application-launcher, SSH-launcher,
+      and dmenu-compatible features accumulated, the project adopted the Rofi name
+      because it was no longer simple.
+    - >
+      The project developed a Rasi configuration and theme format, versioned web
+      documentation, plugins, script modes, and multiple built-in launch and selection
+      modes.
+  related-projects:
+    - simpleswitcher supplied the original window-switcher foundation.
+    - dmenu supplies the text-menu interaction that Rofi can emulate.
+    - The incorporated Wayland port supplied the basis for Rofi's official Wayland backend.
+  sources:
+    - https://davatorium.github.io/rofi/
+    - https://davatorium.github.io/rofi/CONFIG/
+    - https://github.com/davatorium/rofi#readme
+    - https://github.com/davatorium/rofi/releases
+  summary:
+    - >
+      Rofi is a keyboard-focused window switcher, application launcher, run and SSH
+      dialog, and scriptable textual selector for Unix-like graphical desktops.
+  timeline:
+    - "Project origin: Began as a clone of Sean Pringle's simpleswitcher."
+    - >
+      Later development: Expanded into an application launcher, SSH launcher, and
+      dmenu-compatible selector and was renamed Rofi.
+    - '2025: The project made Wayland an officially supported backend.'
+  usage:
+    - >
+      Users commonly bind `rofi -show drun`, `rofi -show window`, or a combined mode to
+      a desktop shortcut. Scripts can pipe newline-separated choices into `rofi -dmenu`,
+      while Rasi files control behavior and appearance.
+related-packages:
+  - id: brew:dmenu
+    reason: >
+      Choose dmenu for a smaller X11 menu designed around stdin/stdout composition;
+      choose Rofi when you also need integrated window switching, desktop-entry
+      launching, richer modes, themes, or Wayland support.
+    rel: alternative
+    sources:
+      - https://github.com/davatorium/rofi#readme
+      - https://tools.suckless.org/dmenu/
 tags:
   - application-launcher
   - cli
@@ -68,12 +104,10 @@ provenance:
       source_facts.homepage points to the official Rofi documentation site, which hosts
       manpages and guides.
   history-sources:
-    - https://github.com/davatorium/rofi
-    - https://davatorium.github.io/rofi/1.7.3/rofi.1/
-    - https://davatorium.github.io/rofi/INSTALL/
-    - https://github.com/davatorium/rofi/releases/tag/2.0.0
-    - https://www.freshports.org/x11/rofi/
-    - source_facts.package-manager
+    - https://davatorium.github.io/rofi/
+    - https://davatorium.github.io/rofi/CONFIG/
+    - https://github.com/davatorium/rofi#readme
+    - https://github.com/davatorium/rofi/releases
   repo-sources:
     - >
       source_facts.repo already contains https://github.com/davatorium/rofi, so repo is
