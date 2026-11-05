@@ -12,39 +12,75 @@ config-file-location:
     - /usr/local/etc/rkhunter.conf
 credentials-file-location: null
 history:
-  - >
-    Rootkit Hunter, packaged as rkhunter, is one of the older Unix rootkit-scanning
-    tools. Its README carries copyright years beginning in 2003 for Michael Boelen, and
-    the project site records that Boelen handed over development in 2006. The
-    SourceForge-hosted team released Rootkit Hunter from version 1.2.9 onward, with
-    version 1.4.6 announced on February 20, 2018 and described by the project as
-    obsoleting previous releases.
-  - >
-    rkhunter's ecosystem role is host intrusion checking rather than real-time endpoint
-    protection. The man page describes it as a shell script that checks a local system
-    for known rootkits and malware, looks for modified commands and startup files, and
-    performs network-interface checks including listening applications. Its portability
-    goal was POSIX-oriented breadth: it runs under a Bourne-style shell, uses standard
-    Unix commands where available, includes some support scripts, and skips tests when
-    optional commands are missing.
-  - >
-    The tool's day-to-day workflow is intentionally conservative. Administrators install
-    it, review or localize /etc/rkhunter.conf or a package-specific configuration path,
-    initialize the file-properties database with rkhunter --propupd, update text data
-    files with rkhunter --update when network fetch tools are available, and run
-    rkhunter --check to produce warnings and a log file. Because the first run after
-    installation can raise expected warnings, the project directs users to the README,
-    FAQ, installation tutorial, and rkhunter-users mailing list before treating output
-    as proof of compromise.
-  - >
-    rkhunter became widely packaged because it filled a practical audit niche for Linux
-    and Unix administrators: scheduled sanity checks, baseline monitoring after a clean
-    install, and second-opinion scans alongside tools such as chkrootkit or
-    file-integrity systems. Homebrew, Debian, Fedora, MacPorts, Arch, and Ubuntu
-    packaging made it available across workstations and servers, but its alerts still
-    require operator interpretation; the project documentation emphasizes configuration,
-    package-manager integration, logs, mailing-list support, and bug reports from
-    downstream maintainers.
+  adoption-history:
+    - >
+      Rootkit Hunter became a familiar Unix security-administration package and is
+      distributed for Homebrew, Debian, Ubuntu, Fedora, Arch, and MacPorts. Its
+      portability and shell-based implementation made it suitable for both servers and
+      Unix workstations.
+  package-nerd-significance:
+    - >
+      rkhunter is a classic defense-in-depth package: it packages host-integrity checks,
+      rootkit signatures, suspicious-file tests, and configuration auditing behind one
+      command. It also illustrates the limitations of signature and anomaly scanners—a
+      warning is evidence to investigate, not proof of compromise.
+    - >
+      Administrators value its file-properties database, but that feature must be
+      initialized or updated only when the system is known to be trustworthy; otherwise
+      compromised state can be accepted as the baseline.
+  project-history:
+    - >
+      Michael Boelen originated Rootkit Hunter in the early 2000s. The source carries a
+      copyright beginning in 2003, and the project developed into a portable shell-based
+      host scanner with maintained data files, configuration, documentation, and mailing
+      lists.
+    - >
+      John Horne maintained the project through much of its established SourceForge era.
+      An official project-list announcement records a new maintainer taking ownership in
+      2024 after a period of stalled development.
+  related-projects:
+    - >
+      chkrootkit is the closest long-running alternative in Unix package collections.
+      The project wiki also documents optional use of utilities such as unhide and skdet
+      for additional checks.
+  sources:
+    - https://rkhunter.sourceforge.net/
+    - https://sourceforge.net/p/rkhunter/mailman/rkhunter-announce/
+    - https://sourceforge.net/p/rkhunter/mailman/rkhunter-users/
+    - https://sourceforge.net/p/rkhunter/wiki/install/
+    - source_facts.package-manager
+  summary:
+    - >
+      Rootkit Hunter, commonly invoked as rkhunter, is a Unix host-security scanner that
+      checks for known rootkits, suspicious files and permissions, modified system
+      commands, hidden processes, and configuration weaknesses.
+  timeline:
+    - "2003: The project's recorded copyright period begins."
+    - >
+      2006: The official user-list archive begins documenting a substantial
+      administrator community.
+    - '2018: The official announcement list recorded the 1.4.6 release.'
+    - '2024: A new maintainer announced that he had taken ownership of the project.'
+  usage:
+    - >
+      Administrators typically run rkhunter checks as root, review its warnings and log
+      rather than treating them as automatic malware verdicts, and periodically update
+      its data files.
+    - >
+      The file-properties baseline should be created with `rkhunter --propupd` only on a
+      clean or otherwise trusted installation. Site-specific allowlists and test
+      settings belong in rkhunter.conf.
+related-packages:
+  - id: brew:chkrootkit
+    reason: >
+      Choose chkrootkit for a smaller shell-script-and-C toolkit focused on local
+      binary, log, interface, and kernel-trojan checks; use rkhunter when you want its
+      broader configurable host-audit and file-properties workflow.
+    rel: alternative
+    sources:
+      - https://www.chkrootkit.org/
+      - https://www.chkrootkit.org/README
+      - https://rkhunter.sourceforge.net/
 category: security
 package-manager:
   brew: rkhunter
