@@ -7,36 +7,83 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    The Revision Control System began as Walter F. Tichy's version-control work at
-    Purdue University. Purdue's technical report record for "Design, Implementation and
-    Evaluation of a Revision Control System" identifies report 81-397 with a version
-    date of March 25, 1982, and later RCS introductions describe the system as developed
-    at Purdue in 1982. RCS was part of the generation of tools that made source history
-    a regular software-engineering practice on Unix systems, alongside and after SCCS.
-  - >
-    RCS manages revisions of individual files rather than a whole repository tree. Its
-    archive files conventionally live as `RCS/foo,v` or `foo,v`; users check content in
-    with `ci`, check it out with `co`, inspect logs with `rlog`, compare revisions with
-    `rcsdiff`, and merge with `rcsmerge`. The design was important because it automated
-    storage, retrieval, logging, identification, and merging of revisions while
-    remaining easy to deploy on a local filesystem.
-  - >
-    The tool's adoption history is tied to Unix packaging and to later systems that
-    outgrew it. RCS was useful for source files, documentation, papers, graphics, and
-    especially small sets of frequently edited text. Tutorials and administrator lore
-    also kept it alive for `/etc` and other local configuration files because it needed
-    no server and could be understood as "CVS without a server" for one file at a time.
-    Its limitations were equally formative: no native remote access, no directory-tree
-    model, and no atomic multi-file commit, which made successors such as CVS,
-    Subversion, and later distributed systems more suitable for larger projects.
-  - >
-    GNU RCS preserved the command suite as a portable free-software package. GNU release
-    notes describe RCS as able to store, retrieve, log, identify, and merge revisions,
-    and the GNU source tree documents the programs, man pages, Texinfo manual, and
-    reliance on diff/diff3 behavior. RCS version 5 also kept compatibility with RCS
-    files written by versions released since 1982, making the file format itself part of
-    the package's long-term ecosystem role.
+  adoption-history:
+    - >
+      RCS helped make local version history a regular Unix software-engineering
+      practice. It was used for source code, documentation, papers, graphics, and other
+      frequently revised files.
+    - >
+      Its individual-file and single-filesystem model was later outgrown by CVS,
+      Subversion, Git, and other repository-oriented systems, but GNU still describes it
+      as useful for lightweight, occasional control of small numbers of files.
+  package-nerd-significance:
+    - >
+      RCS is a foundational package in version-control history: its comma-v archive
+      format and reverse-delta design influenced later tooling, and CVS repository files
+      are historically RCS files.
+    - >
+      It remains appealing for local, low-overhead revision tracking because its
+      archives are ordinary files and its small commands are easy to script without a
+      server.
+  project-history:
+    - >
+      Walter F. Tichy designed and built RCS at Purdue University in the early 1980s.
+      The GNU manual records RCS version 3 in 1983, and Tichy's major paper appeared in
+      1985.
+    - >
+      Purdue contributors supported the system through version 4.3 in 1990. Paul Eggert
+      led work on versions 5.5 through 5.7, while Thien-Thi Nguyen modernized the code
+      base, build system, commands, and documentation for version 5.8.
+    - >
+      GNU RCS preserved the classic command suite as portable free software while
+      maintaining compatibility with archive files written by older releases.
+  related-projects:
+    - >
+      SCCS preceded RCS and influenced its design; GNU says RCS improved the interface
+      and retrieval performance by storing the newest revision in full and older
+      revisions as reverse deltas.
+    - >
+      CVS extended the model to multi-file, networked repositories and stored history in
+      RCS-format archive files. Git and other modern systems later displaced both for
+      most collaborative development.
+  sources:
+    - https://www.gnu.org/software/rcs/
+    - https://www.gnu.org/software/rcs/manual/rcs.html
+    - https://www.gnu.org/software/rcs/tichy-paper.pdf
+    - https://www.gnu.org/software/trans-coord/manual/cvs/html_node/Repository-files.html
+  summary:
+    - >
+      GNU RCS, the Revision Control System, is a suite of small Unix commands for
+      storing, retrieving, logging, identifying, comparing, and merging revisions of
+      individual files.
+  timeline:
+    - 'Early 1980s: Walter F. Tichy developed RCS at Purdue University.'
+    - '1983: RCS version 3 was released.'
+    - "1985: Tichy's major RCS paper was published."
+    - '1990: Purdue-supported development reached version 4.3.'
+    - '1991: Paul Eggert contributed versions 5.5 and 5.6.'
+    - '2011: Version 5.8 modernized the code base, build system, and manuals.'
+    - '2022: GNU RCS 5.10.1 was released.'
+  usage:
+    - >
+      A typical workflow initializes an archive with `ci`, retrieves a working revision
+      with `co`, examines history with `rlog`, compares revisions with `rcsdiff`, and
+      merges changes with `rcsmerge`.
+    - >
+      Archives conventionally use `RCS/name,v` or `name,v`. RCS operates on individual
+      files on one filesystem and is best suited to small, local histories rather than
+      modern distributed collaboration.
+related-packages:
+  - id: brew:git
+    reason: >
+      Choose Git for repository-wide commits, branching, distributed collaboration, and
+      remote workflows; choose RCS only for lightweight revision control of a few local
+      files.
+    rel: alternative
+    sources:
+      - https://www.gnu.org/software/rcs/
+      - https://www.gnu.org/software/rcs/manual/rcs.html
+      - https://git-scm.com/about
 category: developer-tools
 package-manager:
   apk: rcs
