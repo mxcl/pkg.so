@@ -4,52 +4,78 @@ repo: null
 docs:
   - https://github.com/rnpgp/rnp#readme
 config-file-location: null
-credentials-file-location: null
+credentials-file-location:
+  unix:
+    - ~/.rnp
 history:
-  - >
-    RNP is a C++ OpenPGP implementation whose GitHub repository was created on
-    2017-03-10. Its README gives the project's own lineage: the first RNP version
-    started at 0.8.0, and the project originated in 2016 as an attempt to modernize the
-    NetPGP codebase originally created by Alistair Crooks of NetBSD. The same README
-    says RNP was heavily rewritten and carries little, if any, code from that origin.
-  - >
-    The project is structured as both tools and a library. The RNP site describes rnp as
-    the executable for handling OpenPGP data, rnpkeys as the key-management executable,
-    and librnp as the core library used for OpenPGP functions. The GitHub README
-    presents it as an RFC 4880 OpenPGP toolset for Linux, macOS, Windows, and BSD-family
-    systems, with librnp intended for developers who want a library interface distinct
-    from GPGME.
-  - >
-    RNP's adoption history is closely tied to Mozilla Thunderbird. On 2019-10-08, the
-    Thunderbird project announced built-in OpenPGP encryption and signing for
-    Thunderbird 78, replacing the Enigmail add-on. In September 2020, Thunderbird's
-    OpenPGP documentation explained that Thunderbird 78 did not use GnuPG by default and
-    instead chose RNP as the core OpenPGP engine to provide an integrated cross-platform
-    experience. RNP's own site summarizes that ecosystem role as powering end-to-end
-    email encryption in Mozilla Thunderbird.
-  - >
-    The Thunderbird integration made RNP important beyond its standalone command-line
-    audience. A 2021 Sequoia-PGP analysis, written from the perspective of another
-    OpenPGP implementation, described RNP as developed primarily by Ribose and argued
-    that Thunderbird's selection made it perhaps the most used OpenPGP implementation
-    for mail encryption. Thunderbird's 2022 discussion of OpenPGP keys and SHA-1 again
-    identified Ribose's RNP library as the underlying functionality for Thunderbird
-    email encryption and digital signatures.
-  - >
-    Practitioners use RNP in two layers. Command-line users run rnp for encryption,
-    decryption, signing, verification, packet listing, and related OpenPGP operations,
-    while rnpkeys manages keys. Application developers use librnp through its C API; the
-    project's C usage guide includes examples for generating keys, saving and loading
-    keyrings, exporting keys, encrypting and decrypting files, producing detached and
-    attached signatures, verifying messages with dynamic key fetching, and dumping
-    packet information as human-readable text or JSON.
-  - >
-    Distribution places RNP in both security-library and desktop-client dependency
-    channels. The Homebrew formula generated on 2026-07-02 packaged version 0.18.1,
-    built with CMake, depended on Botan and json-c, and installed rnp plus rnpkeys. The
-    package is also exposed in operating-system repositories under names such as librnp,
-    librnp-dev, rnp, and librnp0, which reflects its library role for applications as
-    well as its CLI role for OpenPGP practitioners.
+  adoption-history:
+    - >
+      RNP's most prominent deployment is Mozilla Thunderbird's built-in OpenPGP support.
+      Thunderbird's official help material identifies RNP as the software used to
+      process OpenPGP keys, while RNP describes Thunderbird as its flagship deployment.
+    - >
+      RNP is also distributed as standalone command-line tools and as librnp, allowing
+      package ecosystems to expose either an end-user OpenPGP client, a development
+      library, or both.
+  package-nerd-significance:
+    - >
+      RNP is notable as a modern OpenPGP implementation with both CLI and
+      embeddable-library surfaces. Its Thunderbird deployment gives a comparatively
+      young cryptography project a large real-world interoperability and maintenance
+      burden.
+    - >
+      Its packaging illustrates the distinction between an implementation library and a
+      compatibility wrapper: applications can link directly to librnp's C interface
+      rather than invoke another OpenPGP program through GPGME.
+  project-history:
+    - >
+      RNP originated in 2016 as an effort to modernize Alistair Crooks's NetPGP
+      codebase. The official repository says RNP was subsequently rewritten so
+      extensively that it retains minimal, if any, original NetPGP code.
+    - >
+      The project deliberately began its version sequence at 0.8.0 to communicate its
+      initial level of completeness. Development produced librnp plus the rnp
+      data-processing and rnpkeys key-management programs.
+  related-projects:
+    - >
+      RNP's official ecosystem includes librnp, the rnp and rnpkeys command-line tools,
+      and language bindings. Its OpenPGP role overlaps with GnuPG, while its direct
+      library API is intended for applications embedding cryptographic operations.
+  sources:
+    - https://github.com/rnpgp/rnp
+    - https://support.mozilla.org/kb/openpgp-thunderbird-howto-and-faq
+    - https://www.rnpgp.org/about/
+    - https://www.rnpgp.org/docs/rnp-1/
+    - https://www.rnpgp.org/docs/rnpkeys-1/
+  summary:
+    - >
+      RNP is a cross-platform C++ implementation of OpenPGP providing the librnp
+      library, the rnp encryption and signing tool, and the rnpkeys key-management
+      utility.
+  timeline:
+    - '2016: RNP originated as an effort to modernize NetPGP.'
+    - '2017: The public RNP GitHub repository was established.'
+    - >
+      2020: Thunderbird 78 introduced integrated OpenPGP support using RNP rather than
+      GnuPG by default.
+  usage:
+    - >
+      Use rnp to encrypt, decrypt, sign, verify, and inspect OpenPGP data. Use rnpkeys
+      to generate, import, export, list, and edit keys.
+    - >
+      Both tools use keyrings under ~/.rnp by default on Unix-like systems. The
+      --homedir and --keyfile options can select another key store or explicit key file.
+related-packages:
+  - id: brew:gnupg
+    reason: >
+      Choose GnuPG when you need the longstanding GNU OpenPGP toolchain and its agent,
+      smart-card, and broader compatibility ecosystem; choose RNP when embedding librnp
+      or matching Thunderbird's OpenPGP engine is the priority.
+    rel: alternative
+    sources:
+      - https://www.rnpgp.org/about/
+      - https://www.rnpgp.org/docs/rnp-1/
+      - https://gnupg.org/documentation/manuals/gnupg/Operational-GPG-Commands.html
 tags:
   - c-plus-plus
   - cli
@@ -80,16 +106,10 @@ provenance:
       installation, platform support, tools, and library notes.
   history-sources:
     - https://github.com/rnpgp/rnp
-    - https://api.github.com/repos/rnpgp/rnp
-    - https://www.rnpgp.org/software/rnp/
-    - https://github.com/rnpgp/rnp/blob/main/docs/c-usage.adoc
-    - https://blog.thunderbird.net/2019/10/thunderbird-enigmail-and-openpgp/
-    - https://blog.thunderbird.net/2020/09/openpgp-in-thunderbird-78/
-    - https://blog.thunderbird.net/2022/05/openpgp-keys-and-sha-1/
-    - >
-      https://sequoia-pgp.org/blog/2021/05/06/202105-thunderbird-rnp-and-the-importance-of-a-good-api/
-    - https://formulae.brew.sh/api/formula/rnp.json
-    - https://formulae.brew.sh/formula/rnp
+    - https://support.mozilla.org/kb/openpgp-thunderbird-howto-and-faq
+    - https://www.rnpgp.org/about/
+    - https://www.rnpgp.org/docs/rnp-1/
+    - https://www.rnpgp.org/docs/rnpkeys-1/
   repo-sources:
     - >
       source_facts.repo is already populated with https://github.com/rnpgp/rnp; per

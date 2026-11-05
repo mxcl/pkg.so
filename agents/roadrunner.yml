@@ -8,46 +8,71 @@ config-file-location:
     - .rr.yaml
 credentials-file-location: null
 history:
-  - >
-    RoadRunner is a Go-based PHP application server and process manager whose public
-    repository was created on December 26, 2017. It was developed and maintained by
-    Spiral Scout to address a long-standing PHP deployment cost: the repeated
-    bootstrapping of framework code, database connections, and application state under
-    the traditional request-per-process model used with PHP-FPM and similar setups.
-  - >
-    By September 9, 2019, Spiral Scout was presenting RoadRunner as a high-performance
-    PHP application server, load balancer, and process manager written in Go. That
-    article framed it as a way to build a PHP application once and reuse it across
-    requests, communicate through PSR-7, integrate Go libraries via Goridge, serve
-    static files without Nginx in simpler containers, and run gRPC or queue workloads
-    alongside HTTP. Spiral Scout also reported 12,000 GitHub downloads and cited public
-    benchmarks claiming 10-20 times higher performance than PHP-FPM for some
-    applications.
-  - >
-    RoadRunner 2 broadened the project from a fast HTTP worker manager into a
-    plugin-oriented PHP runtime. The RoadRunner 2.4.0 announcement on September 16, 2021
-    described queue drivers for RabbitMQ, Amazon SQS, Beanstalk, in-memory queues, and
-    local BoltDB, along with KeyValue storage and Temporal workflow integration. That
-    expansion explains why RoadRunner is often described as an application server rather
-    than only an HTTP accelerator: it routes HTTP, gRPC, jobs, TCP,
-    WebSocket/Centrifugo, Temporal, metrics, logging, locks, and cache-like services
-    into long-running PHP workers.
-  - >
-    RoadRunner's adoption history is tied to the performance-server wave in the PHP
-    ecosystem. Its own documentation lists integrations for Spiral Framework, Yii,
-    Symfony, Laravel, and ChubbyPHP, and Laravel Octane documents RoadRunner alongside
-    FrankenPHP and Swoole as an application server that boots Laravel once, keeps it in
-    memory, and feeds requests to it. That placement made RoadRunner visible to
-    mainstream Laravel teams, not only Spiral users.
-  - >
-    Practitioners usually install the `rr` binary from GitHub releases, Docker images,
-    Composer's `spiral/roadrunner-cli`, OS packages, Homebrew, Chocolatey, or
-    distribution packages, then run it with a `.rr.yaml` configuration such as `rr serve
-    -c .rr.yaml`. Production use revolves around worker-pool sizing, memory limits,
-    max-jobs restarts, OPcache for CLI PHP, health checks, reverse proxies, Docker
-    images, and avoiding state pollution in long-lived workers. The operational model
-    feels closer to running a service process than deploying classic stateless PHP
-    scripts.
+  adoption-history:
+    - >
+      RoadRunner became part of the PHP performance-server ecosystem by allowing
+      frameworks to remain booted between requests. Its official integration
+      documentation covers major PHP frameworks, while Laravel Octane also supports
+      RoadRunner as a persistent application-server backend.
+    - >
+      The project is distributed as a standalone rr binary, container images,
+      Composer-assisted installation, and operating-system packages, fitting both
+      PHP-centric and infrastructure-centric deployment workflows.
+  package-nerd-significance:
+    - >
+      RoadRunner changes PHP packaging and operations from a request-per-process model
+      into management of a persistent service binary plus long-running PHP workers.
+      Configuration compatibility, worker recycling, memory limits, health checks, and
+      application-state hygiene therefore matter during upgrades.
+    - >
+      Its Go binary and plugin architecture also let PHP deployments combine HTTP
+      serving, gRPC, queues, metrics, Temporal workers, and other service capabilities
+      without making each concern a separate PHP process manager.
+  project-history:
+    - >
+      RoadRunner was created by Spiral Scout as a Go-based PHP application server, load
+      balancer, and process manager. Its public repository dates to 2017, and an
+      official 2019 introduction described reusing a booted PHP application across
+      multiple requests instead of repeatedly rebuilding it.
+    - >
+      The second major generation expanded RoadRunner into a plugin-oriented runtime. By
+      2021, official announcements highlighted queue drivers, shared worker management,
+      key-value storage, and Temporal integration in addition to HTTP service.
+  related-projects:
+    - >
+      RoadRunner integrates with PHP frameworks and worker libraries rather than
+      replacing application code. Its documented ecosystem includes Spiral, Symfony,
+      Laravel, Yii, gRPC, queue backends, Prometheus-compatible metrics, and Temporal
+      workflows.
+  sources:
+    - https://docs.roadrunner.dev/docs
+    - https://github.com/roadrunner-server/roadrunner
+    - >
+      https://spiralscout.com/blog/new-dedicated-application-server-revs-php-to-peak-performance
+    - https://spiralscout.com/blog/roadrunner-2-4-0
+  summary:
+    - >
+      RoadRunner is a Go-based application server, load balancer, and process manager
+      that runs persistent PHP workers for HTTP and other service workloads.
+  timeline:
+    - '2017: The public RoadRunner repository was created.'
+    - >
+      2019: Spiral Scout publicly introduced RoadRunner as a high-performance PHP
+      application server.
+    - >
+      2021: RoadRunner 2-era releases expanded the plugin system and added queue,
+      storage, and Temporal capabilities.
+  usage:
+    - >
+      Place .rr.yaml alongside the rr binary or in its working directory, then start the
+      service with rr serve. The -c option selects another configuration file and -w
+      selects another working directory.
+    - >
+      Production deployments configure a PHP worker command and pool, then tune worker
+      counts, allocation timeouts, memory supervision, and maximum jobs. Environment
+      variables and command-line overrides can supply deployment-specific or sensitive
+      values.
+related-packages: []
 tags:
   - application-server
   - cli
@@ -79,17 +104,11 @@ provenance:
       source_facts.homepage is the official RoadRunner docs URL; official docs contain
       general, worker, plugin, app server, HTTP, gRPC, and release sections.
   history-sources:
-    - https://api.github.com/repos/roadrunner-server/roadrunner
-    - https://github.com/roadrunner-server/roadrunner
-    - https://roadrunner.dev/
     - https://docs.roadrunner.dev/docs
-    - https://docs.roadrunner.dev/docs/general/install
-    - https://docs.roadrunner.dev/docs/app-server/production
+    - https://github.com/roadrunner-server/roadrunner
     - >
       https://spiralscout.com/blog/new-dedicated-application-server-revs-php-to-peak-performance
     - https://spiralscout.com/blog/roadrunner-2-4-0
-    - https://laravel.com/docs/12.x/octane
-    - https://formulae.brew.sh/formula/roadrunner
   repo-sources:
     - >
       source_facts.repo is already populated with

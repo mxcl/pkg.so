@@ -6,28 +6,58 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    RnR is a Rust command-line batch renamer whose public GitHub repository and
-    crates.io package were both created on July 11, 2018. It occupies the same practical
-    niche as older bulk-renaming utilities, but its README emphasizes safety-oriented
-    batch operations: dry runs, collision checks, UTF-8 filenames, backup files,
-    operation dumps, undo from dump files, recursive traversal, regular-expression
-    capture groups, and cross-platform binaries.
-  - >
-    Distribution followed the Rust CLI pattern. The project publishes source through
-    crates.io and prebuilt release archives with shell completions through GitHub, while
-    system package managers such as Homebrew, Nix, and Scoop make the executable
-    available as `rnr`. Homebrew records the formula as MIT-licensed and built with
-    Rust, and crates.io records more than 30,000 downloads, indicating modest but real
-    use among developers who want a scriptable file-management tool rather than a GUI
-    renamer.
-  - >
-    Practitioners use RnR for deliberate filesystem edits: preview a regex replacement,
-    inspect the generated operation list, optionally dump it, and apply or undo the
-    rename set. The v0.5.0 release on January 12, 2025 made regex mode an explicit
-    subcommand, added a `--transform` option for captured replacements, generated man
-    pages, and parallelized parts of the workflow for large file sets, showing a project
-    shaped around safer and faster bulk renames rather than a broad file manager.
+  adoption-history:
+    - >
+      RnR follows the distribution pattern common to self-contained Rust utilities:
+      source installation through Cargo, prebuilt release archives, and packages for
+      Homebrew and other system package managers. The official README documents
+      Homebrew, Cargo, GitHub-release, and additional community installation routes.
+  package-nerd-significance:
+    - >
+      Bulk renaming is unusually risky for a small CLI task. RnR is
+      package-nerd-friendly because it combines regular-expression power with previews,
+      collision checks, operation dumps, undo, backups, shell completions, and
+      cross-platform behavior.
+  project-history:
+    - >
+      RnR emerged in 2018 as a Rust command-line batch renamer. Its design centers on
+      making large filesystem edits reviewable and reversible rather than merely
+      providing a terse wrapper around repeated move operations.
+  related-projects:
+    - >
+      RnR occupies the same utility niche as editor-driven bulk renamers and Perl-style
+      rename commands, but distinguishes itself with explicit operation recording, undo,
+      collision prevention, and recursive regular-expression workflows.
+  sources:
+    - https://api.github.com/repos/ismaelgv/rnr
+    - https://github.com/ismaelgv/rnr
+  summary:
+    - >
+      RnR is a cross-platform Rust command-line program for safely renaming batches of
+      files and directories with regular expressions and capture groups.
+  timeline:
+    - '2018: The public RnR repository was created.'
+    - >
+      Later releases: The project added operation dumps, undo, backups, transformations,
+      recursive traversal, and generated shell completions.
+  usage:
+    - >
+      Preview a regular-expression rename, inspect the proposed changes, and then use
+      the force option when ready to apply them.
+    - >
+      RnR normally creates an operation dump in the invocation directory. That dump can
+      replay or undo a rename set; backup mode can additionally preserve copies of
+      affected files.
+related-packages:
+  - id: brew:massren
+    reason: >
+      Choose massren when you prefer editing the complete filename list in your normal
+      text editor; choose RnR for command-line regular expressions, capture
+      transformations, collision checks, and recorded operations.
+    rel: alternative
+    sources:
+      - https://github.com/ismaelgv/rnr
+      - https://github.com/laurent22/massren
 tags:
   - batch-rename
   - cli
@@ -57,11 +87,8 @@ provenance:
       Official GitHub README contains installation, usage, options, and examples and is
       the best official documentation surface found.
   history-sources:
-    - https://github.com/ismaelgv/rnr
-    - https://github.com/ismaelgv/rnr/releases
-    - https://crates.io/api/v1/crates/rnr
-    - https://formulae.brew.sh/formula/rnr
     - https://api.github.com/repos/ismaelgv/rnr
+    - https://github.com/ismaelgv/rnr
   repo-sources:
     - >
       source_facts.repo is already populated with https://github.com/ismaelgv/rnr; per
@@ -77,6 +104,6 @@ category-path:
   - rename
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high

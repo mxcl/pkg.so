@@ -7,26 +7,63 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    RNV is David Tolpin's ANSI C implementation of a Relax NG Compact Syntax validator.
-    Public XML news archives recorded releases 1.1.0 and 1.2 in December 2003, with 1.2
-    adding partial support for W3C XML Schema datatypes. Its README describes a
-    command-line utility built on Expat, distributed under a BSD license, and
-    acknowledges early users and testers from the XML publishing community.
-  - >
-    The tool's role is deliberately narrow: validate XML documents against `.rnc`
-    grammars, check grammars with `-c`, read documents from files or standard input, and
-    report validation errors in command-line workflows. The FreeBSD man page positions
-    it beside `xmllint`, `xmlstarlet`, and `trang`, which reflects its ecosystem niche:
-    compact-syntax Relax NG validation rather than general XML processing.
-  - >
-    RNV's distribution history moved from Tolpin's original download locations into
-    SourceForge and later a small GitHub maintenance repository. SourceForge lists the
-    project as registered on April 23, 2007 with BSD licensing, C and Scheme
-    implementation details, and a command-line interface; Homebrew and Nix keep it
-    available as a packaged XML validator despite very small install numbers.
-    Practitioners use it in documentation and XML build pipelines where compact Relax NG
-    schemas are already part of the project.
+  adoption-history:
+    - >
+      RNV has remained available through SourceForge, its official maintenance
+      repository, and Unix-oriented package managers despite its deliberately narrow
+      scope. Its small ANSI C implementation suits documentation builds and XML
+      validation jobs where compact RELAX NG grammars are already established.
+  package-nerd-significance:
+    - >
+      RNV represents the small, composable XML tools common in documentation toolchains:
+      it uses Expat, reads documents from files or standard input, reports validation
+      errors to the command line, and avoids a Java runtime.
+    - >
+      The package also preserves an early-2000s XML-schema workflow that remains
+      relevant to DocBook, publishing, and standards projects even though the
+      surrounding ecosystem changes slowly.
+  project-history:
+    - >
+      David Tolpin created RNV as an ANSI C validator for RELAX NG Compact Syntax. The
+      project later established a SourceForge presence and now identifies the
+      hartwork/rnv repository as its official upstream maintenance repository.
+    - >
+      The distribution also includes RVP for validating parsed representations and xsdck
+      support for XML Schema datatypes.
+  related-projects:
+    - >
+      RNV belongs to the RELAX NG tool ecosystem alongside Jing and Trang. Jing provides
+      a Java validator supporting compact syntax, while Trang converts between compact
+      RELAX NG, XML RELAX NG, DTD, and other schema representations.
+  sources:
+    - https://github.com/hartwork/rnv
+    - https://relaxng.org/jclark/compact/
+    - https://sourceforge.net/projects/rnv/
+  summary:
+    - >
+      RNV is David Tolpin's command-line Relax NG Compact Syntax validator, implemented
+      in ANSI C on top of Expat.
+  timeline:
+    - '2007: The RNV SourceForge project was registered.'
+    - 'Later: The hartwork/rnv repository became the official upstream maintenance repository.'
+  usage:
+    - >
+      Invoke rnv with an .rnc grammar followed by one or more XML documents, or supply
+      XML through standard input. Its check mode can validate the grammar itself.
+    - >
+      Optional datatype support can be provided through the included xsdck
+      implementation or compiled plug-in mechanisms.
+related-packages:
+  - id: brew:jing-trang
+    reason: >
+      Choose Jing-Trang when you need Java-based RELAX NG validation plus schema
+      conversion; choose RNV for a small C command-line validator focused on
+      compact-syntax grammars.
+    rel: alternative
+    sources:
+      - https://github.com/hartwork/rnv
+      - https://relaxng.org/jclark/compact/
+      - https://relaxng.org/jclark/jing.html
 tags:
   - c
   - cli
@@ -56,12 +93,8 @@ provenance:
       source_facts.homepage is the SourceForge project page for RNV.
   history-sources:
     - https://github.com/hartwork/rnv
-    - https://raw.githubusercontent.com/hartwork/rnv/master/readme.txt
-    - https://www.ibiblio.org/xml/news2003.html
+    - https://relaxng.org/jclark/compact/
     - https://sourceforge.net/projects/rnv/
-    - https://www.gsp.com/cgi-bin/man.cgi?section=1&topic=RNV
-    - https://formulae.brew.sh/formula/rnv
-    - https://api.github.com/repos/hartwork/rnv
   repo-sources:
     - >
       source_facts.repo is empty; GitHub repository describes itself as the official
