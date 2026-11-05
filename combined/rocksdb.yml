@@ -8,42 +8,91 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    RocksDB was created inside Facebook in 2012 as a fork of Google's LevelDB, led by
-    Dhruba Borthakur and the Facebook database engineering team. The project kept
-    LevelDB's embedded sorted key-value model but redirected the implementation toward
-    server workloads: many CPU cores, large data sets, high write rates, and fast
-    storage such as flash and SSDs.
-  - >
-    Facebook open-sourced RocksDB on November 21, 2013 as an embeddable, persistent
-    key-value store for fast storage. The design is based on a log-structured merge-tree
-    and exposes keys and values as byte arrays, leaving data modeling to the embedding
-    application. Compared with LevelDB, the project emphasized tunable compaction,
-    background parallelism, write/read/space amplification tradeoffs, snapshots,
-    backups, column families, Bloom filters, merge operators, and other features needed
-    by large services.
-  - >
-    RocksDB became infrastructure rather than an end-user database product. Applications
-    link it as a C++ library, use C and Java bindings or third-party bindings, and build
-    their own server, database, cache, stream processor, or metadata layer around it.
-    The command-line tools shipped by packages, such as ldb and sst_dump variants, are
-    mostly inspection, repair, benchmark, and stress-test utilities rather than the
-    primary interface.
-  - >
-    Adoption spread through systems that needed local durable state with predictable
-    write performance. Facebook used RocksDB in backend systems including ZippyDB, while
-    MyRocks put RocksDB under MySQL to improve compression and write amplification for
-    production MySQL workloads. Other projects and companies adopted it as a storage
-    engine or state store; Apache Flink documented RocksDB as a built-in state backend,
-    and CockroachDB used RocksDB as its storage layer for the project's early releases
-    because of its feature set.
-  - >
-    Practitioners usually approach RocksDB as a tunable storage engine. Operational work
-    centers on choosing column-family layouts, comparator behavior, write buffers,
-    compaction style, block cache size, filter policy, compression, WAL behavior, and
-    backup/checkpoint strategy. That makes it powerful for database implementers and
-    infrastructure engineers, but less convenient than a standalone SQL or document
-    database for application developers who want a network protocol and query language.
+  adoption-history:
+    - >
+      RocksDB became infrastructure for applications needing durable local state with
+      high write rates and low latency. Its use spread through databases, stream
+      processors, caches, metadata services, and other systems that embed a storage
+      engine rather than communicate with a standalone database server.
+    - >
+      The project provides C++ interfaces, a C API, RocksJava, command-line inspection
+      and stress tools, and an ecosystem of third-party bindings. This breadth helped it
+      become a common storage component across language and operating-system package
+      catalogs.
+  package-nerd-significance:
+    - >
+      RocksDB is a canonical example of a package whose main value is as an embedded
+      library rather than a daemon. Packaging must account for its headers, shared
+      libraries, compression backends, Java bindings, build options, and diagnostic
+      utilities.
+    - >
+      It also illustrates the storage-engine family tree: RocksDB began from LevelDB but
+      added extensive tuning, multithreaded compaction, column families, transactions,
+      backups, and operational controls for server workloads.
+  project-history:
+    - >
+      RocksDB originated at Facebook after Dhruba Borthakur evaluated LevelDB for large
+      server workloads on flash storage. LevelDB's single-threaded compaction and
+      inability to fully exploit high-I/O hardware led the team to fork it and redesign
+      the architecture.
+    - >
+      Facebook open-sourced RocksDB in 2013. The resulting C++ library retained the
+      embedded, sorted key-value model while emphasizing fast storage, multicore
+      scaling, flexible compaction, and explicit tradeoffs among read, write, and space
+      amplification.
+    - >
+      RocksDB subsequently developed into a broadly tunable LSM-tree engine with column
+      families, snapshots, transactions, backup facilities, Bloom filters, merge
+      operators, multiple compaction styles, and production diagnostics.
+  related-projects:
+    - LevelDB is the direct technical ancestor from which RocksDB was forked.
+    - RocksJava is the official Java wrapper maintained in the RocksDB repository.
+    - >
+      Higher-level databases and data-processing systems embed RocksDB to provide
+      durable local state while supplying their own networking, replication, schemas, or
+      query layers.
+  sources:
+    - https://github.com/facebook/rocksdb/blob/main/README.md
+    - https://github.com/facebook/rocksdb/wiki
+    - https://github.com/facebook/rocksdb/wiki/RocksDB-Overview
+    - https://rocksdb.blogspot.com/2013/11/the-history-of-rocksdb.html
+  summary:
+    - >
+      RocksDB is an embeddable C++ key-value storage engine based on an LSM-tree design
+      and optimized for fast local storage, multicore systems, and tunable production
+      workloads.
+  timeline:
+    - >
+      2012: Work began on a LevelDB-derived engine for Facebook's flash-backed server
+      workloads.
+    - '2013: Facebook open-sourced RocksDB.'
+    - >
+      2010s: Column families, transactions, backup tooling, Java support, and additional
+      compaction strategies broadened its production use.
+    - >
+      2020s: RocksDB continued as a widely embedded storage engine and maintained an
+      extensive operational wiki.
+  usage:
+    - >
+      Applications link RocksDB directly and open a database at an application-selected
+      filesystem path. Keys and values are arbitrary byte strings, with APIs for writes,
+      reads, batches, iterators, snapshots, and column families.
+    - >
+      Operators tune the engine through API options and generated option files,
+      selecting write buffers, block cache behavior, compression, compaction strategy,
+      filters, WAL behavior, and backup or checkpoint policy. The packaged CLI programs
+      primarily inspect, dump, repair, benchmark, or stress databases.
+related-packages:
+  - id: brew:leveldb
+    reason: >
+      Choose LevelDB for a smaller, simpler embedded ordered key-value library; choose
+      RocksDB for server-oriented workloads needing multicore compaction, broader
+      tuning, column families, transactions, and operational tooling.
+    rel: alternative
+    sources:
+      - https://github.com/google/leveldb
+      - https://rocksdb.blogspot.com/2013/11/the-history-of-rocksdb.html
+      - https://github.com/facebook/rocksdb/wiki/RocksDB-Overview
 category: data
 package-manager:
   apk: rocksdb

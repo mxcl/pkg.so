@@ -10,50 +10,100 @@ config-file-location:
     - ~/.coqrc
 credentials-file-location: null
 history:
-  - >
-    Rocq is the proof assistant historically known as Coq. Its roots are in the INRIA
-    work on the Calculus of Constructions by Thierry Coquand and Gérard Huet, with early
-    implementations in the Caml ecosystem. The Rocq reference manual records version
-    4.10, released on May 1, 1989, as a mature system distributed with CAML V2.6; at the
-    end of 1989, version 5.1 began the transition to the system named Coq for the
-    Calculus of Inductive Constructions.
-  - >
-    The system's mathematical role is to combine a dependently typed specification
-    language with a small proof-checking kernel and programmable proof automation. Users
-    write definitions, programs, theorems, and proof scripts in Gallina and the
-    vernacular command language; the kernel checks proof terms against the Calculus of
-    Inductive Constructions, while tactics, decision procedures, and plugins help
-    construct those proof terms. Rocq can also extract executable OCaml or Haskell
-    programs from constructive developments.
-  - >
-    Coq became one of the central tools of the proof-assistant ecosystem through both
-    mathematical formalization and certified software. Georges Gonthier's four-color
-    theorem formalization showed how a large computer-assisted proof could be checked by
-    a general-purpose proof assistant. The Feit-Thompson odd-order theorem formalization
-    was announced on September 20, 2012 after a six-year Microsoft Research/Inria
-    effort. CompCert demonstrated another adoption path: a realistic optimizing C
-    compiler accompanied by machine-checked Coq proofs of semantic preservation.
-  - >
-    The broader research community recognized Coq with the 2013 ACM Software System
-    Award, citing its interactive environment for machine-checked formal reasoning based
-    on the Calculus of Inductive Constructions. That recognition matched its role in
-    programming-languages research, verified compilers, operating-systems components,
-    formalized mathematics, cryptography, education, and proof-engineering methods such
-    as small-scale reflection and the Mathematical Components library.
-  - >
-    The project completed its public renaming from The Coq Proof Assistant to The Rocq
-    Prover with the Rocq Prover 9.0 release on March 12, 2025. The 9.0 release retained
-    compatibility shims for Coq 8.20-era command-line usage, reflecting the size of the
-    existing ecosystem. Package naming moved through the OCaml opam ecosystem toward
-    rocq-prover, rocq-core, rocq-runtime, and related packages, while Docker images
-    split historical Coq releases from Rocq 9.x images.
-  - >
-    Practitioners usually work with Rocq through editor integrations, batch compilation
-    with coqc or rocq commands, project files such as _CoqProject, opam switches, and
-    continuous-integration images. Library authors publish packages through opam and the
-    Rocq package ecosystem; proof engineers manage version pinning carefully because
-    kernel, standard-library, tactic, and plugin changes can affect large proof
-    developments.
+  adoption-history:
+    - >
+      Known for most of its life as Coq, Rocq became a central proof assistant in
+      formalized mathematics, programming-languages research, verified compilation,
+      cryptography, education, and proof engineering. Flagship uses include the
+      four-color theorem formalization and the CompCert verified C compiler.
+    - >
+      Its long-lived library and plugin ecosystem is distributed largely through opam
+      and Rocq's package archive. Editor integrations, Docker images,
+      continuous-integration actions, Mathematical Components, and numerous domain
+      libraries support practical proof development.
+    - >
+      The system's research and software impact was recognized with the 2013 ACM
+      Software System Award. In 2022 it also received a French Open Science Free
+      Software Award.
+  package-nerd-significance:
+    - >
+      Rocq is packaging-intensive because the prover, kernel libraries, standard
+      library, plugins, editor integrations, OCaml toolchain, and compiled proof objects
+      must remain compatible. Proof developments commonly pin coordinated package sets
+      through opam switches.
+    - >
+      The 2025 rename and 9.0 packaging transition are especially notable: the new
+      `rocq` multicall binary and `rocq-*` package names coexist with compatibility
+      shims for established `coq` commands and package dependencies.
+  project-history:
+    - >
+      Rocq began in 1984 at INRIA-Rocquencourt with Thierry Coquand and Gérard Huet's
+      implementation of the Calculus of Constructions. Christine Paulin extended the
+      foundation to the Calculus of Inductive Constructions in 1991.
+    - >
+      Under the name Coq, the project developed a small proof-checking kernel, the
+      Gallina specification language, interactive tactics, programmable tactic
+      languages, extraction to functional languages, and a substantial package
+      ecosystem.
+    - >
+      Version 9.0, released in March 2025, completed the public transition from the Coq
+      Proof Assistant to the Rocq Prover. The new name honors INRIA Rocquencourt, while
+      compatibility commands allow existing Coq-oriented developments to migrate
+      gradually.
+  related-projects:
+    - CompCert is a verified C compiler whose correctness proof is checked with Rocq.
+    - >
+      Mathematical Components supplies influential libraries and proof-engineering
+      methods for Rocq.
+    - >
+      Agda is a related dependently typed programming language and proof assistant with
+      a more programming-language-centered interaction model.
+  sources:
+    - https://docs.rocq-prover.org/master/refman/
+    - https://docs.rocq-prover.org/master/refman/practical-tools/coq-commands.html
+    - https://docs.rocq-prover.org/master/refman/practical-tools/utilities.html
+    - https://rocq-prover.org/about
+    - https://rocq-prover.org/doc/V9.0.0/refman/changes.html
+  summary:
+    - >
+      The Rocq Prover, formerly the Coq Proof Assistant, is an interactive theorem
+      prover based on the Calculus of Inductive Constructions. It supports
+      machine-checked mathematics, certified software, programmable proof automation,
+      and extraction of verified programs.
+  timeline:
+    - >
+      1984: Work began at INRIA-Rocquencourt on an implementation of the Calculus of
+      Constructions.
+    - '1991: Christine Paulin extended the system to the Calculus of Inductive Constructions.'
+    - '2013: The Coq development team received the ACM Software System Award.'
+    - '2022: Coq received a French Open Science Free Software Award.'
+    - >
+      2025: Rocq 9.0 completed the public renaming and introduced the `rocq` multicall
+      command.
+  usage:
+    - >
+      Users write definitions, theorems, and proof scripts in `.v` files, interactively
+      develop proofs through an editor, and batch-compile them with `rocq compile` or
+      its compatibility commands.
+    - >
+      Larger projects normally place load-path and build metadata in `_CoqProject`, then
+      generate a makefile with `rocq makefile` or use Dune. A versioned or unversioned
+      `coqrc` startup script can apply personal initialization commands.
+    - >
+      Library authors publish coordinated packages through opam and the Rocq ecosystem.
+      Compiled `.vo` files are tied to the Rocq version that produced them and normally
+      must be rebuilt after an upgrade.
+related-packages:
+  - id: brew:agda
+    reason: >
+      Choose Agda when you want a dependently typed functional programming language with
+      proofs integrated into programming; choose Rocq for its
+      Calculus-of-Inductive-Constructions ecosystem, tactic-oriented proof development,
+      and mature verification libraries.
+    rel: alternative
+    sources:
+      - https://agda.readthedocs.io/en/latest/getting-started/what-is-agda.html
+      - https://docs.rocq-prover.org/master/refman/
 tags:
   - cli
   - formal-verification
@@ -82,18 +132,11 @@ provenance:
       official Rocq site has a Learn/docs page; official docs.rocq-prover.org hosts the
       reference manual.
   history-sources:
-    - https://rocq-prover.org/refman/history.html
-    - https://rocq-prover.org/
-    - https://rocq-prover.org/releases/9.0.0
-    - https://rocq-prover.org/doc/v9.0/refman/changes.html
-    - https://github.com/rocq-prover/rocq
-    - https://rocq-prover.org/docs/using-opam
-    - https://hub.docker.com/r/rocq/rocq-prover/
-    - https://hub.docker.com/r/coqorg/coq
-    - https://compcert.org/
-    - https://www.msr-inria.fr/news/feit-thomson-proved-in-coq/
-    - https://awards.acm.org/award_winners/bertot_7755282.cfm
-    - https://formulae.brew.sh/formula/rocq
+    - https://docs.rocq-prover.org/master/refman/
+    - https://docs.rocq-prover.org/master/refman/practical-tools/coq-commands.html
+    - https://docs.rocq-prover.org/master/refman/practical-tools/utilities.html
+    - https://rocq-prover.org/about
+    - https://rocq-prover.org/doc/V9.0.0/refman/changes.html
   repo-sources:
     - >
       source_facts.repo already contains https://github.com/rocq-prover/rocq, so repo is

@@ -8,27 +8,90 @@ config-file-location:
   unix: rockcraft.yaml
 credentials-file-location: null
 history:
-  - >
-    Rockcraft is Canonical's command-line tool for building rocks: Ubuntu-based,
-    OCI-compliant container images intended for cloud-native deployment. The project
-    follows Canonical's Craft tooling family, reusing ideas and declarative project
-    structure from Snapcraft and Charmcraft so that a rock can be described in
-    rockcraft.yaml rather than by hand-writing every image construction step.
-  - >
-    The earliest public positioning described Rockcraft as a tool similar to Snapcraft
-    and Charmcraft, created to package OCI images with the shared craft language. Its
-    role sharpened around Canonical's Ubuntu container-image strategy: rocks are meant
-    to run in ordinary OCI registries and runtimes such as Docker, Podman, and
-    Kubernetes while preserving Ubuntu provenance, package semantics, and
-    security-maintenance expectations.
-  - >
-    Practitioners use Rockcraft when they want a reproducible Ubuntu-derived image
-    without treating Dockerfile authoring as the main interface. A typical workflow
-    defines parts, build packages, staged packages, services, users, and entry points in
-    rockcraft.yaml, lets Rockcraft build in an isolated environment such as LXD or
-    Multipass, then pushes or tests the resulting OCI image with standard container
-    tooling. The same ecosystem also connects Rockcraft to chiselled Ubuntu images,
-    where only selected package slices and runtime dependencies are included.
+  adoption-history:
+    - >
+      Rockcraft's adoption is tied to Canonical's Ubuntu container strategy. It serves
+      developers and platform teams that want production-oriented Ubuntu-based OCI
+      images while remaining compatible with ordinary registries, runtimes, and
+      cloud-native deployment systems.
+    - >
+      Official documentation covers GitHub Actions, remote Launchpad builds, registry
+      publication, framework-specific application images, 12-factor services,
+      Chisel-based images, and migration from Docker images, reflecting its expansion
+      from a local image builder into a broader build workflow.
+  package-nerd-significance:
+    - >
+      Rockcraft is notable as a package-producing package: it applies the declarative
+      parts-and-steps model shared with Snapcraft and Charmcraft to OCI images. This
+      connects Ubuntu packages, isolated builds, image metadata, service definitions,
+      and registry distribution through one YAML project file.
+    - >
+      Its integration with Chisel makes it particularly relevant to image-minimization
+      work, because selected Ubuntu package slices can be assembled into smaller runtime
+      images while retaining Ubuntu provenance.
+  project-history:
+    - >
+      Canonical began Rockcraft as part of its Craft tool family, with official
+      documentation carrying copyright from 2021. The project adapted the declarative
+      language used by Snapcraft and Charmcraft to building Ubuntu-based OCI images
+      known as rocks.
+    - >
+      The project's scope developed around secure, stable, production-grade container
+      images. Rockcraft uses isolated build environments and divides builds into
+      configurable parts and lifecycle steps rather than requiring users to express the
+      whole process as imperative shell commands.
+  related-projects:
+    - >
+      Snapcraft and Charmcraft share Rockcraft's declarative Craft language and
+      parts-based build concepts.
+    - >
+      Chisel supplies fine-grained Ubuntu package slices used to construct minimal
+      chiselled rocks.
+    - >
+      Docker, Podman, Skopeo, OCI registries, and Kubernetes can consume or transport
+      the OCI-compatible images produced by Rockcraft.
+  sources:
+    - https://documentation.ubuntu.com/rockcraft/latest/
+    - https://github.com/canonical/rockcraft
+    - https://ubuntu.com/containers/rockcraft/docs/1/reference/rockcraft-yaml/
+  summary:
+    - >
+      Rockcraft is Canonical's command-line tool for declaratively building secure,
+      Ubuntu-based OCI container images called rocks.
+  timeline:
+    - '2021: Official Rockcraft documentation copyright history begins.'
+    - >
+      2023: Public documentation described Rockcraft as Canonical's tool for
+      production-grade Ubuntu-based OCI images.
+    - >
+      2020s: Documentation expanded to cover remote builds, registry publishing,
+      application frameworks, 12-factor services, and chiselled images.
+  usage:
+    - >
+      A project declares its image metadata, base, parts, packages, services, users, and
+      build steps in `rockcraft.yaml`, then runs `rockcraft pack` to create an OCI image
+      archive.
+    - >
+      The resulting image can be copied into a local container engine for testing or
+      published to an OCI registry using standard container-image tooling.
+related-packages:
+  - id: brew:docker
+    reason: >
+      Choose Docker's BuildKit and Dockerfile workflow when you need the broader Docker
+      build ecosystem; choose Rockcraft for declarative, Ubuntu-focused rocks with Craft
+      parts and Chisel integration.
+    rel: alternative
+    sources:
+      - https://documentation.ubuntu.com/rockcraft/latest/
+      - https://docs.docker.com/build/
+  - id: brew:skopeo
+    reason: >
+      Skopeo complements Rockcraft by copying the resulting OCI archive into a container
+      engine or registry without requiring an image-building daemon.
+    rel: adjacent_workflow
+    sources:
+      - https://documentation.ubuntu.com/rockcraft/latest/tutorial/hello-world/
+      - https://github.com/podman-container-tools/skopeo/blob/main/docs/skopeo-copy.1.md
 category: cloud-infrastructure
 package-manager:
   brew: rockcraft
