@@ -4,30 +4,109 @@ homepage: https://github.com/mikeyobrien/ralph-orchestrator
 repo: https://github.com/mikeyobrien/ralph-orchestrator
 docs:
   - https://mikeyobrien.github.io/ralph-orchestrator
-config-file-location: null
+config-file-location:
+  unix:
+    - $RALPH_CONFIG
+    - ./ralph.yml
 credentials-file-location: null
 history:
-  - >
-    Ralph Orchestrator is a Rust-based automation framework for the 'Ralph Wiggum
-    technique', a pattern popularized in 2025 for putting AI coding agents into repeated
-    task loops with files, tests, and review signals as backpressure. The upstream
-    repository was created on September 7, 2025, and the project documentation describes
-    Ralph as a thin coordination layer that keeps an AI agent working until completion
-    rather than as a replacement language runtime or general application platform.
-  - >
-    The package's practical role is to wrap existing AI coding CLIs. Its README and
-    documentation list Claude Code, Kiro, Gemini CLI, Codex, Forge, Amp, Copilot CLI,
-    and OpenCode as supported backends, with a 'hat' model for specialized personas,
-    task and memory files for persistence, and gates such as tests, lint, and type
-    checks to reject incomplete work. The command-line workflow begins with ralph init,
-    optionally creates a plan with ralph plan, and runs an iterative loop with ralph
-    run.
-  - >
-    Packaging followed the developer-tool channels used by its audience: npm as
-    @ralph-orchestrator/ralph-cli, Cargo as ralph-cli, GitHub release installers, and a
-    Homebrew formula. The npm registry records the scoped package on January 16, 2026,
-    and the Homebrew formula describes ralph-orchestrator as a multi-agent orchestration
-    framework for autonomous AI task completion.
+  adoption-history:
+    - >
+      Ralph is distributed as an npm package, a Cargo crate, and prebuilt release
+      binaries. Its backend model lets users retain the coding-agent CLI they already
+      use while adding repeated execution, completion checks, role-based hats, and
+      monitoring.
+    - >
+      The project has evolved rapidly through its v2 series, adding a TUI, git-worktree
+      concurrency, planning workflows, a web dashboard, MCP support, human interaction,
+      and additional coding-agent backends.
+  package-nerd-significance:
+    - >
+      Ralph packages the informal 'Ralph Wiggum' agent loop as a conventional Rust CLI
+      with configuration, safety bounds, event history, resumability, and backend
+      adapters.
+    - >
+      It is notable as a meta-tool: instead of providing an AI model, it orchestrates
+      separately installed coding-agent packages such as Claude Code, Gemini CLI, Codex,
+      and OpenCode.
+  project-history:
+    - >
+      Ralph Orchestrator began as an implementation of the Ralph Wiggum technique:
+      repeatedly run an AI coding agent against a task until an explicit completion
+      condition is reached.
+    - >
+      The project expanded beyond a basic loop into a hat-based orchestration framework.
+      Hats define specialized roles and communicate through events, while backpressure
+      from tests, review, limits, and completion promises controls progress.
+    - >
+      Subsequent development added parallel loops using git worktrees, planning and task
+      tooling, persistent memories, a terminal interface, web and MCP control surfaces,
+      and human-in-the-loop integrations.
+  related-projects:
+    - >
+      Claude Code, Gemini CLI, Codex, OpenCode, and other coding-agent CLIs are
+      supported execution backends.
+    - >
+      Git worktrees provide isolation for concurrent loops, while Ralph's MCP server
+      exposes its control plane to compatible clients.
+  sources:
+    - https://github.com/mikeyobrien/ralph-orchestrator#readme
+    - https://github.com/mikeyobrien/ralph-orchestrator/blob/main/CHANGELOG.md
+    - https://mikeyobrien.github.io/ralph-orchestrator/advanced/architecture/
+    - https://mikeyobrien.github.io/ralph-orchestrator/guide/overview/
+  summary:
+    - >
+      Ralph Orchestrator is a Rust-based framework that repeatedly runs coding agents
+      until a task satisfies configured completion and safety conditions.
+  timeline:
+    - >
+      2025: The v2 series established the Rust CLI, documentation site, TUI,
+      configurable backends, and concurrent worktree loops.
+    - >
+      2026: Ralph added broader control-plane, web, MCP, planning, observability, and
+      human-interaction capabilities.
+  usage:
+    - >
+      Users initialize a workspace with ralph init, describe a task or provide a prompt,
+      select an installed coding-agent backend, and run either a simple loop or a
+      structured hat collection.
+    - >
+      The default core configuration is ralph.yml in the workspace; RALPH_CONFIG can
+      select another file. Backend credentials remain managed by the selected agent or
+      its environment rather than by a documented Ralph credentials file.
+related-packages:
+  - id: cask:claude-code
+    reason: >
+      Claude Code is a directly supported Ralph backend and can be selected for
+      iterative coding-agent loops after it is installed and authenticated.
+    rel: adjacent_workflow
+    sources:
+      - https://mikeyobrien.github.io/ralph-orchestrator/api/agents/
+      - https://code.claude.com/docs/en/overview
+  - id: cask:codex
+    reason: >
+      Codex is a directly supported Ralph backend for running OpenAI's local coding
+      agent inside Ralph workflows.
+    rel: adjacent_workflow
+    sources:
+      - https://mikeyobrien.github.io/ralph-orchestrator/api/agents/
+      - https://developers.openai.com/codex
+  - id: brew:gemini-cli
+    reason: >
+      Gemini CLI is a directly supported Ralph backend and can also participate through
+      Ralph's documented agent integrations.
+    rel: adjacent_workflow
+    sources:
+      - https://mikeyobrien.github.io/ralph-orchestrator/api/agents/
+      - https://github.com/google-gemini/gemini-cli#readme
+  - id: brew:opencode
+    reason: >
+      OpenCode is one of the coding-agent executables Ralph can detect and use as a loop
+      backend.
+    rel: adjacent_workflow
+    sources:
+      - https://mikeyobrien.github.io/ralph-orchestrator/api/agents/
+      - https://opencode.ai/docs
 category: ai
 package-manager:
   brew: ralph-orchestrator

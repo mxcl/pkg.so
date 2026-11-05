@@ -8,35 +8,90 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Rakudo Star is the distribution layer around Rakudo, created to make the Perl 6
-    language usable by early adopters before the language specification reached its
-    first stable release. The first Rakudo Star announcement was published on July 29,
-    2010. It bundled Rakudo Perl 6 release #31, Parrot VM 2.6.0, modules, documentation,
-    and community resources, and the announcement explicitly framed Star as a way to
-    widen availability, grow the Perl 6 codebase, and collect end-user feedback.
-  - >
-    The 2010 release was not marketed as Perl 6.0.0 or a production-complete language
-    release. Its announcement listed implemented language features such as grammars,
-    signatures, roles, lazy lists, multiple dispatch, smart matching, and an interactive
-    REPL, while also naming gaps such as macros, threads and concurrency, native types,
-    and non-blocking I/O. That made Rakudo Star historically important as a packaging
-    and adoption vehicle rather than as a final specification milestone.
-  - >
-    As the Raku ecosystem matured, Rakudo Star remained the batteries-included option
-    for users who wanted a compiler plus a curated module and documentation set. The
-    Rakudo Star page describes the bundle as containing the Rakudo compiler, a
-    collection of modules from the Raku ecosystem, and the language documentation,
-    released shortly after Rakudo releases. Homebrew's formula keeps the old packaging
-    context visible by listing rakudo-star as also known as perl6 and by declaring a
-    conflict with rakudo, moarvm, nqp, and parrot.
-  - >
-    Practitioners use Rakudo Star when they want an installable Raku environment rather
-    than just the compiler. It is especially useful for Windows installers and source
-    bundles where zef, documentation, and common ecosystem modules are expected to
-    arrive together. In package managers, it often sits beside the leaner rakudo
-    package: rakudo for the compiler/runtime stack, rakudo-star for a fuller language
-    distribution.
+  adoption-history:
+    - >
+      Rakudo Star created an installable early-adopter path for Perl 6 before its first
+      stable language specification. It later remained the batteries-included Raku
+      option for users who wanted a compiler, curated modules, and documentation
+      together.
+    - >
+      The bundle has been distributed through source archives, Windows installers,
+      package managers, and community-built binary packages, with releases normally
+      following Rakudo compiler releases.
+  package-nerd-significance:
+    - >
+      Rakudo Star is a classic language-distribution package: it turns a compiler and
+      its lower-level runtime dependencies into a curated user environment.
+    - >
+      Its coexistence with the lean Rakudo package illustrates a recurring
+      package-manager distinction between minimal toolchains and batteries-included
+      distributions.
+  project-history:
+    - >
+      The first Rakudo Star release was announced on 29 July 2010 as an early-adopter
+      distribution of Perl 6. It combined Rakudo release 31, the Parrot virtual machine,
+      selected modules, documentation, and community resources.
+    - >
+      Star was explicitly not presented as a final Perl 6.0 release. Its purpose was to
+      make the evolving implementation easier to try, grow the module ecosystem, and
+      collect practical feedback.
+    - >
+      After Raku reached its v6.c specification milestone, Rakudo Star continued as a
+      user-friendly distribution. The current project builds Rakudo and installs a
+      curated, pinned set of community modules through zef.
+  related-projects:
+    - Rakudo supplies the compiler included in the bundle.
+    - NQP and MoarVM form the principal compiler and runtime stack beneath Rakudo.
+    - zef installs the selected community modules listed by the Star project.
+  sources:
+    - https://docs.raku.org/language/faq.html
+    - https://github.com/rakudo/star#readme
+    - https://rakudo.org/news
+    - https://rakudo.org/star
+  summary:
+    - >
+      Rakudo Star is the batteries-included Raku distribution, combining Rakudo with
+      selected ecosystem modules and language documentation.
+  timeline:
+    - '2010: The first Rakudo Star early-adopter distribution was released.'
+    - >
+      2015: Rakudo Star accompanied the ecosystem's transition to the official v6.c
+      language era.
+    - 'Present: Star releases follow Rakudo releases and bundle a curated module set.'
+  usage:
+    - >
+      Users choose Rakudo Star when they want a ready-to-use Raku environment rather
+      than only the compiler. The bundle is particularly useful for fresh installations
+      and platforms where a packaged installer is preferred.
+    - >
+      Distribution builders use the official rstar and Windows build tooling to compile
+      Rakudo and add the selected modules. Ordinary users generally install a prepared
+      Star bundle instead.
+related-packages:
+  - id: brew:rakudo
+    reason: >
+      Choose the standalone Rakudo package when you want the compiler without Rakudo
+      Star's curated modules and bundled documentation.
+    rel: alternative
+    sources:
+      - https://rakudo.org/star
+      - https://github.com/rakudo/rakudo#readme
+  - id: brew:nqp
+    reason: >
+      NQP is part of the compiler-building stack that Rakudo Star's build tooling
+      obtains alongside Rakudo.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/rakudo/star#readme
+      - https://github.com/Raku/nqp#readme
+  - id: brew:moarvm
+    reason: >
+      MoarVM is the principal native runtime included beneath Rakudo in a typical Rakudo
+      Star installation.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/rakudo/star#readme
+      - https://github.com/MoarVM/MoarVM#readme
 category: language-runtime
 package-manager:
   apk: rakudo-star

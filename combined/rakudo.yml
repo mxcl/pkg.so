@@ -8,43 +8,93 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Rakudo is the main implementation of Raku, the language formerly named Perl 6 before
-    October 2019. The Raku documentation distinguishes the language from the
-    implementation: Raku is the language definition, while Rakudo is an implementation,
-    and the names are often used interchangeably when discussing the interpreter. The
-    same FAQ records the first stable language milestone as December 25, 2015, when
-    Rakudo 2015.12 implemented the v6.c 'Christmas' Raku specification.
-  - >
-    The project descends from the long Perl 6 implementation effort around Parrot and
-    NQP. Rakudo's GitHub repository was created on January 29, 2009, and early releases
-    were Rakudo Perl releases for the Parrot virtual machine. By July 29, 2010, Rakudo
-    had a distribution vehicle in Rakudo Star, which packaged release #31 of the
-    compiler with Parrot, modules, documentation, and community resources for early
-    adopters.
-  - >
-    Rakudo's runtime architecture shifted toward the stack that defines most Raku use:
-    Rakudo plus NQP plus MoarVM. The Rakudo documentation describes the compiler as
-    written mostly in Raku with NQP, a lightweight Raku-like environment for compiler
-    and library work on virtual machines such as MoarVM and JVM. MoarVM describes itself
-    as a virtual machine built for Rakudo and the NQP compiler toolchain, and Homebrew
-    models this relationship directly by making the rakudo formula depend on moarvm and
-    nqp.
-  - >
-    The 2015 Christmas release changed Rakudo's adoption story from an experimental Perl
-    6 implementation to the reference-grade compiler for a specified language. The Raku
-    FAQ names Rakudo 2015.12 as the implementation that shipped the v6.c specification,
-    and later Rakudo release notes state which specification revisions are implemented.
-    This matters to practitioners because Raku code can request language revisions with
-    pragmas, while the runtime stack continues to evolve underneath.
-  - >
-    Rakudo's ecosystem role is both compiler and practical entry point. Raku programmers
-    use the raku executable for scripts, modules, tests, REPL exploration,
-    grammar-driven parsing, concurrent programs, NativeCall bindings, and command-line
-    applications with MAIN-based argument handling. Package managers generally separate
-    the compiler/runtime package from the broader Rakudo Star bundle; Homebrew's rakudo
-    formula describes it as a mature, production-ready implementation of Raku and lists
-    bottled builds for macOS and Linux.
+  adoption-history:
+    - >
+      Rakudo became the primary implementation of Raku and reached a defining adoption
+      milestone with the 2015.12 compiler release, which implemented the first official
+      v6.c language specification.
+    - >
+      It is packaged across major Linux distributions, Homebrew, MacPorts, Nix, and
+      Windows package channels, while Rakudo Star offers a fuller distribution for users
+      who want modules and documentation bundled with the compiler.
+  package-nerd-significance:
+    - >
+      Rakudo is a compiler package whose dependency graph exposes the architecture of a
+      language implementation: NQP supplies compiler-building infrastructure and MoarVM
+      supplies the dominant native runtime.
+    - >
+      Package managers often distinguish the lean compiler/runtime stack from Rakudo
+      Star's batteries-included distribution, giving users a meaningful packaging
+      choice.
+  project-history:
+    - >
+      Rakudo is the principal implementation of the language now called Raku and
+      formerly called Perl 6. The repository dates its copyright from 2008 and documents
+      backends for MoarVM, the JVM, and JavaScript.
+    - >
+      The project grew out of the long Perl 6 implementation effort and initially ran on
+      Parrot. NQP became its compiler-development layer, while MoarVM later became the
+      runtime used by most Raku programmers.
+    - >
+      On 25 December 2015, Rakudo 2015.12 accompanied the first official Raku language
+      release, v6.c, marking the transition from a long-running language-design effort
+      to a versioned, validated implementation target.
+  related-projects:
+    - NQP is the lightweight Raku-like environment used to build Rakudo and other compilers.
+    - >
+      MoarVM is the runtime primarily built for NQP and Rakudo and is Rakudo's dominant
+      native backend.
+    - Rakudo Star combines Rakudo with selected ecosystem modules and language documentation.
+  sources:
+    - https://docs.raku.org/language/faq.html
+    - https://github.com/MoarVM/MoarVM#readme
+    - https://github.com/Raku/nqp#readme
+    - https://github.com/rakudo/rakudo#readme
+    - https://rakudo.org/news
+  summary:
+    - >
+      Rakudo is the primary production implementation of Raku, supporting MoarVM, JVM,
+      and JavaScript backends.
+  timeline:
+    - "2008: Rakudo's official repository copyright history begins."
+    - >
+      2010: The first Rakudo Star distribution made Rakudo available as an early-adopter
+      bundle.
+    - '2015: Rakudo 2015.12 implemented the first official Raku specification, v6.c.'
+    - '2019: The language formerly called Perl 6 adopted the name Raku.'
+  usage:
+    - >
+      Developers use the raku executable for scripts, applications, modules, tests, REPL
+      work, grammar-driven parsing, concurrency, and native-library bindings.
+    - >
+      The standalone Rakudo source tree contains the compiler rather than the broader
+      module and documentation bundle. Users wanting a fuller initial environment can
+      choose Rakudo Star.
+related-packages:
+  - id: brew:rakudo-star
+    reason: >
+      Choose Rakudo Star when you want Rakudo bundled with selected Raku modules and
+      language documentation instead of the lean compiler package.
+    rel: alternative
+    sources:
+      - https://github.com/rakudo/rakudo#readme
+      - https://rakudo.org/star
+  - id: brew:nqp
+    reason: >
+      NQP is Rakudo's lightweight compiler-building layer and is required when building
+      the compiler toolchain.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/rakudo/rakudo#readme
+      - https://github.com/Raku/nqp#readme
+  - id: brew:moarvm
+    reason: >
+      MoarVM is Rakudo's principal native runtime backend and can be generated or
+      supplied when building Rakudo.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/rakudo/rakudo#readme
+      - https://github.com/MoarVM/MoarVM#readme
 category: language-runtime
 package-manager:
   apk: rakudo
