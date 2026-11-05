@@ -8,38 +8,57 @@ config-file-location:
   unix: ./roapi.yml
 credentials-file-location: null
 history:
-  - >
-    ROAPI is a Rust API server for static or slowly moving datasets. Its GitHub
-    repository was created on December 11, 2020, and a 2021 technical write-up
-    attributes the project to Qingping Hou, an Apache Airflow and Arrow committer. The
-    project sits at the intersection of data engineering and API tooling: it exposes
-    CSV, JSON, Parquet, and other tabular sources without requiring users to write an
-    application server.
-  - >
-    The project's design is built around Apache Arrow and DataFusion. Official
-    documentation describes query frontends that translate SQL, GraphQL, and REST
-    requests into DataFusion plans, a data layer that loads datasets from several
-    sources with schema inference, and a response layer that serializes Arrow record
-    batches. This made ROAPI different from small JSON-file servers: it borrowed
-    analytical-query infrastructure from the Rust data ecosystem and wrapped it in a
-    no-code HTTP service.
-  - >
-    ROAPI's early public adoption came through data-tooling circles. Mark Litwintschik's
-    October 7, 2021 post benchmarked it, showed installation through a Python package
-    containing a precompiled binary, and demonstrated the `--table` flag for serving CSV
-    and JSON data. A Hacker News discussion on October 8, 2021 clarified the project's
-    intended role through comments by Hou: compared with Datasette, ROAPI targeted
-    production online serving of static datasets with high query rates, using DataFusion
-    rather than SQLite as the execution layer.
-  - >
-    Practitioners use ROAPI to turn files, object-storage-backed datasets, Google
-    Sheets, or Delta Lake-style data into read-only REST, GraphQL, and SQL endpoints. A
-    typical workflow is to point `roapi` at one or more tables through flags or
-    `roapi.yml`, expose schema and table endpoints, and put the service behind normal
-    HTTP infrastructure. Homebrew and MacPorts packaging made it a convenient local and
-    server-side CLI, while the project remains most valuable for teams that need a
-    quick, typed, read-only API over analytical files rather than a mutable
-    database-backed service.
+  adoption-history:
+    - >
+      ROAPI has been packaged for Homebrew and MacPorts, making its Rust server
+      available as a conventional command-line package as well as through the project's
+      other installation methods.
+  package-nerd-significance:
+    - >
+      ROAPI packages Apache Arrow and DataFusion query infrastructure behind a small
+      server executable. It is useful when a package user wants SQL, REST, GraphQL,
+      FlightSQL, or PostgreSQL-compatible access to tabular sources without creating a
+      custom application.
+  project-history:
+    - >
+      ROAPI emerged in 2020 as an open-source Rust project for automatically exposing
+      static or slowly changing datasets through read-only APIs. Its architecture
+      combines source loading and schema inference with Apache DataFusion query planning
+      and Arrow-based result processing.
+  related-projects:
+    - Apache Arrow supplies the columnar data model used throughout ROAPI.
+    - Apache DataFusion provides query planning and execution.
+    - >
+      Datasette addresses a related data-publishing task but centers on SQLite and an
+      interactive web application.
+  sources:
+    - https://github.com/roapi/roapi
+    - https://roapi.github.io/docs/
+    - source_facts.package-manager
+  summary:
+    - >
+      ROAPI is a Rust server that creates read-only APIs and query frontends for tabular
+      datasets without requiring users to write an application server.
+  timeline:
+    - '2020: Public repository development began.'
+    - >
+      2020s: Support expanded across REST, GraphQL, SQL, FlightSQL, and
+      PostgreSQL-compatible query workflows.
+  usage:
+    - >
+      Users can pass datasets directly with `--table` or describe multiple sources in
+      `roapi.yml` or a TOML configuration file, then query them through the built-in
+      HTTP interfaces or supported database protocols.
+related-packages:
+  - id: brew:datasette
+    reason: >
+      Choose Datasette for SQLite-backed data publishing with an interactive web
+      interface and plugin ecosystem; choose ROAPI for Arrow/DataFusion-backed read-only
+      APIs over multiple tabular source formats.
+    rel: alternative
+    sources:
+      - https://roapi.github.io/docs/
+      - https://docs.datasette.io/en/stable/
 category: data
 package-manager:
   brew: roapi

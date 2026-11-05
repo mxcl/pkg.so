@@ -9,38 +9,61 @@ config-file-location:
   unix: robodoc.rc
 credentials-file-location: null
 history:
-  - >
-    ROBODoc is a C documentation generator built around specially formatted comment
-    headers embedded in source files. Wikipedia records an initial release in 1994 and
-    attributes the first version to Jacco van Weert in 1995, inspired by the Amiga
-    Autodocs program; the man page copyright credits Frans Slothouber, Petteri Kettunen,
-    Gergely Budai, and Jacco van Weert across 1994-2008. The project's GitHub README
-    describes the enduring idea: keep code and documentation in one file, then extract
-    those headers into separate generated documentation.
-  - >
-    The tool's ecosystem role resembles Javadoc or Doxygen, but with a looser,
-    language-agnostic header convention. ROBODoc can document functions, procedures,
-    classes, variables, tests, makefile entries, and other programming artifacts in any
-    language with comments, and its README lists C, Pascal, shell scripts, assembler,
-    COBOL, Occam, PostScript, Forth, Tcl/Tk, C++, and Java among supported or practical
-    targets. Output formats include HTML, RTF, LaTeX, ASCII, and XML DocBook, with HTML
-    cross-linking and optional inclusion of source snippets.
-  - >
-    A significant adoption-era milestone was ROBODoc 4.0.0, announced on SourceForge on
-    April 3, 2003. That release changed ROBODoc from a tool that operated on a single
-    file and required makefile machinery for whole projects into one that could create
-    project documentation with a single command. It also introduced `robohdrs` for
-    inserting empty headers, added single-document and multi-document output modes,
-    converted the manual to DocBook, and provided RedHat, OS X, and Debian packages
-    alongside the source package.
-  - >
-    Practitioners use ROBODoc by writing structured comment blocks next to the code they
-    describe, then running commands such as `robodoc --src ./ --doc myproject
-    --singledoc --html` or multi-document HTML generation with an index. Its continuing
-    package-manager presence in Homebrew, Fedora, MacPorts, and Nix reflects maintenance
-    for legacy and documentation-heavy codebases rather than broad new adoption. It
-    remains useful where teams prefer explicit source-adjacent documentation headers and
-    predictable static output over documentation extracted from language-specific ASTs.
+  adoption-history:
+    - >
+      The official manual documents packages for Red Hat, Debian, macOS, and Windows,
+      while the catalog input records continued distribution through Homebrew, Fedora,
+      MacPorts, and Nix. Its long-lived niche is documentation-heavy and legacy source
+      trees that benefit from a language-neutral comment convention.
+  package-nerd-significance:
+    - >
+      ROBODoc represents an early, portable documentation-generator design: a C
+      command-line program, a source-adjacent markup convention, and deterministic
+      static output. Unlike language-aware parsers, it can be adapted to nearly any
+      language that supports comments.
+  project-history:
+    - >
+      ROBODoc's official materials carry copyright beginning in 1994. The project
+      adopted the idea of structured documentation headers embedded beside source code,
+      extracting them into separate documentation while avoiding the maintenance of
+      parallel source and documentation files.
+  related-projects:
+    - AutoDoc is identified by the manual as ROBODoc's predecessor.
+    - JavaDoc is compared in the manual as a similar, newer source-documentation approach.
+    - >
+      Doxygen solves the same broad documentation-generation problem with language-aware
+      source analysis and a different configuration model.
+  sources:
+    - https://github.com/gumpu/ROBODoc
+    - https://github.com/gumpu/ROBODoc/blob/release/Docs/manual.html
+    - source_facts.package-manager
+  summary:
+    - >
+      ROBODoc is a language-neutral source-code documentation generator written in C
+      that extracts specially formatted comment headers into HTML, ASCII, RTF, LaTeX, or
+      XML DocBook documentation.
+  timeline:
+    - '1994: The copyright history of ROBODoc begins.'
+    - >
+      2000s: Project-wide documentation, multiple output modes, and packaging across
+      major desktop Unix platforms were established.
+    - '2021: The official repository published the 4.99.45 manual and release line.'
+  usage:
+    - >
+      Users embed ROBODoc headers in source comments, optionally customize recognized
+      items and markers in `robodoc.rc`, and run `robodoc` with source, destination, and
+      output-format options. `robohdrs` assists with inserting empty documentation
+      headers.
+related-packages:
+  - id: brew:doxygen
+    reason: >
+      Choose Doxygen when language-aware parsing, generated code structure, or its
+      extensive C/C++ ecosystem is important; choose ROBODoc for explicit
+      language-neutral headers that work with nearly any comment syntax.
+    rel: alternative
+    sources:
+      - https://github.com/gumpu/ROBODoc/blob/release/Docs/manual.html
+      - https://www.doxygen.nl/manual/index.html
 category: developer-tools
 package-manager:
   brew: robodoc
