@@ -7,28 +7,53 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    riemann-c-client is Gergely Nagy's C client library and command-line client for the
-    Riemann monitoring system. Riemann's clients page lists it as a C client that
-    supports both events and queries, with different API goals from Daniel Hilst's
-    earlier C client. The broader Riemann ecosystem also used it as a substrate: the
-    same clients page notes Guile and Lua clients built on top of Nagy's C library.
-  - >
-    The project appeared in distribution channels soon after Riemann's early growth. A
-    Debian WNPP intent-to-package message for `riemann-c-client` version 1.0 was filed
-    in November 2013, Debian's package tracker records accepted source uploads beginning
-    with the 1.1.x line in late 2013 and early 2014, and FreshPorts added a FreeBSD port
-    for version 1.9.1 on October 1, 2016. Those distro entries positioned the library as
-    a system package for C programs, bindings, and small operational scripts rather than
-    only a vendored dependency.
-  - >
-    Practitioners use the package when native code or a shell workflow needs to submit
-    Riemann events or query the index without going through Ruby, Java, or another
-    higher-level client. The installed artifacts include the `riemann-client`
-    executable, headers under `include/riemann`, a shared library, a pkg-config file,
-    and a man page. Homebrew packages version 2.2.2 with dependencies on json-c,
-    OpenSSL, protobuf-c, and autotools-era build tooling, matching its role as a C
-    network client around Riemann's Protocol Buffers protocol.
+  adoption-history:
+    - >
+      The client entered distribution packaging during Riemann's early growth and became
+      a reusable native substrate for other language bindings. Riemann's official client
+      directory identifies Guile and Lua clients built on this library.
+  package-nerd-significance:
+    - >
+      riemann-c-client gives native programs and shell workflows access to Riemann
+      without a language runtime. Its library, command-line utility, and pkg-config
+      interface make it representative of the small system libraries that connect
+      monitoring infrastructure to Unix tooling.
+  project-history:
+    - >
+      Gergely Nagy created riemann-c-client in 2013 after evaluating an earlier C client
+      and choosing to design a separately tested, stability-oriented API. It supports
+      sending events and querying Riemann from C applications.
+  related-projects:
+    - >
+      Riemann is the event-stream processing server targeted by the library. The
+      official Riemann client directory also records riemann-disguile and riemoon as
+      language clients built on riemann-c-client.
+  sources:
+    - https://git.madhouse-project.org/algernon/riemann-c-client
+    - https://riemann.io/clients.html
+    - source_facts.package-manager
+  summary:
+    - >
+      riemann-c-client is Gergely Nagy's C library and command-line client for
+      submitting events to and querying the Riemann monitoring system.
+  timeline:
+    - '2013: The client was created and entered public distribution packaging.'
+    - '2010s: Guile and Lua clients were built on the C library.'
+  usage:
+    - >
+      Native applications link against the library to connect to Riemann over its
+      supported transports, send monitoring events, and query the index. Operators can
+      use the installed riemann-client executable for the same basic tasks from scripts
+      or a terminal.
+related-packages:
+  - id: brew:riemann
+    reason: >
+      Riemann is the event-stream processing server to which riemann-c-client sends
+      events and submits index queries.
+    rel: adjacent_workflow
+    sources:
+      - https://riemann.io/clients.html
+      - https://github.com/riemann/riemann
 category: developer-tools
 package-manager:
   brew: riemann-client

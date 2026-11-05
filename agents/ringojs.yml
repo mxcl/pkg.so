@@ -6,38 +6,66 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    RingoJS belongs to the early server-side JavaScript generation that tried to make
-    JavaScript usable outside browsers before Node.js became dominant. Its GitHub
-    repository was created on 2010-02-17, and its documentation and site describe it as
-    a CommonJS-based JavaScript platform built on the JVM and optimized for server-side
-    applications. In that ecosystem, RingoJS sat beside projects such as Narwhal and
-    other CommonJS runtimes: it treated CommonJS modules and packages as the organizing
-    unit for JavaScript programs, while leaning on the Java platform for deployment and
-    libraries.
-  - >
-    The runtime is built around Mozilla Rhino, the JavaScript engine implemented in
-    Java. RingoJS uses Rhino not just as an embeddable interpreter, but as a bridge into
-    Java: modules can access JVM classes, load JARs, and run inside Java server
-    infrastructure. The project site emphasizes multi-threaded JavaScript on the JVM, a
-    distinction from browser JavaScript environments and from the single-process
-    scripting shells that preceded it.
-  - >
-    RingoJS also developed a web-application identity. Its tool set includes ringo,
-    ringo-admin, and ringo-web, and releases bundled servlet-container integration
-    through Jetty. Version 3.0.0, released on 2022-03-23, moved the project to Rhino
-    1.7.14, Java 11 and 17 compatibility, Log4j 2, Gradle, and GitHub Actions while
-    dropping Debian package support. Version 4.0.0, released on 2022-09-07, moved to
-    Jetty 11, Servlet 5.0, Jakarta EE 9 namespaces, and Java 11 as the minimum Java
-    line.
-  - >
-    Practitioners use RingoJS where JavaScript syntax, CommonJS modules, and JVM
-    integration are the point: scripting Java applications, building server-side code
-    that needs Java libraries, or maintaining older CommonJS/Rhino deployments.
-    Package-manager visibility narrowed compared with Node-centered JavaScript tooling,
-    but Homebrew still distributes the ringojs formula, and the project remains a useful
-    reference point for the CommonJS era when several runtimes tried to standardize
-    portable server-side JavaScript APIs.
+  adoption-history:
+    - >
+      RingoJS found a niche among developers who wanted server-side JavaScript with
+      direct Java-library access and CommonJS packaging. The official introductory guide
+      identifies Austrian public broadcaster ORF as a major user, while the input
+      records continued Homebrew distribution.
+  package-nerd-significance:
+    - >
+      RingoJS preserves a distinct branch of server-side JavaScript history: CommonJS
+      packages executed on Mozilla Rhino and the JVM, with multithreaded workers and
+      direct Java interoperability. It remains relevant for maintaining JVM-hosted
+      JavaScript systems and understanding the pre-dominance CommonJS runtime ecosystem.
+  project-history:
+    - >
+      Hannes Wallnöfer started RingoJS around 2010 as a server-side JavaScript platform
+      built on Mozilla Rhino. The project combined a CommonJS module loader, standard
+      modules, Java integration, command-line tooling, and a Jetty-based HTTP server.
+  related-projects:
+    - >
+      Mozilla Rhino is RingoJS's underlying JavaScript engine. Stick is its documented
+      JSGI web framework, while Node.js represents the event-loop-based server-side
+      JavaScript ecosystem that became dominant outside the JVM.
+  sources:
+    - https://github.com/ringo/ringojs
+    - https://ringojs.org/
+    - https://ringojs.org/documentation/
+    - https://ringojs.org/documentation/ringo_101/
+    - source_facts.package-manager
+  summary:
+    - >
+      RingoJS is a CommonJS-oriented JavaScript runtime built on Mozilla Rhino and the
+      JVM for command-line, server-side, and Java-integrated applications.
+  timeline:
+    - '2010: Hannes Wallnöfer started the project.'
+    - '2010s: RingoJS developed CommonJS packaging, JSGI web tooling, and JVM integration.'
+    - '2022: The runtime modernized its Java, Rhino, Jetty, and Jakarta platform foundations.'
+  usage:
+    - >
+      Users run scripts or an interactive shell with ringo, create and install packages
+      with ringo-admin, and launch JSGI applications with ringo-web. Applications can
+      import CommonJS modules and call Java classes directly.
+related-packages:
+  - id: brew:rhino
+    reason: >
+      Rhino is the JavaScript engine underneath RingoJS; use it directly when you need
+      an embeddable JVM engine or shell without RingoJS's CommonJS modules and server
+      framework.
+    rel: adjacent_workflow
+    sources:
+      - https://ringojs.org/documentation/ringo_101/
+      - https://github.com/mozilla/rhino
+  - id: brew:node
+    reason: >
+      Choose Node.js for the mainstream V8-based, asynchronous JavaScript runtime
+      ecosystem; choose RingoJS when JVM threads and direct Java-library
+      interoperability are central.
+    rel: alternative
+    sources:
+      - https://ringojs.org/documentation/ringo_101/
+      - https://nodejs.org/en/about
 tags:
   - cli
   - commonjs
@@ -65,14 +93,11 @@ provenance:
       Official RingoJS documentation page provides references, first steps, and detailed
       topics.
   history-sources:
-    - https://ringojs.org/
-    - https://ringojs.org/documentation
     - https://github.com/ringo/ringojs
-    - https://api.github.com/repos/ringo/ringojs
-    - https://github.com/ringo/ringojs/releases/tag/v3.0.0
-    - https://github.com/ringo/ringojs/releases/tag/v4.0.0
-    - https://deno.com/blog/commonjs-is-hurting-javascript
-    - https://formulae.brew.sh/formula/ringojs
+    - https://ringojs.org/
+    - https://ringojs.org/documentation/
+    - https://ringojs.org/documentation/ringo_101/
+    - source_facts.package-manager
   repo-sources:
     - source_facts.repo is already populated, so repo is returned as null per instruction.
   tags-sources:
