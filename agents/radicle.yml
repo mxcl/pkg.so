@@ -8,54 +8,101 @@ docs:
 config-file-location:
   unix:
     - ~/.radicle/config.json
-credentials-file-location: null
+credentials-file-location:
+  unix:
+    - ~/.radicle/keys
 history:
-  - >
-    Radicle is a peer-to-peer code collaboration stack built on Git, intended as a
-    sovereign alternative to centralized forges such as GitHub and GitLab. Its early
-    public line included an alpha in 2019 and a beta in late 2020; the project's own
-    history records the Radicle Foundation in June 2020, the Upstream desktop client in
-    December 2020, and a move away from IPFS toward the Radicle Link protocol modeled
-    around Secure Scuttlebutt-style replication.
-  - >
-    The project reorganized several times before the Heartwood generation. Radicle's
-    history page says development moved to the Radicle Foundation in January 2021, a new
-    web client based on Radicle Link launched in February 2022, and work on Heartwood,
-    the third generation of the protocol, began in July 2022. In January 2023,
-    development of the Radicle stack became self-hosted on Radicle, a notable adoption
-    signal because the project's own repository workflow moved onto the network it was
-    building.
-  - >
-    Heartwood reframed Radicle as a local-first network of nodes that synchronize Git
-    repositories and project metadata. The 1.0 release-candidate phase began in March
-    2024, followed by Radicle 1.0.0 in September 2024. The Heartwood repository
-    describes a complete implementation with the rad command-line interface and
-    radicle-node network daemon, while Radicle's site describes repositories replicated
-    across peers without a single controlling service.
-  - >
-    Practitioners use Radicle by authenticating a local identity, running a node,
-    initializing or cloning repositories, and interacting with a special Git remote
-    named rad through git-remote-rad. The user guide explains that rad init creates a
-    repository identifier, adds the rad remote, publishes to the network, and lets
-    collaborators clone or seed by RID. Daily collaboration includes Git pushes and
-    pulls, issues, patches, signed identities, delegates, seeding policies, and peer
-    synchronization rather than pull requests stored in a central database.
-  - >
-    Radicle's adoption context is practical but deliberately narrower than mainstream
-    hosted forges. LWN described it as adding issues and patches on top of Git while
-    storing collaboration data in the repository itself, with each user running a node
-    that acts like a local Git server and coordinates with peers. That makes it
-    attractive to developers who want autonomy, offline-capable workflows, self-hosted
-    seed nodes, and cryptographic provenance, while leaving centralized forge
-    conveniences such as huge public network effects, hosted CI defaults, and abuse
-    moderation to be rebuilt or integrated around the protocol.
-  - >
-    The Homebrew radicle formula packages the operational pieces a user needs on a
-    workstation or seed host, including git-remote-rad and radicle-node. In practice,
-    public and private seed nodes fill the availability role that a central forge would
-    otherwise provide: a project can be replicated by maintainers, supporters, or
-    infrastructure operators so that other peers can fetch it even when the original
-    author's laptop is offline.
+  adoption-history:
+    - >
+      Radicle moved through three protocol generations: an IPFS-based alpha, Radicle
+      Link, and the current Heartwood protocol. Development itself moved onto Radicle in
+      January 2023, making the project an example of its own self-hosting model.
+    - >
+      The toolchain is distributed through Homebrew, Nix, and Arch-oriented packaging in
+      addition to upstream installers. Its model particularly appeals to developers who
+      want Git collaboration without making a centralized forge the authority for
+      repository identity or availability.
+  package-nerd-significance:
+    - >
+      Radicle applies package-manager and Unix culture to the forge itself: repositories
+      retain Git compatibility, identities are local cryptographic keys, every
+      participant runs a node, and social artifacts such as issues and patches are
+      replicated with repository data rather than held exclusively by a hosted service.
+    - >
+      The official Heartwood source is hosted on Radicle under a stable Repository ID,
+      demonstrating source distribution through the network it implements.
+  project-history:
+    - >
+      Eleftherios Diakomichalis and Alexis Sellier founded Monadic GmbH in 2018 to
+      pursue a sovereign developer stack. An IPFS-based Radicle alpha launched in 2019,
+      followed by work on the second-generation Radicle Link protocol and an Upstream
+      desktop client.
+    - >
+      Work on the third-generation Heartwood protocol began in 2022. Heartwood replaced
+      the earlier generations, released an alpha in 2023, reached a stable release in
+      2024, and remains the basis of the current command-line toolchain and peer-to-peer
+      network.
+  related-projects:
+    - Git provides Radicle's repository data model and transfer protocol.
+    - >
+      Secure Scuttlebutt influenced the gossip and publish-subscribe ideas used by the
+      earlier Radicle Link design.
+    - >
+      Heartwood is the current Radicle protocol and reference implementation, replacing
+      the earlier IPFS and Link generations.
+  sources:
+    - https://radicle.dev/
+    - https://radicle.dev/2026/09/23/disclosure-of-vulnerability-in-network-protocol
+    - https://radicle.dev/faq
+    - https://radicle.dev/guides/protocol
+    - https://radicle.dev/guides/quick-start
+    - https://radicle.dev/history
+  summary:
+    - >
+      Radicle is a local-first, peer-to-peer code forge built on Git, using
+      cryptographic repository and node identities instead of a central hosting
+      authority.
+  timeline:
+    - '2018: Monadic GmbH was founded to pursue a sovereign developer stack.'
+    - '2019: The first IPFS-based Radicle alpha launched.'
+    - '2020: The Radicle Foundation and Radicle Link-based Upstream client were established.'
+    - '2022: Work began on the third-generation Heartwood protocol.'
+    - '2023: Heartwood alpha shipped and Radicle development moved onto Radicle itself.'
+    - '2024: Heartwood reached its stable release milestone.'
+  usage:
+    - >
+      Users create a cryptographic identity with rad auth, run a local node, publish an
+      existing Git checkout with rad init, and clone repositories by stable Repository
+      ID. git-remote-rad lets ordinary Git pushes and fetches participate in the
+      workflow, while issues and patches are managed through Radicle commands.
+    - >
+      The node configuration is stored at ~/.radicle/config.json, and identity keys are
+      kept under ~/.radicle/keys. The private key and its passphrase are not recoverable
+      if lost.
+    - >
+      As of the official September 2026 security disclosure, upstream advises users to
+      stop transmitting private repositories until its network-protocol vulnerabilities
+      are resolved; public repository integrity remains protected by signed repository
+      data.
+related-packages:
+  - id: brew:git
+    reason: >
+      Git is the required underlying version-control workflow: Radicle publishes
+      existing Git repositories and supplies a remote helper for normal push and fetch
+      operations.
+    rel: adjacent_workflow
+    sources:
+      - https://radicle.dev/guides/quick-start
+      - https://git-scm.com/about
+  - id: brew:jj
+    reason: >
+      Radicle's official guide documents using Jujutsu with Radicle for a Git-compatible
+      change-based workflow while Radicle handles peer-to-peer publication and
+      collaboration.
+    rel: adjacent_workflow
+    sources:
+      - https://radicle.dev/2025/08/14/jujutsu-with-radicle
+      - https://jj-vcs.github.io/jj/latest/
 tags:
   - cli
   - code-collaboration
@@ -85,14 +132,11 @@ provenance:
     - Official Radicle quick-start and FAQ pages are hosted on radicle.dev.
   history-sources:
     - https://radicle.dev/
+    - https://radicle.dev/2026/09/23/disclosure-of-vulnerability-in-network-protocol
+    - https://radicle.dev/faq
+    - https://radicle.dev/guides/protocol
+    - https://radicle.dev/guides/quick-start
     - https://radicle.dev/history
-    - https://github.com/radicle-dev/heartwood
-    - https://radicle.dev/guides/user
-    - https://lwn.net/Articles/966869/
-    - https://lwn.net/Articles/989605/
-    - https://hackmd.io/%40radicle/ryoRLU33R
-    - https://www.placeholder.vc/blog/2021/2/25/re-decentralizing-git-with-radicle
-    - https://formulae.brew.sh/formula/radicle
   repo-sources:
     - >
       Official Radicle homepage identifies the Heartwood repository ID
