@@ -15,35 +15,81 @@ credentials-file-location:
   unix: ~/.config/restish/restish.json
   windows: '%APPDATA%\restish\restish.json'
 history:
-  - >
-    Restish is an HTTP API CLI originally developed by Daniel G. Taylor and later hosted
-    under the `rest-sh` organization. The GitHub repository was created on 2020-05-15,
-    with early public releases in the v0.9 series appearing in 2021 and 2022. Its name
-    signals the design target: practical REST-like HTTP APIs rather than only strict
-    REST.
-  - >
-    The project’s central idea is that an API CLI can be generated at runtime from API
-    descriptions instead of shipped as a bespoke client for every service. Restish can
-    make direct HTTP requests, discover OpenAPI descriptions, register APIs under short
-    names, generate operation-aware commands, manage profiles and authentication, follow
-    pagination links, render structured output, and run plugins. The documentation
-    presents it as an API-aware HTTP CLI that works for one-off URLs and becomes richer
-    when an API publishes OpenAPI metadata.
-  - >
-    Practitioners use Restish for exploration, scripting, and API support workflows. For
-    ad hoc work it behaves like a friendlier HTTP client with shorthand request bodies,
-    filters, output modes such as JSON and tables, retries, timeouts, caching, and
-    streaming support. For repeated work against a known API, users connect the API
-    once, then call generated commands with shell completion, generated help,
-    profile-based authentication, pagination handling, and filters that keep stdout
-    suitable for pipelines.
-  - >
-    Restish’s ecosystem role overlaps with curl, HTTPie, Postman-generated clients,
-    OpenAPI generators, and hand-written service CLIs. Its distinctive position is
-    runtime discovery: it avoids generating and distributing a separate client binary
-    while still letting users interact with operations, schemas, authentication, and
-    examples as command-line concepts. Distribution includes GitHub releases, a Homebrew
-    formula, a project tap, MacPorts, Nix, and Scoop entries.
+  adoption-history:
+    - >
+      Restish is distributed through Homebrew, MacPorts, Nix, Scoop, Docker, and
+      official release binaries, placing it in both package-manager and container-based
+      developer workflows.
+  package-nerd-significance:
+    - >
+      Restish occupies a middle ground between a generic HTTP client and generated
+      service-specific SDKs: it discovers OpenAPI operations and schemas at runtime
+      without requiring a separate generated client.
+    - >
+      Its generated commands, profiles, authentication handlers, structured filtering,
+      pagination, plugins, and pipeline-safe output make one package useful for both API
+      exploration and repeatable automation.
+  project-history:
+    - >
+      Daniel G. Taylor developed Restish as an API-aware command-line HTTP client, and
+      the public repository dates to 2020.
+    - >
+      The original configuration model evolved into a unified `restish.json` format. The
+      2.x line added migration from older files, trusted project-local configuration,
+      generated request-body validation, and a broader documented embedding and plugin
+      surface.
+  related-projects:
+    - >
+      HTTPie and resty are alternative terminal HTTP clients with different ergonomics:
+      HTTPie emphasizes human-friendly requests, while resty exposes curl through shell
+      functions.
+  sources:
+    - https://github.com/rest-sh/restish/releases
+    - https://rest.sh/
+    - https://rest.sh/docs/getting-started/
+    - https://rest.sh/docs/getting-started/upgrade-from-v1/
+    - https://rest.sh/docs/reference/auth/
+    - https://rest.sh/docs/reference/config/
+    - source_facts.package-manager
+  summary:
+    - >
+      Restish is an API-aware command-line HTTP client that can turn an
+      OpenAPI-described service into generated commands at runtime.
+  timeline:
+    - '2020: The public Restish repository was established.'
+    - >
+      2026: The 2.x documentation standardized unified configuration, trusted project
+      configuration, and migration from the v1 layout.
+  usage:
+    - >
+      For one-off work, users issue generic HTTP requests with shorthand bodies,
+      filters, retries, caching, pagination, and streaming support.
+    - >
+      For repeated work, users register an API, let Restish discover its OpenAPI
+      document, and call generated operation-aware commands with profiles and
+      authentication.
+    - >
+      The global `restish.json` can store authentication settings and therefore acts as
+      both configuration and credential storage. Project `.restish.json` files should
+      omit secrets or reference them through environment variables.
+related-packages:
+  - id: brew:httpie
+    reason: >
+      Choose HTTPie for a human-friendly general-purpose HTTP client with concise
+      request syntax and persistent sessions when OpenAPI-generated commands are
+      unnecessary.
+    rel: alternative
+    sources:
+      - https://rest.sh/
+      - https://httpie.io/docs/cli
+  - id: brew:resty
+    reason: >
+      Choose resty when you want lightweight Bash or Zsh HTTP verb functions backed by
+      curl and designed for ordinary shell pipelines rather than OpenAPI discovery.
+    rel: alternative
+    sources:
+      - https://rest.sh/
+      - https://github.com/micha/resty#readme
 category: developer-tools
 package-manager:
   brew: restish
