@@ -15,53 +15,88 @@ config-file-location:
     - $R_HOME/etc/Rprofile.site
 credentials-file-location: null
 history:
-  - >
-    R is a language and software environment for statistical computing and graphics. It
-    was initially written by Ross Ihaka and Robert Gentleman at the University of
-    Auckland, with its name echoing both their first names and its relationship to S.
-    The R FAQ describes R as heavily influenced by Becker, Chambers, and Wilks's S
-    language and by Sussman's Scheme: the surface language resembles S, while the
-    implementation and lexical scoping semantics draw from Scheme.
-  - >
-    The project was introduced to the statistics community in the 1996 Journal of
-    Computational and Graphical Statistics paper "R: A Language for Data Analysis and
-    Graphics." The paper presented R as a freely available implementation of ideas from
-    S with lexical scoping, portable source distribution, and an interactive environment
-    for statistical work. R later became an official GNU project, sometimes called "GNU
-    S," and is distributed under GNU-style copyleft licensing.
-  - >
-    Governance shifted from a small author project to a shared core project in the
-    1990s. The R FAQ records that since mid-1997 a core group, the R Core Team, has had
-    authority to modify the source code archive. That structure helped R absorb outside
-    code and bug reports while preserving a coherent base distribution and release
-    process across Unix-like systems, Windows, and macOS.
-  - >
-    R's adoption is inseparable from CRAN, the Comprehensive R Archive Network. CRAN
-    distributes R sources and binaries, hosts manuals, and provides the package
-    repository model that made contributed statistical methods easy to install. The FAQ
-    describes the base distribution, recommended packages, CRAN contributed packages,
-    CRAN Task Views, Bioconductor packages for genomic data analysis, and other
-    CRAN-style repositories such as R-Forge. This package system turned R from a
-    statistical language into a publishing channel for methods, datasets, documentation,
-    and reproducible analysis workflows.
-  - >
-    For practitioners, R occupies several roles at once: an interactive console, a
-    scripting runtime through `Rscript`, a package platform, and a graphics engine.
-    Users work at the prompt for exploration, source scripts for repeatable analyses,
-    install packages from CRAN and Bioconductor, call C, C++, and Fortran for
-    computationally intensive code, and produce graphics through base, grid, lattice,
-    ggplot2, and domain packages. The command-line tools in this package, `R` and
-    `Rscript`, are the entry points used by local shells, build systems, notebook front
-    ends, IDEs, and CI jobs.
-  - >
-    R's ecosystem role expanded because statistical researchers could publish an
-    implementation in the same environment used by analysts. Linear and generalized
-    linear models, time-series tools, clustering, smoothing, simulation, graphics, data
-    manipulation, package checking, vignettes, and compiled extensions all share the
-    same runtime and documentation conventions. In package-manager terms, system
-    packages such as Homebrew `r`, Debian and Fedora R packages, MacPorts, Nix,
-    Chocolatey, Scoop, WinGet, and Linux distribution packages provide the runtime,
-    while CRAN and Bioconductor provide the specialist library layer above it.
+  adoption-history:
+    - >
+      R's adoption is closely tied to CRAN, which distributes the runtime,
+      documentation, and contributed packages. Its package system made statistical
+      methods, datasets, and reproducible-analysis tooling installable through a common
+      interface across operating systems.
+    - >
+      R grew from an academic statistical-computing project into a standard environment
+      for research, data science, visualization, and teaching. System package managers
+      generally deliver the runtime, while CRAN, Bioconductor, and other R repositories
+      supply the specialist package layer.
+  package-nerd-significance:
+    - >
+      R is simultaneously a language runtime, interactive console, package platform,
+      graphics system, and native-extension host. Packaging it involves choices about
+      BLAS/LAPACK, compilers, recommended packages, graphics libraries, and
+      compatibility with compiled CRAN extensions.
+    - >
+      Its split between an operating-system-managed runtime and language-level
+      repositories is a classic example of the boundary between system and ecosystem
+      package management.
+  project-history:
+    - >
+      R began around 1990 as an informal project by Ross Ihaka and Robert Gentleman at
+      the University of Auckland. It drew on the S language while adding implementation
+      ideas associated with Scheme, including lexical scoping.
+    - >
+      The project was presented publicly in the 1996 paper "R: A Language for Data
+      Analysis and Graphics." A formal R Core group emerged in 1997, and R 1.0.0 was
+      released on February 29, 2000. Development remains managed by R Core through the
+      project's official Subversion repository.
+  related-projects:
+    - CRAN is the primary archive for R releases, manuals, and contributed packages.
+    - Bioconductor extends R with packages focused on biological and genomic data.
+    - >
+      rig manages side-by-side R installations, while RStudio Desktop provides an
+      integrated development environment for the runtime.
+  sources:
+    - https://contributor.r-project.org/rdevguide/chapters/getting_started.html
+    - https://cran.r-project.org/manuals.html
+    - https://journal.r-project.org/articles/RJ-2009-014/
+    - https://journal.r-project.org/articles/RJ-2020-028/
+    - https://www.stat.ethz.ch/R-manual/R-devel/library/base/html/Startup.html
+  summary:
+    - >
+      R is a free programming language and software environment for statistical
+      computing, data analysis, and graphics, distributed as both an interactive runtime
+      and a scripting toolchain.
+  timeline:
+    - >
+      Circa 1990: Ross Ihaka and Robert Gentleman begin the project at the University of
+      Auckland.
+    - '1996: R is presented in "R: A Language for Data Analysis and Graphics."'
+    - '1997: The R Core group is formalized.'
+    - '2000: R 1.0.0 is released.'
+  usage:
+    - >
+      Users run R interactively for exploration or use Rscript for repeatable
+      command-line jobs. Common workflows install packages from CRAN or Bioconductor,
+      produce statistical models and graphics, render reports, and call compiled C, C++,
+      or Fortran extensions.
+    - >
+      R reads environment settings from Renviron files before evaluating site and user
+      Rprofile startup scripts. Project-local files take precedence over user-home files
+      unless their paths are overridden through environment variables.
+related-packages:
+  - id: brew:r-rig
+    reason: >
+      Use rig alongside R when you need to install, switch, and run multiple R releases
+      rather than relying on one system-managed runtime.
+    rel: adjacent_workflow
+    sources:
+      - https://rig.r-lib.org/
+      - https://github.com/r-lib/rig
+  - id: cask:rstudio
+    reason: >
+      RStudio Desktop provides an integrated console, editor, debugger, package tools,
+      and project workflow on top of an installed R runtime.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.posit.co/ide/user/
+      - https://contributor.r-project.org/rdevguide/chapters/getting_started.html
 category: language-runtime
 package-manager:
   apk: R

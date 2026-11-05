@@ -23,45 +23,92 @@ config-file-location:
     - '%APPDATA%\RabbitMQ\rabbitmq-env-conf.bat'
 credentials-file-location: null
 history:
-  - >
-    RabbitMQ was launched in February 2007 by LShift and CohesiveFT as an open source
-    implementation of AMQP, the Advanced Message Queuing Protocol. The launch positioned
-    it against proprietary enterprise messaging middleware: an Erlang-based broker meant
-    to give application components a standard wire protocol, durable queues, and
-    interoperable clients without binding developers to one vendor stack.
-  - >
-    The project grew out of Rabbit Technologies Ltd. and was acquired by SpringSource,
-    the VMware division behind the Spring application stack, on April 13, 2010. That
-    acquisition tied RabbitMQ to the Java/Spring enterprise ecosystem while leaving the
-    broker open source. RabbitMQ later moved through the Pivotal Software portfolio, and
-    VMware completed its acquisition of Pivotal on December 30, 2019, folding RabbitMQ
-    back into VMware's cloud-native product line.
-  - >
-    RabbitMQ's ecosystem role is the durable, general-purpose message broker in the AMQP
-    family. Its original center of gravity was AMQP 0-9-1, whose exchange, queue,
-    binding, and routing-key model became the vocabulary many practitioners associate
-    with RabbitMQ. The broker expanded beyond that core through plugins and built-in
-    components for AMQP 1.0, MQTT, STOMP, WebSocket transports, and the RabbitMQ Stream
-    protocol, making it useful both as traditional message-oriented middleware and as a
-    streaming broker for ordered, replicated logs.
-  - >
-    In practice, developers use RabbitMQ to decouple services, absorb bursts of work,
-    fan messages out to multiple consumers, run task queues, and build reliable
-    publish/subscribe flows. Operators care about virtual hosts, users and permissions,
-    queue types, dead-lettering, policies, clustering, quorum queues, streams,
-    federation, shovels, and observability through the management plugin and
-    Prometheus-oriented monitoring. Client libraries exist across major languages, so
-    the broker often sits between heterogeneous systems rather than inside a single
-    language community.
-  - >
-    RabbitMQ is distributed as a server package rather than a library-only tool. The
-    Homebrew formula installs the broker and its operational command set, including
-    rabbitmq-server, rabbitmqctl, rabbitmq-diagnostics, rabbitmq-plugins,
-    rabbitmq-queues, and rabbitmq-streams, while Linux distributions package it as
-    rabbitmq-server. That packaging history matters: practitioners usually experience
-    RabbitMQ as a managed daemon with configuration files, enabled plugins, Erlang
-    runtime compatibility, and service supervision, not just as an application
-    dependency.
+  adoption-history:
+    - >
+      RabbitMQ became a widely deployed open-source broker by pairing AMQP
+      interoperability with Erlang/OTP's operational model. Language-specific clients
+      let heterogeneous services use the same exchange, routing, queue, and
+      acknowledgement concepts.
+    - >
+      The broker expanded beyond its AMQP 0-9-1 foundation to support AMQP 1.0, MQTT,
+      STOMP, WebSocket transports, and RabbitMQ Streams. Its management plugin,
+      command-line tools, monitoring integrations, clustering features, and replicated
+      queue types made it suitable for both development and production operations.
+    - >
+      Rabbit Technologies was acquired by SpringSource, a VMware division, in 2010. The
+      RabbitMQ team stated that the project would remain open source and continue to be
+      distributed in the same way.
+  package-nerd-significance:
+    - >
+      RabbitMQ is usually experienced as a managed service package rather than a library
+      dependency. Installation brings a broker daemon, Erlang runtime compatibility
+      constraints, plugins, configuration files, data directories, and a family of
+      operational commands.
+    - >
+      Its package exposes rabbitmqctl, rabbitmq-diagnostics, rabbitmq-plugins,
+      rabbitmq-queues, and rabbitmq-streams alongside the server. This separation
+      between node-local CLI tools, the HTTP-based rabbitmqadmin client, and protocol
+      client libraries is important when selecting packages.
+  project-history:
+    - >
+      LShift and CohesiveFT launched RabbitMQ in February 2007 as an open-source
+      implementation of AMQP. The initial announcement described an Erlang/OTP broker
+      intended to reduce dependence on proprietary enterprise-messaging stacks.
+    - >
+      Rabbit Technologies Ltd., the company behind RabbitMQ, was formed as a spin-out
+      from LShift and CohesiveFT. SpringSource acquired it in April 2010, connecting the
+      broker with the VMware and Spring application ecosystems while retaining its
+      open-source distribution model.
+  related-projects:
+    - Erlang/OTP supplies the runtime and distributed-systems foundation used by the broker.
+    - rabbitmqadmin manages RabbitMQ through the management plugin's HTTP API.
+    - >
+      rabbitmq-c supplies a native C client and AMQP command-line utilities for
+      communicating with the broker.
+  sources:
+    - https://github.com/rabbitmq/rabbitmq-server
+    - https://lists.rabbitmq.com/pipermail/rabbitmq-announce/2010-April/000024.html
+    - https://www.rabbitmq.com/docs
+    - https://www.rabbitmq.com/docs/configure
+    - https://www.rabbitmq.com/resources/RabbitMQ_PressRelease_080207.pdf
+  summary:
+    - >
+      RabbitMQ is an open-source, multi-protocol messaging and streaming broker used to
+      decouple applications, route messages, buffer work, and operate replicated queues
+      and streams.
+  timeline:
+    - '2007: LShift and CohesiveFT launch RabbitMQ as an open-source AMQP implementation.'
+    - '2010: SpringSource, a VMware division, acquires Rabbit Technologies.'
+    - >
+      Later development: RabbitMQ broadens from AMQP messaging into a multi-protocol
+      messaging and streaming broker.
+  usage:
+    - >
+      Applications use RabbitMQ for work queues, publish/subscribe flows, event routing,
+      request/reply, burst absorption, and communication between services written in
+      different languages.
+    - >
+      Operators manage users, virtual hosts, permissions, policies, plugins, queue
+      types, clustering, federation, shovels, monitoring, and upgrades. rabbitmq.conf is
+      the primary configuration file; advanced.config is reserved for settings requiring
+      Erlang terms, and rabbitmq-env.conf controls pre-start environment settings.
+related-packages:
+  - id: brew:rabbitmqadmin
+    reason: >
+      rabbitmqadmin is RabbitMQ's standalone operator CLI for managing broker objects
+      and metrics through the management HTTP API.
+    rel: adjacent_workflow
+    sources:
+      - https://www.rabbitmq.com/docs/management-cli
+      - https://www.rabbitmq.com/docs/cli
+  - id: brew:rabbitmq-c
+    reason: >
+      rabbitmq-c provides a native C client and command-line AMQP utilities for
+      applications and scripts that communicate with RabbitMQ.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/alanxz/rabbitmq-c
+      - https://alanxz.github.io/rabbitmq-c/
 category: networking
 package-manager:
   apk: rabbitmq-server

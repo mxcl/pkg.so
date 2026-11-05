@@ -5,38 +5,102 @@ repo: https://github.com/r-lib/rig
 docs:
   - https://github.com/r-lib/rig#readme
   - https://opensource.posit.co/software/rig
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  macos: ~/Library/Application Support/com.gaborcsardi.rig/config.json
+credentials-file-location:
+  unix:
+    - $PKG_NETRC_PATH
+    - $NETRC
+    - ~/.netrc
+    - ~/.ppm/tokens.toml
+  windows:
+    - '%USERPROFILE%\.netrc'
+    - '%USERPROFILE%\_netrc'
+    - '%USERPROFILE%\.ppm\tokens.toml'
 history:
-  - >
-    rig, the R Installation Manager, is an r-lib and Posit tool for installing,
-    removing, configuring, and switching between R versions. It grew out of a practical
-    problem in the R ecosystem: analysts, package authors, CI maintainers, and support
-    engineers often need several R releases side by side, but the official R installers
-    and operating-system packages are usually optimized for one system default. rig
-    wraps those platform-specific installation paths behind a single `rig` command.
-  - >
-    The project became part of the same tooling family as r-lib's package-development
-    utilities and Posit's R distribution infrastructure. Its README documents macOS,
-    Windows, and Linux support; symbolic version names such as `devel`, `next`,
-    `release`, and `oldrel`; quick links such as `R-4.1`; CRAN mirror configuration;
-    Posit Package Manager integration; `pak` setup; user-level package library
-    configuration; shell completion; Windows Rtools setup; and JSON output for
-    scripting. On Linux it consumes Posit's R-builds project for prebuilt R binaries
-    across Debian, Ubuntu, Fedora, RHEL-family, openSUSE, and SUSE-family systems.
-  - >
-    Distribution reflects the cross-platform audience: upstream ships installers and
-    release artifacts, while package managers provide Homebrew, Chocolatey, WinGet,
-    Debian and Ubuntu packages, RPM packages, and Nix packaging. Homebrew names the
-    formula `r-rig` to avoid colliding with the short executable name, but the installed
-    tool remains `rig`.
-  - >
-    Practitioners use rig to make R version management boring. Common workflows include
-    installing a release or old release for a reproducibility check, switching the
-    default R used by a terminal or RStudio, installing both Intel and Apple Silicon R
-    builds on macOS, preparing CI images, listing installable versions, and emitting
-    JSON for automation. Package maintainers use it to test packages against multiple R
-    branches without hand-maintaining separate system package setups.
+  adoption-history:
+    - >
+      rig expanded from a macOS-oriented prerelease into a cross-platform manager
+      supporting macOS, Windows, and Linux. Its distribution through Homebrew, WinGet,
+      Chocolatey, Debian-family packages, RPM packages, and Nix reflects its role as a
+      system-level entry point for R users.
+    - >
+      The tool became part of the r-lib and Posit tooling family. It integrates R
+      installation management with CRAN and Posit Package Manager configuration, pak
+      installation, user libraries, Rtools on Windows, and RStudio selection.
+  package-nerd-significance:
+    - >
+      Homebrew names the formula r-rig to avoid ambiguity around the short executable
+      name. For R package maintainers, rig offers a reproducible way to keep release,
+      development, and older R branches side by side without manually maintaining
+      platform-specific installers.
+    - >
+      Its newer package and project commands blur the traditional boundary between a
+      language-version manager, a package installer, and a project lockfile tool while
+      remaining usable without launching R.
+  project-history:
+    - >
+      The project first appeared under the name rim. Its official changelog records rim
+      0.1.0 as the first prerelease, followed by experimental Windows support and a
+      Linux implementation.
+    - >
+      At release 0.4.0, rim was renamed rig. Subsequent development expanded the tool
+      from R installation management into package, repository, authentication, project,
+      and user-mode workflows.
+  related-projects:
+    - R is the runtime installed and selected by rig.
+    - >
+      pak shares rig's authenticated-repository credential conventions and can be
+      installed into managed R environments.
+    - RStudio and Positron can use the R installation selected by rig.
+  sources:
+    - https://github.com/r-lib/rig
+    - https://rig.r-lib.org/
+    - https://rig.r-lib.org/auth.html
+    - https://rig.r-lib.org/news.html
+  summary:
+    - >
+      rig is a cross-platform command-line manager for installing, removing,
+      configuring, and switching among R installations, with additional package and
+      project-management features.
+  timeline:
+    - 'Initial prerelease: rim 0.1.0 is published.'
+    - 'rim 0.2.0: Linux support is added alongside macOS and Windows workflows.'
+    - 'rig 0.4.0: The project is renamed from rim to rig.'
+    - >
+      Later development: User-mode installations and package and project management
+      broaden its scope.
+  usage:
+    - >
+      Users install symbolic targets such as release, devel, and oldrel, select a
+      default R, run multiple installed releases through versioned quick links,
+      configure package repositories, and prepare Rtools on Windows.
+    - >
+      Package authors and CI maintainers use rig to test across several R branches. The
+      tool can also configure pak, user libraries, repository authentication, and
+      project manifests while exposing JSON output for automation.
+    - >
+      The rig configuration file is a platform-resolved JSON file; rig config
+      config-file-path or rig system dirs is the authoritative way to print its
+      location. Authentication can come from environment variables, netrc files,
+      platform credential stores, or a Posit Package Manager token file.
+related-packages:
+  - id: brew:r
+    reason: >
+      R is the runtime that rig installs, selects, configures, and runs in side-by-side
+      installations.
+    rel: adjacent_workflow
+    sources:
+      - https://rig.r-lib.org/
+      - https://www.r-project.org/
+  - id: cask:rstudio
+    reason: >
+      rig can switch the R installation used by RStudio and launch RStudio against a
+      selected managed R release.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/r-lib/rig
+      - https://docs.posit.co/ide/user/
 category: developer-tools
 package-manager:
   brew: r-rig
