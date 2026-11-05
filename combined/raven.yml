@@ -8,26 +8,71 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Raven, expanded as Risk Analysis and Vulnerability Enumeration for CI/CD, is an
-    open-source CI/CD security analyzer from Cycode Labs. Cycode announced the public
-    release on October 25, 2023, describing GitHub Actions as Raven's first use case and
-    presenting it around Black Hat Arsenal SecTor Toronto.
-  - >
-    The project came out of Cycode research into GitHub Actions security. Its README
-    describes Raven as a tool for massive scans of GitHub Actions workflows that
-    downloads workflow and action data, indexes the results into a Neo4j graph database,
-    and runs a query library to find risky CI/CD patterns. Cycode reported using Raven
-    to identify and disclose vulnerabilities in popular GitHub-hosted projects including
-    freeCodeCamp, Storybook, and Microsoft Fluent UI.
-  - >
-    Raven's adoption context is security-research and application-security tooling
-    rather than ordinary package development. Practitioners use it to scan their own
-    organizations, examine public repositories for bug-bounty research, run predefined
-    CI/CD-risk queries, and produce reports that can be incorporated into pull-request
-    or pipeline checks. Its package availability through Homebrew and Debian-style
-    metadata makes the CLI easier to install, while its practical workflows still depend
-    on GitHub workflow data and a Neo4j-backed analysis step.
+  adoption-history:
+    - >
+      Cycode's research team used Raven to identify and disclose GitHub Actions
+      vulnerabilities in prominent projects. Its official documentation positions the
+      tool for internal security reviews, bug-bounty research, large public-repository
+      scans, and scheduled reporting.
+  package-nerd-significance:
+    - >
+      Raven packages an unusually infrastructure-heavy security workflow behind one CLI:
+      workflow acquisition, Redis-backed staging, Neo4j graph indexing, a library of
+      Cypher security queries, and machine-readable reporting. It illustrates how a
+      package-manager install can be only the entry point to a multi-service analysis
+      stack.
+  project-history:
+    - >
+      Cycode publicly released Raven as open source in October 2023 after more than a
+      year of research into GitHub Actions security. Its name expands to Risk Analysis
+      and Vulnerability Enumeration for CI/CD.
+    - >
+      The first documented implementation focused on GitHub Actions. Raven downloads
+      workflows and dependencies, models their components and relationships in Neo4j,
+      and evaluates the graph with predefined vulnerability queries.
+  related-projects:
+    - Neo4j stores Raven's indexed workflow graph and executes its security queries.
+    - Redis temporarily stores downloaded workflow and action data before indexing.
+  sources:
+    - https://cycode.com/blog/introducing-raven/
+    - https://github.com/CycodeLabs/raven#readme
+    - https://github.com/CycodeLabs/raven/releases
+    - source_facts.package-manager
+  summary:
+    - >
+      Raven is Cycode's open-source analyzer for finding risky configurations and
+      vulnerabilities in CI/CD workflows, initially targeting GitHub Actions.
+  timeline:
+    - "2023-10-25: Cycode announced Raven's public open-source release."
+    - >
+      2023: Raven's initial release established its download, Redis staging, Neo4j
+      indexing, query, and reporting workflow.
+  usage:
+    - >
+      Users start Redis and Neo4j, supply a GitHub token directly to `raven download`,
+      download workflows by account or repository popularity, run `raven index`, and
+      inspect findings with `raven report`.
+    - >
+      Raven accepts GitHub, Neo4j, Redis, and optional Slack connection values as
+      command-line inputs. Upstream does not document a persistent user configuration or
+      credentials file.
+related-packages:
+  - id: brew:neo4j
+    reason: >
+      Raven indexes workflow components and their relationships into Neo4j so its Cypher
+      query library can detect risky CI/CD patterns.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/CycodeLabs/raven#readme
+      - https://neo4j.com/docs/getting-started/
+  - id: brew:redis
+    reason: >
+      Raven uses Redis to stage downloaded GitHub workflow and action data before
+      transferring it into Neo4j for analysis.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/CycodeLabs/raven#readme
+      - https://redis.io/docs/latest/
 category: security
 package-manager:
   brew: raven

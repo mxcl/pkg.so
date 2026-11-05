@@ -8,48 +8,70 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    RAxML-NG, or RAxML Next Generation, is a maximum-likelihood phylogenetic tree
-    inference program by Alexey M. Kozlov, Diego Darriba, Tomas Flouri, Benoit Morel,
-    and Alexandros Stamatakis. Its Bioinformatics article was published on May 9, 2019
-    and appeared in Bioinformatics 35(21):4453-4455 on November 1, 2019, with DOI
-    10.1093/bioinformatics/btz305.
-  - >
-    The project is the successor to RAxML and incorporates ideas from ExaML. The 2019
-    paper presents RAxML-NG as a from-scratch reimplementation of the greedy tree-search
-    algorithm from RAxML and ExaML, motivated by the NP-hardness of optimal
-    maximum-likelihood tree search and the growth of empirical biological datasets. The
-    authors reported improvements in accuracy, flexibility, speed, scalability, and
-    usability, with features such as broader GTR-derived DNA models, FreeRate rate
-    heterogeneity, transfer bootstrap expectation, terrace detection, checkpoint
-    restart, and MPI or MPI+pthreads parallelization.
-  - >
-    RAxML-NG's scientific role is in large-scale phylogenetics: reconstructing
-    evolutionary trees from DNA or protein alignments for biology, biotechnology,
-    agriculture, medicine, and related fields. Its README describes a search heuristic
-    based on iterative Subtree Pruning and Regrafting moves, using optimized likelihood
-    computation through coraxlib. The program's practical command set covers fast tree
-    searches, full ML search plus non-parametric bootstrap, branch-length and
-    model-parameter evaluation on fixed topologies, and support-value mapping from
-    bootstrap trees.
-  - >
-    Adoption followed the channels expected for computational biology software. The 2019
-    article listed source code, precompiled Linux and macOS binaries, a Vital-IT web
-    service, a user manual, and the RAxML Google group for support. Bioconda packages
-    expose `raxml-ng` for conda-compatible managers such as conda, micromamba, and Pixi;
-    Homebrew packages it for macOS and Linux; university HPC documentation shows it as a
-    module loaded in Slurm scripts for multi-core jobs. raxmlGUI 2.0 also integrates
-    RAxML-NG with ModelTest-NG, giving users a graphical route to the same command-line
-    engine.
-  - >
-    For practitioners, RAxML-NG is usually run as a batch scientific executable rather
-    than embedded as a library. Typical workflows prepare an alignment, select or
-    specify a substitution model, run `raxml-ng --search` or `--all` with multiple
-    parsimony and random starting trees, evaluate support through bootstrap replicates
-    or transfer bootstrap expectation, and cite the 2019 Bioinformatics paper. The
-    package's ecosystem role is therefore both a research method implementation and an
-    operational tool for reproducible phylogenomic pipelines on workstations, clusters,
-    and web-service front ends.
+  adoption-history:
+    - >
+      RAxML-NG was distributed through source code, precompiled Linux and macOS
+      binaries, a hosted web service, Bioconda, Homebrew, and HPC environments. Its
+      combination of threaded and MPI execution made it suitable for both workstations
+      and research clusters.
+  package-nerd-significance:
+    - >
+      RAxML-NG is representative of scientific packages where executable behavior,
+      parallel-build options, numerical reproducibility, supported evolutionary models,
+      and citation requirements all matter. Packaging it correctly also means
+      coordinating performance libraries and optional MPI, HTSlib, coraxlib, and
+      terraphast support.
+  project-history:
+    - >
+      RAxML-NG was introduced as a from-scratch successor to RAxML and ExaML, combining
+      their maximum-likelihood tree-search ideas with improved speed, scalability,
+      flexibility, checkpointing, and usability.
+    - >
+      Its peer-reviewed description was published in Bioinformatics in 2019. Later
+      development added adaptive search, automatic model selection, additional support
+      metrics, and other phylogenetic-analysis features. The project now identifies
+      Codeberg as its primary development repository while retaining the official GitHub
+      surface.
+  related-projects:
+    - RAxML and ExaML are RAxML-NG's direct predecessors.
+    - coraxlib supplies its optimized likelihood calculations.
+    - >
+      IQ-TREE is a competing maximum-likelihood phylogenetic inference suite used as a
+      direct comparator in the RAxML-NG paper.
+  sources:
+    - https://academic.oup.com/bioinformatics/article/35/21/4453/5487384
+    - https://github.com/amkozlov/raxml-ng#readme
+    - https://github.com/amkozlov/raxml-ng/releases
+    - source_facts.package-manager
+  summary:
+    - >
+      RAxML-NG is a parallel command-line program for maximum-likelihood phylogenetic
+      tree inference from biological sequence alignments.
+  timeline:
+    - '2018: The RAxML-NG paper was submitted for peer review.'
+    - '2019-05-09: The peer-reviewed RAxML-NG article was published online.'
+    - >
+      2026: Upstream designated Codeberg as the primary repository for new issues and
+      contributions.
+  usage:
+    - >
+      Typical workflows provide a multiple-sequence alignment and evolutionary model,
+      then run a fast search, a full maximum-likelihood search with bootstrap
+      replicates, fixed-topology evaluation, or support-value mapping.
+    - >
+      RAxML-NG writes checkpoints and analysis outputs beside the selected output
+      prefix. Upstream documents command-line parameters and input files rather than a
+      persistent user configuration or credentials file.
+related-packages:
+  - id: brew:iqtree3
+    reason: >
+      Choose IQ-TREE 3 when integrated model selection, ultrafast bootstrap, and its
+      broader phylogenomic feature set fit the analysis; the RAxML-NG paper evaluates
+      IQ-TREE as a direct maximum-likelihood inference competitor.
+    rel: alternative
+    sources:
+      - https://academic.oup.com/bioinformatics/article/35/21/4453/5487384
+      - https://github.com/iqtree/iqtree3#readme
 category: science
 package-manager:
   brew: raxml-ng

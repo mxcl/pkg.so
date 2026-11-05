@@ -8,35 +8,62 @@ config-file-location:
     - ~/.rawdog/config.yaml
 credentials-file-location: null
 history:
-  - >
-    The Homebrew package `rawdog` refers to the LLM command-line assistant maintained at
-    `granawkins/rawdog`, not the older Python 2 RSS aggregator with the same name. The
-    LLM tool was published to PyPI as `rawdog-ai`, with version 0.1.0 released on
-    February 2, 2024 and version 0.1.6 released on February 18, 2024.
-  - >
-    This Rawdog describes itself as a CLI assistant that responds to a natural-language
-    request by generating and auto-executing a Python script. Its README expands the
-    name as Recursive Augmentation With Deterministic Output Generations: instead of
-    only retrieving documents, it can run scripts to inspect local state, add the script
-    output back into the conversation, and call itself again. The documented examples
-    are local-data and operations tasks such as counting Git repositories, plotting disk
-    usage, summarizing CSV files, inspecting open ports, or setting up a repository from
-    README instructions.
-  - >
-    Practitioners install the tool with `pip install rawdog-ai` or through Homebrew's
-    `brew install rawdog`, configure an LLM provider through `~/.rawdog/config.yaml`,
-    and run either one-shot prompts or an interactive conversation. The tool's own
-    documentation emphasizes caution because generated Python is executed on the user's
-    machine; it also provides a `--leash` option to print and manually approve scripts
-    before running them.
-  - >
-    The name collision matters historically. The earlier `rawdog` was an RSS Aggregator
-    Without Delusions Of Grandeur: a Unix-oriented Python 2 feed reader that used
-    feedparser, ran from cron, generated static HTML, and had PyPI releases from at
-    least 2006 through 2016. Its maintainer page notes Debian, Fedora, FreeBSD, Gentoo,
-    and OpenBSD packaging and says the Debian package was withdrawn when Debian dropped
-    Python 2 support. That RSS-era lineage is distinct from the 2024 LLM assistant
-    packaged by Homebrew.
+  adoption-history:
+    - >
+      Rawdog reached users through the `rawdog-ai` Python package and Homebrew. Its
+      narrow release history and terminal-first interface place it in the early wave of
+      LLM agents that translated natural-language requests into locally executed code.
+  package-nerd-significance:
+    - >
+      Rawdog is a compact example of the shift from chat-only LLM clients to agentic
+      command-line packages. Its defining packaging and security issue is that generated
+      Python executes on the host, making the optional approval leash and provider
+      credential handling central to safe use.
+  project-history:
+    - >
+      Rawdog appeared publicly as the `rawdog-ai` Python package in February 2024. Its
+      name is expanded by the project as Recursive Augmentation With Deterministic
+      Output Generations.
+    - >
+      The project was designed as an alternative to retrieval-only workflows: generated
+      scripts can inspect local state, return their output to the conversation, and
+      prompt another generation step.
+  related-projects:
+    - LiteLLM supplies Rawdog's model-provider abstraction.
+    - Ollama is an officially documented local-model provider for Rawdog.
+  sources:
+    - https://github.com/granawkins/rawdog#readme
+    - https://pypi.org/project/rawdog-ai/
+    - source_facts.package-manager
+  summary:
+    - >
+      Rawdog is a command-line LLM assistant that answers requests by generating and
+      executing Python scripts on the user's machine.
+  timeline:
+    - '2024-02-02: The first `rawdog-ai` release was published on PyPI.'
+    - >
+      2024-02: The initial public release series established direct prompts, interactive
+      conversations, provider selection, and approval-gated execution.
+  usage:
+    - >
+      Users provide a one-shot prompt or enter an interactive conversation. Rawdog can
+      inspect files, summarize tabular data, query system state, and perform setup or
+      operations tasks through generated Python.
+    - >
+      Because generated scripts execute locally, upstream advises caution. The `--leash`
+      option requires manual approval before execution; API credentials are supplied
+      through provider-specific environment variables rather than a documented
+      credentials file.
+related-packages:
+  - id: brew:ollama
+    reason: >
+      Use Ollama with Rawdog when prompts should run through a local model; Rawdog's
+      official configuration example selects Ollama as its custom provider and names the
+      local model in `config.yaml`.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/granawkins/rawdog#readme
+      - https://docs.ollama.com/
 tags:
   - agent
   - ai
@@ -66,11 +93,9 @@ provenance:
       Official GitHub README provides quickstart, arguments, and model selection
       documentation.
   history-sources:
-    - https://github.com/granawkins/rawdog
+    - https://github.com/granawkins/rawdog#readme
     - https://pypi.org/project/rawdog-ai/
-    - https://formulae.brew.sh/formula/rawdog
-    - https://offog.org/code/rawdog/
-    - https://pypi.org/project/rawdog/
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo was empty; official GitHub repository content matches
