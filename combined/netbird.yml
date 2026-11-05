@@ -1,11 +1,120 @@
 id: brew:netbird
-display-name: netbird
+display-name: NetBird
 homepage: https://netbird.io
 repo: https://github.com/netbirdio/netbird
+docs:
+  - https://docs.netbird.io/
+  - https://docs.netbird.io/about-netbird/how-netbird-works
+  - https://docs.netbird.io/client/profiles
+  - https://docs.netbird.io/get-started/cli
+config-file-location:
+  unix:
+    - /var/lib/netbird/default.json
+    - /var/lib/netbird/<username>/<id>.json
+  windows:
+    - C:\ProgramData\Netbird\default.json
+    - C:\ProgramData\Netbird\<username>\<id>.json
+credentials-file-location:
+  unix:
+    - /var/lib/netbird/default.json
+    - /var/lib/netbird/<username>/<id>.json
+  windows:
+    - C:\ProgramData\Netbird\default.json
+    - C:\ProgramData\Netbird\<username>\<id>.json
+history:
+  adoption-history:
+    - >
+      NetBird is available both as a managed service and as a self-hosted open-source
+      stack. Its clients cover desktop, server, container, and browser-oriented use
+      cases, while routing peers extend the overlay to hosts and subnets that cannot run
+      a client.
+    - >
+      The company reports that NetBird was founded in Berlin in 2022. The project's
+      adoption centers on teams wanting identity-aware private networking with an
+      open-source coordination stack and an option to self-host.
+  package-nerd-significance:
+    - >
+      NetBird packages WireGuard tunneling together with peer discovery, NAT traversal,
+      identity, access policies, DNS, routing, relays, and centralized management. This
+      avoids hand-maintaining point-to-point WireGuard configurations while retaining
+      WireGuard encryption.
+    - >
+      For self-hosting enthusiasts, the notable distinction is that the client and
+      coordination stack are open source. The CLI also supports setup-key enrollment,
+      profiles, service operation, and containerized routing-peer deployments.
+  project-history:
+    - >
+      NetBird developed as an open-source Zero Trust networking platform built around
+      WireGuard. Rather than requiring a central traffic-carrying VPN server, it
+      coordinates direct encrypted peer connections and falls back to relay
+      infrastructure when direct connectivity is unavailable.
+    - >
+      As the platform matured, it expanded beyond peer connectivity into identity-aware
+      policies, routes and Networks, DNS, SSH and RDP access, posture checks, and
+      managed or self-hosted administration.
+  related-projects:
+    - >
+      WireGuard supplies the encrypted tunnel technology underlying NetBird. Tailscale
+      addresses a closely related managed mesh-networking use case with different
+      coordination-server and self-hosting choices.
+  sources:
+    - https://docs.netbird.io/
+    - https://docs.netbird.io/about-netbird/how-netbird-works
+    - https://docs.netbird.io/manage/networks
+    - https://github.com/netbirdio/netbird
+    - https://netbird.io/press
+  summary:
+    - >
+      NetBird is an open-source, identity-aware WireGuard overlay-network platform that
+      can be used as a managed service or self-hosted.
+  timeline:
+    - '2022: NetBird was founded in Berlin.'
+    - >
+      2020s: The project expanded from peer-to-peer WireGuard connectivity into a
+      broader Zero Trust networking and access platform.
+  usage:
+    - >
+      Run `netbird up` to enroll and connect a peer, optionally supplying a setup key
+      and a self-hosted management URL, and use `netbird status` to inspect
+      connectivity. Profiles isolate WireGuard keys, login state, and network settings
+      for multiple accounts.
+    - >
+      On Linux and macOS the default service profile is `/var/lib/netbird/default.json`;
+      Windows uses `C:\ProgramData\Netbird\default.json`. Official documentation says
+      profile files contain keys and login state and should be treated as credentials.
+related-packages:
+  - id: brew:tailscale
+    reason: >
+      Choose Tailscale for its mature hosted tailnet ecosystem; choose NetBird when an
+      open-source, fully self-hostable coordination stack and dashboard-managed identity
+      policies are priorities.
+    rel: alternative
+    sources:
+      - https://netbird.io/knowledge-hub/tailscale-vs-netbird
+      - https://tailscale.com/kb/1151/what-is-tailscale
+  - id: brew:wireguard-tools
+    reason: >
+      Choose wireguard-tools when you want direct, low-level WireGuard interface and
+      peer configuration instead of NetBird's managed discovery, identity, policy, and
+      NAT-traversal layer.
+    rel: alternative
+    sources:
+      - https://docs.netbird.io/about-netbird/how-netbird-works
+      - https://www.wireguard.com/quickstart/
+category: networking
 package-manager:
   brew: netbird
 package-manager-url: https://formulae.brew.sh/formula/netbird
 license: BSD-3-Clause
+tags:
+  - cli
+  - mesh-network
+  - network-access
+  - peer-to-peer
+  - self-hosted
+  - vpn
+  - wireguard
+  - zero-trust
 description: Securely connects across any network with one identity-based platform
 executables:
   - netbird

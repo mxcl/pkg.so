@@ -1,7 +1,106 @@
 id: brew:percona-xtrabackup@8.4
-display-name: percona-xtrabackup@8.4
+display-name: Percona XtraBackup 8.4
 homepage: https://www.percona.com/software/mysql-database/percona-xtrabackup
-repo: null
+repo: https://github.com/percona/percona-xtrabackup
+docs:
+  - https://docs.percona.com/percona-xtrabackup/8.4/binaries-overview.html
+  - https://docs.percona.com/percona-xtrabackup/8.4/index.html
+  - https://docs.percona.com/percona-xtrabackup/8.4/xbcloud-binary-overview.html
+  - https://docs.percona.com/percona-xtrabackup/8.4/xtrabackup-option-reference.html
+config-file-location:
+  unix: /etc/my.cnf
+credentials-file-location:
+  unix: ~/.mylogin.cnf
+history:
+  adoption-history:
+    - >
+      Percona positioned XtraBackup as a free, open-source answer to operational MySQL
+      backups that could not tolerate extended downtime. It became a standard tool in
+      Percona's MySQL ecosystem and is distributed through Percona repositories,
+      operating-system packages, binary tarballs, containers, and source builds.
+    - >
+      Later releases added parallel compression and streaming, Galera metadata, a
+      consolidated xtrabackup binary, incremental workflows, encryption, cloud transfer
+      through xbcloud, and support aligned with successive MySQL and Percona Server
+      release families. Versioned packages let administrators retain tooling compatible
+      with a particular server generation.
+  package-nerd-significance:
+    - >
+      XtraBackup is one of the defining physical-backup tools in the MySQL package
+      ecosystem. Unlike logical dump tools, it copies database files and applies
+      captured redo during preparation, allowing comparatively fast backup and restore
+      of large InnoDB installations while the server remains available.
+    - >
+      The package is more than one executable: `xtrabackup` performs and prepares
+      backups, `xbstream` streams archives, `xbcrypt` handles encryption, and `xbcloud`
+      moves streamed backups to supported object stores. That composable toolchain is
+      particularly valuable for shell pipelines and automated disaster-recovery systems.
+    - >
+      Compatibility matters strongly: XtraBackup 8.4 targets MySQL 8.4 and corresponding
+      Percona products, and the official documentation warns that it does not back up
+      MySQL 8.0 or 9.x data. Package users therefore select the XtraBackup branch to
+      match the database generation.
+  project-history:
+    - >
+      Percona XtraBackup grew from Percona's work on non-blocking physical backups for
+      InnoDB and XtraDB. Percona announced XtraBackup 1.0 in December 2009, establishing
+      the project as an open-source hot-backup utility for MySQL-family databases.
+    - >
+      Percona XtraBackup 2.0 reached general availability in April 2012 with reliability
+      and usability improvements, parallel compressed backups, and Galera-related
+      capabilities. Subsequent generations followed MySQL's server lines and
+      progressively consolidated binaries and expanded streaming, encryption,
+      incremental, and cloud workflows.
+  related-projects:
+    - >
+      Percona Server for MySQL and Percona XtraDB Cluster are primary server targets.
+      MyDumper and mysqldump occupy the logical-backup side of the ecosystem, trading
+      physical-file restore speed for portable SQL-level data and object exports.
+  sources:
+    - https://docs.percona.com/percona-server/8.4/backup-restore-overview.html
+    - https://docs.percona.com/percona-xtrabackup/8.4/binaries-overview.html
+    - https://docs.percona.com/percona-xtrabackup/8.4/index.html
+    - https://www.percona.com/blog/announcing-percona-xtrabackup-2-0-0-ga/
+    - https://www.percona.com/blog/xtrabackup-1-0/
+  summary:
+    - >
+      Percona XtraBackup is an open-source physical hot-backup suite for supported
+      MySQL, Percona Server, and Percona XtraDB Cluster generations.
+  timeline:
+    - '2009: Percona announced XtraBackup 1.0.'
+    - '2012: Percona XtraBackup 2.0 reached general availability.'
+    - >
+      2014: The 2.2 development line consolidated version-specific executables into one
+      xtrabackup binary.
+    - >
+      2020s: Versioned 8.x lines tracked corresponding MySQL and Percona Server
+      generations, including the 8.4 line.
+  usage:
+    - >
+      A normal workflow runs `xtrabackup --backup` to capture a full or incremental
+      physical backup, then `xtrabackup --prepare` to apply transaction logs before
+      restoration. Administrators should routinely test restoration rather than treating
+      successful backup completion as sufficient.
+    - >
+      XtraBackup reads MySQL option files, including the `mysqld` and `xtrabackup`
+      groups; `/etc/my.cnf` is the documented shared Unix example, and `--defaults-file`
+      selects a nonstandard location. The official replication guide documents
+      `$HOME/.mylogin.cnf` for stored MySQL login credentials.
+    - >
+      For off-site workflows, `xtrabackup --stream=xbstream` can pipe directly into
+      `xbcloud`, which supports S3-compatible storage, Google Cloud Storage, Azure,
+      Swift, and MinIO.
+related-packages:
+  - id: brew:mydumper
+    reason: >
+      Choose MyDumper for parallel logical exports and portable object-level restores;
+      choose XtraBackup for physical hot backups and typically faster whole-server
+      recovery.
+    rel: alternative
+    sources:
+      - https://docs.percona.com/percona-server/8.4/backup-restore-overview.html
+      - https://mydumper.github.io/mydumper/docs/html/index.html
+category: data
 package-manager:
   brew: percona-xtrabackup@8.4
   pacman: xtrabackup
@@ -10,6 +109,15 @@ package-manager-match:
   ubuntu: fallback
 package-manager-url: https://formulae.brew.sh/formula/percona-xtrabackup@8.4
 license: GPL-2.0-only
+tags:
+  - cli
+  - cloud-backup
+  - database-backup
+  - disaster-recovery
+  - hot-backup
+  - incremental-backup
+  - mysql
+  - physical-backup
 description: Open source hot backup tool for InnoDB and XtraDB databases
 executables:
   - xbcloud

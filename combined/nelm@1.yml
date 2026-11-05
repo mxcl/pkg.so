@@ -1,13 +1,112 @@
 id: brew:nelm@1
-display-name: nelm@1
+display-name: Nelm
 homepage: https://github.com/werf/nelm
 repo: https://github.com/werf/nelm
+docs:
+  - https://werf.io/docs/v2/usage/deploy/authentication.html
+  - https://werf.io/docs/v2/usage/deploy/overview.html
+  - https://github.com/werf/nelm#readme
+config-file-location:
+  unix: ~/.kube/config
+credentials-file-location:
+  unix: ~/.kube/config
+history:
+  adoption-history:
+    - >
+      Nelm's deployment engine was exercised within werf across many projects before
+      being presented as a standalone Helm-compatible tool. Werf 2 made Nelm the default
+      and only deployment engine, providing an established adoption path beyond direct
+      Nelm CLI users.
+    - >
+      The project preserves Helm Chart and Helm Release compatibility: the same chart
+      can be deployed without modification, and Helm and Nelm can operate on the same
+      release without a migration step.
+  package-nerd-significance:
+    - >
+      Nelm is notable as a package-manager-level attempt to evolve Helm deployment
+      semantics without abandoning the Helm chart ecosystem. It adds server-side-apply
+      planning, reviewed plan artifacts, richer resource ordering and lifecycle
+      annotations, secret handling, live status tracking, and improved CRD management.
+    - >
+      Its compatibility boundary is deliberate: charts and releases are compatible, but
+      the CLI layout and environment variables differ, and Helm plugins are not
+      supported. This makes Nelm an interesting example of ecosystem compatibility
+      without strict command-line compatibility.
+  project-history:
+    - >
+      Nelm originated from the deployment engine developed for werf and was subsequently
+      exposed as a standalone Kubernetes deployment tool. It incorporates and partially
+      rewrites Helm code to address deployment ordering, state tracking, CRD handling,
+      planning, and lifecycle behavior.
+    - >
+      The standalone project describes itself as a modern Helm alternative and remains
+      closely connected to werf, where the engine was production-tested before broader
+      standalone use.
+  related-projects:
+    - >
+      Helm is the principal compatibility target and direct alternative. Werf embeds
+      Nelm as its deployment engine and adds a larger build-and-delivery workflow around
+      it.
+  sources:
+    - https://github.com/werf/nelm
+    - https://werf.io/about/changelog.html
+    - https://werf.io/docs/v2/usage/deploy/overview.html
+    - https://werf.io/docs/v3/resources/migration_from_v1_2_to_v2_0.html
+  summary:
+    - >
+      Nelm is a Helm-compatible Kubernetes chart deployment engine developed from werf's
+      deployment subsystem and offered as a standalone CLI.
+  timeline:
+    - >
+      2021: Public issue history shows development of the deployment subsystem that
+      became Nelm.
+    - '2024: Werf 2 enabled Nelm by default and removed the old deployment engine.'
+    - >
+      Subsequent standalone releases established Nelm's own CLI while retaining Helm
+      Chart and Release compatibility.
+  usage:
+    - >
+      Use `nelm release install` to deploy a chart, `nelm release plan install` to
+      inspect server-side-apply changes, and `nelm chart render` for local rendering. A
+      two-stage workflow can save a reviewed plan and apply that exact plan later.
+    - >
+      Nelm normally authenticates to Kubernetes through kubeconfig. The associated werf
+      documentation identifies `$HOME/.kube/config` as the default and supports
+      alternate paths or base64-encoded configuration for CI.
+related-packages:
+  - id: brew:helm
+    reason: >
+      Choose Helm for the canonical chart manager and plugin ecosystem; choose Nelm when
+      Helm-compatible releases need richer planning, resource tracking, ordering, or
+      lifecycle behavior.
+    rel: alternative
+    sources:
+      - https://github.com/werf/nelm
+      - https://helm.sh/docs/
+  - id: brew:werf
+    reason: >
+      Use werf when you want Nelm's deployment engine integrated with image building,
+      CI/CD, registry management, and a broader application-delivery workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/werf/nelm
+      - https://werf.io/docs/v2/usage/deploy/overview.html
+category: cloud-infrastructure
 package-manager:
   brew: nelm@1
   nix: nelm
   zypper: nelm
 package-manager-url: https://formulae.brew.sh/formula/nelm@1
 license: Apache-2.0
+tags:
+  - cli
+  - deployment
+  - deployment-planning
+  - gitops
+  - helm-charts
+  - kubernetes
+  - release-management
+  - server-side-apply
 description: Kubernetes deployment tool that manages and deploys Helm Charts
 executables:
   - nelm
