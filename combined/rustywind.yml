@@ -7,28 +7,69 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    RustyWind is a Rust CLI for organizing Tailwind CSS utility classes. The README says
-    it was inspired by Ryan Heybourn's Headwind VS Code plugin and that it scans
-    projects, sorts Tailwind classes, and removes duplicate classes. That places it in
-    the formatter-adjacent part of the Tailwind ecosystem: not a CSS compiler, but a
-    tool that normalizes class-string order across HTML, JavaScript, templates, and
-    other files so diffs and reviews are less noisy.
-  - >
-    The project predates Tailwind Labs' official Prettier plugin for class sorting.
-    RustyWind's changelog shows releases in 2020, later additions for stdin, multi-file
-    and folder runs, JIT classes, `--check-formatted`, custom regexes, ignored files,
-    config files, Vite CSS ordering, and Tailwind v4 ordering work. Tailwind Labs'
-    January 24, 2022 article explains why class sorting became a mainstream Tailwind
-    workflow: classes are sorted according to Tailwind's generated CSS order so
-    conflicting utilities appear in a predictable order.
-  - >
-    Practitioners use RustyWind when they want class sorting as a standalone binary
-    instead of a Node-driven Prettier setup, or when they want it in CI as an explicit
-    check. The README documents npm, Homebrew, crates.io, cargo-binstall, GitHub
-    release, and Docker installation paths, plus `--write`, `--dry-run`, `--stdin`, and
-    `--check-formatted` modes. Homebrew packages it as `rustywind` with macOS and Linux
-    bottles, while the upstream project also supports npm distribution.
+  adoption-history:
+    - >
+      RustyWind is officially distributed through npm, Homebrew, crates.io,
+      cargo-binstall, GitHub release binaries, and Docker. Its standalone executable
+      supports interactive use, editor pipelines, and explicit CI checks.
+  package-nerd-significance:
+    - >
+      RustyWind offers Tailwind class sorting without requiring a Node-driven Prettier
+      process. It is notable as a formatter-adjacent Rust binary that can consume
+      generated Tailwind CSS ordering and can also run as a dprint WebAssembly plugin.
+  project-history:
+    - >
+      RustyWind began as a command-line class organizer inspired by Ryan Heybourn's
+      Headwind editor plugin. It grew from scanning and rewriting static class strings
+      into a template-aware tool with standard-input support, CI checking, JSON output,
+      custom sort orders, generated-CSS ordering, and language profiles for common
+      frontend and server-rendered templates.
+  related-projects:
+    - >
+      Headwind inspired the original command-line tool. Tailwind CSS supplies the
+      utility-class model and can supply generated CSS ordering. RustyWind also
+      publishes an official dprint plugin for combined formatting workflows.
+  sources:
+    - https://github.com/avencera/rustywind#readme
+    - https://github.com/avencera/rustywind/blob/master/CHANGELOG.md
+    - https://github.com/avencera/rustywind/releases
+  summary:
+    - >
+      RustyWind is a Rust command-line formatter that sorts Tailwind CSS classes and,
+      unless configured otherwise, removes duplicate classes.
+  timeline:
+    - >
+      Initial design: RustyWind translated the Headwind class-sorting workflow into a
+      standalone CLI.
+    - >
+      Workflow expansion: Standard-input, write, dry-run, and check-formatted modes made
+      it usable in editors and CI.
+    - >
+      Integration expansion: Generated-CSS ordering, template-aware parsing, JSON
+      automation, and a dprint plugin broadened its formatter role.
+  usage:
+    - >
+      Developers pass files or directories to rustywind, use --write to modify them, or
+      use --check-formatted in CI. RustyWind can infer several template languages,
+      accept a custom JSON sort order through an explicitly supplied --config-file path,
+      or derive ordering from Tailwind-generated CSS.
+related-packages:
+  - id: brew:tailwindcss
+    reason: >
+      Use Tailwind CSS to generate utility CSS, then pass that CSS to RustyWind with
+      --output-css-file so class ordering follows the generated stylesheet.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/avencera/rustywind#readme
+      - https://tailwindcss.com/docs/installation/tailwind-cli
+  - id: brew:dprint
+    reason: >
+      Add RustyWind's official WebAssembly plugin to dprint to sort Tailwind classes in
+      the same formatting pipeline as language-specific dprint plugins.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/avencera/rustywind#dprint-plugin
+      - https://dprint.dev/config/
 category: developer-tools
 package-manager:
   brew: rustywind

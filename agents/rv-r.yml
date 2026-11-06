@@ -9,30 +9,73 @@ config-file-location:
     - rproject.toml
 credentials-file-location: null
 history:
-  - >
-    rv is a Rust-written, declarative package manager for R projects from A2-ai. Its
-    documentation describes it as a way to install and manage R packages in a
-    reproducible, fast, declarative way, using a configuration file and lock file in the
-    style of tools such as uv, Cargo, and npm. A practitioner blog says the open-source
-    project was developed by A2-ai, a clinical consultancy firm, and first released
-    under the MIT license in March 2025.
-  - >
-    The tool is positioned against iterative R package installation. The rv docs say
-    traditional workflows install or remove individual packages and leave consequences
-    for the user to reconcile, while rv synchronizes the config file, lock file, and
-    project library. A new `rv init` project creates `rproject.toml`, `.Rprofile`, an
-    `rv/library` directory, activation scripts, and later `rv.lock`; dependencies and
-    repositories live in `rproject.toml`, and `rv sync` installs the declared dependency
-    graph into the project library.
-  - >
-    Its ecosystem role is closest to `renv`, but with a stricter source-of-truth model.
-    The Show HN launch note says rv was inspired by Cargo, makes the R version explicit,
-    requires dependencies to be declared up front in `rproject.toml`, and has no
-    `renv::snapshot` equivalent. Practitioners use `rv add`, `rv sync`, `rv plan`, `rv
-    summary`, `rv tree`, cache commands, and `rv migrate renv` to manage reproducible R
-    project environments. Homebrew packages it under the formula name `rv-r` while
-    installing an `rv` executable, reflecting the packaging need to avoid name
-    collisions with other `rv` packages.
+  adoption-history:
+    - >
+      The project publishes a dedicated documentation site, command-line installers,
+      release artifacts, and packages for several system package managers. Homebrew uses
+      the formula name rv-r while installing the rv executable, avoiding a catalog
+      collision with the unrelated Ruby tool named rv.
+  package-nerd-significance:
+    - >
+      rv applies the manifest-and-lockfile model familiar from Cargo, npm, and uv to R
+      package environments. Its package-manager interest lies in resolving the complete
+      dependency graph before installation and treating the declared project state,
+      rather than an already-mutated library, as the source of truth.
+  project-history:
+    - >
+      A2-ai developed rv as a Rust-written response to iterative R package installation
+      and retrospective environment snapshots. The project uses rproject.toml to declare
+      the R version, repositories, dependencies, and installation options, then
+      synchronizes that manifest, its lockfile, and a project library.
+    - >
+      The command surface expanded to include dependency editing, planning,
+      synchronization, upgrades, tree and cache inspection, renv migration and export,
+      sandboxing, self-contained scripts, and integration guidance for Quarto and
+      rig-managed R installations.
+  related-projects:
+    - >
+      renv is the closest established alternative; the official comparison contrasts
+      renv's retrospective snapshot workflow with rv's up-front dependency resolution
+      and locking. rig is a complementary R runtime manager whose versioned links and
+      JSON output rv can discover.
+  sources:
+    - https://a2-ai.github.io/rv-docs/
+    - https://a2-ai.github.io/rv-docs/config/required-fields/r_version/
+    - https://a2-ai.github.io/rv-docs/intro/getting-started/
+    - https://a2-ai.github.io/rv-docs/reference/renv-difference/
+    - https://github.com/A2-ai/rv/releases
+  summary:
+    - >
+      rv is a declarative R package manager written in Rust. It uses a project manifest
+      and lockfile to create reproducible package libraries from a resolved dependency
+      graph.
+  timeline:
+    - >
+      Project launch: A2-ai introduced rv as a declarative alternative to iterative R
+      package installation.
+    - >
+      Workflow establishment: rproject.toml, rv.lock, and synchronized project libraries
+      defined the core model.
+    - >
+      Ecosystem expansion: renv migration and export, Quarto guidance, sandboxing,
+      scripts, and rig-aware R discovery broadened the workflow.
+  usage:
+    - >
+      Users run rv init to create rproject.toml, .Rprofile, activation scripts, and a
+      project library. They declare repositories and dependencies in rproject.toml,
+      inspect proposed changes with rv plan, and apply the resolved environment with rv
+      sync. Additional commands add or remove dependencies, inspect trees and caches,
+      migrate renv projects, or export back to renv format.
+related-packages:
+  - id: brew:r-rig
+    reason: >
+      Use rig to install and select R runtimes for rv projects; rv officially detects
+      rig's versioned R links and can query rig list --json when locating the requested
+      R version.
+    rel: adjacent_workflow
+    sources:
+      - https://a2-ai.github.io/rv-docs/config/required-fields/r_version/
+      - https://github.com/r-lib/rig#readme
 tags:
   - cli
   - dependency-management
@@ -50,13 +93,10 @@ provenance:
     - Official rv docs site and official A2-ai/rv README.
   history-sources:
     - https://a2-ai.github.io/rv-docs/
+    - https://a2-ai.github.io/rv-docs/config/required-fields/r_version/
     - https://a2-ai.github.io/rv-docs/intro/getting-started/
-    - https://a2-ai.github.io/rv-docs/commands/intro/
-    - https://github.com/A2-ai/rv
-    - https://formulae.brew.sh/formula/rv-r
-    - https://raw.githubusercontent.com/Homebrew/homebrew-core/master/Formula/r/rv-r.rb
-    - https://tomsing1.github.io/blog/posts/rv/
-    - https://news.ycombinator.com/item?id=44006735
+    - https://a2-ai.github.io/rv-docs/reference/renv-difference/
+    - https://github.com/A2-ai/rv/releases
   repo-sources:
     - >
       source_facts.repo already contains the official repository, so repo is null per
@@ -70,6 +110,6 @@ category-path:
   - developer-tools
 display-name-confidence: high
 docs-confidence: high
-history-confidence: medium
+history-confidence: high
 repo-confidence: high
 tags-confidence: high
