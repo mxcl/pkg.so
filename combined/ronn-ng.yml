@@ -7,29 +7,61 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Ronn-NG is Andrew Janke's maintained fork of Ryan Tomayko's Ronn, the Ruby tool for
-    building Unix manual pages and HTML pages from a Markdown-derived source format. The
-    fork preserves the ronn command and the Ronn source format, so it functions as a
-    continuation path for projects that already had *.ronn documentation files.
-  - >
-    RubyGems records ronn-ng 0.7.4 on December 22, 2018, aligning its version lineage
-    with the original Ronn 0.7.x series. Later releases moved the fork through 0.8.x and
-    0.9.x, and the 0.10.1 release on January 8, 2024 focused on bug fixes and dependency
-    updates so the tool would build and run on newer Linux and macOS systems.
-  - >
-    The project exists because the original Ronn became effectively dormant while
-    downstream packages, command-line applications, and operating-system distributions
-    still needed a Markdown-to-manpage formatter. Ronn-NG's README explicitly calls it a
-    maintained fork of the defunct original Ronn project, and its package metadata
-    describes the output formats as Unix man pages and HTML from Markdown.
-  - >
-    Practitioners use Ronn-NG in the same documentation workflow as Ronn: write a
-    structured Markdown-like file with manpage conventions, run ronn to produce roff for
-    man(1), and optionally generate HTML for web documentation. Package ecosystems treat
-    it as a replacement in places: Arch Linux's ruby-ronn-ng package provides ruby-ronn,
-    replaces ruby-ronn, and conflicts with ruby-ronn, while Homebrew publishes it
-    separately as ronn-ng.
+  adoption-history:
+    - >
+      Ronn-NG retains the established `ronn` command and document format, allowing
+      projects and distribution recipes built around original Ronn to migrate with
+      limited workflow changes.
+    - >
+      It is distributed through Homebrew, while the compatible `ronn` package name
+      appears in several other Unix package ecosystems.
+  package-nerd-significance:
+    - >
+      Ronn-NG is the continuity package for an older documentation-build convention: it
+      preserves Ronn's repository-friendly sources and roff output while repairing
+      compatibility with modern Ruby, Markdown libraries, Linux, and macOS.
+  project-history:
+    - >
+      Andrew Janke forked Ronn-NG from the original Ronn project in 2018 after that
+      project became inactive.
+    - >
+      Subsequent releases replaced older parsing components, added table and
+      output-directory support, adopted GitHub Flavored Markdown, and refreshed Ruby
+      compatibility and dependencies.
+  related-projects:
+    - >
+      Original Ronn defines the command, document structure, and Markdown-derived format
+      that Ronn-NG maintains.
+  sources:
+    - https://github.com/apjanke/ronn-ng#readme
+    - https://github.com/apjanke/ronn-ng/blob/main/CHANGELOG.md
+    - source_facts.package-manager
+  summary:
+    - >
+      Ronn-NG is a maintained fork of Ronn that generates roff manpages and HTML from a
+      manpage-oriented Markdown format.
+  timeline:
+    - '2018: Ronn-NG was forked from the original Ronn project.'
+    - '2019: The project migrated its underlying Markdown processing to kramdown.'
+    - >
+      2024: The project adopted GitHub Flavored Markdown and updated support for
+      contemporary Linux, macOS, and Ruby environments.
+  usage:
+    - >
+      Ronn-NG can replace the original `ronn` command in documentation build pipelines
+      and accepts the same style of `.ronn` manual sources.
+    - >
+      It is a practical choice when an existing Ronn workflow needs active maintenance,
+      newer Ruby support, or improved fenced-code and table rendering.
+related-packages:
+  - id: brew:ronn
+    reason: >
+      Choose original Ronn when strict compatibility with the historical implementation
+      matters more than the maintained fork's newer Ruby and Markdown support.
+    rel: alternative
+    sources:
+      - https://github.com/rtomayko/ronn#readme
+      - https://github.com/apjanke/ronn-ng#readme
 category: developer-tools
 package-manager:
   apk: ronn

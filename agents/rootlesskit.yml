@@ -10,36 +10,88 @@ config-file-location:
     - /etc/subgid
 credentials-file-location: null
 history:
-  - >
-    RootlessKit is a Linux utility from the rootless-containers ecosystem that provides
-    a user-namespace based "fake root" environment for unprivileged container stacks.
-    Its README defines the project as a Linux-native implementation of fake root using
-    `user_namespaces(7)`, created to let Docker and Kubernetes run in rootless mode so
-    that a container-runtime escape does not immediately become real host root.
-  - >
-    The project sits in the adoption path of rootless container runtimes rather than in
-    the application-container layer itself. RootlessKit creates user and mount
-    namespaces, uses `newuidmap` and `newgidmap` with `/etc/subuid` and `/etc/subgid`,
-    and can isolate network namespaces through user-space networking such as
-    slirp4netns. Docker's rootless documentation describes the same security model: both
-    daemon and containers run inside a user namespace without root privileges, except
-    for the subordinate-ID helper binaries needed for UID and GID mapping.
-  - >
-    RootlessKit became part of the container-runtime plumbing around Docker, Moby,
-    containerd, BuildKit, and nerdctl. The Rootless Containers documentation records
-    rootless Docker/Moby implementation in 2018 and upstreaming into Docker/Moby in
-    Docker 19.03, with later Docker releases improving cgroup v2 and installation
-    support. Containerd-oriented tooling also checks RootlessKit during rootless setup,
-    and BuildKit documentation commonly shows `rootlesskit buildkitd` or
-    RootlessKit-backed daemon launches for unprivileged image builds.
-  - >
-    Practitioners use RootlessKit directly when they need a shell, daemon, or build
-    service to see UID 0 inside a namespace without giving it host-root authority.
-    Common command lines create a rootless shell, make selected host paths writable
-    through copy-up mounts, create a slirp4netns-backed network namespace, and publish
-    ports from the namespace to localhost. Package availability across Homebrew, Alpine,
-    Debian/Ubuntu development packages, Fedora, Arch, Nix, and openSUSE reflects its
-    role as a low-level dependency for rootless development and CI environments.
+  adoption-history:
+    - >
+      RootlessKit became infrastructure for rootless modes in container engines and
+      builders. Its official project documentation lists Docker/Moby, Podman, nerdctl,
+      BuildKit, iSulad, Usernetes, and k3s among its users.
+    - >
+      Distribution across multiple Linux package ecosystems made its namespace and
+      networking machinery available independently of any single container engine.
+  package-nerd-significance:
+    - >
+      RootlessKit isolates the difficult host-facing mechanics of rootless
+      containers—UID/GID mapping, mount namespaces, network namespaces, copy-up mounts,
+      and port forwarding—behind a reusable command and API.
+    - >
+      For container-stack maintainers it is a composable systems component rather than a
+      complete engine, with behavior that depends on kernel facilities and host
+      subordinate-ID allocation.
+  project-history:
+    - >
+      RootlessKit was developed by the rootless-containers community as a Linux-native
+      fakeroot implementation capable of supporting real container workloads, unlike
+      simpler preload- or ptrace-based fakeroot approaches.
+    - >
+      The project grew from user and mount namespace setup into a reusable substrate
+      with pluggable networking, port forwarding, detached namespaces, state-directory
+      artifacts, and a REST API.
+  related-projects:
+    - >
+      slirp4netns supplies user-mode networking that RootlessKit can select with its
+      `--net` option.
+    - >
+      Docker, Podman, nerdctl, BuildKit, and several Kubernetes distributions use
+      RootlessKit in rootless workflows.
+  sources:
+    - https://github.com/rootless-containers/rootlesskit#readme
+    - https://github.com/rootless-containers/rootlesskit/tree/master/docs
+    - https://rootlesscontaine.rs/
+  summary:
+    - >
+      RootlessKit creates Linux user, mount, and network namespaces so container
+      software can operate as an unprivileged user while reducing exposure of the host's
+      real root account.
+  timeline:
+    - >
+      2019: Podman adoption began with its rootless networking integration in the 1.8
+      development line.
+    - >
+      2022: The 1.x line established RootlessKit as a mature reusable component for
+      container engines and builders.
+  usage:
+    - >
+      A direct invocation such as `rootlesskit bash` starts a process that appears as
+      UID 0 inside its user namespace without granting host-root access.
+    - >
+      Container-oriented invocations commonly combine copy-up mounts, a network driver
+      such as slirp4netns, and port publication options.
+    - >
+      The host must normally allocate subordinate UID and GID ranges in `/etc/subuid`
+      and `/etc/subgid`; these are host security configuration files, not credentials.
+related-packages:
+  - id: brew:slirp4netns
+    reason: >
+      Use slirp4netns with RootlessKit's `--net=slirp4netns` mode to provide user-mode
+      networking inside an unprivileged network namespace.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/rootless-containers/rootlesskit#readme
+      - https://github.com/rootless-containers/slirp4netns#readme
+  - id: brew:nerdctl
+    reason: >
+      nerdctl uses RootlessKit in its documented rootless containerd setup, pairing a
+      Docker-compatible CLI with RootlessKit-managed namespaces and networking.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/containerd/nerdctl/blob/main/docs/rootless.md
+      - https://github.com/rootless-containers/rootlesskit#readme
+  - id: brew:buildkit
+    reason: BuildKit uses RootlessKit to run image-building workloads without host-root privileges.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/moby/buildkit/blob/master/docs/rootless.md
+      - https://github.com/rootless-containers/rootlesskit#readme
 tags:
   - cli
   - containers
@@ -69,12 +121,9 @@ provenance:
       Official GitHub repository README contains setup, usage, CLI options, and links to
       additional documents; the repository includes an official docs directory.
   history-sources:
-    - https://github.com/rootless-containers/rootlesskit
-    - https://docs.docker.com/engine/security/rootless/
-    - https://rootlesscontaine.rs/getting-started/docker/
-    - https://github.com/containerd/nerdctl/blob/main/docs/rootless.md
-    - https://github.com/moby/buildkit/blob/master/docs/rootless.md
-    - https://formulae.brew.sh/formula/rootlesskit
+    - https://github.com/rootless-containers/rootlesskit#readme
+    - https://github.com/rootless-containers/rootlesskit/tree/master/docs
+    - https://rootlesscontaine.rs/
   repo-sources:
     - >
       source_facts.repo is already populated, so repo enrichment was intentionally not
