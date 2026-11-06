@@ -8,30 +8,52 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    RTMPDump is a Flash-video-era toolkit for Real Time Messaging Protocol streams. The
-    MPlayer-hosted project page credits Andrej Stepanchuk for 2009 and Howard Chu for
-    2010-2011 work, and describes support for plain RTMP as well as tunneled, encrypted,
-    and TLS variants such as rtmpt, rtmpe, rtmpte, and rtmps. The package combines the
-    rtmpdump client with helper programs such as rtmpgw, rtmpsrv, and rtmpsuck, plus
-    librtmp for programmatic RTMP access.
-  - >
-    Its history is tied to the legal and packaging friction around downloading Flash
-    streams. In 2009 Adobe sent a DMCA takedown notice concerning the SourceForge-hosted
-    project; later summaries record SourceForge removal and MPlayer hosting from
-    November 2009 onward. The surviving distribution model reflects that move: the
-    upstream page points users at the FFmpeg git host, while Unix package ecosystems
-    ship either the command-line tools as rtmpdump or the library as
-    librtmp/librtmp-dev.
-  - >
-    Practitioners used rtmpdump to behave like a Flash video client, negotiate the RTMP
-    connection, and write the media stream to a file, usually FLV. The companion tools
-    mattered because many sites required application names, playpaths, authentication
-    tokens, SWF verification data, or values learned by observing a real player
-    connection; rtmpsrv and rtmpsuck helped discover those parameters and feed them back
-    into rtmpdump. Its ecosystem role diminished as web video delivery moved toward
-    HTTP-based streaming, but it remains part of legacy RTMP capture, testing, and
-    library stacks where RTMP endpoints still exist.
+  adoption-history:
+    - >
+      RTMPDump was distributed as both command-line programs and the reusable librtmp
+      library. The supplied package facts record packaging across Homebrew, Alpine,
+      Debian/Ubuntu, Fedora, Arch, Nix, MacPorts, and Scoop.
+  package-nerd-significance:
+    - >
+      RTMPDump became a characteristic package-manager utility for inspecting, saving,
+      relaying, and serving RTMP streams. Its separate librtmp component also made it
+      infrastructure consumed by other multimedia software.
+  project-history:
+    - >
+      RTMPDump emerged as a toolkit for the family of Real-Time Messaging Protocol
+      transports, including encrypted, tunneled, and TLS variants. Its official site
+      credits Andrej Stepanchuk for the 2009 work and Howard Chu for development during
+      2010–2011.
+  related-projects:
+    - >
+      The distribution combines the rtmpdump downloader with rtmpgw, rtmpsrv, rtmpsuck,
+      and librtmp, covering client, gateway, server, interception, and library use
+      cases.
+  sources:
+    - https://rtmpdump.mplayerhq.hu/
+    - https://rtmpdump.mplayerhq.hu/librtmp.3.html
+    - https://rtmpdump.mplayerhq.hu/rtmpdump.1.html
+    - source_facts.package-manager
+  summary:
+    - >
+      RTMPDump is a command-line toolkit and client library for working with RTMP media
+      streams.
+  timeline:
+    - "2009: Andrej Stepanchuk's RTMPDump work is credited by the official project."
+    - '2010–2011: Howard Chu continued development of the toolkit.'
+    - >
+      2012: The official project announced the 2.4 release and later documented
+      development snapshots beyond it.
+  usage:
+    - >
+      Use `rtmpdump` to connect to an RTMP-family URL and write the media stream to a
+      file or standard output. The companion programs can relay streams, expose a local
+      server, or observe RTMP sessions.
+    - >
+      Applications can use librtmp directly to open and read RTMP-family streams. Some
+      services require explicit application, play-path, authentication, or connection
+      parameters when these cannot be inferred from the URL.
+related-packages: []
 tags:
   - cli
   - downloader
@@ -60,11 +82,9 @@ provenance:
       project documentation index.
   history-sources:
     - https://rtmpdump.mplayerhq.hu/
-    - https://rtmpdump.mplayerhq.hu/rtmpdump.1.html
     - https://rtmpdump.mplayerhq.hu/librtmp.3.html
-    - https://en.wikipedia.org/wiki/RTMPDump
-    - https://github.com/mstorsjo/rtmpdump/blob/master/README
-    - https://formulae.brew.sh/formula/rtmpdump
+    - https://rtmpdump.mplayerhq.hu/rtmpdump.1.html
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo is empty; official homepage gives the source clone URL
@@ -82,6 +102,6 @@ category-path:
   - download
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high

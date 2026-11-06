@@ -10,32 +10,94 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Rubber Band Library is Chris Cannam's audio time-stretching and pitch-shifting
-    library and utility, published by Particular Programs Ltd under the Breakfast Quay
-    name. The source mirror identifies it as copyright 2007-2024 and describes the
-    central goal: changing the tempo and pitch of an audio recording independently. The
-    project is packaged both as a C++ library for application developers and as
-    command-line tools named rubberband and rubberband-r3.
-  - >
-    The library occupies a practical middle ground in the audio ecosystem: portable,
-    source-available, and usable in real-time or offline applications, but with
-    licensing that matters. The project home page describes it as GPL open source and
-    requires a commercial license for proprietary commercial distribution. The source
-    tree includes the library, the command-line utility, LADSPA and LV2 pitch-shifter
-    plugins, a Vamp analysis plugin, C bindings, and a .NET interface. Distribution
-    packages often split along those use cases, for example librubberband-dev on Debian
-    and Ubuntu, rubberband on Homebrew, and plugin packages in some Linux distributions.
-  - >
-    Its adoption is visible through integrations rather than a single flagship
-    application. The project integration notes point to Sonic Visualiser, Ardour,
-    SooperLooper, and Android examples; FFmpeg exposes an optional rubberband audio
-    filter when built with librubberband; GStreamer documents a LADSPA Rubber Band
-    stereo pitch shifter. Practitioners choose between offline and real-time processing,
-    then tune engine and quality options: R2 is the faster compatibility engine, R3 is
-    the finer higher-CPU engine introduced with the 3.0 generation, and the command-line
-    tool accepts direct tempo, duration, pitch, formant, timemap, and pitch-map
-    controls.
+  adoption-history:
+    - >
+      Rubber Band is distributed as a C++ library, command-line utility, and plugin
+      code, allowing adoption both by application developers and shell-oriented audio
+      users. Upstream publishes desktop and mobile integration guidance and identifies
+      commercial licensing across many countries.
+    - >
+      The supplied package facts show broad availability across Homebrew, Alpine,
+      Debian/Ubuntu, Fedora, Arch, Nix, MacPorts, and Scoop, including
+      development-library and audio-plugin package variants.
+  package-nerd-significance:
+    - >
+      Rubber Band is both an end-user CLI and a reusable DSP dependency. Package builds
+      may expose the library, command-line front ends, LADSPA/LV2 plugins, and optional
+      FFT or resampling backends, while downstream applications can embed it for offline
+      or real-time processing.
+    - >
+      Its long API and ABI compatibility record is valuable to distributions and audio
+      applications. The R2-versus-R3 quality and CPU tradeoff also gives package users a
+      meaningful choice between compatibility, performance, and fidelity.
+  project-history:
+    - >
+      Breakfast Quay released Rubber Band 1.0 in December 2007 as a time-stretching and
+      pitch-shifting library with sample-accurate multithreaded offline processing,
+      lock-free real-time streaming, a command-line utility, and a LADSPA plugin.
+    - >
+      Subsequent releases added formant preservation, key-frame time mapping,
+      stereo-channel controls, additional platforms, a unified GPL/commercial codebase,
+      and long-lived API and ABI compatibility. Version 3 introduced the higher-quality
+      R3 engine alongside the established R2 engine, and version 4 added a simplified
+      live pitch-shifting API.
+  related-projects:
+    - >
+      Upstream publishes plugin, Qt, iOS, and Android examples and points to
+      integrations in Sonic Visualiser, Ardour, and SooperLooper. FFmpeg also exposes
+      librubberband through its `rubberband` audio filter.
+  sources:
+    - https://breakfastquay.com/news.html
+    - https://breakfastquay.com/rubberband/
+    - https://breakfastquay.com/rubberband/documentation.html
+    - https://breakfastquay.com/rubberband/integration.html
+    - https://ffmpeg.org/ffmpeg-filters.html
+    - source_facts.package-manager
+  summary:
+    - >
+      Rubber Band Library is a C++ library and command-line utility for independently
+      changing audio tempo and pitch in offline or real-time workflows.
+  timeline:
+    - '2007: Rubber Band 1.0 introduced the library, command-line utility, and LADSPA plugin.'
+    - >
+      2012: Version 1.8 unified the GPL and commercial codebases and expanded platform
+      support.
+    - '2022: Version 3.0 introduced the higher-quality R3 processing engine.'
+    - '2024: Version 4.0 added the simplified RubberBandLiveShifter pitch-shifting API.'
+  usage:
+    - >
+      The command-line utility processes an input audio file into an output file using a
+      requested duration, tempo ratio, pitch offset, or frequency ratio. Time maps and
+      pitch maps support planned changes through a recording.
+    - >
+      Library users choose offline or real-time processing and the R2/Faster or R3/Finer
+      engine. Offline stretching can use a two-pass study/process workflow for exact
+      timing; real-time integrations must account for buffering, available output, start
+      padding, and processing delay.
+    - >
+      Use `rubberband-r3` or the fine-engine option when higher quality justifies
+      greater CPU use. Formant preservation is useful when pitch-shifting vocals or
+      instruments whose recognizable timbre should remain stable.
+related-packages:
+  - id: brew:ffmpeg
+    reason: >
+      Install FFmpeg alongside Rubber Band when tempo and pitch processing must be
+      applied inside a larger decode, filter, and encode pipeline; FFmpeg's documented
+      `rubberband` filter uses librubberband directly.
+    rel: adjacent_workflow
+    sources:
+      - https://ffmpeg.org/ffmpeg-filters.html
+      - https://breakfastquay.com/rubberband/
+  - id: brew:sox
+    reason: >
+      Choose SoX for a broad shell-oriented audio conversion and effects suite that
+      includes tempo and pitch operations; choose Rubber Band when the specialized
+      library API, real-time mode, or its R2/R3 stretching engines are required.
+    rel: alternative
+    sources:
+      - https://sourceforge.net/p/sox/code/ci/master/tree/sox.1
+      - https://breakfastquay.com/rubberband/
+      - https://breakfastquay.com/rubberband/code-doc/index.html
 category: media
 package-manager:
   apk: rubberband

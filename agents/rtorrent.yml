@@ -10,29 +10,85 @@ config-file-location:
     - ~/.rtorrent.rc
 credentials-file-location: null
 history:
-  - >
-    rTorrent is Jari Sundell's ncurses BitTorrent client built on the
-    libTorrent-rakshasa C++ library, separate from Arvid Norberg's libtorrent project.
-    Public summaries place its first release in January 2005, and early manual pages
-    from FreeBSD and Solaris-era packaging already describe the same identity: a
-    terminal BitTorrent client written in C++ with emphasis on speed and efficiency
-    while exposing features normally associated with graphical clients.
-  - >
-    The client found its niche among Unix users who wanted long-lived torrent sessions
-    without a desktop GUI. The user guide and man pages center the workflow around
-    adding torrent files or URLs, starting, stopping, deleting, throttling, navigating
-    torrent, peer, file, and tracker views, and keeping state in a session directory.
-    Packaging in Debian, Ubuntu, FreeBSD ports, Homebrew, MacPorts, Nix, Arch, Fedora,
-    Alpine, and openSUSE reflects that role as a headless or terminal-first system
-    package rather than an application-store desktop client.
-  - >
-    In practice, rTorrent is often run under screen, tmux, dtach, or daemon-style
-    supervision on servers and seedboxes. XML-RPC over SCGI made it scriptable and
-    enabled web front ends and automation around watch directories, ratio handling,
-    session persistence, and remote management. That combination of ncurses UI,
-    persistent session files, and RPC control made rTorrent a durable building block for
-    operators who care more about unattended seeding and predictable resource use than a
-    graphical torrent interface.
+  adoption-history:
+    - >
+      The official wiki documents rTorrent and its matching libtorrent-rakshasa library
+      in numerous Linux and BSD distributions, Nixpkgs, Homebrew, and other ports
+      collections. Its terminal interface and daemon/RPC modes made it especially common
+      on remote servers and seedboxes.
+  package-nerd-significance:
+    - >
+      rTorrent occupies the high-control terminal-client niche in BitTorrent packaging.
+      Package maintainers must keep it synchronized with the matching
+      libtorrent-rakshasa release, which upstream explicitly distinguishes from
+      libtorrent-rasterbar.
+    - >
+      Its programmable configuration, watch directories, session persistence,
+      scheduling, and RPC interfaces reward careful configuration and have supported a
+      wider ecosystem of remote interfaces and automation.
+  project-history:
+    - >
+      rTorrent is an ncurses BitTorrent client built on libtorrent-rakshasa and
+      maintained by Jari Sundell under the rakshasa identity. Upstream describes it as a
+      command-line client designed for high performance.
+    - >
+      The project grew beyond its interactive terminal UI to support saved sessions,
+      extensive scheduling and scripting, SCGI/XML-RPC control, and a built-in daemon
+      mode. Development follows the companion libtorrent project closely, and upstream
+      requires their versions to match.
+  related-projects:
+    - >
+      The official project family includes libtorrent-rakshasa, rtorrent-doc,
+      rtorrent-cli, rtgui, and deployment-related repositories. The wiki warns that
+      libtorrent-rakshasa is distinct from the unrelated libtorrent-rasterbar used by
+      other torrent clients.
+  sources:
+    - https://github.com/rakshasa/rtorrent
+    - https://github.com/rakshasa/rtorrent/releases
+    - https://github.com/rakshasa/rtorrent/wiki
+    - https://github.com/rakshasa/rtorrent/wiki/User-Guide
+  summary:
+    - >
+      rTorrent is a high-performance, ncurses-based BitTorrent client aimed at terminal
+      users, persistent server sessions, and programmable torrent workflows.
+  timeline:
+    - >
+      2000s: rTorrent established its ncurses client and closely coupled
+      libtorrent-rakshasa architecture.
+    - '2017: Upstream documentation identifies daemon mode as available in the 0.9.7 series.'
+    - '2024: Upstream resumed feature releases with rTorrent 0.10.0.'
+    - '2025–2026: Upstream continued active stable and development release series.'
+  usage:
+    - >
+      Run `rtorrent` for an interactive curses interface in a terminal, commonly under
+      tmux or screen. Torrents can be added from files or URLs and then started,
+      stopped, prioritized, inspected, or hash-checked from the keyboard.
+    - >
+      Configuration in `~/.rtorrent.rc` can establish session storage, download
+      directories, DHT and peer-exchange behavior, watch directories, schedules,
+      bandwidth limits, and SCGI/RPC access. RPC endpoints should not be exposed to
+      untrusted networks.
+related-packages:
+  - id: brew:transmission-cli
+    reason: >
+      Choose Transmission CLI for an easier multi-interface BitTorrent stack with a
+      supported remote client, headless daemon, and web UI; choose rTorrent for its
+      ncurses interface and deeply programmable configuration.
+    rel: alternative
+    sources:
+      - https://github.com/rakshasa/rtorrent
+      - https://github.com/transmission/transmission/blob/main/README.md
+      - https://transmissionbt.com/
+  - id: brew:aria2
+    reason: >
+      Choose aria2 when BitTorrent is one part of a lightweight multi-protocol download
+      workflow covering HTTP(S), FTP, SFTP, and Metalink; choose rTorrent for a
+      persistent, torrent-focused terminal session.
+    rel: alternative
+    sources:
+      - https://github.com/rakshasa/rtorrent
+      - https://aria2.github.io/
+      - https://aria2.github.io/manual/en/html/aria2c.html
 tags:
   - bittorrent
   - cli
@@ -59,13 +115,9 @@ provenance:
     - Official README directs users to the GitHub Wiki and User Guide for usage documentation.
   history-sources:
     - https://github.com/rakshasa/rtorrent
+    - https://github.com/rakshasa/rtorrent/releases
+    - https://github.com/rakshasa/rtorrent/wiki
     - https://github.com/rakshasa/rtorrent/wiki/User-Guide
-    - https://docs.oracle.com/cd/E86824_01/html/E54763/rtorrent-1.html
-    - >
-      https://man.freebsd.org/cgi/man.cgi?query=rtorrent&sektion=1&manpath=FreeBSD+6.0-RELEASE+and+Ports
-    - https://sourceforge.net/projects/rtorrent-bittorrent-cli.mirror/
-    - https://en.wikipedia.org/wiki/RTorrent
-    - https://formulae.brew.sh/formula/rtorrent
   repo-sources:
     - >
       source_facts.repo already contains https://github.com/rakshasa/rtorrent; per
@@ -82,6 +134,6 @@ category-path:
   - cli-client
 display-name-confidence: high
 docs-confidence: high
-history-confidence: medium
+history-confidence: high
 repo-confidence: high
 tags-confidence: high
