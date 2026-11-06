@@ -6,23 +6,66 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    SentencePiece originated at Google as a language-independent subword tokenizer and
-    detokenizer for neural text processing. The EMNLP 2018 system demonstration by Taku
-    Kudo and John Richardson described the key design choice: train subword models
-    directly from raw sentences instead of requiring a language-specific
-    pre-tokenization step.
-  - >
-    That raw-text design made SentencePiece a common fit for neural machine translation
-    and later fixed-vocabulary language-model pipelines. It implements subword
-    approaches such as byte-pair encoding and the unigram language model, and ships
-    open-source C++ and Python implementations under the Apache 2.0 license.
-  - >
-    Practitioners use the package through command-line tools such as spm_train,
-    spm_encode, and spm_decode, or through library bindings embedded in model-training
-    and inference stacks. Package managers expose it both as a CLI toolkit and as
-    development libraries, which is why it appears in Homebrew, Debian and Ubuntu
-    development packages, MacPorts, Nix, and Python-oriented distro packages.
+  adoption-history:
+    - >
+      SentencePiece became widely used infrastructure for neural text systems because
+      the same serialized model can provide reproducible tokenization across C++,
+      Python, and other environments. Google's T5 implementation uses SentencePiece
+      models, TensorFlow Text exposes a SentencepieceTokenizer, and Hugging Face
+      Transformers supports a SentencePiece backend for model tokenizers.
+  package-nerd-significance:
+    - >
+      SentencePiece helped normalize language-independent, lossless subword tokenization
+      trained directly from raw Unicode text. Its combination of standalone CLI tools,
+      C++ and Python APIs, BPE and unigram algorithms, self-contained model files, and
+      broad framework integration makes it foundational infrastructure for NLP and
+      large-language-model packaging.
+  project-history:
+    - >
+      Taku Kudo and John Richardson developed SentencePiece as a language-independent
+      subword tokenizer and detokenizer for neural text processing. Their 2018 EMNLP
+      system demonstration described direct training from raw sentences and open-source
+      C++ and Python implementations.
+    - >
+      The project implements both byte-pair encoding and unigram language-model
+      segmentation. It also supports reversible whitespace handling, subword
+      regularization, configurable normalization, special symbols, and self-contained
+      serialized models.
+  related-projects:
+    - TensorFlow Text provides a SentencepieceTokenizer backed by the SentencePiece library.
+    - >
+      Google Research's T5 implementation uses SentencePiece models to tokenize inputs
+      and decode outputs.
+    - >
+      Hugging Face Transformers provides a SentencePiece backend for model families
+      requiring SentencePiece tokenizers.
+  sources:
+    - https://aclanthology.org/D18-2012/
+    - https://github.com/google-research/text-to-text-transfer-transformer/blob/main/README.md
+    - https://google.github.io/sentencepiece/
+    - https://google.github.io/sentencepiece/doc/cli/
+    - https://huggingface.co/docs/transformers/main/fast_tokenizers
+    - https://www.tensorflow.org/text/api_docs/python/text/SentencepieceTokenizer
+  summary:
+    - >
+      SentencePiece is an unsupervised, language-independent subword tokenizer and
+      detokenizer for neural text-generation systems, supporting BPE and unigram models
+      trained directly from raw text.
+  timeline:
+    - >
+      2018: Kudo and Richardson presented SentencePiece at the EMNLP System
+      Demonstrations conference.
+    - >
+      Later adoption: TensorFlow Text, T5, Hugging Face Transformers, and other model
+      ecosystems integrated SentencePiece models or runtimes.
+  usage:
+    - >
+      Users train a tokenizer from a raw text corpus with `spm_train`, encode text into
+      pieces or integer IDs with `spm_encode`, reconstruct text with `spm_decode`,
+      normalize input with `spm_normalize`, and export vocabularies with
+      `spm_export_vocab`. The resulting `.model` file carries normalization, vocabulary,
+      and segmentation behavior for use during training and inference.
+related-packages: []
 tags:
   - ai
   - cli
@@ -52,8 +95,11 @@ provenance:
     - Official Google GitHub README is the primary documentation surface for SentencePiece.
   history-sources:
     - https://aclanthology.org/D18-2012/
-    - https://github.com/google/sentencepiece
-    - https://formulae.brew.sh/formula/sentencepiece
+    - https://github.com/google-research/text-to-text-transfer-transformer/blob/main/README.md
+    - https://google.github.io/sentencepiece/
+    - https://google.github.io/sentencepiece/doc/cli/
+    - https://huggingface.co/docs/transformers/main/fast_tokenizers
+    - https://www.tensorflow.org/text/api_docs/python/text/SentencepieceTokenizer
   repo-sources:
     - >
       source_facts.repo is already set to https://github.com/google/sentencepiece, so
