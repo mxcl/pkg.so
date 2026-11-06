@@ -8,34 +8,76 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    SFCGAL is a geospatial C++ library built as a wrapper around CGAL, the Computational
-    Geometry Algorithms Library. Its stated goal is support for ISO 19107 and OGC Simple
-    Features Access 1.2 style 3D operations, with standard geometry types and operations
-    available through C and C++ APIs.
-  - >
-    The project filled a specific gap in the PostGIS and GIS stack: robust 2D and 3D
-    computational geometry using exact rational coordinate representations.
-    PostgreSQL/PostGIS material from 2013 discussed SFCGAL as an OGC Simple
-    Features-compliant framework on top of CGAL and as the basis of a PostGIS SFCGAL
-    branch; by the PostGIS 2.2 era, users were enabling it through the `postgis_sfcgal`
-    extension for functions such as straight skeletons and 3D operations.
-  - >
-    SFCGAL's practical surface area includes points, lines, polygons, triangulated
-    surfaces, polyhedral surfaces, geometry collections, and solids, plus operations
-    such as WKT/WKB-oriented interchange, intersection predicates, convex hulls,
-    tessellation, extrusion, area and distance computations, Minkowski sums, contour
-    offsets, and straight skeleton generation. In package terms, it is not usually an
-    end-user CLI despite shipping `sfcgal-config`; it is a compiled dependency that
-    backs spatial databases, GIS libraries, Python bindings, and specialist 3D
-    geospatial workflows.
-  - >
-    Adoption is visible through its integration points. The SFCGAL site names PostGIS
-    use of its C API; OSGeo describes integration with spatial databases and GIS
-    software such as PostGIS and GDAL; Oslandia describes use in PostGIS, GDAL, and
-    other libraries for complex calculations. The Homebrew formula reflects the
-    compiled-library nature of the package by depending on Boost, CGAL, GMP, and MPFR
-    and by providing bottles for macOS and Linux.
+  adoption-history:
+    - >
+      SFCGAL became part of the open-source geospatial stack through integrations rather
+      than as a standalone desktop application. PostGIS uses its C API, while official
+      project documentation also lists Python bindings, a QGIS processing plugin, and a
+      command-line operations tool.
+    - >
+      Its status as an OSGeo Community Project and packaging across Homebrew and several
+      Linux distributions reflect adoption as a reusable native geospatial component.
+  package-nerd-significance:
+    - >
+      SFCGAL is a specialist compiled dependency joining the CGAL computational-geometry
+      ecosystem to GIS software. Its mix of C++, exact-geometry dependencies, C
+      bindings, and 3D spatial operations makes it particularly relevant to maintainers
+      of geospatial dependency stacks.
+  project-history:
+    - >
+      SFCGAL was developed as a C++ wrapper around CGAL with the goal of supporting ISO
+      19107 and OGC Simple Features Access geometry operations in three dimensions.
+    - >
+      The project subsequently developed C and C++ APIs plus bindings and tools for
+      Python, QGIS, PostGIS, and direct command-line processing.
+  related-projects:
+    - CGAL supplies the computational-geometry foundation wrapped by SFCGAL.
+    - >
+      PostGIS uses SFCGAL's C API to expose selected 3D geometry operations in
+      PostgreSQL spatial databases.
+    - >
+      PySFCGAL, QSFCGAL, and SFCGALOP expose the library through Python, QGIS, and
+      command-line workflows.
+  sources:
+    - https://sfcgal.gitlab.io/SFCGAL/
+    - https://sfcgal.gitlab.io/SFCGAL/history/
+    - https://sfcgal.gitlab.io/SFCGAL/installation/
+  summary:
+    - >
+      SFCGAL is a C++ geospatial geometry library built around CGAL, focused on
+      standards-oriented two- and three-dimensional geometry types and operations.
+  timeline:
+    - >
+      Project origin: SFCGAL was created to bring CGAL-backed geometry operations to ISO
+      19107 and OGC Simple Features workflows.
+    - >
+      Later development: C and C++ APIs gained integrations with PostGIS, Python, QGIS,
+      and command-line tooling.
+    - 'Current governance: SFCGAL is recognized as an OSGeo Community Project.'
+  usage:
+    - >
+      Developers link SFCGAL's C or C++ API into spatial software; PostGIS users access
+      selected functions through the database extension. Related tools provide Python
+      bindings, QGIS processing algorithms, and terminal-based geometry conversion and
+      processing.
+related-packages:
+  - id: brew:cgal
+    reason: >
+      CGAL is the foundational C++ computational-geometry library that SFCGAL wraps, so
+      install it directly when standards-oriented geospatial geometry types and SFCGAL's
+      C API are unnecessary.
+    rel: adjacent_workflow
+    sources:
+      - https://sfcgal.gitlab.io/SFCGAL/
+      - https://www.cgal.org/
+  - id: brew:postgis
+    reason: >
+      PostGIS uses SFCGAL's C API to expose selected advanced 3D geometry functions
+      inside PostgreSQL spatial databases.
+    rel: adjacent_workflow
+    sources:
+      - https://sfcgal.gitlab.io/SFCGAL/
+      - https://postgis.net/docs/
 category: science
 package-manager:
   apk: sfcgal
