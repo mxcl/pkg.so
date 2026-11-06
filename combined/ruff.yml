@@ -15,39 +15,94 @@ config-file-location:
     - .ruff.toml
 credentials-file-location: null
 history:
-  - >
-    Ruff began in 2022 as Charlie Marsh's Rust-based answer to a long-standing Python
-    tooling problem: common linters, import sorters, formatters, and autofix tools were
-    valuable but slow when chained together on large repositories. The original project
-    announcement framed Ruff as proof that Python tooling could be much faster, and the
-    repository was created on August 9, 2022.
-  - >
-    The early adoption story was unusually fast for a linter. Within its first few
-    months, Ruff had hundreds of releases and was being adopted by prominent Python
-    projects and companies because it could move linting from a batch CI chore into an
-    interactive feedback loop. Astral was announced on April 18, 2023 to fund Ruff and
-    related high-performance Python developer tools.
-  - >
-    Ruff's ecosystem role expanded from linter into a consolidated quality tool. The
-    project reimplements rules from Pyflakes, pycodestyle, and many Flake8 plugins,
-    covers import sorting and pyupgrade-style fixes, and added a Black-compatible
-    formatter line in 2023. Later work included first-party editor integrations,
-    standalone installers, a language server, notebook support, and parser performance
-    work.
-  - >
-    The practical appeal is packaging as much Python code-quality behavior as possible
-    behind one fast binary. Projects commonly run `ruff check` and `ruff format`
-    locally, in pre-commit hooks, in editor save actions, and in CI. Configuration lives
-    in `pyproject.toml`, `ruff.toml`, or `.ruff.toml`, so it fits Python's packaging
-    conventions while also supporting Homebrew, PyPI, conda-forge, standalone
-    installers, and other package managers.
-  - >
-    For maintainers, Ruff often replaces a stack of Flake8 plus plugins, isort,
-    pydocstyle, pyupgrade, autoflake, and Black-compatible formatting. That replacement
-    role explains why package managers and editor integrations matter: a single `ruff`
-    executable gives teams linting, autofix, import organization, formatting, and fast
-    incremental checks without requiring each developer to install and coordinate a long
-    Python toolchain.
+  adoption-history:
+    - >
+      Ruff saw rapid adoption after its 2022 introduction. Astral reported in April 2023
+      that projects including Airflow, FastAPI, Pandas, and SciPy, along with a range of
+      companies, had adopted it. Its compatibility with familiar Flake8 rule codes and
+      Black-style formatting lowered migration costs.
+  package-nerd-significance:
+    - >
+      Ruff consolidated several traditionally separate Python quality tools into one
+      Rust binary. Package-tooling enthusiasts value its speed, first-party
+      reimplementations of hundreds of lint rules, safe-fix model, unified
+      configuration, formatter, editor support, and straightforward CI and pre-commit
+      integration.
+  project-history:
+    - >
+      Charlie Marsh introduced Ruff in August 2022 to test whether Python linting could
+      be made substantially faster through a Rust implementation. Astral was formed in
+      2023 to continue Ruff's development and build related high-performance Python
+      tooling.
+    - >
+      Ruff expanded beyond linting with a Black-compatible formatter announced in
+      October 2023. The project subsequently developed an integrated language server and
+      its own Python parser while retaining its command-line and editor workflows.
+  related-projects:
+    - >
+      Ruff deliberately covers tasks associated with Flake8 and many plugins, Black,
+      isort, pyupgrade, pydocstyle, and autoflake. Astral also maintains
+      `ruff-pre-commit` for running Ruff as repository hooks.
+  sources:
+    - https://astral.sh/blog/announcing-astral-the-company-behind-ruff
+    - https://astral.sh/blog/ruff
+    - https://astral.sh/blog/the-ruff-formatter
+    - https://docs.astral.sh/ruff/formatter/
+    - https://docs.astral.sh/ruff/integrations/
+    - https://docs.astral.sh/ruff/linter/
+  summary:
+    - >
+      Ruff is a high-performance Python linter and formatter written in Rust, with
+      automatic fixes, import sorting, editor support, and integrations for common
+      development automation systems.
+  timeline:
+    - '2022: Ruff was introduced as a high-performance Python linter.'
+    - "2023: Astral was formed to continue Ruff's development."
+    - "2023: Ruff's Black-compatible formatter entered beta."
+    - '2024: Ruff adopted a hand-written recursive-descent Python parser.'
+  usage:
+    - >
+      Use `ruff check` to lint files or directories, `ruff check --fix` to apply
+      eligible fixes, and `ruff format` to format source. Configuration can live in
+      `pyproject.toml`, `ruff.toml`, or `.ruff.toml`; Ruff discovers the nearest
+      applicable project configuration and also supports a platform-specific user
+      configuration.
+related-packages:
+  - id: brew:black
+    reason: >
+      Choose Black when a dedicated reference implementation of Black's formatting style
+      is preferred; Ruff's formatter is a faster, near-compatible replacement with a few
+      documented differences.
+    rel: alternative
+    sources:
+      - https://docs.astral.sh/ruff/faq/#how-does-ruffs-formatter-compare-to-black
+      - https://black.readthedocs.io/en/stable/
+  - id: brew:flake8
+    reason: >
+      Choose Flake8 when the workflow depends on third-party Flake8 plugins that Ruff
+      has not reimplemented; Ruff otherwise targets drop-in replacement of Flake8 for
+      Python 3 projects with few plugins.
+    rel: alternative
+    sources:
+      - https://docs.astral.sh/ruff/faq/#how-does-ruffs-linter-compare-to-flake8
+      - https://flake8.pycqa.org/en/latest/
+  - id: brew:isort
+    reason: >
+      Choose isort for a dedicated import-sorting workflow or behavior outside Ruff's
+      near-equivalent Black-profile implementation; Ruff can consolidate import sorting
+      with linting and formatting.
+    rel: alternative
+    sources:
+      - https://docs.astral.sh/ruff/faq/#how-does-ruffs-import-sorting-compare-to-isort
+      - https://pycqa.github.io/isort/
+  - id: brew:pre-commit
+    reason: >
+      pre-commit can run Ruff's official lint and formatting hooks before changes are
+      committed, including applying fixes and then formatting in the documented order.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.astral.sh/ruff/integrations/#pre-commit
+      - https://pre-commit.com/
 category: developer-tools
 package-manager:
   apk: py3-ruff

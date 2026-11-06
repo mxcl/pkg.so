@@ -7,37 +7,56 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    ruby@3.2 is Homebrew's versioned package for the Ruby 3.2 release line. It inherits
-    the broader Ruby lineage: Matsumoto began Ruby in 1993 as a genuine object-oriented
-    scripting language influenced by Perl, Smalltalk, Eiffel, Ada, and Lisp, and Ruby
-    0.95 was posted to Japanese domestic newsgroups in December 1995. The language grew
-    from Japanese mailing lists and early books into a global web-development ecosystem,
-    especially after Rails made Ruby a mainstream choice for database-backed web
-    applications.
-  - >
-    Ruby 3.2.0 was released on 25 December 2022. Its release notes describe several
-    runtime and tooling milestones: initial WASI-based WebAssembly support for CRuby,
-    YJIT becoming non-experimental, broad YJIT support for x86-64 and arm64/aarch64 Unix
-    platforms, lower JIT memory overhead, improved regular-expression matching to
-    mitigate common ReDoS cases, Bundler 2.4 using the PubGrub resolver, and updated
-    default and bundled gems including RubyGems, Bundler, RBS, TypeProf, debug, and
-    syntax_suggest.
-  - >
-    For practitioners, the 3.2 line is a compatibility target as much as a language
-    release. Teams pin it in .ruby-version, Gemfile ruby declarations, CI matrices,
-    Docker images, and deployment stacks when an application or gem has been validated
-    on Ruby 3.2 but has not moved to a later interpreter. Version managers such as
-    rbenv, ruby-build, ruby-install, asdf, and mise install the same line from upstream
-    source or packaged metadata, while Homebrew offers a keg-only formula for users who
-    want that minor line available beside other Rubies.
-  - >
-    Homebrew's ruby@3.2 formula packages the 3.2 line separately from the unversioned
-    ruby formula. The formula page marks it as keg-only, provides bottles for supported
-    macOS and Linux targets, lists dependencies such as libyaml, OpenSSL, readline, and
-    build tools, and places gem-installed executables under a RubyGems path ending in
-    3.2.0. That layout lets package users opt into Ruby 3.2 explicitly without having it
-    shadow Homebrew's primary ruby formula.
+  adoption-history:
+    - >
+      Ruby attracted an international community after its 1995 public release and
+      reached broad acceptance by 2006, aided substantially by Ruby on Rails. The
+      packaged runtime also supplies the `gem`, `bundle`, `irb`, and `rake` commands
+      that define much of Ruby's package and development workflow.
+  package-nerd-significance:
+    - >
+      Ruby 3.2 is a preserved release line for applications and gems that have not moved
+      to newer Ruby branches. It is notable for introducing the immutable `Data` class
+      and for shipping Bundler 2.4 with the PubGrub dependency resolver.
+  project-history:
+    - >
+      Yukihiro Matsumoto conceived Ruby in 1993 and released it publicly in 1995,
+      combining object-oriented ideas with scripting-language practicality. Ruby 3.2.0
+      was released on 25 December 2022 as one of Ruby's annual Christmas releases.
+  related-projects:
+    - >
+      RubyGems provides Ruby's `gem` package command, Bundler manages application
+      dependency sets, and Ruby on Rails was a major driver of Ruby adoption.
+  sources:
+    - https://www.ruby-lang.org/en/about/
+    - https://www.ruby-lang.org/en/documentation/faq/1/
+    - https://www.ruby-lang.org/en/news/2022/12/25/ruby-3-2-0-released/
+    - source_facts.executables
+  summary:
+    - >
+      Ruby 3.2 is a versioned release line of Ruby, an interpreted, object-oriented
+      programming language used for application development, web software, scripting,
+      and system automation.
+  timeline:
+    - '1993: Yukihiro Matsumoto began designing Ruby.'
+    - '1995: Ruby was released publicly.'
+    - '2006: Ruby achieved broad international acceptance.'
+    - '2022: Ruby 3.2.0 was released.'
+  usage:
+    - >
+      Run programs with `ruby`, experiment interactively with `irb`, install libraries
+      with `gem`, and manage an application's dependency set with Bundler's `bundle`
+      command. The versioned formula is useful when software explicitly requires the 3.2
+      language and extension ABI line.
+related-packages:
+  - id: brew:jruby
+    reason: >
+      Choose JRuby when Ruby code needs to run on the JVM or interoperate directly with
+      Java libraries; Ruby 3.2 supplies the standard CRuby implementation instead.
+    rel: alternative
+    sources:
+      - https://www.jruby.org/
+      - https://github.com/ruby/ruby#readme
 tags:
   - cli
   - interpreter
@@ -54,12 +73,10 @@ provenance:
       official Ruby documentation index and Ruby 3.2 reference:
       https://www.ruby-lang.org/en/documentation/ and https://docs.ruby-lang.org/en/3.2/
   history-sources:
-    - https://www.ruby-lang.org/en/documentation/faq/1/
     - https://www.ruby-lang.org/en/about/
+    - https://www.ruby-lang.org/en/documentation/faq/1/
     - https://www.ruby-lang.org/en/news/2022/12/25/ruby-3-2-0-released/
-    - https://www.ruby-lang.org/en/downloads/releases/
-    - https://www.ruby-lang.org/en/libraries/
-    - https://formulae.brew.sh/formula/ruby@3.2
+    - source_facts.executables
   repo-sources:
     - >
       official Ruby Core page and cgit repository identify ruby.git as Ruby source:
