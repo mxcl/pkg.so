@@ -15,35 +15,69 @@ config-file-location:
     - '%APPDATA%\sapling\sapling.conf'
 credentials-file-location: null
 history:
-  - >
-    Sapling is Meta's source-control client for large repositories. Meta's launch
-    article says the company spent ten years building it before open-sourcing the client
-    in 2022, and the Sapling docs describe the original motivation as making Meta's
-    monorepo scale under engineering growth that public source-control systems could not
-    handle at that size.
-  - >
-    The project began as an extension or variant of Mercurial, then diverged into a
-    separate system with new storage formats, wire protocols, algorithms, and behaviors.
-    Its own documentation still explains the lineage by comparing Sapling with both Git
-    and Mercurial: it remains distributed and commit-graph based, but it avoids named
-    local branches as the main unit of work, has no staging area, fetches some data on
-    demand, records commit mutation history, and treats stacked-commit editing as a
-    first-class workflow.
-  - >
-    Sapling's ecosystem role is unusual: it is both an internal-scale SCM system and a
-    Git-compatible client for public hosting workflows. Meta describes it as used for
-    its large monorepo, while the open client can clone and interact with Git
-    repositories and GitHub. The companion ReviewStack demo shows the intended workflow
-    bias: engineers work in stacks of commits, submit each commit for review, and use a
-    UI designed to make overlapping pull requests easier to inspect.
-  - >
-    Practitioners use the `sl` command as a Git-adjacent daily driver: clone, commit,
-    amend, rebase, navigate a smartlog, repair mistakes with explicit undo commands, and
-    submit GitHub pull requests from a stack. Packaging reflects that hybrid position.
-    Homebrew ships `sapling` as a source-control client with dependencies such as
-    Python, Rust, Node, OpenSSL, libssh2, and GitHub CLI support, while the executable
-    name `sl` can conflict with the older novelty `sl` package in several package
-    ecosystems.
+  adoption-history:
+    - >
+      Sapling powers Meta's large monorepo. The open-source client also works with Git
+      repositories and GitHub, giving it a path into conventional hosted-source
+      workflows without requiring Sapling's internal server infrastructure.
+  package-nerd-significance:
+    - >
+      Sapling is notable for carrying lessons from a very large Mercurial-derived
+      monorepo into an open-source, Git-compatible client. Its smartlog, mutation
+      tracking, undo facilities, and first-class stacked-commit operations explore a
+      markedly different command-line model from Git.
+  project-history:
+    - >
+      Sapling began at Meta around 2012 as an effort to scale the company's monorepo. It
+      started as an extension of Mercurial but evolved into a separate source-control
+      system with new storage formats, wire protocols, algorithms, and behavior.
+    - >
+      Meta open-sourced the Sapling client in November 2022 after roughly ten years of
+      internal development. The publicly available client emphasizes usability and
+      scale, while some server and virtual-filesystem capabilities described by Meta
+      were initially internal-only.
+  related-projects:
+    - >
+      Mercurial supplied Sapling's original technical lineage and influenced its
+      commit-mutation model. Git is the principal interoperability target for the public
+      client, while ReviewStack demonstrates Sapling's stacked-commit review workflow
+      for GitHub pull requests.
+  sources:
+    - https://engineering.fb.com/2022/11/15/open-source/sapling-source-control-scalable/
+    - https://sapling-scm.com/docs/introduction/
+    - https://sapling-scm.com/docs/introduction/differences-git/
+    - https://sapling-scm.com/docs/introduction/getting-started/
+  summary:
+    - >
+      Sapling is Meta's open-source source-control client, designed for usable
+      day-to-day workflows and repositories at monorepo scale.
+  timeline:
+    - 'Circa 2012: Development began at Meta as a Mercurial-based monorepo-scaling initiative.'
+    - '2022-11-15: Meta announced and open-sourced the Sapling client.'
+  usage:
+    - >
+      Developers use the `sl` command to clone repositories, inspect the smartlog,
+      commit, amend, rebase, recover from mistakes, edit stacks, and submit GitHub pull
+      requests. It can operate on Git repositories, and its getting-started workflow
+      recommends GitHub CLI for GitHub authentication.
+related-packages:
+  - id: brew:git
+    reason: >
+      Choose Git for the ubiquitous native Git workflow and staging-area model; choose
+      Sapling when its smartlog, mutation tracking, undo commands, and stacked-commit
+      workflow are more useful.
+    rel: alternative
+    sources:
+      - https://sapling-scm.com/docs/introduction/differences-git/
+      - https://git-scm.com/docs
+  - id: brew:mercurial
+    reason: >
+      Choose Mercurial for the established DVCS from which Sapling originated; choose
+      Sapling for Meta's divergent scalability work and built-in Git interoperability.
+    rel: alternative
+    sources:
+      - https://engineering.fb.com/2022/11/15/open-source/sapling-source-control-scalable/
+      - https://www.mercurial-scm.org/
 tags:
   - cli
   - git
@@ -61,10 +95,8 @@ provenance:
   history-sources:
     - https://engineering.fb.com/2022/11/15/open-source/sapling-source-control-scalable/
     - https://sapling-scm.com/docs/introduction/
-    - https://sapling-scm.com/docs/introduction/differences-hg/
     - https://sapling-scm.com/docs/introduction/differences-git/
     - https://sapling-scm.com/docs/introduction/getting-started/
-    - https://formulae.brew.sh/formula/sapling
   repo-sources:
     - >
       source_facts.repo already contains the official repository, so repo is null per

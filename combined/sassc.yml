@@ -7,28 +7,69 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    SassC is the C command-line driver for LibSass, the C/C++ implementation of Sass. It
-    was developed by Aaron Leung, Hampton Catlin, Marcel Greter, and Michael Mifsud,
-    with initial work by Leung and Catlin supported by Moovweb. Its role was
-    deliberately small: turn LibSass from an embeddable compiler library into a
-    standalone `sassc` executable that operating-system package managers could build and
-    ship.
-  - >
-    The tool became useful during the LibSass era because it gave build systems a fast
-    native Sass compiler without requiring Ruby Sass. It also formed part of the larger
-    wrapper ecosystem around LibSass: the Sass project listed SassC alongside wrappers
-    for Node, Python, Ruby, Go, Java, PHP, R, and other language communities.
-    Practitioners used it in Makefiles, distro build recipes, and asset pipelines where
-    a simple stdin/file-to-CSS compiler was easier to vendor than a language-specific
-    binding.
-  - >
-    SassC's distribution story is tightly tied to LibSass packaging. Homebrew packages
-    it as `sassc` with `libsass` as a dependency, while Linux distributions have shipped
-    it under the same executable name. After the Sass project deprecated LibSass and
-    SassC, and after LibSass reached end of life in October 2025, SassC remained mainly
-    a compatibility tool for legacy asset pipelines rather than the recommended Sass
-    implementation.
+  adoption-history:
+    - >
+      SassC made LibSass available as a standalone native executable that
+      operating-system package managers and build recipes could ship without a Ruby
+      runtime. It became part of a wider ecosystem of LibSass wrappers for many
+      programming languages.
+    - >
+      The Sass team deprecated LibSass and its wrappers in 2020, recommending Dart Sass
+      for new work. LibSass reached end of life in October 2025, leaving SassC primarily
+      as a compatibility tool for legacy pipelines.
+  package-nerd-significance:
+    - >
+      SassC represents the native-compiler phase of Sass packaging: a small C driver
+      turned an embeddable C/C++ implementation into a conventional Unix-style
+      executable. Its later deprecation also illustrates the maintenance and
+      language-compatibility costs of distributing multiple compiler implementations.
+  project-history:
+    - >
+      SassC was developed as the command-line driver for LibSass by Aaron Leung, Hampton
+      Catlin, Marcel Greter, and Michael Mifsud. Initial work by Leung and Catlin was
+      supported by Moovweb.
+    - >
+      The project intentionally remained a thin wrapper around LibSass, producing an
+      executable suitable for installation and packaging across operating systems. Its
+      lifecycle consequently followed LibSass's deprecation and eventual end of life.
+  related-projects:
+    - >
+      LibSass is the compiler library wrapped by SassC. Dart Sass is the primary Sass
+      implementation and the official migration destination for SassC users.
+  sources:
+    - https://github.com/sass/sassc#readme
+    - https://sass-lang.com/blog/libsass-is-deprecated/
+    - https://sass-lang.com/blog/libsass-is-end-of-life/
+    - https://sass-lang.com/libsass/
+  summary:
+    - >
+      SassC is the now-end-of-life C command-line driver for LibSass, historically used
+      to compile Sass without the Ruby implementation.
+  timeline:
+    - >
+      2020-10-26: The Sass team deprecated LibSass and its wrappers and recommended
+      migration to Dart Sass.
+    - >
+      2025-10-23: LibSass reached end of life, ending future updates to the compiler
+      beneath SassC.
+    - '2025-10-24: The official SassC repository was archived.'
+  usage:
+    - >
+      SassC accepts Sass input from a file or standard input and emits compiled CSS,
+      making it suitable for Makefiles, distribution build recipes, and older asset
+      pipelines. New and actively maintained projects should use Dart Sass; its CLI
+      differs, so migration may require flag changes.
+related-packages:
+  - id: brew:dart-sass
+    reason: >
+      Dart Sass is the officially recommended replacement for end-of-life SassC and
+      supports current Sass and CSS features, although some CLI flags require migration
+      changes.
+    rel: alternative
+    sources:
+      - https://sass-lang.com/blog/libsass-is-deprecated/
+      - https://sass-lang.com/libsass/
+      - https://sass-lang.com/documentation/cli/dart-sass/
 category: developer-tools
 package-manager:
   apk: sassc
