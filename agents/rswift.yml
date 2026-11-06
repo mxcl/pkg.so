@@ -6,33 +6,66 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    R.swift is an iOS and Swift resource code generator from the mac-cain13/R.swift
-    repository, which GitHub records as created on 2014-12-11. Its core idea is to
-    replace stringly typed resource lookups with generated Swift symbols: images, fonts,
-    colors, localized strings, storyboards, segues, nibs, reusable cells, entitlements,
-    and Info.plist values become members of an R namespace that Xcode can autocomplete
-    and the Swift compiler can check.
-  - >
-    The project grew with the Swift application tooling ecosystem after Swift's
-    introduction. Its README highlights Mathijs Kadijk's September 2016 CocoaHeadsNL
-    presentation, which explained the move from plain string-based iOS resource code to
-    statically typed accessors. That framing made R.swift part of a broader iOS
-    practice: move asset catalog, storyboard, and localization mistakes from runtime
-    crashes or manual QA into compile-time feedback.
-  - >
-    Practitioners normally add R.swift to an Xcode build so the rswift executable
-    generates R.generated.swift before compilation. Older installation paths include
-    CocoaPods and manual downloaded binaries, while the README says R.swift 7 recommends
-    Swift Package Manager and Xcode build tool plugins. The CocoaPods instructions show
-    the earlier pattern of adding pod 'R.swift', inserting a Run Script phase before
-    Compile Sources, and ignoring generated Swift files in version control.
-  - >
-    Homebrew packages the command-line tool as rswift and lists an Xcode requirement,
-    reflecting its role as a macOS developer utility rather than a general Unix CLI. The
-    package has a larger adoption footprint than most small code generators because it
-    is tied to everyday iOS build pipelines: developers install it once, wire it into
-    Xcode or SwiftPM, and then use the generated R struct throughout application code.
+  adoption-history:
+    - >
+      R.swift was adopted in Swift application build pipelines as a way to replace
+      string-based resource lookup with compiler-checked APIs. Its official
+      documentation records a September 2016 CocoaHeadsNL presentation and recommends
+      Swift Package Manager and an Xcode build-tool plugin beginning with R.swift 7.
+    - >
+      Homebrew packages the `rswift` executable, while upstream also documents direct
+      Swift Package Manager integration with Xcode targets.
+  package-nerd-significance:
+    - >
+      R.swift is compiler-adjacent tooling: the installed generator affects source
+      emitted during a build, so teams care about pinning it consistently across
+      developer machines and continuous integration.
+    - >
+      It exemplifies a common Swift tooling pattern in which package managers distribute
+      a generator that converts project metadata into type-safe source code.
+  project-history:
+    - >
+      R.swift was created after Android's generated `R` class inspired Mathijs Kadijk to
+      apply the same idea to Swift projects. It inspects an Xcode project and generates
+      an `R` namespace containing typed references to linked resources.
+    - >
+      The project expanded beyond images to cover resources such as fonts, colors,
+      localized strings, storyboards, segues, nibs, reusable cells, entitlements, and
+      property-list values.
+  related-projects:
+    - >
+      SwiftGen is an officially acknowledged alternative. R.swift emphasizes inspecting
+      the Xcode project and staying close to Apple APIs, while SwiftGen scans configured
+      inputs and offers customizable templates.
+  sources:
+    - https://github.com/mac-cain13/R.swift#readme
+    - https://github.com/mac-cain13/R.swift/blob/main/Documentation/QandA.md
+    - source_facts.package-manager
+  summary:
+    - >
+      R.swift is a Swift resource-code generator that turns application resources into
+      typed, autocompleted, compile-time-checked APIs.
+  timeline:
+    - '2016: R.swift was presented at the September CocoaHeadsNL meetup.'
+    - 'R.swift 7: Swift Package Manager became the recommended installation method.'
+  usage:
+    - >
+      Developers add R.swift to an Xcode target as a Swift Package Manager dependency
+      and enable its build-tool plugin. Each build inspects resources linked to the
+      target and generates typed Swift references.
+    - >
+      The project does not document a general user configuration or credentials file;
+      behavior is controlled through Xcode integration and generator options.
+related-packages:
+  - id: brew:swiftgen
+    reason: >
+      Choose SwiftGen when you want explicitly configured inputs and customizable
+      templates; R.swift names it as an alternative and distinguishes its own
+      Xcode-project inspection and Apple-like generated APIs.
+    rel: alternative
+    sources:
+      - https://github.com/mac-cain13/R.swift/blob/main/Documentation/QandA.md
+      - https://github.com/SwiftGen/SwiftGen
 tags:
   - cli
   - code-generation
@@ -64,12 +97,9 @@ provenance:
       Official GitHub README is the primary documentation surface for installation and
       examples.
   history-sources:
-    - https://api.github.com/repos/mac-cain13/R.swift
-    - https://github.com/mac-cain13/R.swift
-    - https://raw.githubusercontent.com/mac-cain13/R.swift/main/README.md
-    - https://cocoapods.org/pods/R.swift.Library
-    - https://formulae.brew.sh/api/formula/rswift.json
-    - https://formulae.brew.sh/formula/rswift
+    - https://github.com/mac-cain13/R.swift#readme
+    - https://github.com/mac-cain13/R.swift/blob/main/Documentation/QandA.md
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo already contains https://github.com/mac-cain13/R.swift, so repo
@@ -84,6 +114,6 @@ category-path:
   - code-generation
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high
