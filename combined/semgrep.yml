@@ -4,40 +4,86 @@ homepage: https://semgrep.dev
 repo: https://github.com/semgrep/semgrep
 docs:
   - https://semgrep.dev/docs
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  unix: ~/.semgrep/settings.yml
+credentials-file-location:
+  unix: ~/.semgrep/settings.yml
 history:
-  - >
-    Semgrep grew out of the older program-analysis lineage around Coccinelle, pfff, and
-    sgrep. Semgrep's own history describes Coccinelle as an academic C transformation
-    tool, sgrep as a Facebook-era tool for finding PHP bugs and enforcing code patterns,
-    and Yoann Padioleau as the original author who later worked with r2c on the
-    multilingual Semgrep tool. The name means "semantic grep": a grep-like interface
-    that understands source-code structure well enough to match patterns across
-    languages.
-  - >
-    The open-source Semgrep release line began under the sgrep name in 2020 and
-    developed into Semgrep Community Edition under LGPL 2.1. Its adoption came from the
-    gap between simple grep and heavyweight static analyzers: security engineers and
-    developers could write rules that look like source code, run scans locally or in
-    build environments, and get deterministic findings without needing a full compiler
-    pipeline. The project advertises support for 30+ programming languages and a
-    community rule ecosystem with thousands of customizable rules.
-  - >
-    In application security practice, Semgrep became a common SAST building block
-    because it fits developer workflows: command-line scans, pre-commit checks, IDE use,
-    CI/CD jobs, Docker images, JSON and SARIF output, and rules pulled from the Semgrep
-    Registry. Teams use it to encode secure-code patterns, ban dangerous APIs, catch bug
-    variants, flag hardcoded secrets or risky framework usage, and triage findings with
-    line-level remediation context.
-  - >
-    The package distribution follows that workflow spread. Homebrew ships the `semgrep`
-    formula with both `semgrep` and `pysemgrep` executables, the project documents pip
-    installation and Docker use, and the commercial Semgrep platform extends the CLI and
-    open-source engine story into managed SAST, software-composition analysis, secrets
-    detection, policy, and reporting. For practitioners, the package is both a local
-    static-analysis binary and the entry point to a larger AppSec rule and workflow
-    ecosystem.
+  adoption-history:
+    - >
+      The post-Facebook Semgrep project expanded rapidly through an open rule registry,
+      frequent CLI releases, Docker distribution, editor support, and integrations with
+      source-control and CI systems.
+    - >
+      Semgrep Community Edition supports local scanning without login. Organizations can
+      add the hosted AppSec Platform for centrally managed policies, findings,
+      pull-request feedback, and additional analysis products.
+  package-nerd-significance:
+    - >
+      Semgrep made syntax-aware static analysis approachable through YAML rules that
+      resemble source code patterns rather than compiler internals. This gives
+      developers a packageable way to enforce security, correctness, and organizational
+      conventions locally or in CI.
+    - >
+      Its ecosystem spans an open-source scanning engine, community rules, editor and
+      pre-commit workflows, CI integrations, and commercial application-security
+      services. That combination made Semgrep a prominent bridge between developer
+      linting and security-team SAST programs.
+  project-history:
+    - >
+      Semgrep originated as an open-source project at Facebook under Yoann Padioleau.
+      The r2c team revived and expanded the project, publishing the first post-Facebook
+      release series in 2020 and building Semgrep.dev and a community rule registry
+      around it.
+    - >
+      Development broadened the engine from local structural search into a security
+      platform covering static analysis, software-supply-chain analysis, and secrets
+      detection, while preserving a Community Edition for local rule-driven scans.
+  related-projects:
+    - >
+      The Semgrep Registry distributes reusable rules. Semgrep AppSec Platform adds
+      centralized policy and findings workflows, while CI systems, editors, and
+      pre-commit hooks bring scans into developers' existing work.
+  sources:
+    - https://github.com/semgrep/semgrep
+    - https://semgrep.dev/blog/2020/introducing-semgrep-and-r2c/
+    - https://semgrep.dev/docs/
+    - https://semgrep.dev/products/community-edition/
+    - https://semgrep.dev/products/integrations/
+  summary:
+    - >
+      Semgrep is a syntax-aware static-analysis and application-security scanner that
+      applies declarative rules to source code and configuration files locally, in
+      editors, or in CI.
+  timeline:
+    - >
+      2020: The first post-Facebook Semgrep release series and Semgrep.dev were
+      introduced publicly.
+    - >
+      2022: Semgrep reached its 1.0 milestone and expanded its product family into
+      software-supply-chain analysis.
+    - >
+      2023: The product family expanded into secrets detection while the rule and
+      integration ecosystem continued growing.
+  usage:
+    - >
+      Run Semgrep with Registry configurations or local YAML rules to scan a working
+      tree. Rules describe structural code patterns and can find security
+      vulnerabilities, bugs, and policy violations.
+    - >
+      Local Community Edition scans do not require login. Platform-connected CLI and CI
+      workflows authenticate with an application token; semgrep login writes the
+      token-bearing user settings file, while CI commonly supplies SEMGREP_APP_TOKEN as
+      a protected environment variable.
+related-packages:
+  - id: brew:pre-commit
+    reason: >
+      Use pre-commit to run Semgrep automatically as a local commit hook, catching rule
+      violations before changes enter CI.
+    rel: adjacent_workflow
+    sources:
+      - https://semgrep.dev/products/integrations/
+      - https://pre-commit.com/
 category: developer-tools
 package-manager:
   brew: semgrep

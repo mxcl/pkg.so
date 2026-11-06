@@ -7,38 +7,86 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Selenium began in 2004 at ThoughtWorks in Chicago, where Jason Huggins built the
-    JavaScriptTestRunner/Core mode for testing an internal Time and Expenses
-    application. The project quickly moved from an internal web-test harness toward
-    reusable browser automation: Paul Hammant pushed an open-source and wire-driven
-    direction, wrote the original Java server piece, and other contributors added client
-    drivers in more languages.
-  - >
-    The server lineage is central to the selenium-server package. Dan Fabulich and
-    Nelson Sproul reshaped the driver/server-to-browser architecture into a standalone
-    server using Jetty as a web proxy; when that code merged back, it became Selenium
-    Remote Control, the long-lived Selenium 1 style of remote browser automation. Pat
-    Lightbody worked on large-scale RC deployment and privately built grid capability
-    for Hosted QA, while Google engineers later used and discussed grid-style Selenium
-    RC internally for testing multiple public web applications.
-  - >
-    WebDriver changed the center of gravity. Simon Stewart's WebDriver project, built
-    around browser-specific native control rather than JavaScript doing the heavy
-    lifting, was presented at GTAC and merged conceptually with Selenium, leading to
-    Selenium WebDriver. The W3C WebDriver recommendation in June 2018 turned Selenium's
-    API model into part of the browser automation standard supported by browser vendors,
-    while Selenium 4.0.0, released on October 13, 2021, kept Selenium's language
-    bindings and server/Grid distribution aligned with that model.
-  - >
-    Selenium Server remains the packaging surface for remote execution and Grid.
-    Practitioners use the server jar directly, or through wrappers such as Homebrew's
-    selenium-server formula, to run Standalone mode for local RemoteWebDriver sessions,
-    Hub and Node mode for a shared entry point over multiple machines, or Distributed
-    mode where Grid components run separately. Its ecosystem role is the bridge between
-    test code in Java, Python, Ruby, JavaScript, .NET, or Kotlin and a pool of browsers
-    across operating systems, browser versions, CI workers, and cloud or on-premise
-    automation providers.
+  adoption-history:
+    - >
+      Selenium spread from internal ThoughtWorks use into commercial projects and an
+      open-source contributor community. Google developed and deployed Grid capability
+      internally for Selenium RC, while WebDriver emerged as a separate
+      browser-automation design before the projects converged.
+    - >
+      Selenium Grid became the project's standard facility for executing WebDriver tests
+      across multiple machines, browsers, browser versions, and operating systems. The
+      server can be deployed as a standalone process, a hub with nodes, or a set of
+      distributed components.
+  package-nerd-significance:
+    - >
+      Selenium Server is a foundational package in browser-testing infrastructure: it
+      turns the WebDriver protocol into a remotely accessible, schedulable service. It
+      is especially relevant to package users building reproducible CI workers, browser
+      matrices, and self-hosted test grids.
+    - >
+      Modern Selenium Server can use Selenium Manager for automatic driver discovery,
+      while still supporting explicitly installed browser drivers. Its TOML
+      configuration surface makes complex Grid topology and capacity settings suitable
+      for source-controlled infrastructure.
+  project-history:
+    - >
+      Selenium began at ThoughtWorks in Chicago in 2004, when Jason Huggins built
+      JavaScriptTestRunner for an internal application. The tool was opened for broader
+      use and gained a server component that allowed clients in multiple programming
+      languages to control browsers.
+    - >
+      Work by Dan Fabulich, Nelson Sproul, Pat Lightbody, and others produced Selenium
+      Remote Control and early grid systems. Google engineers separately developed Grid
+      capability for Selenium RC, while Simon Stewart's WebDriver project pursued direct
+      browser control. These strands ultimately shaped the modern Selenium and Grid
+      architecture.
+  related-projects:
+    - >
+      WebDriver is the browser-automation protocol and programming model used by
+      Selenium clients. Selenium Manager handles browser-driver discovery, while
+      browser-specific executables such as geckodriver connect Selenium to individual
+      browsers.
+  sources:
+    - https://www.selenium.dev/documentation/grid/configuration/
+    - https://www.selenium.dev/documentation/grid/getting_started/
+    - https://www.selenium.dev/documentation/selenium_manager/
+    - https://www.selenium.dev/history/
+    - https://www.selenium.dev/projects/
+  summary:
+    - >
+      Selenium Server hosts Selenium Grid, accepting remote WebDriver sessions and
+      routing them to managed browsers for parallel, cross-browser testing.
+  timeline:
+    - >
+      2004: Selenium began at ThoughtWorks as JavaScriptTestRunner and was subsequently
+      opened for wider use.
+    - >
+      2006: Selenium Core and the record-and-playback Selenium IDE matured through
+      international contributor work.
+    - >
+      2007: Google disclosed its internal Selenium use and Grid capability, while
+      WebDriver and Selenium compatibility work pointed toward a unified project.
+  usage:
+    - >
+      Start the server in standalone mode for a local all-in-one Grid, or run hub, node,
+      and distributed component roles for larger installations. WebDriver test code
+      targets the Grid URL, normally through RemoteWebDriver.
+    - >
+      Grid options may be supplied on the command line or through a TOML file passed
+      explicitly with --config. Because the official documentation permits any TOML
+      pathname and documents no default location, no fixed config-file location is
+      returned.
+related-packages:
+  - id: brew:geckodriver
+    reason: >
+      Install geckodriver when a Selenium Grid node must drive Firefox through an
+      explicitly managed browser driver instead of relying on Selenium Manager.
+    rel: adjacent_workflow
+    sources:
+      - https://www.selenium.dev/documentation/grid/getting_started/
+      - https://www.selenium.dev/documentation/selenium_manager/
+      - https://firefox-source-docs.mozilla.org/testing/geckodriver/
 tags:
   - browser-automation
   - cli
@@ -70,14 +118,11 @@ provenance:
       source_facts.homepage is the official Selenium site; /documentation is the
       official documentation path and includes Grid/server material.
   history-sources:
-    - https://www.selenium.dev/history/
-    - https://www.selenium.dev/documentation/
-    - https://www.selenium.dev/projects/
-    - https://www.selenium.dev/documentation/webdriver/
-    - https://www.selenium.dev/documentation/grid/
+    - https://www.selenium.dev/documentation/grid/configuration/
     - https://www.selenium.dev/documentation/grid/getting_started/
-    - https://www.selenium.dev/blog/2021/announcing-selenium-4/
-    - https://formulae.brew.sh/formula/selenium-server
+    - https://www.selenium.dev/documentation/selenium_manager/
+    - https://www.selenium.dev/history/
+    - https://www.selenium.dev/projects/
   repo-sources:
     - >
       source_facts.repo already has a value; per instruction, repo returned as null and

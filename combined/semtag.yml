@@ -7,21 +7,69 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Semtag is a small Bash release-management tool for projects that use Git tags as
-    their version ledger. Its README presents it as a script for bumping versions under
-    the Semantic Versioning specification while keeping the version history in Git tags
-    and commit logs rather than in additional project files. The project notes
-    inspiration from the Nebula Release Plugin and borrowed version-comparison and
-    semantic-version-regex pieces from Semver Bash Tool.
-  - >
-    Its ecosystem role is deliberately modest: it handles tagging, not publishing. That
-    made it useful for teams that wanted semantic major, minor, patch, alpha, beta, and
-    release-candidate tags without adopting a Gradle-centered release plugin or a full
-    release automation platform. Homebrew packages the `semtag` executable, but the
-    original usage model is portable script copy-in: any Git-backed project can run it,
-    combine it with hooks or release scripts, and leave build-system-specific deployment
-    to other tooling.
+  adoption-history:
+    - >
+      Semtag's portability comes from being a Bash script whose only stated requirement
+      is Git. The project is distributed through Homebrew and can also be copied
+      directly into a repository for use by developers, release scripts, hooks, or CI
+      jobs.
+  package-nerd-significance:
+    - >
+      Semtag is a small Unix-style release tool: it derives version state from Git tags
+      and commit history rather than adding a separate manifest or database. Its
+      build-system independence makes it useful in polyglot repositories and lightweight
+      automation.
+    - >
+      It deliberately limits its scope to calculating and creating semantic release
+      tags, leaving artifact building and publication to other tools. That narrow
+      boundary distinguishes it from full release-management frameworks.
+  project-history:
+    - >
+      Semtag was developed as a portable Bash helper for projects following Semantic
+      Versioning. Its README credits the Nebula Release Plugin and Semver Bash Tool as
+      inspirations while defining a narrower, build-system-independent role.
+    - >
+      The script grew support for final and prerelease tags, explicit or automatically
+      selected bump scopes, annotated tag messages derived from commits, dry-run output,
+      and independent tag prefixes for multicomponent repositories.
+  related-projects:
+    - >
+      Git is Semtag's sole runtime requirement and provides its tags and commit history.
+      Nebula Release and Semver Bash Tool are documented inspirations, but Semtag
+      intentionally avoids coupling release tagging to Gradle or another build system.
+  sources:
+    - https://github.com/nico2sh/semtag#readme
+    - source_facts.package-manager
+  summary:
+    - >
+      Semtag is a Bash script that calculates and creates Semantic Versioning-compatible
+      Git tags without requiring a particular build system.
+  timeline:
+    - >
+      2020: Semtag's repository documentation and Apache-licensed distribution
+      established its portable Git-tagging workflow.
+    - >
+      2026: Prefix-aware tagging was documented for independently versioned components
+      in a single repository.
+  usage:
+    - >
+      Run semtag inside a Git repository to inspect the current or last version or to
+      create final, alpha, beta, or release-candidate tags. Scope can be major, minor,
+      patch, or an automatic heuristic; output-only mode previews a bump without
+      tagging.
+    - >
+      Created releases use annotated Git tags whose messages include intervening commits
+      and are pushed to the origin remote. Semtag stores version state in Git tags, so
+      it requires no dedicated configuration or credentials file.
+related-packages:
+  - id: brew:git
+    reason: >
+      Git is Semtag's sole documented runtime requirement and supplies the tags and
+      commit history from which Semtag calculates and records versions.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/nico2sh/semtag#readme
+      - https://git-scm.com/docs
 category: developer-tools
 package-manager:
   brew: semtag
