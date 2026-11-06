@@ -7,20 +7,62 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    RVVM is a compact RISC-V virtual machine and emulator by LekKit, positioned between
-    architectural simulators and heavyweight general-purpose emulators. Its upstream
-    documentation emphasizes performance, security, lean C99 portability, and a modular
-    `librvvm` library with a reference VM manager, rather than only a standalone
-    command-line emulator.
-  - >
-    Its ecosystem role is practical RISC-V systems work: booting operating systems such
-    as Linux, Haiku, FreeBSD, and OpenBSD, exercising OpenSBI and U-Boot environments,
-    testing device models such as framebuffer, HID, UART, NVMe, networking, and PCIe
-    passthrough, and experimenting with userland emulation. NLnet's NGI Zero Core grant
-    for RVVM in December 2024 documents its adoption as infrastructure for RISC-V OS and
-    software testing, with focus areas including KVM hypervisor support, shadow
-    pagetable acceleration, and vector extension support.
+  adoption-history:
+    - >
+      RVVM is distributed through Homebrew and Nix according to the supplied
+      authoritative package facts. Official releases also provide builds for multiple
+      host operating systems and architectures, while the README documents guests
+      including Linux, FreeBSD, OpenBSD, and Haiku.
+  package-nerd-significance:
+    - >
+      RVVM gives emulator enthusiasts a comparatively lean RISC-V virtual machine with a
+      tracing JIT, a library API, and both full-system and developing userland-emulation
+      paths. Its support for several non-Linux guests makes it useful for
+      operating-system portability work as well as RISC-V experimentation.
+  project-history:
+    - >
+      RVVM was developed as a portable RISC-V virtual machine and emulator emphasizing
+      performance, security, and lean code. Its implementation grew to include
+      interpreters and JIT backends, virtual storage and networking devices, firmware
+      boot paths, isolation facilities, and the reusable librvvm API.
+  related-projects:
+    - >
+      QEMU is the established multi-architecture emulator against whose TCG engine the
+      RVVM README compares its tracing JIT.
+    - >
+      OpenSBI and U-Boot form the documented firmware stack used to start
+      operating-system guests under RVVM.
+  sources:
+    - https://github.com/LekKit/RVVM#readme
+    - https://github.com/LekKit/RVVM/releases
+    - source_facts.package-manager
+  summary:
+    - >
+      RVVM is a portable RISC-V virtual machine and emulator capable of booting several
+      operating systems and exposing its emulation engine through librvvm.
+  timeline:
+    - >
+      Early development: RVVM established a portable RISC-V interpreter and tracing-JIT
+      architecture.
+    - >
+      v0.5: The project published cross-platform command-line builds alongside OpenSBI
+      and U-Boot firmware assets.
+  usage:
+    - >
+      Users normally provide RISC-V firmware and a disk image, then configure memory,
+      virtual CPUs, display resolution, storage, and port forwarding through
+      command-line options. Developers can instead embed librvvm or experiment with the
+      developing userland-emulation mode.
+related-packages:
+  - id: brew:qemu
+    reason: >
+      Choose QEMU when you need a mature multi-architecture emulator and broader device
+      ecosystem; choose RVVM for its focused RISC-V implementation and tracing JIT,
+      which its official README explicitly compares with QEMU TCG.
+    rel: alternative
+    sources:
+      - https://github.com/LekKit/RVVM#readme
+      - https://www.qemu.org/docs/master/system/target-riscv.html
 tags:
   - cli
   - emulator
@@ -49,10 +91,9 @@ provenance:
       Official GitHub repository README documents features and links the official wiki
       for the full feature list and additional documentation.
   history-sources:
-    - https://github.com/LekKit/RVVM
-    - https://github.com/LekKit/RVVM/wiki
-    - https://nlnet.nl/project/RVVM/
-    - https://formulae.brew.sh/formula/rvvm
+    - https://github.com/LekKit/RVVM#readme
+    - https://github.com/LekKit/RVVM/releases
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo is already populated with https://github.com/LekKit/RVVM, so
@@ -69,6 +110,6 @@ category-path:
   - emulator
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high
