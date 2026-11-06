@@ -16,66 +16,87 @@ config-file-location:
     - ~/.rpmmacros
 credentials-file-location: null
 history:
-  - >
-    RPM is both a package file format and the RPM Package Manager, the command-line
-    package-management system associated with Red Hat-derived and SUSE-derived Linux
-    distributions. The rpm.org project describes it as capable of building software from
-    source into distributable packages, installing, uninstalling, updating, querying,
-    and verifying packages, with a library API used from C, Python, and other tooling.
-    Its package format, database, macro language, spec files, signature handling, and
-    build tools make it infrastructure rather than a single-purpose command.
-  - >
-    The rpm.org timeline records RPM 1.2 in September 1995 and RPM 1.3 and 1.4 releases
-    in October 1995, placing the project in the early period of Linux distribution
-    package-management design. The upstream README credits Erik Troan and Marc Ewing as
-    the original authors and gives Red Hat Software copyright in 1998. RPM was first
-    known as Red Hat Package Manager, then renamed on January 17, 2000 to the recursive
-    acronym RPM Package Manager, reflecting adoption beyond Red Hat itself.
-  - >
-    RPM's design was shaped by the need to install, upgrade, remove, audit, and rebuild
-    Unix software without treating tarballs as system-management units. A package
-    contains an archive plus metadata such as version, description, dependencies, file
-    attributes, scriptlets, and verification data. Red Hat's RHEL documentation
-    emphasizes RPM's installed-package database, query and verification capabilities,
-    configuration-file preservation during upgrades, and the ability to upgrade
-    individual components without reinstalling an operating system.
-  - >
-    The format became a distribution boundary. rpm.org lists RPM as a core component of
-    Red Hat Enterprise Linux, Fedora, SUSE Linux Enterprise, openSUSE, CentOS, Tizen,
-    Mageia, CBL-Mariner, and other systems, and notes use on additional operating
-    systems. Fedora documentation describes Fedora's package management as RPM-based,
-    with higher-level tools such as DNF built on that base. In SUSE and openSUSE
-    systems, zypper and libzypp perform repository and dependency operations over RPM
-    packages. The Linux Standard Base also specified an RPM-format package layout for
-    third-party software distribution, including lead, signature, header, and payload
-    sections.
-  - >
-    The rpm.org line went through a long stabilization and modernization arc. RPM 3.0
-    was released in April 1999. RPM 4.x became the long-lived family used by Fedora,
-    RHEL, SUSE, and many derivatives. The upstream timeline records the rpm.org site and
-    infrastructure move in September 2008, RPM 4.6.0 in February 2009 after substantial
-    fixes over the aging 4.4 series, RPM 4.8.0 in January 2010 with transaction-ordering
-    and Python-binding work, RPM 4.16.0 in September 2020 with sqlite rpmdb support and
-    Berkeley DB deprecation, and RPM 4.17.0 in September 2021 with documentation, macro,
-    transaction, and project-split cleanups.
-  - >
-    For packagers, RPM revolves around the spec file and the source RPM. Fedora
-    Magazine's packaging walkthroughs explain that binary RPMs contain installed files,
-    while source RPMs contain upstream sources, patches, and the spec file that tells
-    rpmbuild how to create binary packages. Spec files describe metadata, source URLs,
-    dependencies, preparation, build, install, files, and changelog sections. Packagers
-    maintain these recipes in distribution source repositories, use rpmbuild, mock,
-    Koji, OBS, or similar build systems to produce packages, and rely on macros to
-    encode distribution policy without rewriting every package.
-  - >
-    For administrators and users, direct rpm commands remain important even when
-    day-to-day dependency solving is delegated to DNF, YUM, zypper, or graphical tools.
-    Common uses include querying which package owns a file, inspecting package metadata,
-    verifying installed files against package records, importing signing keys, checking
-    signatures, installing a local package, rebuilding an rpmdb, or extracting package
-    contents for debugging. The related tools bundled with RPM, including rpmbuild,
-    rpmquery, rpmverify, rpmsign, rpmkeys, rpmspec, rpm2cpio, and rpm2archive, expose
-    the layers of the system that higher-level managers build upon.
+  adoption-history:
+    - >
+      RPM became a core component of Red Hat Enterprise Linux, Fedora, SUSE Linux
+      Enterprise, openSUSE, CentOS, Tizen, Mageia, and other distributions. The package
+      format was also incorporated into the Linux Standard Base, while higher-level
+      managers such as DNF and zypper built repository and dependency workflows around
+      RPM packages.
+  package-nerd-significance:
+    - >
+      RPM is both a package format and a programmable packaging substrate. Spec files,
+      source RPMs, macros, scriptlets, dependency metadata, signatures, verification
+      records, and the RPM database expose the mechanics that distribution package
+      managers normally hide.
+    - >
+      For package maintainers, RPM is notable for encoding distribution policy through
+      macros and reproducible build recipes. For administrators, its low-level query,
+      verification, signature, ownership, and database operations remain valuable even
+      when routine installation is delegated to a higher-level dependency solver.
+  project-history:
+    - >
+      RPM originated at Red Hat and was written by Erik Troan and Marc Ewing. The
+      current upstream tree traces its version-control history to 1995, making it one of
+      the long-lived foundations of Linux distribution packaging.
+    - >
+      The project evolved from the Red Hat Package Manager into the recursively named
+      RPM Package Manager as its use spread beyond Red Hat. Its long-running 4.x series
+      modernized the database, dependency model, macro engine, cryptography, build
+      system, and language bindings; the later 6.x line introduced a new package format
+      while retaining support for version 4 packages.
+  related-projects:
+    - >
+      DNF and zypper provide higher-level repository and dependency management over RPM
+      packages. rpmbuild, rpmspec, rpmkeys, rpmsign, rpm2cpio, and rpm2archive expose
+      specialized parts of the upstream RPM toolchain.
+  sources:
+    - https://github.com/rpm-software-management/rpm
+    - https://rpm.org/about.html
+    - https://rpm.org/docs/latest/man/rpm.8
+    - https://rpm.org/docs/latest/manual/spec.html
+    - https://rpm.org/timeline
+  summary:
+    - >
+      RPM is a command-line package-management system, package format, build toolchain,
+      database, and library API. It builds, installs, upgrades, removes, queries,
+      verifies, and signs software packages.
+  timeline:
+    - '1995: The current RPM source tree begins its recorded version-control history.'
+    - '1997: RPM was relicensed under a dual GPL/LGPL arrangement.'
+    - '1999: RPM 3.0 was released.'
+    - '2000: The name changed from Red Hat Package Manager to RPM Package Manager.'
+    - '2020: RPM 4.16 introduced SQLite rpmdb support and deprecated Berkeley DB.'
+    - >
+      2025: RPM 6.0 introduced the version 6 package format while retaining version 4
+      compatibility.
+  usage:
+    - >
+      Packagers write spec files describing sources, patches, dependencies, build
+      stages, installed files, and changelogs, then use rpmbuild or distribution build
+      systems to produce source and binary RPMs.
+    - >
+      Administrators use RPM directly to inspect package metadata, find which package
+      owns a file, verify installed files, check or import signing keys, install local
+      package files, and diagnose or rebuild the package database.
+related-packages:
+  - id: brew:rpm2cpio
+    reason: >
+      Choose the standalone rpm2cpio package when only a lightweight RPM-to-cpio
+      conversion tool is needed; RPM supplies a much broader package-management and
+      build toolchain.
+    rel: alternative
+    sources:
+      - https://rpm.org/docs/latest/man/rpm2cpio.1
+      - https://github.com/freebsd/freebsd-ports/tree/main/archivers/rpm2cpio
+  - id: brew:rpmspectool
+    reason: >
+      rpmspectool complements RPM packaging by listing or downloading the source and
+      patch references from spec files that RPM tools parse and build.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/nphilipp/rpmspectool
+      - https://rpm.org/docs/latest/manual/spec.html
 tags:
   - cli
   - package-management
@@ -103,20 +124,11 @@ provenance:
       Official rpm.org Documentation page says it contains reference documentation
       shipped with RPM.
   history-sources:
-    - https://rpm.org/
-    - https://rpm.org/about.html
-    - https://rpm.org/timeline.html
     - https://github.com/rpm-software-management/rpm
-    - >
-      https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/5/html/deployment_guide/ch-rpm
-    - https://docs.fedoraproject.org/en-US/quick-docs/package-management/
-    - https://docs.fedoraproject.org/en-US/quick-docs/dnf/
-    - https://doc.opensuse.org/documentation/leap/reference/html/book-reference/cha-sw-cl.html
-    - >
-      https://refspecs.linuxbase.org/LSB_4.1.0/LSB-Core-generic/LSB-Core-generic/pkgformat.html
-    - https://fedoramagazine.org/how-rpm-packages-are-made-the-source-rpm/
-    - https://fedoramagazine.org/how-rpm-packages-are-made-the-spec-file/
-    - https://formulae.brew.sh/formula/rpm
+    - https://rpm.org/about.html
+    - https://rpm.org/docs/latest/man/rpm.8
+    - https://rpm.org/docs/latest/manual/spec.html
+    - https://rpm.org/timeline
   repo-sources:
     - >
       source_facts.repo is already set to
