@@ -9,27 +9,64 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    RustNet is a terminal network-monitoring tool from the domcyrus/rustnet repository,
-    created in April 2025. It belongs to the lineage of command-line and TUI network
-    observability tools, but its README positions it around a specific missing view:
-    per-process attribution for live TCP, UDP, and QUIC connections, paired with
-    protocol detection and packet inspection in the terminal.
-  - >
-    The package's practical role is between classic socket listings and packet
-    analyzers. netstat and ss show connection state but not rich live process/protocol
-    context; tcpdump and Wireshark inspect packets but often require a different
-    workflow. RustNet combines OS-specific process attribution mechanisms such as eBPF
-    on Linux, PKTAP on macOS, and native APIs on Windows and FreeBSD with deep packet
-    inspection for common protocols including HTTP, TLS with SNI, DNS, SSH, FTP, QUIC,
-    MQTT, BitTorrent, STUN, NTP, mDNS, DHCP, SNMP, SSDP, and NetBIOS.
-  - >
-    Practitioners use it as a local terminal dashboard for traffic investigation,
-    server-side monitoring, and quick protocol/process triage. Its distribution as a
-    Rust CLI through Homebrew, Nix, Arch, Scoop, crates.io, releases, and a container
-    image reflects that operations audience: install a binary, grant the needed
-    packet-capture permissions, and inspect connections without building a custom
-    capture pipeline.
+  adoption-history:
+    - >
+      RustNet is distributed as a native executable through Cargo and several
+      operating-system package ecosystems. Its official documentation covers Linux,
+      macOS, Windows, FreeBSD, containers, and terminal use over SSH.
+  package-nerd-significance:
+    - >
+      RustNet combines terminal presentation, packet capture, connection tracking,
+      process attribution, and application-protocol inspection in one compiled CLI. Its
+      headless JSON output and annotated capture export also make it useful beyond
+      interactive monitoring.
+  project-history:
+    - >
+      RustNet developed as a cross-platform terminal network monitor built around
+      libpcap or Npcap capture and a Ratatui interface. The project expanded from live
+      connection monitoring into protocol identification, host-socket inspection,
+      passive DNS analytics, capture export, and platform-specific privilege reduction
+      and sandboxing.
+  related-projects:
+    - >
+      RustNet uses libpcap or Npcap for packet capture and exports PCAP or PCAPNG files
+      for deeper analysis in tools such as Wireshark.
+  sources:
+    - https://github.com/domcyrus/rustnet/blob/main/CHANGELOG.md
+    - https://github.com/domcyrus/rustnet/blob/main/INSTALL.md
+    - https://github.com/domcyrus/rustnet/blob/main/README.md
+    - https://github.com/domcyrus/rustnet/blob/main/USAGE.md
+  summary:
+    - >
+      RustNet is a cross-platform terminal network monitor that displays live TCP, UDP,
+      and QUIC connections, attributes traffic to processes when possible, and
+      identifies application protocols through packet inspection.
+  timeline:
+    - >
+      2025: The project documented broad native packaging, headless JSON output, and
+      cross-platform capture support.
+    - >
+      2026: Host-socket views, passive DNS analytics, expanded sandboxing, and annotated
+      capture workflows were documented upstream.
+  usage:
+    - >
+      Run RustNet interactively to inspect connections, filter by process or endpoint,
+      and examine protocol and traffic details. Packet capture requires
+      platform-specific permissions documented in the installation guide.
+    - >
+      Automation workflows can emit versioned JSON snapshots, while investigation
+      workflows can export PCAP or PCAPNG captures for analysis in dedicated
+      packet-analysis software.
+related-packages:
+  - id: brew:wireshark
+    reason: >
+      Use Wireshark after RustNet when its exported PCAP or PCAPNG capture needs
+      detailed packet dissection and protocol analysis.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/domcyrus/rustnet/blob/main/README.md
+      - https://github.com/domcyrus/rustnet/blob/main/USAGE.md
+      - https://www.wireshark.org/docs/wsug_html_chunked/ChapterIntroduction.html
 category: networking
 package-manager:
   brew: rustnet

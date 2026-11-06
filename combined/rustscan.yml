@@ -9,33 +9,73 @@ config-file-location:
   unix: ~/.rustscan.toml
 credentials-file-location: null
 history:
-  - >
-    RustScan is a Rust-written port scanner from the Bee-san/RustScan project, packaged
-    around the promise of finding open TCP ports quickly and then handing the discovered
-    port list to Nmap or to user scripts. Its README frames the tool as "The Modern Port
-    Scanner" and emphasizes scanning all 65k ports, IPv6 and CIDR support, file input, a
-    scripting engine for Python, Lua, and shell, and automatic piping into Nmap. That
-    design made it less a replacement for Nmap than a fast discovery front end for
-    practitioners who still want Nmap's service detection and script ecosystem after the
-    initial port sweep.
-  - >
-    The project's adoption story is tied to pentesting workflows and distribution
-    packaging. The installation guide says Nmap is required unless users install through
-    Docker, and it recommends package-manager installs for system integration while
-    treating Cargo as the official source-of-truth installation path. Homebrew packages
-    it as `rustscan`, depends on `nmap`, and distributes bottles for macOS and Linux;
-    the upstream README also points to Arch and Cargo installation paths. In practice,
-    security users run RustScan to reduce the slow manual step of discovering open ports
-    before launching deeper Nmap scans, or to trigger custom scripts when particular
-    services are exposed.
-  - >
-    RustScan's ecosystem role is also shaped by its performance and accessibility
-    claims. The README describes CI checks that fail if the scanner becomes
-    significantly slower than the previous version, Hyperfine-based benchmarking,
-    adaptive tuning for the host OS, and CI work around accessibility. That combination
-    explains why it appears in security package sets: it is a high-concurrency Rust
-    binary meant to make the common `scan everything, then enumerate interesting ports`
-    loop faster without discarding the rest of the Unix and Nmap tooling stack.
+  adoption-history:
+    - >
+      RustScan gained distribution through Cargo, containers, Homebrew, Arch Linux,
+      MacPorts, Nix, Windows package managers, and several Linux distributions. Its
+      official installation guide recommends containers where host file-descriptor
+      limits would otherwise constrain fast scanning.
+  package-nerd-significance:
+    - >
+      RustScan is a prominent example of a Rust CLI designed to accelerate an
+      established Unix security workflow instead of replacing every part of it. It
+      performs rapid port discovery and hands the resulting port set to Nmap for
+      detailed enumeration.
+    - >
+      Its configuration, adaptive tuning, scripting support, and package availability
+      make it interesting to security-tool maintainers who need to balance aggressive
+      concurrency with operating-system limits.
+  project-history:
+    - >
+      RustScan began as a speed-focused modern port scanner and developed into an
+      extensible front end for network reconnaissance. The project added a scripting
+      engine, automatic Nmap handoff, IPv6 and CIDR support, configuration defaults,
+      container distribution, and performance-regression testing.
+  related-projects:
+    - >
+      Nmap is RustScan's principal workflow companion: RustScan discovers open ports
+      quickly and automatically passes them to Nmap for deeper scanning.
+    - >
+      The scripting engine can invoke Python, shell, Perl, or other installed tools
+      after discovery.
+  sources:
+    - https://github.com/bee-san/RustScan
+    - https://github.com/bee-san/RustScan/releases
+    - https://github.com/bee-san/RustScan/wiki
+    - https://github.com/bee-san/RustScan/wiki/Config-File
+    - https://github.com/bee-san/RustScan/wiki/RustScan-Scripting-Engine
+  summary:
+    - >
+      RustScan is a fast network port scanner written in Rust. It concentrates on rapid
+      port discovery, then integrates with Nmap or user-defined scripts for deeper
+      analysis.
+  timeline:
+    - >
+      2020: The project documented a scripting engine with Nmap as its default post-scan
+      action.
+    - >
+      2020s: RustScan expanded across Cargo, container, Homebrew, Linux, macOS, and
+      Windows-oriented package channels.
+  usage:
+    - >
+      Scan one or more hosts, address ranges, or CIDRs to discover open TCP or UDP
+      ports. Arguments after `--` are passed through to Nmap for service detection,
+      scripts, or other detailed scanning.
+    - >
+      Set persistent scan defaults in `~/.rustscan.toml`; explicit command-line
+      arguments override the file. High-concurrency scans may require a larger
+      file-descriptor limit or the project's container workflow.
+related-packages:
+  - id: brew:nmap
+    reason: >
+      Use Nmap after RustScan's rapid port discovery for service and version detection,
+      OS fingerprinting, and NSE scripts; RustScan performs this handoff automatically
+      by default.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/bee-san/RustScan
+      - https://github.com/bee-san/RustScan/wiki/RustScan-Scripting-Engine
+      - https://nmap.org/book/man.html
 category: security
 package-manager:
   apk: rustscan

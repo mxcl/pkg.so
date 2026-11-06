@@ -8,42 +8,76 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    RustPython is an implementation of Python 3 written in Rust, with the public
-    repository created in May 2018. The project emerged at a time when the Rust and
-    Python ecosystems were already converging through extension-module work such as PyO3
-    and maturin, but RustPython took the more ambitious route described at FOSDEM 2019:
-    reimplement the Python language itself in Rust rather than embed Rust components
-    inside CPython.
-  - >
-    The 2019 FOSDEM talk framed RustPython as a young project whose goal was a Python
-    interpreter written entirely in Rust. That context is important: RustPython is not a
-    faster drop-in CPython replacement for the entire Python package universe. It is a
-    clean-room interpreter project that exposes Python parsing, compilation, bytecode
-    execution, object model, import mechanics, and parts of the standard library as Rust
-    code, while aiming at broad Python 3 compatibility over time.
-  - >
-    RustPython's architecture makes it useful in places where CPython's C runtime is not
-    the desired substrate. The project documentation describes it as both a shell
-    environment and a library; rustpython-vm contains much of the interpreter logic,
-    including interpreter machinery, import mechanics, base objects, and bytecode
-    support. That split lets Rust developers embed Python as an application scripting
-    language without binding to CPython internals.
-  - >
-    WebAssembly is the other major ecosystem role. The project homepage highlights
-    compiling RustPython to WebAssembly so Python code can run in the browser, and the
-    public site includes an online demo and notebook. This gives RustPython a different
-    adoption path from CPython, PyPy, Jython, or MicroPython: it is especially
-    interesting for Rust applications, browser-hosted Python experiments, educational
-    interpreters, and environments where distributing a Rust-built interpreter is
-    simpler than carrying a native CPython runtime.
-  - >
-    Packaging follows both Python-implementation and Rust-crate conventions. Users can
-    install a rustpython executable from system package managers such as Homebrew,
-    MacPorts, and Nix, while developers can consume crates such as rustpython-vm through
-    docs.rs and crates.io. In practice, practitioners treat RustPython as an interpreter
-    to experiment with, a VM to embed, and a source base for studying Python
-    implementation techniques in Rust.
+  adoption-history:
+    - >
+      RustPython remains explicitly described by its maintainers as a development-stage
+      interpreter rather than a production-default Python runtime. It is nevertheless
+      distributed through Cargo and conda-forge and can be built for native hosts or
+      WebAssembly.
+  package-nerd-significance:
+    - >
+      RustPython is notable because it implements Python in Rust rather than wrapping
+      CPython. That makes it useful to language-runtime enthusiasts studying interpreter
+      implementation and to Rust or WebAssembly developers who want an embeddable Python
+      execution environment.
+  project-history:
+    - >
+      RustPython emerged publicly in the late 2010s as an open-source Python interpreter
+      implemented in Rust. The project was presented at EuroPython in 2018 and has
+      continued developing its virtual machine, compiler, standard library, embedding
+      interfaces, and WebAssembly support toward broad Python compatibility.
+  related-projects:
+    - >
+      CPython is the reference Python implementation and the primary compatibility
+      target for Python language behavior.
+    - >
+      PyPy is another independent Python implementation, distinguished by its RPython
+      toolchain and tracing JIT.
+    - >
+      RustPython can be embedded into Rust applications or compiled to WebAssembly for
+      browser-hosted Python execution.
+  sources:
+    - https://github.com/RustPython/RustPython/blob/main/README.md
+    - https://rustpython.github.io/
+    - https://rustpython.github.io/demo/
+    - https://rustpython.github.io/docs/
+  summary:
+    - >
+      RustPython is an open-source Python interpreter written in Rust. It aims to
+      provide a Python environment without CPython bindings and supports native
+      execution, embedding in Rust programs, and WebAssembly deployment.
+  timeline:
+    - '2018: RustPython was presented publicly at EuroPython.'
+    - >
+      Late 2010s: The project established native, embedded, and WebAssembly execution as
+      core use cases.
+  usage:
+    - >
+      Install or build the `rustpython` executable to run Python code with the
+      Rust-based interpreter. Application authors can instead embed its virtual machine
+      into Rust software.
+    - >
+      Compile RustPython to WebAssembly when Python execution is needed in a browser or
+      another WebAssembly host. Because upstream labels the interpreter
+      development-stage, compatibility-sensitive and fault-intolerant workloads should
+      be tested carefully.
+related-packages:
+  - id: brew:python@3.14
+    reason: >
+      Choose CPython when you need the reference implementation, production maturity,
+      and the broadest compatibility with Python packages and native extensions.
+    rel: alternative
+    sources:
+      - https://rustpython.github.io/
+      - https://docs.python.org/3.14/
+  - id: brew:pypy3.11
+    reason: >
+      Choose PyPy for compatible long-running Python workloads that can benefit from a
+      tracing JIT, rather than for Rust embedding or WebAssembly deployment.
+    rel: alternative
+    sources:
+      - https://rustpython.github.io/
+      - https://pypy.org/features.html
 category: language-runtime
 package-manager:
   brew: rustpython
