@@ -3,30 +3,82 @@ display-name: SDLPoP
 repo: null
 docs:
   - https://github.com/NagyD/SDLPoP#readme
-config-file-location: null
+config-file-location:
+  unix:
+    - SDLPoP.ini (game directory
+    - working directory)
+    - mods/<mod-name>/mod.ini (optional per-mod overrides)
 credentials-file-location: null
 history:
-  - >
-    SDLPoP is a source-port style reconstruction of the DOS version of Prince of Persia,
-    built from a disassembly of PoP 1.0 rather than from Jordan Mechner's original Apple
-    II 6502 source. Its own README ties the work to the Prince of Persia modding and
-    reverse-engineering community: hex-editing discussions, PoP1 technical notes,
-    Mechner's Apple II source release, and the princed.org forum all feed into the
-    project's documented lineage.
-  - >
-    The project occupies a preservation-and-playability niche: it keeps the DOS game
-    usable on SDL-supported systems while adding quality-of-life and modding affordances
-    such as configuration files, mod folders, save/load support, gameplay recording,
-    screenshots, and a pause menu. Practitioners use it less like a generic engine and
-    more like a faithful, hackable executable for playing, testing mods, studying old
-    game behavior, and packaging the classic game for non-DOS environments.
-  - >
-    Distribution reflects that preservation role. Homebrew packages the executable as
-    `prince`, with SDL image/runtime dependencies and a Homebrew-specific save/replay
-    path, while other package collections list SDLPoP under the same retro-game port
-    identity. Articles aimed at Linux users also present it as a small compile-and-run
-    game port that can be built directly or inside a container when distribution
-    packages are not enough.
+  adoption-history:
+    - >
+      The supplied package metadata records SDLPoP in Homebrew, Nix, Scoop, and
+      openSUSE. Community adoption centers on running the classic game natively,
+      preserving DOS behavior, playing custom level sets, and developing or testing
+      mods.
+  package-nerd-significance:
+    - >
+      SDLPoP is both a playable source port and an executable disassembly project. That
+      combination interests preservation-minded packagers because it translates the
+      behavior of a historically significant DOS binary into maintainable, portable C
+      code.
+    - >
+      Its compatibility switches, mod folders, deterministic replay support,
+      screenshots, and debugging commands make it useful not only for play but also for
+      comparing engine behavior and validating custom levels.
+  project-history:
+    - >
+      David Nagy began the project after studying Prince of Persia executable
+      modifications and technical material, disassembling the DOS version and turning
+      that work into a portable open-source implementation.
+    - >
+      Contributors subsequently ported the engine from SDL 1 to SDL 2 and added CMake
+      support, configurable gameplay fixes, mod directories, quick saves, replay
+      recording, gamepad support, MIDI playback, a pause menu, and other extensions
+      beyond the original game.
+  related-projects:
+    - >
+      The project derives from the DOS version of Prince of Persia and cites Jordan
+      Mechner's Apple II source and technical information as historical references.
+      DOSBox-based emulators provide a different route: running the original DOS binary
+      rather than a native source port.
+  sources:
+    - https://github.com/NagyD/SDLPoP
+    - https://github.com/NagyD/SDLPoP/blob/master/SDLPoP.ini
+    - https://github.com/NagyD/SDLPoP/blob/master/doc/ChangeLog.txt
+    - source_facts.package-manager
+  summary:
+    - >
+      SDLPoP is an open-source, SDL-based port of the DOS version of Prince of Persia,
+      produced from a disassembly and extended with modern platform support,
+      configuration, mods, replays, and debugging features.
+  timeline:
+    - '2012: Public repository history for the disassembly-based port began.'
+    - >
+      2010s: The port moved to SDL 2 and gained configuration, mod folders, replays,
+      quick saves, and CMake support.
+    - >
+      2020s: Maintainers continued portability, controller, gameplay-accuracy, and
+      modding work.
+  usage:
+    - >
+      Users launch the packaged prince executable to play the original campaign or
+      select a mod through SDLPoP.ini or the `mod` command-line option.
+    - >
+      SDLPoP.ini controls display, audio, input, gameplay fixes, level sets, and replay
+      behavior. Mods may supply `mods/<mod-name>/mod.ini` to override gameplay-related
+      settings, and SDLPOP_SAVE_PATH can redirect save and hall-of-fame files.
+related-packages:
+  - id: brew:dosbox-staging
+    reason: >
+      Choose DOSBox Staging to run the original DOS executable in a maintained emulator;
+      choose SDLPoP for a native open-source port with built-in mod, replay, and
+      gameplay-fix features.
+    rel: alternative
+    sources:
+      - https://github.com/NagyD/SDLPoP
+      - https://www.dosbox-staging.org/about/
+      - https://www.dosbox-staging.org/getting-started/
 tags:
   - cli
   - dos-game
@@ -57,10 +109,9 @@ provenance:
       notes, and configuration information.
   history-sources:
     - https://github.com/NagyD/SDLPoP
-    - https://github.com/jmechner/Prince-of-Persia-Apple-II
-    - https://www.popot.org/documentation.php?doc=OldDocuments
-    - https://www.redhat.com/fr/blog/sdlpop-prince-persia
-    - https://formulae.brew.sh/formula/sdlpop
+    - https://github.com/NagyD/SDLPoP/blob/master/SDLPoP.ini
+    - https://github.com/NagyD/SDLPoP/blob/master/doc/ChangeLog.txt
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo already provides https://github.com/NagyD/SDLPoP, so repo was
@@ -76,6 +127,6 @@ category-path:
   - engine-port
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high

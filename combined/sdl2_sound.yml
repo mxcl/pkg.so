@@ -8,20 +8,70 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    SDL_sound is Ryan C. Gordon's abstract sound-file decoder for SDL programs. The
-    original header lineage dates to 2001, and the library's purpose has stayed stable:
-    give an SDL application a file or data stream, decode formats such as WAV, MP3,
-    MIDI, Ogg Vorbis, FLAC, AIFF, AU, VOC, raw audio, and module formats, then let the
-    program pull decoded PCM either in blocks or as a whole buffer.
-  - >
-    The SDL2_sound packaging name reflects the SDL 2 build of the same library, which
-    can coexist with classic SDL_sound. Version 2.0 moved the project to the zlib
-    license while preserving SDL_sound's role as a lighter decoder layer than SDL_mixer
-    for programs that want direct control over playback, streaming, buffering, and
-    format conversion. Package formulas and distro ports ship it for game engines,
-    emulators, ports, and media tools that already own their mixer or SDL audio callback
-    and only need a portable decoder facade.
+  adoption-history:
+    - >
+      The supplied package metadata records SDL2_sound packages for Homebrew, Fedora,
+      Nix, and openSUSE. It is commonly packaged as a development library for SDL-based
+      games, engines, ports, and media programs that need decoding without delegating
+      their entire playback pipeline to a mixer library.
+  package-nerd-significance:
+    - >
+      SDL_sound occupies a useful middle layer in the SDL ecosystem: it normalizes many
+      audio formats into decoded PCM while leaving playback, streaming policy, and
+      mixing under the application's control.
+    - >
+      Its long transition from SDL 1 to SDL 2 and then SDL 3 illustrates how satellite
+      multimedia libraries follow major ABI generations. The SDL2_sound package remains
+      relevant for software that has not migrated to SDL 3.
+  project-history:
+    - >
+      Ryan C. Gordon began SDL_sound in 2001 as a portable sound-file decoder layered on
+      SDL. The original 1.x series reached its first stable release in 2002 and used the
+      LGPL, while the later 2.x line moved to the zlib license and targeted SDL 2.
+    - >
+      The project subsequently introduced an SDL 3 line. Its official release notes
+      preserve SDL_sound 2.x for SDL 2 users while directing future development toward
+      SDL3_sound, with a migration guide for the small API and ABI changes.
+  related-projects:
+    - >
+      SDL supplies the cross-platform audio and portability foundation. SDL_sound adds
+      format decoding and conversion, while the application remains responsible for
+      playback or mixing.
+  sources:
+    - https://github.com/icculus/SDL_sound
+    - https://github.com/icculus/SDL_sound/releases
+    - https://icculus.org/SDL_sound/
+    - https://icculus.org/projects/SDL_sound/downloads/
+    - source_facts.package-manager
+  summary:
+    - >
+      SDL_sound is a portable sound-file decoding library for SDL applications. It can
+      stream or fully decode formats such as WAV, MP3, Ogg Vorbis, FLAC, MIDI, AIFF,
+      VOC, AU, and tracker modules while performing sample-rate, channel, and
+      sample-format conversion.
+  timeline:
+    - '2001: The first public 0.1-series archives were published.'
+    - '2002: SDL_sound 1.0.0 was released.'
+    - '2022: The SDL 2-based 2.0 release line was published.'
+    - '2026: SDL_sound released parallel SDL 2 maintenance and first official SDL 3 packages.'
+  usage:
+    - >
+      Applications pass SDL_sound a file or data source, request decoded data in blocks
+      or as a complete buffer, and send the resulting waveform to their own SDL audio or
+      mixing pipeline.
+    - >
+      The package also supplies the playsound example utility. It does not document a
+      persistent configuration file or credentials.
+related-packages:
+  - id: brew:sdl2-compat
+    reason: >
+      Use sdl2-compat beneath SDL2_sound when an SDL 2 application must retain its
+      existing decoder API while the system supplies SDL 3 as the underlying multimedia
+      runtime.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/icculus/SDL_sound/releases
+      - https://github.com/libsdl-org/sdl2-compat/blob/main/README.md
 category: media
 package-manager:
   brew: sdl2_sound
