@@ -8,37 +8,85 @@ config-file-location:
     - .safety-policy.yml
 credentials-file-location: null
 history:
-  - >
-    Safety CLI is the command-line vulnerability scanner from the PyUp/Safety ecosystem
-    for Python dependency security. PyPI shows a 1.0.1 release on March 23, 2017 under
-    the description "Safety checks your installed dependencies for known security
-    vulnerabilities," and the companion safety-db repository documents the early model:
-    a curated database of insecure Python package releases, built from CVEs and
-    changelogs and reviewed before publication.
-  - >
-    The tool became part of the standard Python supply-chain-security toolbox because it
-    maps naturally onto how Python applications are shipped: inspect installed
-    environments, requirements files, lock files, or project directories; compare
-    package names and versions against vulnerability intelligence; then return
-    actionable remediation output. Safety DB also notes that pipenv check relied on
-    safety and Safety-DB for known-vulnerability checks in locked components, which
-    helped put the scanner in ordinary Python packaging workflows.
-  - >
-    The product line expanded from a simple open-source checker into a broader CLI for
-    local development, CI/CD, and production systems. The project README describes
-    scanning for known vulnerabilities and malicious packages, output formats including
-    JSON, SBOM, HTML, and text, remediation recommendations, CI integration through
-    GitHub Actions, and policy-guided updates to secure dependency versions. The docs'
-    basic workflow is still package-nerd simple: from the root of a Python project
-    containing files such as `requirements.txt`, `Pipfile.lock`, or `pyproject.toml`,
-    run `safety scan` to identify vulnerable packages and suggested fixes.
-  - >
-    Packaging spans Python and OS package managers. PyPI remains the natural home for
-    installation into Python tooling environments, while Homebrew packages a `safety`
-    executable with Python and Python-library dependencies for users who want a system
-    package. Practitioners use it as a pre-commit, CI, release, or audit gate for Python
-    applications where dependency freshness is less important than knowing whether
-    pinned versions have known security advisories.
+  adoption-history:
+    - >
+      Safety became available as a Python package and was integrated into local
+      development and CI workflows, including an official GitHub Action. Its input
+      support expanded from requirements-oriented checks to project discovery covering
+      Python environments, Poetry, Pipenv, and other dependency files.
+  package-nerd-significance:
+    - >
+      Safety is a long-running member of the Python packaging-security toolchain.
+      Package maintainers care about it because it connects dependency resolution,
+      vulnerability intelligence, policy-based exceptions, CI failure behavior, and
+      remediation suggestions in one workflow.
+    - >
+      Its evolution also captures a broader shift in supply-chain tooling: from checking
+      a requirements file against an advisory database toward authenticated,
+      project-aware scanning and automated fixes.
+  project-history:
+    - >
+      Safety originated as a Python dependency checker backed by PyUp vulnerability
+      data. Its 1.0 release in 2017 added API-key database access, local database
+      mirrors, and caching.
+    - >
+      Safety 2.0 in 2022 substantially changed reports and command-line inputs, added
+      remediation information, policy-file controls, a GitHub Action, and broader
+      lock-file parsing.
+    - >
+      Safety 3.0 in 2024 introduced the project-oriented `scan` command, browser-based
+      authentication, system scanning, a revised policy schema, and automatic Python
+      project discovery. It deprecated the older `check`-centered workflow.
+  related-projects:
+    - >
+      Safety's official repository and documentation connect the CLI with the Safety
+      vulnerability service, Safety Platform, and an official GitHub Action.
+  sources:
+    - https://docs.safetycli.com/safety-docs
+    - >
+      https://docs.safetycli.com/safety-docs/safety-cli/introduction-to-safety-cli-vulnerability-scanning/quick-start-guide
+    - https://github.com/pyupio/safety
+    - https://github.com/pyupio/safety/blob/main/CHANGELOG.md
+  summary:
+    - >
+      Safety CLI scans Python projects and environments for vulnerable or malicious
+      dependencies and can recommend or apply remediations.
+  timeline:
+    - '2017: Safety 1.0 added API-key database access, local database sources, and caching.'
+    - >
+      2022: Safety 2.0 introduced redesigned output, remediation guidance, policy
+      controls, and a GitHub Action.
+    - >
+      2024: Safety 3.0 introduced project-wide `scan`, authentication commands, system
+      scanning, and a new policy schema.
+  usage:
+    - >
+      A typical modern workflow authenticates with `safety auth login` and runs `safety
+      scan` from a Python project root. The scanner discovers supported dependency files
+      and environments, reports findings, and can apply fixes.
+    - >
+      `.safety-policy.yml` records project scanning, reporting, ignore, and failure
+      rules. The legacy `check` command also accepts a custom policy-file path, but
+      current documentation directs new workflows toward `scan`.
+related-packages:
+  - id: brew:pip-audit
+    reason: >
+      Choose pip-audit for a PyPA-maintained, unauthenticated Python-focused auditor
+      that can scan environments or requirements and optionally fix vulnerable
+      dependencies.
+    rel: alternative
+    sources:
+      - https://github.com/pyupio/safety
+      - https://github.com/pypa/pip-audit
+  - id: brew:osv-scanner
+    reason: >
+      Choose OSV-Scanner when one open-source scanner must cover Python alongside many
+      other language lockfiles, SBOMs, artifacts, or container images using OSV data.
+    rel: alternative
+    sources:
+      - https://docs.safetycli.com/safety-docs
+      - https://google.github.io/osv-scanner/
+      - https://google.github.io/osv-scanner/supported-languages-and-lockfiles/
 tags:
   - cli
   - dependency-scanning
@@ -70,14 +118,11 @@ provenance:
       Official docs.safetycli.com documentation is the dedicated documentation domain
       for Safety CLI.
   history-sources:
-    - https://pypi.org/project/safety/1.0.1/
+    - https://docs.safetycli.com/safety-docs
+    - >
+      https://docs.safetycli.com/safety-docs/safety-cli/introduction-to-safety-cli-vulnerability-scanning/quick-start-guide
     - https://github.com/pyupio/safety
-    - https://github.com/pyupio/safety-db
-    - >
-      https://docs.safetycli.com/safety-docs/safety-cli/introduction-to-safety-cli-vulnerability-scanning
-    - >
-      https://docs.safetycli.com/safety-docs/safety-cli/scanning-for-vulnerable-and-malicious-packages
-    - https://formulae.brew.sh/formula/safety
+    - https://github.com/pyupio/safety/blob/main/CHANGELOG.md
   repo-sources:
     - >
       Official GitHub README for pyupio/safety identifies Safety CLI and links the

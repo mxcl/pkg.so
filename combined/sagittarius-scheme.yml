@@ -8,26 +8,82 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Sagittarius Scheme is Takashi Kato's free Scheme implementation, presented by its
-    upstream repository as a system supporting both the R6RS and R7RS language
-    specifications. Its packaging reflects the shape of a native language runtime rather
-    than a single script: the runtime is written in C, built with CMake, and depends on
-    systems libraries such as Boehm GC, OpenSSL, zlib, and libffi.
-  - >
-    Within the Scheme ecosystem, Sagittarius is notable for straddling the R6RS and R7RS
-    worlds. The Scheme documentation project's R7RS portable guide lists Sagittarius
-    with explicit R7RS mode flags and notes that Sagittarius, alongside Gauche, supports
-    the Red and Tangerine R7RS-large dockets. Practitioners use it as a
-    standards-oriented Scheme for experimenting with R6RS/R7RS libraries, running the
-    `sagittarius` or `sash` REPL, and compiling programs with the provided compiler
-    frontends.
-  - >
-    Distribution is conventional for a small language implementation: upstream documents
-    source builds on Unix-like systems, Windows, and BSDs, while the Homebrew formula
-    packages it for macOS and Linux as `sagittarius-scheme`. The formula exposes the
-    same runtime toolchain described upstream, including `sagittarius`, `sash`,
-    `sagittarius-package`, and R7RS/R6RS compiler commands.
+  adoption-history:
+    - >
+      Sagittarius is distributed through Homebrew and Nix according to the supplied
+      package facts, while the official repository also supports source builds on
+      Unix-like systems and Windows. Its command suite includes the interpreter,
+      compilers, configuration helper, and package tool.
+  package-nerd-significance:
+    - >
+      Sagittarius interests Scheme implementers and language-runtime collectors because
+      it spans both R6RS and R7RS while shipping a comparatively practical library set,
+      with particular emphasis on cryptography.
+    - >
+      Its coexistence of interpreter, compiler, package, and configuration commands
+      makes it a substantial implementation rather than only a minimal teaching
+      interpreter.
+  project-history:
+    - >
+      Takashi Kato developed Sagittarius as a free Scheme implementation supporting both
+      the R6RS and R7RS standards. The official site notes that historical circumstances
+      left project resources across two repositories, while identifying GitHub as the
+      main source repository.
+    - >
+      The runtime is implemented in C and built with CMake. Over time the project
+      accumulated practical libraries, especially cryptographic libraries, plus support
+      for finalized SRFIs.
+  related-projects:
+    - >
+      Sagittarius belongs to the family of actively packaged Scheme implementations that
+      make different tradeoffs around standards coverage, scripting, embedding, and
+      included libraries.
+  sources:
+    - 'Supplied field: source_facts.package-manager'
+    - https://github.com/ktakashi/sagittarius-scheme
+    - https://ktakashi.github.io/
+    - https://ktakashi.github.io/sagittarius-scheme/sagittarius-ref.html
+  summary:
+    - >
+      Sagittarius Scheme is a C-based Scheme runtime supporting R6RS, R7RS, numerous
+      SRFIs, and a broad set of practical libraries.
+  timeline:
+    - >
+      Project origin: Sagittarius was created by Takashi Kato as a practical
+      standards-oriented Scheme implementation.
+    - >
+      Standards evolution: The implementation came to support both R6RS and R7RS
+      alongside numerous SRFIs.
+    - >
+      Current distribution: Source builds, Windows builds, Homebrew, and Nix make the
+      runtime available across multiple platforms.
+  usage:
+    - >
+      Users run Scheme code through `sagittarius` or `sash`, compile programs with the
+      supplied R6RS/R7RS compiler commands, inspect build settings with
+      `sagittarius-config`, and manage libraries with `sagittarius-package`.
+    - >
+      It is suited to users needing R6RS/R7RS portability together with practical
+      networking, cryptography, and systems libraries.
+related-packages:
+  - id: brew:gauche
+    reason: >
+      Choose Gauche for an R7RS-focused implementation optimized for fast-starting
+      practical scripts and extensive built-in operating-system integration; choose
+      Sagittarius when R6RS compatibility is also required.
+    rel: alternative
+    sources:
+      - https://ktakashi.github.io/
+      - https://practical-scheme.net/gauche/
+  - id: brew:chibi-scheme
+    reason: >
+      Choose Chibi-Scheme for a very small, dependency-free R7RS extension library
+      embeddable in C applications; Sagittarius provides a larger standalone environment
+      with both R6RS and R7RS support.
+    rel: alternative
+    sources:
+      - https://ktakashi.github.io/
+      - https://github.com/ashinn/chibi-scheme
 category: language-runtime
 package-manager:
   brew: sagittarius-scheme
