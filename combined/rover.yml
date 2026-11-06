@@ -6,35 +6,74 @@ docs:
   - https://www.apollographql.com/docs/rover
 config-file-location:
   unix: $APOLLO_CONFIG_HOME
-credentials-file-location: null
+credentials-file-location:
+  linux: >
+    $APOLLO_CONFIG_HOME/credentials.json (fallback when the OS credential store is
+    unavailable)
 history:
-  - >
-    Rover is Apollo's command-line interface for GraphOS graph management. Apollo
-    introduced it in an April 2021 Federation tooling announcement as an open-source
-    Rust CLI for interacting with graphs and the Apollo Studio registry, contrasting it
-    with the older TypeScript Apollo CLI by emphasizing a single static binary suited to
-    language servers, CI/CD pipelines, and DevOps environments.
-  - >
-    The project became part of Apollo's wider move from monolithic GraphQL service
-    tooling toward federated graph workflows. Apollo's docs mark the old `apollo
-    service:*` commands as deprecated in favor of Rover, and Rover's command set covers
-    the core GraphOS lifecycle: authentication, graph and subgraph schema publishing,
-    schema checks, local supergraph composition, introspection, persisted queries, and
-    local development with `rover dev`.
-  - >
-    Practitioners most often encounter Rover at schema-delivery boundaries. Apollo
-    documents `rover subgraph publish` for publishing each subgraph schema so GraphOS
-    can compose a supergraph, `rover graph publish` for monographs, and `rover graph
-    introspect` for fetching SDL or machine-readable introspection JSON from a running
-    GraphQL endpoint. That places Rover in the same operational layer as CI jobs, schema
-    registries, breaking-change checks, and Federation rollouts.
-  - >
-    Rover is distributed as downloadable binaries and installer scripts for Linux,
-    macOS, and Windows, as the npm package `@apollo/rover`, through GitHub releases, and
-    through community packaging such as Homebrew and Nix. The upstream repository is a
-    Rust cargo workspace with crates for configuration, GraphQL HTTP clients, Studio
-    communication, logging, and CLI behavior, reflecting its role as both a user-facing
-    command and a reusable Apollo GraphQL tooling base.
+  adoption-history:
+    - >
+      The supplied catalog records Rover packages for Alpine, Homebrew, Debian, and Nix;
+      upstream also provides native installers, container images, npm packaging, and
+      GitHub Actions for CI workflows.
+  package-nerd-significance:
+    - >
+      Rover is the terminal and CI bridge between local GraphQL schema work and Apollo
+      GraphOS, combining schema introspection, checks, publishing, federation
+      composition, local graph development, and persisted-query workflows.
+  project-history:
+    - >
+      Apollo introduced Rover in 2021 as a Rust-based, single-binary successor to Apollo
+      CLI for graphs and the Apollo Studio registry.
+    - >
+      Rover expanded into the main CLI for GraphOS and Apollo Federation development,
+      including local `rover dev`, schema checks, publishing, composition, and
+      plugin-driven tooling.
+    - >
+      Rover 1.0 rebuilt authentication, configuration profiles, and plugin lifecycle
+      behavior and completed the deprecation of the legacy Apollo CLI.
+  related-projects:
+    - GraphOS Studio and its schema registry are Rover's managed control-plane counterparts.
+    - >
+      Apollo Router and Federation composition plugins are installed and invoked through
+      Rover for local supergraph development.
+  sources:
+    - https://github.com/apollographql/rover
+    - https://www.apollographql.com/blog/powerful-new-graphql-tools-for-apollo-federation
+    - https://www.apollographql.com/blog/rover-1-0-is-generally-available
+    - https://www.apollographql.com/docs/rover
+    - source_facts.package-manager
+  summary:
+    - >
+      Rover is Apollo's command-line interface for managing GraphQL graphs and federated
+      schemas with GraphOS.
+  timeline:
+    - '2021: Apollo introduced Rover as its new Rust-based graph and registry CLI.'
+    - '2024: `rover dev` gained subgraph mirroring for local federated-graph development.'
+    - >
+      2026-10: Rover 1.0 became generally available with OAuth, profiles, revised
+      plugins, and expanded graph workflows.
+  usage:
+    - >
+      Use Rover to introspect schemas, check proposed changes, publish graphs or
+      subgraphs to GraphOS, compose supergraphs, and run a local development router.
+    - >
+      Interactive credentials are stored in the operating system credential store when
+      available; headless Linux and CI can fall back to `credentials.json`, while
+      automation can use `APOLLO_KEY` or client-credential environment variables.
+    - >
+      Project-shared plugin and behavior settings belong in `.rover/rover.yaml`; secrets
+      are deliberately rejected from that project file.
+related-packages:
+  - id: brew:graphql-inspector
+    reason: >
+      Choose GraphQL Inspector for provider-independent local or CI schema diffing and
+      document validation; choose Rover when checks, publishing, federation composition,
+      and graph management must integrate with Apollo GraphOS.
+    rel: alternative
+    sources:
+      - https://www.apollographql.com/docs/rover
+      - https://the-guild.dev/graphql/inspector
 category: developer-tools
 package-manager:
   apk: rover

@@ -5,38 +5,92 @@ docs:
   - https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws
   - >
     https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/4/html-single/cli_tools
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  linux:
+    - $OCM_CONFIG
+    - ~/.config/ocm/ocm.json
+    - ~/.ocm.json (legacy)
+  macos:
+    - $OCM_CONFIG
+    - ~/Library/Application Support/ocm/ocm.json
+    - ~/.ocm.json (legacy)
+credentials-file-location:
+  linux:
+    - $OCM_CONFIG
+    - ~/.config/ocm/ocm.json
+    - ~/.ocm.json (legacy)
+  macos:
+    - $OCM_CONFIG
+    - ~/Library/Application Support/ocm/ocm.json
+    - ~/.ocm.json (legacy)
 history:
-  - >
-    The ROSA CLI is the command-line client for Red Hat OpenShift Service on AWS, the
-    managed OpenShift service jointly positioned by Red Hat and AWS for running
-    OpenShift Kubernetes clusters on AWS. Amazon and Red Hat announced general
-    availability of ROSA on March 24, 2021, describing a managed service available
-    through the AWS Console with integrated AWS billing and support for Red Hat
-    OpenShift customers.
-  - >
-    The CLI's GitHub repository describes `rosa` as the command-line tool that
-    simplifies use of Red Hat OpenShift Service on AWS. Its quickstart flow asks users
-    to configure the AWS CLI, download the `rosa` binary, run `rosa init`, and create a
-    first cluster with `rosa create cluster --interactive`. Red Hat documentation
-    defines the tool's operational scope as creating, updating, managing, and deleting
-    ROSA clusters and resources.
-  - >
-    Practitioners use the ROSA CLI as the bridge between Red Hat OpenShift Cluster
-    Manager, AWS identity resources, and OpenShift cluster lifecycle operations. AWS
-    documentation emphasizes the CLI's `auto` and `manual` modes for account roles,
-    operator IAM roles, policies, and OIDC providers: `auto` creates the required
-    resources directly, while `manual` emits AWS CLI commands for review or handoff to
-    another administrator. That division made the tool useful in both quick-start labs
-    and enterprises with separated cloud-administration duties.
-  - >
-    Distribution is deliberately simple: Red Hat documentation points users to binary
-    downloads from OpenShift Cluster Manager, while Homebrew packages it as `rosa-cli`
-    and Nix packages it as `rosa`. The executable exposed to users is `rosa`, and
-    everyday use centers on initialization, account-role creation, cluster creation,
-    `rosa describe cluster`, install-log watching, identity-provider setup, and cluster
-    deletion.
+  adoption-history:
+    - >
+      ROSA CLI is distributed through Homebrew and Nix in the supplied catalog data,
+      while Red Hat also distributes platform-specific binaries through OpenShift
+      Cluster Manager.
+  package-nerd-significance:
+    - >
+      ROSA CLI packages a provider-specific managed-Kubernetes lifecycle into one
+      command surface spanning AWS prerequisites, Red Hat authentication, IAM resources,
+      cluster creation, upgrades, and deletion.
+  project-history:
+    - >
+      The command began as the client for Red Hat OpenShift Service on AWS and was
+      renamed from moactl to rosa before its 1.0 release.
+    - >
+      The project subsequently added STS workflows, hosted-control-plane support, richer
+      IAM and OIDC management, and secure OS-keyring storage for its OCM authentication
+      configuration.
+  related-projects:
+    - >
+      AWS CLI supplies the AWS identity and account configuration that ROSA validates
+      and uses.
+    - OpenShift CLI is used to interact with a cluster after ROSA provisions it.
+  sources:
+    - >
+      https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/4/html/cli_tools/rosa-cli
+    - https://github.com/openshift/rosa
+    - https://github.com/openshift/rosa/blob/master/CHANGELOG.md
+    - source_facts.package-manager
+  summary:
+    - >
+      ROSA CLI is Red Hat's command-line client for creating and administering Red Hat
+      OpenShift Service on AWS clusters and supporting cloud resources.
+  timeline:
+    - '2020-11: Early 0.1 releases established ROSA cluster and machine-pool management.'
+    - '2021-03: ROSA CLI 1.0.0 was released.'
+    - '2021: STS-based cluster and IAM-role workflows were added.'
+    - '2023: Hosted control plane and OIDC-management capabilities expanded.'
+  usage:
+    - >
+      Install and configure AWS CLI first, authenticate with `rosa login`, verify the
+      active identities with `rosa whoami`, and create a cluster interactively or with
+      explicit flags.
+    - >
+      The saved OCM configuration can contain authentication tokens; `OCM_KEYRING` moves
+      that material into a supported OS credential store, while `OCM_CONFIG` selects a
+      custom file.
+related-packages:
+  - id: brew:awscli
+    reason: >
+      Use AWS CLI to configure and verify the AWS account credentials that ROSA requires
+      before it can provision a cluster.
+    rel: adjacent_workflow
+    sources:
+      - >
+        https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/4/html/cli_tools/rosa-cli
+      - https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html
+  - id: brew:openshift-cli
+    reason: >
+      Use the OpenShift `oc` client after ROSA provisions a cluster to work with that
+      cluster's Kubernetes and OpenShift resources.
+    rel: adjacent_workflow
+    sources:
+      - >
+        https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws_classic_architecture/4/html/prepare_your_environment/rosa-cloud-expert-prereq-checklist
+      - >
+        https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/cli_tools/openshift-cli-oc
 tags:
   - aws
   - cli
@@ -68,12 +122,10 @@ provenance:
       documentation landing page.
   history-sources:
     - >
-      https://www.redhat.com/en/about/press-releases/amazon-and-red-hat-announce-general-availability-red-hat-openshift-service-aws-rosa
-    - https://github.com/openshift/rosa
-    - >
       https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/4/html/cli_tools/rosa-cli
-    - https://docs.aws.amazon.com/rosa/latest/userguide/getting-started-classic-cli.html
-    - https://formulae.brew.sh/formula/rosa-cli
+    - https://github.com/openshift/rosa
+    - https://github.com/openshift/rosa/blob/master/CHANGELOG.md
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo is already populated, so repo enrichment was intentionally not

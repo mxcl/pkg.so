@@ -3,31 +3,74 @@ display-name: Rospo
 repo: null
 docs:
   - https://github.com/ferama/rospo#readme
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  unix:
+    - config.yaml (or another YAML path passed to `rospo run`)
+  windows:
+    - C:\conf.yaml (or another YAML path passed to `rospo.exe run`)
+credentials-file-location:
+  unix:
+    - ~/.ssh/id_rsa
+    - ~/.ssh/authorized_keys
+    - ~/.ssh/known_hosts
+    - Identity and host-key paths explicitly named in the Rospo YAML file
+  windows:
+    - Identity, authorized-keys, and known-hosts paths explicitly named in the Rospo YAML file
 history:
-  - >
-    Rospo is a Go-based networking utility for persistent SSH tunnels. Its upstream
-    README describes it as a single binary containing both client and server behavior,
-    built around encrypted SSH connections, automatic connection monitoring, an embedded
-    SSH server, forward and reverse tunnels, jump hosts, YAML configuration, Windows
-    service support, SFTP, SOCKS proxying, and DNS-over-SSH proxying.
-  - >
-    The project addresses a practical operations niche rather than a broad platform:
-    keeping SSH tunnels understandable, portable, and self-healing. Practitioners use
-    `rospo tun forward` for local-to-remote forwarding, `rospo tun reverse` or `rospo
-    revshell` for reverse access through a reachable server, `rospo sshd` for
-    embedded-server cases, and `rospo run config.yaml` for multiple tunnels or jump-host
-    paths on a single connection. The README's examples focus on WSL or Windows remote
-    access, Remote Desktop tunneling as a Windows service, and multi-tunnel
-    configurations.
-  - >
-    Packaging history shows modest but real adoption. FreshPorts added the FreeBSD port
-    on December 7, 2023, with a description covering reliable SSH tunnels, embedded SSH
-    server support, reverse-proxy shell access, and a web UI for runtime tunnel and pipe
-    configuration. Homebrew packages Rospo as `rospo`, and the formula page lists binary
-    bottles for supported macOS and Linux architectures, indicating use as a standalone
-    operator/developer tool rather than a library dependency.
+  adoption-history:
+    - >
+      Rospo is distributed as a Homebrew formula and Nix package in the supplied
+      catalog, in addition to upstream binaries and a container image.
+  package-nerd-significance:
+    - >
+      Rospo combines an SSH client, embedded SSH server, tunnel supervisor, SOCKS proxy,
+      DNS proxy, and SFTP tooling in one portable binary, reducing the number of
+      separate Unix utilities needed for persistent tunnel deployments.
+  project-history:
+    - >
+      Rospo began as a single-binary tool for understandable, automatically monitored
+      SSH tunnels and includes both client and server roles.
+    - >
+      Later releases expanded beyond port forwarding with resilient file transfer,
+      DNS-over-SSH, standard SSH-config parsing, jump hosts, and improved proxy support.
+  related-projects:
+    - >
+      Rospo interoperates with standard SSH servers and uses familiar SSH identity,
+      authorized-keys, known-hosts, and SSH-config conventions.
+    - >
+      autossh addresses the narrower task of monitoring and restarting an external
+      OpenSSH session.
+  sources:
+    - https://github.com/ferama/rospo
+    - https://github.com/ferama/rospo/releases
+    - source_facts.package-manager
+  summary:
+    - >
+      Rospo is a cross-platform, self-monitoring SSH tunneling tool with embedded client
+      and server functionality.
+  timeline:
+    - 'v0.12.0: Key generation moved to ECDSA and IPv6 and jump-host handling were improved.'
+    - 'v0.13.0: DNS-over-SSH proxying was added.'
+    - 'v0.14.0: File transfers gained chunking, concurrency, and connection-drop resilience.'
+    - 'v0.15.0: Standard `~/.ssh/config` parsing was added.'
+  usage:
+    - >
+      For simple cases, invoke forward, reverse, reverse-shell, SSH-server, proxy, or
+      file-transfer subcommands directly.
+    - >
+      For persistent or multi-tunnel deployments, put SSH-client and tunnel settings in
+      a YAML file and pass its path to `rospo run`; Rospo monitors the connection and
+      re-establishes it after network failures.
+related-packages:
+  - id: brew:autossh
+    reason: >
+      Choose autossh when you only need to monitor and restart a conventional OpenSSH
+      tunnel; choose Rospo for an embedded server, YAML-defined multiple tunnels,
+      proxies, or SFTP features.
+    rel: alternative
+    sources:
+      - https://www.harding.motd.ca/autossh/
+      - https://github.com/ferama/rospo#readme
 tags:
   - cli
   - proxy
@@ -56,8 +99,8 @@ provenance:
       contains features, installation, quick CLI usage, and example scenarios.
   history-sources:
     - https://github.com/ferama/rospo
-    - https://www.freshports.org/net/rospo/?branch=2023Q4
-    - https://formulae.brew.sh/formula/rospo
+    - https://github.com/ferama/rospo/releases
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo is already populated, so repo enrichment was intentionally not
@@ -73,6 +116,6 @@ category-path:
   - tunneling
 display-name-confidence: high
 docs-confidence: high
-history-confidence: medium
+history-confidence: high
 repo-confidence: high
 tags-confidence: high
