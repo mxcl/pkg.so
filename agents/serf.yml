@@ -6,24 +6,69 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Homebrew's `serf` formula tracks HashiCorp Serf, a Go-based service discovery,
-    cluster membership, failure-detection, and orchestration tool. Serf agents form a
-    masterless cluster using gossip, detect node failures, and distribute events that
-    operators can bind to scripts for deployment, configuration, load-balancer, or DNS
-    workflows.
-  - >
-    Serf became part of HashiCorp's early distributed-systems toolkit: HashiCorp
-    described the 0.8 release in 2016 as used in deployments above 10,000 machines and
-    as technology that powered Consul and Nomad. That release emphasized Lifeguard, a
-    set of SWIM-based failure-detection improvements designed to reduce false failure
-    reports under degraded CPU or network conditions.
-  - >
-    The package name is a trap across ecosystems. Homebrew `serf` is the HashiCorp CLI,
-    while Apache Serf is a separate C HTTP client library associated with asynchronous
-    HTTP, WebDAV/Subversion-style networking, and package names such as `apache-serf` or
-    `libserf`. Package metadata that maps both meanings under plain `serf` needs manual
-    review before generating install instructions.
+  adoption-history:
+    - >
+      HashiCorp described Serf as already running in clusters exceeding 10,000 machines
+      by 2016 and as the gossip foundation powering Consul and Nomad. It remains
+      distributed as both a Go library and a standalone command-line agent.
+  package-nerd-significance:
+    - >
+      Serf helped establish the single-binary HashiCorp infrastructure-tool pattern. Its
+      reusable gossip implementation also became foundational infrastructure for later
+      HashiCorp systems, making it relevant beyond direct use of the serf command.
+  project-history:
+    - >
+      HashiCorp released Serf 0.1 in October 2013 as its first server-side component.
+      Armon Dadgar was primarily responsible for the early project.
+    - >
+      Serf was designed as a lightweight, masterless system for cluster membership,
+      failure detection, service discovery, and event propagation. The Lifeguard work
+      later improved gossip failure detection and was incorporated into Serf, Consul,
+      and Nomad.
+    - >
+      The former serf.io website was retired in October 2024, after which HashiCorp
+      preserved the documentation in the official GitHub repository.
+  related-projects:
+    - >
+      Consul and Nomad use Serf's gossip technology. Serf also exposes its core
+      functionality as a Go library independently of the command-line agent.
+  sources:
+    - https://github.com/hashicorp/serf/blob/master/README.md
+    - https://www.hashicorp.com/en/blog/hashicorp-2013-in-review
+    - https://www.hashicorp.com/en/blog/making-gossip-more-robust-with-lifeguard
+    - https://www.hashicorp.com/en/blog/serf-0-8
+  summary:
+    - >
+      Serf is HashiCorp's decentralized, masterless system for cluster membership,
+      failure detection, service discovery, orchestration events, and gossip-based
+      coordination.
+  timeline:
+    - 'September 2013: Armon Dadgar made the first Serf commit.'
+    - 'October 2013: HashiCorp released Serf 0.1.'
+    - >
+      2016: Serf 0.8 introduced gossip robustness improvements and was documented in
+      deployments exceeding 10,000 machines.
+    - >
+      2017: HashiCorp published the Lifeguard research behind further failure-detection
+      improvements.
+    - '2024: The serf.io website closed and its documentation moved to the repository.'
+  usage:
+    - >
+      Operators run a Serf agent on each node, join agents into a cluster, inspect
+      membership, attach tags, and propagate events. Common documented uses include
+      updating load balancers or DNS, organizing service nodes, triggering deployments,
+      and distributing configuration-change notifications.
+related-packages:
+  - id: cask:consul
+    reason: >
+      Choose Consul when you need a broader service-networking control plane with a
+      service catalog, DNS, health checks, service mesh, and traffic management; choose
+      Serf for lightweight masterless membership and event propagation.
+    rel: alternative
+    sources:
+      - https://github.com/hashicorp/serf/blob/master/README.md
+      - https://developer.hashicorp.com/consul/docs/intro
+      - https://www.hashicorp.com/en/blog/serf-0-8
 tags:
   - cli
   - cluster-management
@@ -53,12 +98,10 @@ provenance:
       Official GitHub README states the former serf.io docs are now in the repository
       docs directory.
   history-sources:
-    - https://github.com/hashicorp/serf
+    - https://github.com/hashicorp/serf/blob/master/README.md
+    - https://www.hashicorp.com/en/blog/hashicorp-2013-in-review
+    - https://www.hashicorp.com/en/blog/making-gossip-more-robust-with-lifeguard
     - https://www.hashicorp.com/en/blog/serf-0-8
-    - https://formulae.brew.sh/formula/serf
-    - https://serf.apache.org/
-    - https://formulae.brew.sh/formula/apache-serf
-    - https://github.com/apache/subversion/blob/trunk/INSTALL
   repo-sources:
     - >
       source_facts.repo already provides https://github.com/hashicorp/serf; per

@@ -4,25 +4,66 @@ homepage: https://lusingander.github.io/serie/
 repo: https://github.com/lusingander/serie
 docs:
   - https://lusingander.github.io/serie
-config-file-location: null
+config-file-location:
+  unix:
+    - $SERIE_CONFIG_FILE
+    - $XDG_CONFIG_HOME/serie/config.toml
+    - ~/.config/serie/config.toml
 credentials-file-location: null
 history:
-  - >
-    Serie is a Rust terminal UI for inspecting Git commit graphs. Its stated goal is to
-    give terminal users a richer view of repository history than `git log --graph
-    --all`, using terminal image-display protocols to render the graph while keeping the
-    experience graph-centric rather than becoming a full Git client.
-  - >
-    The project sits in the newer wave of Rust TUIs built around libraries such as
-    Ratatui: keyboard-first, terminal-native, but visually richer than plain text.
-    Practitioners use it from inside a repository when branch topology, merge structure,
-    and long-running history are easier to understand visually than through line-drawn
-    Git output.
-  - >
-    Packaging is CLI-oriented. Upstream documents Cargo installation and terminal
-    compatibility requirements, while Homebrew bottles the `serie` executable and builds
-    it from Rust for users who prefer package-manager installs over the Rust toolchain
-    path.
+  adoption-history:
+    - >
+      Serie is distributed through several system package ecosystems according to the
+      supplied package facts, including Homebrew, Alpine, Arch, and Nix. Its
+      deliberately narrow scope targets command-line Git users who want a clearer
+      history graph without adopting a full Git client.
+  package-nerd-significance:
+    - >
+      Serie demonstrates a newer class of terminal application that uses terminal image
+      protocols rather than relying entirely on character-cell drawing. That makes
+      terminal compatibility and graphics-protocol selection meaningful parts of
+      packaging and support.
+  project-history:
+    - >
+      Serie was created by lusingander as a focused terminal commit-graph browser. The
+      author explicitly positioned it between difficult-to-read git log graph output and
+      complex, full-featured Git TUIs or GUIs.
+    - >
+      The project is implemented with Rust and Ratatui and renders its graph through the
+      iTerm2 or kitty image protocols.
+  related-projects:
+    - >
+      Git supplies the repositories and commit history that Serie visualizes. Serie's
+      official goals exclude becoming a full-featured Git client.
+  sources:
+    - https://lusingander.github.io/serie/
+    - https://lusingander.github.io/serie/features/user-command.html
+    - https://lusingander.github.io/serie/getting-started/compatibility.html
+    - source_facts.package-manager
+  summary:
+    - >
+      Serie is a focused terminal user interface for browsing Git commit history as a
+      rich graphical graph.
+  timeline:
+    - >
+      Current project era: Serie provides a documented configuration system,
+      customizable graph rendering, search, commit details, and user-defined commands.
+  usage:
+    - >
+      Run Serie inside a Git repository to browse commits, branches, tags, and graph
+      topology. Users can select chronological or topological order, customize graph
+      styling, search history, and configure commands such as git diff or git commit
+      --amend for selected commits.
+related-packages:
+  - id: brew:git
+    reason: >
+      Git provides the repositories and commit-log data that Serie visualizes, while
+      Serie adds a focused graphical terminal browser over the standard git log
+      workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://lusingander.github.io/serie/
+      - https://git-scm.com/docs/git-log
 category: developer-tools
 package-manager:
   apk: serie
