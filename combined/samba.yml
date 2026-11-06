@@ -9,60 +9,78 @@ config-file-location:
   unix: smb.conf
 credentials-file-location: null
 history:
-  - >
-    Samba began as Andrew Tridgell's interoperability hack in the early 1990s. The
-    official Samba introduction recounts that Tridgell needed a Unix server to behave
-    like a PC file server for DOS/NetBIOS software, wrote a packet sniffer, reverse
-    engineered SMB behavior, and published the code in early 1992. After later using the
-    code to connect a Windows PC with his Linux system, he resumed development; a
-    trademark conflict around an earlier server name led him to choose `Samba`, found by
-    searching for a word containing the letters S, M, and B.
-  - >
-    The project became the canonical free implementation of the SMB/CIFS world for
-    Unix-like systems. Samba's own description calls it an open-source implementation of
-    SMB and Active Directory protocols for Linux and Unix-like systems, providing file
-    and print services over SMB plus directory integration through LDAP, Kerberos, and
-    Active Directory behavior. In practical terms, it lets Windows clients see
-    Unix-hosted directories and printers as ordinary network shares while letting Unix
-    systems participate in Windows-style identity, naming, and domain infrastructure.
-  - >
-    Adoption grew because Samba solved an everyday mixed-network problem: Windows
-    desktops and Unix servers needed to share files, printers, authentication, and
-    naming without replacing either side. The official introduction describes Samba 2.0
-    in January 1999 as a major milestone, with benchmarked performance against Windows
-    NT and commercial Unix vendor support from SGI. Samba also became a default or
-    common package in Linux and Unix distributions, giving administrators an
-    interoperable SMB server, client tools such as `smbclient`, and utilities for names,
-    accounts, ACLs, registry-like data, and diagnostics.
-  - >
-    Samba 4.0.0, released on December 11, 2012, marked a second major era by merging the
-    mature Samba 3 file-server line with the Active Directory domain-controller work
-    previously known as Samba4. Its release notes emphasize server-side Active Directory
-    logon support for Windows 2000 and later clients, an internal LDAP server, a
-    Kerberos KDC, Kerberos PAC handling, DNS support, and the `samba-tool`
-    administration interface. That changed Samba from primarily SMB file and print
-    interoperability into an open-source option for AD-style domain control as well as
-    member-server integration.
-  - >
-    Practitioners use Samba in several distinct modes. A small office or lab may run
-    `smbd` with `smb.conf` to export POSIX directories as SMB shares; a Unix workstation
-    may use `smbclient` to inspect, fetch, or put files on SMB servers; an enterprise or
-    storage vendor may run Samba as a domain member that maps Windows identities to Unix
-    IDs; and directory administrators may deploy Samba as an Active Directory domain
-    controller. The Samba wiki's user documentation reflects that breadth, with separate
-    guides for standalone servers, AD domain controllers, domain membership, print
-    serving, CTDB clustering, ACL-backed shares, DFS, backup and restore, performance
-    tuning, and security.
-  - >
-    Package distribution mirrors Samba's dual identity as both an end-user daemon suite
-    and an infrastructure component. Homebrew packages `samba` with many executables and
-    libraries, but renames selected binaries such as `smbd` to avoid conflicts with
-    macOS system binaries. Linux and BSD distributions split Samba-related pieces
-    differently, often packaging daemons, clients, clustered database support, and Samba
-    libraries as separate packages. Administrators therefore encounter Samba both as a
-    simple `smbd` install and as a family of packages underlying NAS appliances,
-    enterprise file servers, Linux desktop integration, and AD-compatible directory
-    services.
+  adoption-history:
+    - >
+      Samba became a standard interoperability layer for mixed Windows and Unix networks
+      because it allowed Unix servers to provide Windows-compatible file, print, naming,
+      and authentication services. Linux and Unix distributions commonly package it as
+      both a server suite and a collection of client and administrative tools.
+    - >
+      Its role expanded beyond workgroup file sharing into enterprise identity
+      infrastructure, storage appliances, clustered file service, Active Directory
+      domain membership, and open-source Active Directory domain control.
+  package-nerd-significance:
+    - >
+      Samba is one of the defining cross-platform infrastructure packages: it converts a
+      proprietary-network interoperability problem into a package-installable Unix
+      service. Its unusually broad command suite also exposes the operational depth
+      behind SMB, identity mapping, ACLs, domains, registries, and clustered storage.
+    - >
+      Packaging varies substantially across systems: some distributions split servers,
+      clients, libraries, databases, and CTDB into separate packages, while others
+      provide a larger suite. Configuration and binary paths can consequently differ
+      from upstream defaults.
+  project-history:
+    - >
+      Andrew Tridgell wrote the first tentative server in early 1992 after
+      reverse-engineering SMB behavior from packet traces. Development resumed in 1993,
+      adding the ancestors of `nmbd` and `smbclient`, print serving, GPL licensing, and
+      eventually the Samba name.
+    - >
+      Samba 2.0, released in January 1999, was a major file-server milestone. Samba 4.0
+      followed in December 2012, combining the established Samba 3 file server with the
+      Active Directory domain-controller work formerly called Samba4.
+  related-projects:
+    - SMB and CIFS protocols
+    - Microsoft Active Directory
+    - Kerberos and LDAP
+    - CTDB clustered Samba
+    - Netatalk
+  sources:
+    - https://wiki.samba.org/
+    - https://www.samba.org/samba/docs/10years.html
+    - https://www.samba.org/samba/docs/SambaIntro.html
+    - https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html
+    - https://www.samba.org/samba/history/samba-4.0.0.html
+  summary:
+    - >
+      Samba is the free SMB implementation and interoperability suite for Unix-like
+      systems, providing file and print service, SMB clients, Windows-domain
+      integration, and Active Directory domain-controller capabilities.
+  timeline:
+    - '1992: Andrew Tridgell wrote and published the first server implementation'
+    - '1993: The project added early name-service, client, and print-server functionality'
+    - '1999: Samba 2.0 established a major new file-server generation'
+    - '2012: Samba 4.0 delivered the first stable Active Directory domain-controller release'
+  usage:
+    - >
+      Administrators configure shares and global behavior in `smb.conf`, validate
+      configuration with `testparm`, and run `smbd` for file service. Client-side tools
+      such as `smbclient`, `smbget`, and `smbtree` access or inspect SMB resources.
+    - >
+      Larger deployments use Samba as an Active Directory member or domain controller,
+      integrate Unix identities through Winbind, manage domains with `samba-tool`, or
+      combine Samba with CTDB for clustered file service.
+related-packages:
+  - id: brew:netatalk
+    reason: >
+      Choose Netatalk when serving AFP or AppleTalk clients, especially vintage Macs;
+      choose Samba for modern SMB clients or configure both carefully when one storage
+      system must support AFP and SMB.
+    rel: alternative
+    sources:
+      - https://netatalk.io/manual/en/Configuration.html
+      - https://www.samba.org/samba/docs/
 category: networking
 package-manager:
   apk: ldb

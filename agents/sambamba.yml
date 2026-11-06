@@ -8,29 +8,73 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Sambamba grew out of the early-2010s pressure point in genomics pipelines: SAM and
-    BAM had become the standard interchange formats for aligned sequencing reads, but
-    large BAM files made sorting, filtering, duplicate marking, and coverage queries
-    expensive. The project started in 2012 and was written in D, an unusual choice for
-    bioinformatics tooling, with the explicit goal of making parallel BAM reading and
-    writing easier than the samtools-era baseline.
-  - >
-    The 2015 Bioinformatics paper positioned Sambamba as a faster alternative to
-    samtools for common SAM/BAM/CRAM processing, emphasizing multicore execution,
-    coverage analysis, and expressive filtering. In practice it became a pipeline
-    component rather than a replacement for the whole samtools suite: practitioners use
-    it for high-throughput `view`, `sort`, `index`, `markdup`, `flagstat`, `slice`, and
-    `depth` jobs, often in workflows where wall-clock time on shared sequencing
-    infrastructure matters.
-  - >
-    Sambamba's own documentation describes its command set as an important subset of
-    samtools functionality and calls out piping through `/dev/stdin` and `/dev/stdout`,
-    automatic index creation for coordinate-sorted output, indexed region filtering, and
-    BED-driven coverage/depth work. Its adoption followed the usual bioinformatics
-    distribution routes: GitHub release binaries, Bioconda, Debian, GNU Guix, and
-    Homebrew/BrewSci, with the README recording a 1.0 release in January 2023 after ten
-    years of use and more than 1,000 citations.
+  adoption-history:
+    - >
+      Sambamba became a sequencing-center workhorse where large alignment files made
+      multicore reading, writing, sorting, filtering, duplicate marking, and coverage
+      work operationally expensive.
+    - >
+      The project reports distribution through Bioconda, Debian, GNU Guix, and Homebrew.
+      Its January 2023 announcement described a decade of use and more than one thousand
+      citations before the stable 1.0 milestone.
+  package-nerd-significance:
+    - >
+      Sambamba is a notable package-manager alternative to SAMtools for
+      performance-sensitive BAM operations. It also stands out as a production
+      bioinformatics tool written in D, a comparatively uncommon implementation choice
+      in scientific command-line ecosystems.
+    - >
+      It complements rather than replaces the entire SAMtools family: its command set
+      intentionally covers a high-value subset and no longer supports CRAM in current
+      releases.
+  project-history:
+    - >
+      Development began in 2012 with parallel BAM reading and writing as the principal
+      advantage over the contemporary SAMtools workflow. The project was described in a
+      2015 Bioinformatics paper as a fast processor for next-generation-sequencing
+      alignment formats.
+    - >
+      As SAMtools gained more parallel capabilities, Sambamba retained a niche through
+      its multicore implementations, expressive filtering, automatic index creation,
+      BED-aware access, coverage modes, and Picard-compatible duplicate-marking
+      behavior.
+  related-projects:
+    - SAMtools and HTSlib
+    - SAM and BAM formats
+    - Picard duplicate-marking algorithms
+    - Bioconda
+  sources:
+    - https://doi.org/10.1093/bioinformatics/btv098
+    - https://github.com/biod/sambamba
+    - https://lomereiter.github.io/sambamba/
+  summary:
+    - >
+      Sambamba is a high-performance, highly parallel command-line tool and library for
+      common SAM and BAM alignment-file operations.
+  timeline:
+    - '2012: Sambamba development began'
+    - '2015: The Sambamba paper appeared in Bioinformatics'
+    - "2017: SAMtools 1.4 narrowed part of Sambamba's original parallelism advantage"
+    - '2023: Sambamba announced its stable 1.0 milestone'
+  usage:
+    - >
+      Typical pipeline commands include `view`, `sort`, `index`, `markdup`, `flagstat`,
+      `slice`, and `depth`. Most commands support standard-input and standard-output
+      pipelines.
+    - >
+      Users commonly select Sambamba for multicore BAM processing, indexed region
+      filtering, duplicate marking, and coverage calculations, while retaining SAMtools
+      or other HTSlib tools for capabilities outside Sambamba's subset.
+related-packages:
+  - id: brew:samtools
+    reason: >
+      Choose SAMtools for the broader standard SAM/BAM/CRAM command suite; choose
+      Sambamba for its focused, highly parallel BAM operations when multicore throughput
+      is the priority.
+    rel: alternative
+    sources:
+      - https://github.com/biod/sambamba
+      - https://www.htslib.org/doc/samtools.html
 tags:
   - bam
   - bioinformatics
@@ -62,14 +106,9 @@ provenance:
       Official GitHub Pages documentation has Sambamba command reference pages and links
       back to source code on GitHub.
   history-sources:
+    - https://doi.org/10.1093/bioinformatics/btv098
     - https://github.com/biod/sambamba
-    - https://raw.githubusercontent.com/biod/sambamba/master/README.md
-    - >
-      https://research.wur.nl/en/publications/sambamba-fast-processing-of-ngs-alignment-formats/
-    - https://www.open-bio.org/wiki/Sambamba
-    - https://anaconda.org/bioconda/sambamba
-    - https://formulae.brew.sh/formula/sambamba
-    - https://api.github.com/repos/biod/sambamba
+    - https://lomereiter.github.io/sambamba/
   repo-sources:
     - >
       source_facts.repo is already populated with https://github.com/biod/sambamba; per

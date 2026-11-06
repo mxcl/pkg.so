@@ -9,26 +9,57 @@ config-file-location:
     - config.yml
 credentials-file-location: null
 history:
-  - >
-    Sampler appeared in 2019 as a Go terminal UI for turning ordinary shell commands
-    into live dashboards. The project deliberately sits below full monitoring stacks:
-    instead of agents, time-series databases, exporters, and web dashboards, a user
-    writes a YAML file containing commands and sampling intervals, then runs `sampler -c
-    config.yml` to render charts, gauges, sparklines, text boxes, and alerts in the
-    terminal.
-  - >
-    Its practical niche is local and ad hoc observability. The README examples show HTTP
-    timing, CPU and memory snapshots, Docker stats, database checks, Kafka and JMX
-    recipes, SSH-based remote sampling, and trigger actions such as terminal bells,
-    sounds, visual alerts, or arbitrary scripts. That makes it useful for development,
-    demos, deployment watches, and one-off operational dashboards where Prometheus plus
-    Grafana would be too much machinery.
-  - >
-    Distribution followed the popular single-binary CLI pattern: GitHub release
-    binaries, Homebrew and MacPorts for macOS, package references for Fedora and Arch,
-    Chocolatey for Windows, Docker usage, and later package-manager entries such as Nix
-    and Scoop. Its ecosystem role is not as a metrics backend, but as a thin terminal
-    visualization layer over commands users already trust.
+  adoption-history:
+    - >
+      Sampler followed the single-binary CLI distribution pattern, with official
+      instructions for Homebrew, MacPorts, Linux binaries, Docker, Windows, and several
+      operating-system package repositories.
+    - >
+      Its practical adoption niche is local and ad hoc observability: development
+      checks, deployment watches, demonstrations, and operational dashboards that do not
+      justify a persistent monitoring backend.
+  package-nerd-significance:
+    - >
+      Sampler turns existing shell commands into a configurable terminal dashboard,
+      avoiding agents, a time-series database, and a web service. It is a compact
+      example of Unix composition presented through a modern terminal UI.
+    - >
+      Its YAML embeds executable commands, transforms, variables, remote sessions, and
+      trigger actions, making the configuration both flexible and security-sensitive.
+  project-history:
+    - >
+      Sampler was created as a Go terminal UI for repeatedly executing shell commands
+      and rendering their output as charts, gauges, sparklines, text boxes, and alerts.
+    - >
+      The project explicitly positions itself as an easy-to-set-up development tool
+      rather than a full-scale monitoring system such as a Prometheus and Grafana
+      deployment.
+  related-projects:
+    - Prometheus
+    - Grafana
+    - Docker
+    - SSH
+    - database and message-queue command-line clients
+  sources:
+    - https://github.com/sqshq/sampler
+    - https://sampler.dev/
+  summary:
+    - >
+      Sampler is a terminal dashboard tool that periodically executes shell commands and
+      visualizes or alerts on their output according to a YAML configuration.
+  timeline:
+    - >
+      2019: Sampler was available through operating-system packaging and its
+      single-binary release workflow
+  usage:
+    - >
+      Users define commands, sample intervals, layout, transformations, and triggers in
+      a YAML file and launch it with `sampler -c config.yml`.
+    - >
+      Recipes cover local system statistics, HTTP timing, Docker output, databases,
+      Kafka, JMX, and remote sampling over SSH. Trigger actions can ring a terminal
+      bell, display an alert, play a sound, or execute another script.
+related-packages: []
 tags:
   - alerting
   - cli
@@ -59,10 +90,7 @@ provenance:
       contains installation, usage, component, trigger, and recipe documentation.
   history-sources:
     - https://github.com/sqshq/sampler
-    - https://raw.githubusercontent.com/sqshq/sampler/master/README.md
     - https://sampler.dev/
-    - https://formulae.brew.sh/formula/sampler
-    - https://api.github.com/repos/sqshq/sampler
   repo-sources:
     - >
       source_facts.repo is already populated with https://github.com/sqshq/sampler; per
