@@ -7,27 +7,93 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Scala CLI was created to make the Scala toolchain feel more like a single language
-    command for everyday work. The official overview frames it as a command-line tool
-    that can compile, run, test, package, open a REPL, and produce artifacts such as
-    JARs, debs, RPMs, and MSI installers, which places it between a traditional compiler
-    runner and a lightweight build tool.
-  - >
-    Its adoption path is tightly linked to Scala's post-Scala-3 tooling work. A Scala
-    contributors proposal argued for replacing the old scala command with Scala CLI to
-    improve feedback loops, dependency and version selection, script ergonomics, and
-    beginner setup. Scala 3.5.0 then made Scala CLI part of the default Scala
-    distribution, with package-manager installs such as Homebrew and SDKMAN! wiring the
-    scala command through the Scala CLI runner.
-  - >
-    For package managers, scala-cli remains useful as its own formula even though it
-    also appears behind the scala launcher in Scala distributions. Installing it
-    directly gives users the explicit scala-cli command, while Scala distributions pair
-    a given Scala version with a compatible CLI launcher. Practitioners use it for
-    scripts, small projects, reproductions, teaching examples, dependency-declared
-    source files, quick tests, packaging, and build-server integration without creating
-    an sbt or Mill build first.
+  adoption-history:
+    - >
+      Scala CLI's adoption became part of the language's standard distribution story.
+      Scala 3.5 made it the default scala runner in package-manager and SDK
+      installations while retaining scala-cli as a separately installable command.
+    - >
+      The tool is positioned for scripts, examples, reproductions, teaching, and
+      single-module projects. Its official export workflow provides a path to sbt or
+      Mill when a project needs modules or a richer task and plugin model.
+  package-nerd-significance:
+    - >
+      Scala CLI reduces the traditional setup cost of Scala by combining compiler
+      selection, dependency resolution, testing, packaging, formatting, REPL access, and
+      multi-platform support behind one native command. It is also notable for storing
+      much project configuration directly in source-controlled using directives.
+  project-history:
+    - >
+      Scala CLI was developed by VirtusLab as a command-line-first interface to the
+      Scala ecosystem. It combines language-runner duties with lightweight build-tool
+      capabilities without attempting to reproduce the full multi-module and task-system
+      scope of sbt or Mill.
+    - >
+      Its role expanded from an independently installed tool to the official Scala
+      runner. The Scala 3.5 distribution adopted Scala CLI beneath the scala command in
+      2024.
+  related-projects:
+    - >
+      Coursier provides much of the Scala ecosystem's installation and
+      dependency-resolution workflow.
+    - Bloop supplies compilation-server functionality used by Scala CLI workflows.
+    - >
+      sbt and Mill are documented export targets for projects that outgrow Scala CLI's
+      single-module focus.
+  sources:
+    - https://scala-cli.virtuslab.org/docs/guides/power/sbt-mill/
+    - https://scala-cli.virtuslab.org/docs/overview
+    - https://scala-cli.virtuslab.org/docs/under-the-hood/
+    - https://www.scala-lang.org/blog/2024/08/22/scala-3.5.0-released.html
+  summary:
+    - >
+      Scala CLI is a command-line Scala runner and lightweight build tool that can
+      compile, run, test, package, format, and document Scala code.
+  timeline:
+    - >
+      Early development: VirtusLab developed Scala CLI as a unified command-line
+      interface for everyday Scala work.
+    - '2024: Scala 3.5 incorporated Scala CLI as the default scala runner.'
+  usage:
+    - >
+      Users run individual files, directories, snippets, scripts, and REPL sessions;
+      declare dependencies and compiler settings with using directives; test and package
+      applications; generate documentation; and target the JVM, Scala.js, or Scala
+      Native. Most commands work without a dedicated project file or prescribed
+      directory structure.
+related-packages:
+  - id: brew:sbt
+    reason: >
+      Choose sbt when a Scala CLI project needs multi-module builds, plugins, or a
+      richer task model; Scala CLI officially supports exporting projects to sbt.
+    rel: alternative
+    sources:
+      - https://scala-cli.virtuslab.org/docs/guides/power/sbt-mill/
+      - https://www.scala-sbt.org/1.x/docs/
+  - id: brew:mill
+    reason: >
+      Choose Mill for a full build tool with explicit modules and tasks; Scala CLI
+      officially supports exporting its project configuration to Mill.
+    rel: alternative
+    sources:
+      - https://scala-cli.virtuslab.org/docs/guides/power/sbt-mill/
+      - https://mill-build.org/mill/
+  - id: brew:coursier
+    reason: >
+      Use Coursier alongside Scala CLI to install and launch Scala ecosystem tools and
+      manage setup across machines.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.scala-lang.org/getting-started/install-scala.html
+      - https://get-coursier.io/docs/cli-install
+  - id: brew:metals
+    reason: >
+      Pair Metals with Scala CLI projects for editor diagnostics and navigation; Scala
+      CLI can generate the BSP metadata used by IDE tooling.
+    rel: adjacent_workflow
+    sources:
+      - https://scala-cli.virtuslab.org/docs/commands/setup-ide/
+      - https://scalameta.org/metals/
 category: developer-tools
 package-manager:
   brew: scala-cli

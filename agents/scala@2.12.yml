@@ -7,26 +7,95 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    scala@2.12 packages the Scala 2.12 binary line rather than the main Scala
-    distribution. Scala 2.12.0 was announced on 3 November 2016, and its headline change
-    was a compiler overhaul for Java 8: traits compile more directly to Java interfaces
-    with default methods, lambdas use invokedynamic through the Java 8
-    LambdaMetaFactory, and the optimizer was reworked around the newer JVM backend.
-  - >
-    The 2.12 line matters because Scala library artifacts are binary-versioned. A
-    project built for Scala 2.12 depends on coordinates ending in _2.12 and normally
-    sets scalaVersion in sbt or Mill, or using scala in Scala CLI, to a compatible
-    2.12.x release. The official release notes state that 2.12.x releases are
-    binary-compatible with 2.12.0, while GitHub release notes list common ways to obtain
-    releases: update build settings, download a distribution, or consume JARs from Maven
-    Central.
-  - >
-    Homebrew's versioned formula gives workstation and CI users a stable compiler runner
-    for old-but-supported codebases without making the unversioned scala formula stay on
-    that line. Practitioners keep scala@2.12 around for enterprise services, Spark and
-    data-platform stacks, and libraries whose dependency graph or published artifacts
-    remain tied to _2.12 cross-builds.
+  adoption-history:
+    - >
+      Scala 2.12 became an important long-lived compatibility line because Scala
+      libraries and applications are cross-published by binary Scala version. Projects
+      using 2.12 normally consume artifacts suffixed with _2.12 and select a compatible
+      compiler through their build definition.
+    - >
+      Official Scala survey results published in 2022 still recorded substantial Scala
+      2.12 usage after Scala 2.13 and Scala 3 had become available, reflecting its
+      continued presence in established application and data-platform dependency graphs.
+  package-nerd-significance:
+    - >
+      The formula exists because Scala compiler lines are an operational
+      package-management concern, not merely a language preference. Scala 2.11 and 2.12
+      are not binary-compatible, while releases within the 2.12 series follow the line's
+      binary-compatibility guarantee. Keeping a versioned compiler avoids forcing older
+      dependency graphs onto the current Scala line.
+  project-history:
+    - >
+      Scala 2.12.0 was released on 3 November 2016. Its compiler was overhauled for Java
+      8: traits compile more directly to interfaces with default methods, lambdas use
+      invokedynamic and LambdaMetaFactory, Java functional interoperability improved,
+      and the optimizer was redesigned.
+    - >
+      The 2.12 series retained the established Scala 2 command-line suite—scala, scalac,
+      scaladoc, scalap, and fsc—while becoming a distinct binary ecosystem from earlier
+      and later Scala lines.
+  related-projects:
+    - >
+      sbt, Mill, and Scala CLI can select a 2.12 compiler for a project instead of
+      relying on the globally installed executable.
+    - Coursier can launch or install a specific Scala release and resolve its artifacts.
+    - >
+      Metals provides editor tooling for build-imported Scala projects, including
+      maintained Scala 2 codebases.
+  sources:
+    - https://www.scala-lang.org/blog/2022/12/14/scala-developer-survey-results-2022.html
+    - https://www.scala-lang.org/download/2.12.0.html
+    - https://www.scala-lang.org/news/2.12.0/
+  summary:
+    - >
+      scala@2.12 packages the Scala 2.12 compiler and runner line for projects whose
+      builds and binary-versioned dependencies remain tied to 2.12.
+  timeline:
+    - '2016: Scala 2.12.0 was released with a Java 8-oriented compiler backend and optimizer.'
+    - >
+      2022: The official Scala developer survey still reported significant use of the
+      2.12 line alongside 2.13 and Scala 3.
+  usage:
+    - >
+      Users invoke the traditional compiler, runner, REPL, documentation generator, and
+      bytecode inspection tools directly, but production projects more often select an
+      exact 2.12 compiler through sbt, Mill, Scala CLI, Maven, Gradle, or Coursier. The
+      versioned Homebrew formula is useful for workstations and CI environments that
+      must retain the older command-line toolchain.
+related-packages:
+  - id: brew:sbt
+    reason: >
+      Use sbt to pin scalaVersion to a compatible 2.12 release and manage the _2.12
+      dependencies of a full Scala project.
+    rel: adjacent_workflow
+    sources:
+      - >
+        https://docs.scala-lang.org/getting-started-sbt-track/getting-started-with-scala-and-sbt-on-the-command-line.html
+      - https://www.scala-lang.org/news/2.12.0/
+  - id: brew:scala-cli
+    reason: >
+      Choose Scala CLI when you want to run or compile Scala 2.12 sources with an
+      explicit --scala selection without maintaining a conventional build definition.
+    rel: alternative
+    sources:
+      - https://scala-cli.virtuslab.org/docs/commands/compile/
+      - https://www.scala-lang.org/news/2.12.0/
+  - id: brew:coursier
+    reason: >
+      Use Coursier when you need to launch or install a precise Scala 2.12 compiler
+      independently of the globally linked Homebrew formula.
+    rel: alternative
+    sources:
+      - https://docs.scala-lang.org/getting-started/install-scala.html
+      - https://get-coursier.io/docs/cli-launch
+  - id: brew:metals
+    reason: >
+      Pair Metals with an sbt, Mill, or BSP-imported Scala 2.12 project to add editor
+      navigation, completion, and compiler-backed diagnostics.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.scala-lang.org/getting-started/scala-ides.html
+      - https://scalameta.org/metals/docs/
 tags:
   - cli
   - compiler
@@ -41,11 +110,9 @@ provenance:
   docs-sources:
     - source_facts.homepage and official Scala API docs for Scala 2.12.
   history-sources:
+    - https://www.scala-lang.org/blog/2022/12/14/scala-developer-survey-results-2022.html
+    - https://www.scala-lang.org/download/2.12.0.html
     - https://www.scala-lang.org/news/2.12.0/
-    - https://github.com/scala/scala/releases
-    - https://www.scala-lang.org/download/all.html
-    - source_facts.package-manager
-    - source_facts.executables
   repo-sources:
     - source_facts.repo is already populated; prompt requires repo:null.
   tags-sources:

@@ -8,47 +8,106 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Scala is a statically typed JVM language designed by Martin Odersky and developed
-    from 2001 at EPFL's Programming Methods Laboratory. The early language work followed
-    Odersky's background in Generic Java and javac and aimed to unify object-oriented
-    and functional programming: classes, objects, traits, pattern matching, higher-order
-    functions, type inference, and a strong static type system in a language that could
-    interoperate with Java libraries.
-  - >
-    The language was released publicly on the JVM in January 2004, with a .NET release
-    in June 2004 and a revised second version in March 2006. Scala 2 became the
-    long-running production line and established the ecosystem conventions that package
-    managers and build tools still expose: scalac for compilation, scala for running
-    code or entering a REPL, scaladoc for API documentation, Maven Central artifacts
-    cross-published by binary Scala version, and build definitions that pin
-    scalaVersion.
-  - >
-    Commercial and open source adoption accelerated around server-side JVM systems.
-    Twitter's backend migration from Ruby services to JVM services written in Scala
-    became an early visibility moment in 2008 and 2009. The broader ecosystem then grew
-    through frameworks and libraries such as Akka, Play Framework, Slick, Cats, ZIO,
-    FS2, and Apache Spark. Spark is especially important for package nerds because its
-    artifacts are suffixed by Scala binary version, and its own documentation shows
-    Scala examples, sbt builds, spark-shell usage, and Maven coordinates such as
-    spark-sql_2.13.
-  - >
-    Scala 3 was released in May 2021 after the Dotty compiler effort, bringing the
-    language line into a redesigned compiler and revised type-system surface while
-    preserving a migration path from Scala 2. The Scala 3 announcement described eight
-    years of work, thousands of pull requests, and a goal of incorporating type-theory
-    research and Scala 2 industry experience. Later Scala 3 releases also changed the
-    command-line packaging story by making Scala CLI the default runner under scala.
-  - >
-    The Homebrew scala formula represents the default Scala distribution rather than a
-    single application library. In package-manager terms, it gives users the
-    command-line toolchain and follows the main Scala line, while separate formulas such
-    as scala@2.12 and scala@2.13 preserve older binary-version lines for projects whose
-    dependencies, Spark clusters, sbt builds, or organizational build matrices are tied
-    to a specific Scala binary version. Practitioners therefore install scala for
-    language exploration and default toolchain use, but often rely on build tools or
-    versioned formulas to keep production projects on the exact binary line their
-    dependency graph requires.
+  adoption-history:
+    - >
+      Scala established a substantial JVM ecosystem around build tools, libraries, IDE
+      integrations, and cross-published artifacts. The Scala project's 2022 developer
+      survey documented continuing use of the Scala 2.12 and 2.13 lines alongside
+      growing Scala 3 adoption.
+    - >
+      Scala 3.5 made Scala CLI the default runner in the Scala distribution, expanding
+      the standard scala command from a traditional runner into a tool that can compile,
+      run, test, package, and publish projects.
+  package-nerd-significance:
+    - >
+      Scala's binary-versioned library ecosystem makes compiler-line selection unusually
+      visible to package users. Artifact suffixes, build definitions, and versioned
+      formulas matter because Scala 2 binary lines are not mutually binary-compatible,
+      while Scala 3 introduced a different compatibility model and TASTy-based tooling.
+  project-history:
+    - >
+      Scala was developed from 2001 at EPFL's Programming Methods Laboratory under
+      Martin Odersky. Version 1.0 appeared in 2003, and the language was released
+      publicly for the JVM in January 2004, combining object-oriented and functional
+      programming while retaining Java interoperability.
+    - >
+      Scala 2 became the long-running production language line and shaped ecosystem
+      conventions around scalac, scala, scaladoc, Maven artifacts, REPL use, and
+      build-tool selection.
+    - >
+      Scala 3 emerged from the Dotty compiler effort and was released in May 2021 after
+      roughly eight years of work. It incorporated type-system research and lessons from
+      industrial Scala 2 usage while providing migration and compatibility mechanisms
+      for the existing ecosystem.
+  related-projects:
+    - >
+      Scala CLI is the official Scala runner and is included under the scala command in
+      current Scala distributions.
+    - >
+      sbt is a Scala-focused build tool commonly used to compile, test, and package
+      multi-module Scala projects.
+    - Metals supplies Language Server Protocol-based Scala editor support.
+    - Coursier installs and launches Scala compilers and common Scala command-line tools.
+  sources:
+    - https://www.scala-lang.org/blog/2021/05/14/scala3-is-here.html
+    - https://www.scala-lang.org/blog/2022/12/14/scala-developer-survey-results-2022.html
+    - https://www.scala-lang.org/blog/2024/08/22/scala-3.5.0-released.html
+    - https://www.scala-lang.org/docu/files/ScalaOverview.pdf
+    - https://www.scala-lang.org/files/archive/spec/3.4/
+  summary:
+    - >
+      Scala is a statically typed programming language for the JVM and other targets
+      that combines object-oriented and functional programming and interoperates with
+      Java libraries.
+  timeline:
+    - "2001: Development of Scala began at EPFL's Programming Methods Laboratory."
+    - '2003: Scala 1.0 was released.'
+    - '2004: Scala was released publicly on the JVM.'
+    - '2006: The redesigned Scala 2 language line was released.'
+    - '2021: Scala 3 was released after the Dotty compiler effort.'
+    - '2024: Scala 3.5 made Scala CLI the default scala runner.'
+  usage:
+    - >
+      Users compile code with scalac, execute code or enter a REPL through scala, and
+      generate API documentation with scaladoc. Production projects commonly let sbt,
+      Mill, Maven, Gradle, or Scala CLI select the compiler and resolve binary-versioned
+      dependencies instead of relying solely on a globally installed compiler.
+related-packages:
+  - id: brew:scala-cli
+    reason: >
+      Install Scala CLI separately when you want the latest standalone Scala runner for
+      scripts and single-module projects rather than only the runner bundled with a
+      Scala distribution.
+    rel: adjacent_workflow
+    sources:
+      - https://www.scala-lang.org/blog/2024/08/22/scala-3.5.0-released.html
+      - https://scala-cli.virtuslab.org/install/
+  - id: brew:sbt
+    reason: >
+      Use sbt to compile, test, and package larger or multi-module Scala projects whose
+      build requirements exceed the basic language toolchain.
+    rel: adjacent_workflow
+    sources:
+      - >
+        https://docs.scala-lang.org/getting-started-sbt-track/getting-started-with-scala-and-sbt-on-the-command-line.html
+      - https://docs.scala-lang.org/scala3/book/tools-sbt.html
+  - id: brew:metals
+    reason: >
+      Pair Metals with Scala projects when you want compiler-backed navigation,
+      completion, diagnostics, and editor integration through the Language Server
+      Protocol.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.scala-lang.org/getting-started/scala-ides.html
+      - https://scalameta.org/metals/
+  - id: brew:coursier
+    reason: >
+      Use Coursier to install or launch specific Scala compilers and common ecosystem
+      tools without changing the system-wide Scala installation.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.scala-lang.org/getting-started/install-scala.html
+      - https://get-coursier.io/docs/cli-launch
 tags:
   - cli
   - compiler
@@ -79,16 +138,11 @@ provenance:
       Official getting started and tour pages are documentation sections under
       docs.scala-lang.org.
   history-sources:
-    - https://www.scala-lang.org/docu/files/ScalaOverview.pdf
-    - https://www.artima.com/articles/the-origins-of-scala
     - https://www.scala-lang.org/blog/2021/05/14/scala3-is-here.html
+    - https://www.scala-lang.org/blog/2022/12/14/scala-developer-survey-results-2022.html
     - https://www.scala-lang.org/blog/2024/08/22/scala-3.5.0-released.html
-    - https://spark.apache.org/docs/
-    - https://central.sonatype.com/artifact/org.apache.spark/spark-sql_2.13
-    - https://www.artima.com/articles/twitter-on-scala
-    - https://github.com/scala/scala/releases
-    - source_facts.package-manager
-    - source_facts.executables
+    - https://www.scala-lang.org/docu/files/ScalaOverview.pdf
+    - https://www.scala-lang.org/files/archive/spec/3.4/
   repo-sources:
     - >
       source_facts.repo already has value https://github.com/scala/scala3, so repo is
