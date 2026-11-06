@@ -21,24 +21,56 @@ credentials-file-location:
     - '%SCW_CONFIG_PATH%'
     - '%USERPROFILE%\.config\scw\config.yaml'
 history:
-  - >
-    The Scaleway CLI packages Scaleway's cloud API into the `scw` command, giving
-    developers and operators a terminal interface for instances, Kubernetes clusters,
-    object storage, registries, IAM, databases, serverless products, and other Scaleway
-    services. The v2 repository presents it as a Go-based tool for piloting Scaleway
-    infrastructure from a terminal, with command reference documentation generated
-    around product namespaces.
-  - >
-    Its lineage includes an older v1 CLI described as a Docker-like command-line tool
-    for Scaleway servers. The v2 CLI broadened the model from server management to a
-    general Scaleway API client, with installation paths through Homebrew, Arch
-    packages, Chocolatey, static binaries, Docker images, and `go install`.
-  - >
-    In practice, `scw` is used for cloud administration scripts, CI jobs, local
-    provisioning, quick inspection of cloud resources, and examples that mirror API
-    operations. The setup flow stores profile and authentication data in the user's
-    configuration file, making the package both a command-line client and a
-    credential-bearing tool in developer workstations and automation images.
+  adoption-history:
+    - >
+      Scaleway distributes the CLI through common operating-system package channels,
+      static binaries, container images, and the Go toolchain. Its generated command
+      reference follows Scaleway's expanding API product namespaces, making the command
+      a general client rather than a server-only utility.
+  package-nerd-significance:
+    - >
+      For package maintainers and infrastructure operators, `scw` is both a broad cloud
+      API client and a credential-bearing developer tool. Its shared configuration model
+      matters because the same profiles and environment variables can be reused by other
+      Scaleway developer tooling.
+  project-history:
+    - >
+      The current Scaleway CLI is the second major generation of the tool. It broadened
+      the earlier server-oriented command-line experience into a Go-based interface
+      covering Scaleway infrastructure and managed services through the public API.
+    - >
+      The second-generation line reached its stable 2.0 milestone in July 2020 and has
+      continued to add product namespaces and generated command documentation as the
+      Scaleway API evolved.
+  related-projects:
+    - >
+      The CLI uses the configuration engine shared across Scaleway developer tools,
+      including SDK and infrastructure-as-code integrations. That shared file can hold
+      named profiles, default organization and project identifiers, regional defaults,
+      and API credentials.
+  sources:
+    - https://cli.scaleway.com/
+    - https://github.com/scaleway/scaleway-cli
+    - https://github.com/scaleway/scaleway-cli/blob/main/CHANGELOG.md
+    - https://www.scaleway.com/en/docs/scaleway-cli/quickstart/
+    - >
+      https://www.scaleway.com/en/docs/scaleway-cli/reference-content/scaleway-configuration-file/
+  summary:
+    - >
+      Scaleway CLI is Scaleway's official `scw` command for inspecting, creating,
+      updating, and automating cloud resources from a terminal.
+  timeline:
+    - '2020: The second-generation Scaleway CLI reached its stable 2.0 milestone.'
+    - >
+      Later development: Product-specific command namespaces and generated reference
+      documentation expanded alongside Scaleway's public APIs.
+  usage:
+    - >
+      Run `scw login` to initialize an authenticated profile, use product-and-resource
+      command namespaces for interactive administration or scripts, and request JSON
+      output for automation. Environment variables override values in the shared
+      configuration file, which may contain both defaults and API credentials.
+related-packages: []
 tags:
   - cli
   - cloud
@@ -67,13 +99,12 @@ provenance:
       Official Scaleway CLI documentation domain and Scaleway product docs are
       first-party documentation surfaces.
   history-sources:
+    - https://cli.scaleway.com/
     - https://github.com/scaleway/scaleway-cli
-    - https://github.com/moul/scaleway-cli-v1
-    - https://www.scaleway.com/en/cli/
+    - https://github.com/scaleway/scaleway-cli/blob/main/CHANGELOG.md
     - https://www.scaleway.com/en/docs/scaleway-cli/quickstart/
-    - https://formulae.brew.sh/formula/scw
-    - source_facts.config-file-location
-    - source_facts.credentials-file-location
+    - >
+      https://www.scaleway.com/en/docs/scaleway-cli/reference-content/scaleway-configuration-file/
   repo-sources:
     - source_facts.repo is already populated, so repo was not re-evaluated per instructions.
   tags-sources:
