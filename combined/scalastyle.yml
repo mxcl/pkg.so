@@ -11,26 +11,81 @@ config-file-location:
   unix: scalastyle_config.xml
 credentials-file-location: null
 history:
-  - >
-    Scalastyle is the Scala analogue of Java's Checkstyle: it examines Scala source and
-    reports style and quality problems against a configurable ruleset. Its documentation
-    positions it as a source-code checker rather than a formatter, which places it
-    beside tools like Scalariform in older Scala workflows: Scalariform rewrites layout,
-    while Scalastyle enforces conventions and flags code patterns.
-  - >
-    The tool gained ecosystem visibility through multiple integration paths. The
-    Scalastyle site lists sbt, command-line, IntelliJ inspections, SonarQube support
-    through sonar-scala, Codacy analysis, and git pre-commit hooks, and also notes use
-    in the grading framework for Martin Odersky's Functional Programming Principles in
-    Scala course on Coursera. That combination made it familiar both in production
-    builds and in educational Scala settings.
-  - >
-    Scalastyle is configured with an XML file containing checker classes, severity
-    levels, parameters, and optional custom messages. Command-line usage runs a
-    versioned `scalastyle-batch` jar with `--config` over source directories, while
-    Homebrew packages a `scalastyle` executable for macOS. Since version 0.7.0, the sbt,
-    Maven, and command-line paths also support custom rule jars, which let organizations
-    encode site-specific Scala conventions.
+  adoption-history:
+    - >
+      Scalastyle gained visibility through command-line and build integration as well as
+      IntelliJ inspections, SonarQube-related tooling, Codacy, and Git pre-commit
+      workflows.
+    - >
+      The official site also documents its use in the grading infrastructure for the
+      Functional Programming Principles in Scala course, giving it a role in both
+      production enforcement and Scala education.
+  package-nerd-significance:
+    - >
+      Scalastyle fills the Checkstyle-like niche in Scala packaging: it applies a
+      reusable XML ruleset consistently outside any particular editor.
+    - >
+      For package and build enthusiasts, the distinction between a formatter and a
+      checker matters. Scalastyle reports convention and code-quality violations,
+      allowing CI to enforce policy without silently rewriting source.
+  project-history:
+    - >
+      Scalastyle was created as a configurable style and static-analysis checker for
+      Scala source. The project describes its core task as examining Scala code and
+      indicating potential problems.
+    - >
+      Its integration model expanded beyond the standalone batch runner to build tools,
+      IDE inspections, hosted analysis services, pre-commit hooks, and custom rule jars.
+  related-projects:
+    - >
+      Scalariform is a complementary formatter that rewrites Scala source layout rather
+      than primarily reporting violations.
+    - >
+      sbt can host Scalastyle checking in a Scala build through the documented
+      sbt-scalastyle integration.
+    - >
+      Checkstyle is the analogous Java tool used by Scalastyle's documentation to
+      explain its role.
+  sources:
+    - http://www.scalastyle.org/
+    - http://www.scalastyle.org/command-line.html
+    - http://www.scalastyle.org/configuration.html
+    - https://github.com/scalastyle/scalastyle#readme
+  summary:
+    - >
+      Scalastyle is a configurable Scala source checker that reports style and
+      code-quality problems from command-line, build, IDE, and service integrations.
+  timeline:
+    - 'Early project: Scalastyle established a Checkstyle-like rules-and-XML model for Scala.'
+    - >
+      Later releases: Build, IDE, hosted-analysis, pre-commit, and custom-rule
+      integrations broadened its use.
+  usage:
+    - >
+      Users generate or maintain a scalastyle_config.xml ruleset, then run the
+      command-line checker over Scala source directories or invoke it through an
+      integration.
+    - >
+      The XML configuration chooses checker classes, severities, parameters, and
+      optional messages; no credentials are required.
+related-packages:
+  - id: brew:scalariform
+    reason: >
+      Pair Scalastyle's violation reporting with Scalariform when a legacy Scala
+      workflow also needs automatic source reformatting; the projects serve checker and
+      formatter roles respectively.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/scalastyle/scalastyle#readme
+      - https://github.com/scala-ide/scalariform#readme
+  - id: brew:sbt
+    reason: >
+      Use sbt with the documented sbt-scalastyle integration to run the same XML-backed
+      checks as part of a Scala project's normal build and CI lifecycle.
+    rel: adjacent_workflow
+    sources:
+      - http://www.scalastyle.org/sbt.html
+      - https://www.scala-sbt.org/1.x/docs/
 category: developer-tools
 package-manager:
   brew: scalastyle

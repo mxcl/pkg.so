@@ -7,27 +7,97 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    scala@2.13 packages the Scala 2.13 binary line. Scala 2.13.0 was released on 11 June
-    2019 and was primarily a standard-library and collections release: the collections
-    hierarchy was redesigned, CanBuildFrom disappeared from ordinary transformations,
-    Seq became immutable by default, views were simplified, Java converters moved under
-    scala.jdk, and new library utilities such as Using and chaining operations arrived.
-  - >
-    The release also tightened the language and compiler surface with literal types,
-    partial unification by default, by-name implicits, deterministic compiler output,
-    optimizer improvements, and deprecations for older idioms such as procedure syntax,
-    view bounds, symbol-literal syntax, and postfix ops by default. That made 2.13 the
-    bridge line for many Scala 2 codebases: newer libraries could target it while Scala
-    3 migration remained a separate decision.
-  - >
-    Its package-manager role is the same binary-version preservation pattern as
-    scala@2.12, but with a different ecosystem center of gravity. Scala 2.13 is the line
-    many libraries and tools use for Scala 2 maintenance and for cross-building with
-    Scala 3, and large packages such as Spark show Scala-version-suffixed artifacts and
-    example builds using scalaVersion 2.13.x. Practitioners install scala@2.13 when they
-    need the Scala 2 compiler and runner that match _2.13 dependencies, CI matrices, or
-    Spark application builds.
+  adoption-history:
+    - >
+      Scala 2.13 became the long-lived final feature line of Scala 2. Its JVM
+      interoperability, established library ecosystem, and bidirectional compatibility
+      path with early Scala 3 made it an important baseline for libraries and migration
+      projects.
+  package-nerd-significance:
+    - >
+      The 2.13 line is a package-resolution boundary: Scala libraries commonly publish
+      artifacts for specific binary Scala lines, so selecting 2.13 affects dependency
+      coordinates, compiler plugins, build definitions, and cross-publishing.
+    - >
+      Package enthusiasts care about the Homebrew versioned formula because it permits
+      an explicitly selected Scala 2 toolchain alongside newer Scala installations,
+      although Scala's own installation guide recommends that build tools choose the
+      project-specific compiler version.
+  project-history:
+    - >
+      Scala was developed at EPFL under Martin Odersky and combines object-oriented and
+      functional programming on the JVM. Scala 2 established the language's broad JVM
+      ecosystem before the redesigned Scala 3 compiler and language generation.
+    - >
+      Scala 2.13.0 was released in June 2019 after a milestone cycle that included
+      standard-library modularization and a major collections redesign. The 2.13 line
+      subsequently became the principal Scala 2 maintenance branch.
+  related-projects:
+    - >
+      Scala 3 is the redesigned successor generation, with documented migration and
+      binary-interoperability paths from Scala 2.13.
+    - >
+      sbt is the established Scala-oriented build tool and selects a project's Scala
+      compiler independently of a globally installed Scala command.
+    - >
+      Scala CLI can launch explicitly selected Scala 2.13 compilers for scripts, REPL
+      sessions, and small projects.
+  sources:
+    - https://docs.scala-lang.org/getting-started/install-scala.html
+    - https://docs.scala-lang.org/scala3/book/introduction.html
+    - https://docs.scala-lang.org/scala3/guides/migration/planning.html
+    - https://www.scala-lang.org/download/2.13.0.html
+    - https://www.scala-lang.org/news/releases-1Q17.html
+  summary:
+    - >
+      Scala 2.13 is the maintained final feature line of the Scala 2 language, compiler,
+      standard library, runner, documentation generator, and related command-line tools.
+  timeline:
+    - '2001: Development of Scala began at EPFL.'
+    - >
+      2017: The first Scala 2.13 milestone introduced modularization work and prepared
+      the collections redesign.
+    - '2019: Scala 2.13.0 was released.'
+    - >
+      2021: Scala 3 arrived with migration and interoperability support centered on
+      Scala 2.13.
+  usage:
+    - >
+      Developers compile Scala 2.13 sources with scalac, run programs or a REPL with
+      scala, generate API documentation with scaladoc, and usually let sbt, Scala CLI,
+      or another build tool select the exact compiler patch release.
+    - >
+      It remains useful for maintaining Scala 2 applications, publishing cross-built
+      libraries, and serving as the documented first step in many migrations to Scala 3.
+related-packages:
+  - id: brew:scala@3.3
+    reason: >
+      Choose Scala 3.3 for the redesigned language and its first LTS line; retain Scala
+      2.13 for existing Scala 2 code, cross-publishing, or the documented first stage of
+      a controlled Scala 3 migration.
+    rel: alternative
+    sources:
+      - https://docs.scala-lang.org/scala3/guides/migration/planning.html
+      - https://www.scala-lang.org/blog/2023/05/30/scala-3.3.0-released.html
+  - id: brew:sbt
+    reason: >
+      sbt compiles, runs, tests, and resolves dependencies for Scala projects while
+      selecting the project's Scala version independently of the globally installed 2.13
+      toolchain.
+    rel: adjacent_workflow
+    sources:
+      - >
+        https://docs.scala-lang.org/getting-started-sbt-track/getting-started-with-scala-and-sbt-on-the-command-line.html
+      - https://docs.scala-lang.org/getting-started/install-scala.html
+  - id: brew:scala-cli
+    reason: >
+      Scala CLI provides a lightweight run, compile, test, and REPL workflow and can
+      explicitly launch Scala 2.13, making it a practical front end to this compiler
+      line.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.scala-lang.org/getting-started/install-scala.html
+      - https://docs.scala-lang.org/overviews/core/nightlies.html
 tags:
   - cli
   - compiler
@@ -42,14 +112,11 @@ provenance:
   docs-sources:
     - source_facts.homepage and official Scala API docs for Scala 2.13.
   history-sources:
+    - https://docs.scala-lang.org/getting-started/install-scala.html
+    - https://docs.scala-lang.org/scala3/book/introduction.html
+    - https://docs.scala-lang.org/scala3/guides/migration/planning.html
     - https://www.scala-lang.org/download/2.13.0.html
-    - https://github.com/scala/scala/releases/tag/v2.13.0
-    - https://docs.scala-lang.org/overviews/core/collections-migration-213.html
-    - https://github.com/scala/scala/releases
-    - https://spark.apache.org/docs/
-    - https://central.sonatype.com/artifact/org.apache.spark/spark-sql_2.13
-    - source_facts.package-manager
-    - source_facts.executables
+    - https://www.scala-lang.org/news/releases-1Q17.html
   repo-sources:
     - source_facts.repo is already populated; prompt requires repo:null.
   tags-sources:

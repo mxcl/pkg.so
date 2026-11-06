@@ -8,27 +8,94 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Scala began at EPFL under Martin Odersky as an attempt to make object-oriented and
-    functional programming work together on mainstream component platforms. The language
-    was developed from 2001, released publicly for the JVM in January 2004, and revised
-    as Scala 2 in March 2006. Its ecosystem grew around JVM interoperability, static
-    typing, concise syntax, sbt builds, and a library culture that treats source and
-    binary compatibility as packaging concerns rather than afterthoughts.
-  - >
-    Scala 3 is the Dotty line: a new compiler, standard library, and language
-    specification that carries the Scala lineage into a redesigned type system and
-    syntax while preserving the JVM-centered ecosystem. The 3.3.0 release, published on
-    30 May 2023, opened the Scala 3.3.x LTS series, a maintenance-focused track intended
-    to give library authors and production teams a less disruptive compiler target than
-    feature releases.
-  - >
-    The Homebrew `scala@3.3` formula packages that LTS line as a keg-only Scala
-    installation, depending on OpenJDK and exposing the usual command-line tools such as
-    `scala`, `scalac`, and `scaladoc`. Practitioners use it when a build, IDE, or
-    library matrix needs the 3.3 compiler family specifically, while Coursier, SDKMAN!,
-    sbt, Maven, and cross-version artifact publishing remain the broader Scala
-    distribution and dependency mechanisms.
+  adoption-history:
+    - >
+      Scala 3.3 was the first Scala 3 Long Term Support line. Its maintenance-oriented
+      release policy made it a conservative baseline for library authors and
+      organizations that valued patch-level stability over the newer features delivered
+      in Scala Next lines.
+    - >
+      The official migration guide treats Scala 3.3 as the normal intermediate
+      destination when moving from Scala 2.13 to later Scala 3 lines, reflecting its
+      ecosystem role as a compatibility bridge.
+  package-nerd-significance:
+    - >
+      Scala 3.3 matters at the package boundary because Scala libraries encode
+      binary-line compatibility in their artifacts. The line's LTS guarantees made it a
+      deliberate publishing target rather than merely another compiler release.
+    - >
+      For toolchain collectors, the versioned Homebrew formula preserves the compiler,
+      runner, and documentation tools for this specific LTS line while newer Scala lines
+      can coexist through other formulae or project-level build configuration.
+  project-history:
+    - >
+      Scala 3 grew from the Dotty compiler research project and substantially reworked
+      Scala's type system and syntax while retaining JVM interoperability and a
+      migration path from Scala 2.
+    - >
+      Scala 3.3.0 was released in May 2023 as the first Scala 3 LTS release. The line
+      was feature-frozen apart from compatible improvements, with fixes and usability
+      work backported from Scala Next where appropriate.
+  related-projects:
+    - >
+      Scala 2.13 is the principal source and binary interoperability partner used by the
+      official Scala 3 migration path.
+    - >
+      Scala CLI supplies the modern scala command and lightweight compile, run, test,
+      and packaging workflows.
+    - sbt remains a common full-project build tool for Scala 3 applications and libraries.
+  sources:
+    - https://docs.scala-lang.org/getting-started/install-scala.html
+    - https://docs.scala-lang.org/scala3/guides/migration/planning.html
+    - https://docs.scala-lang.org/scala3/new-in-scala3.html
+    - https://www.scala-lang.org/blog/2021/05/14/scala3-is-here.html
+    - https://www.scala-lang.org/blog/2023/05/30/scala-3.3.0-released.html
+  summary:
+    - >
+      Scala 3.3 is the first Long Term Support line of the redesigned Scala 3 language
+      and compiler, providing a stable JVM toolchain and an important migration target
+      from Scala 2.13.
+  timeline:
+    - '2021: Scala 3.0 was released.'
+    - '2023: Scala 3.3.0 established the first Scala 3 LTS line.'
+    - >
+      2024: The 3.3 line continued as the conservative library-publishing baseline while
+      Scala Next delivered newer language features.
+  usage:
+    - >
+      Developers use Scala 3.3 to compile and run JVM applications, publish libraries
+      against an LTS binary line, and migrate Scala 2.13 projects before advancing to
+      later Scala 3 releases.
+    - >
+      It is typically selected by a project's sbt or Scala CLI configuration rather than
+      solely through the globally installed compiler.
+related-packages:
+  - id: brew:scala@2.13
+    reason: >
+      Choose Scala 2.13 when maintaining an established Scala 2 codebase or beginning
+      the official staged migration path; choose Scala 3.3 for the redesigned language
+      and its first LTS guarantees.
+    rel: alternative
+    sources:
+      - https://docs.scala-lang.org/scala3/guides/migration/planning.html
+      - https://docs.scala-lang.org/scala3/new-in-scala3.html
+  - id: brew:scala-cli
+    reason: >
+      Scala CLI supplies the modern command-line workflow for compiling, running,
+      testing, and selecting Scala 3 versions without first creating a full build
+      definition.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.scala-lang.org/getting-started/install-scala.html
+      - https://docs.scala-lang.org/sips/scala-cli.html
+  - id: brew:sbt
+    reason: >
+      sbt provides the established multi-project build, dependency, testing, and
+      packaging workflow for applications and libraries compiled with Scala 3.3.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.scala-lang.org/scala3/book/tools-sbt.html
+      - https://www.scala-sbt.org/1.x/docs/
 category: language-runtime
 package-manager:
   brew: scala@3.3

@@ -6,25 +6,76 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Scalariform is a Scala source formatter from the Scala 2 era. Early documentation
-    describes it as a formatter for Scala 2.8+ that can be used as a library, as a
-    standalone command-line tool, or through editor and build integrations. That made it
-    one of the practical answers to a pre-scalafmt problem: teams wanted repeatable
-    layout for Scala code, but the language's syntax and infix-heavy style made generic
-    formatters a poor fit.
-  - >
-    The project became embedded in Scala tooling through integrations rather than
-    through one canonical workflow. Documentation names Scala IDE for Eclipse, ENSIME,
-    jEdit, TextMate, Vim via `formatprg`, Maven, and sbt-scalariform; the sbt plugin
-    automatically formats sources on compile and test compile by default. In practice,
-    Scalariform sat between editor formatting and build enforcement, giving teams a
-    shared style pass without requiring a full static-analysis setup.
-  - >
-    Homebrew distributes the `scalariform` executable for macOS, and the upstream README
-    also explains how to build an executable jar with sbt assembly. The package remains
-    useful mostly for older Scala codebases and tooling stacks that standardized on
-    Scalariform preferences, while newer Scala formatting work often moved to scalafmt.
+  adoption-history:
+    - >
+      Scalariform spread through integrations rather than a single canonical frontend.
+      Its official documentation identifies a standalone CLI, an embeddable library,
+      Scala IDE for Eclipse, ENSIME, Vim, jEdit, TextMate, Maven, Gradle, and an sbt
+      plugin.
+    - >
+      That broad integration surface made it a common formatting component in Scala
+      2-era editor and build workflows.
+  package-nerd-significance:
+    - >
+      Scalariform is historically important as a language-aware Scala formatter from
+      before Scalafmt became the more familiar modern choice. It shows how formatting
+      moved from editor-specific commands toward reproducible library and build-tool
+      integrations.
+    - >
+      The Homebrew formula exposes the standalone formatter directly, which is useful
+      for legacy repositories and automation that already encode Scalariform
+      preferences.
+  project-history:
+    - >
+      Scalariform was developed as a Scala source formatter usable as a library,
+      standalone command-line program, or editor/build integration. Its configurable
+      preference model addressed Scala-specific layout, infix syntax, XML, comments, and
+      arrow rendering.
+    - >
+      The project became associated with the Scala IDE organization and was embedded by
+      several tools, allowing the same formatting engine to be used interactively and
+      during builds.
+  related-projects:
+    - sbt-scalariform integrates Scalariform into sbt compile and test workflows.
+    - Scala IDE for Eclipse embeds Scalariform for editor formatting.
+    - >
+      Scalastyle complements formatting by reporting configurable style and code-quality
+      violations rather than rewriting source.
+  sources:
+    - https://github.com/sbt/sbt-scalariform
+    - https://github.com/scala-ide/scalariform#readme
+    - https://github.com/scala-ide/scalariform/wiki/Command-line-tool
+  summary:
+    - >
+      Scalariform is a configurable Scala source-code formatter available as a
+      standalone command-line tool, a library, and through editor and build-tool
+      integrations.
+  timeline:
+    - >
+      Scala 2 era: Scalariform became available for standalone, library, editor, and
+      build-tool use.
+    - >
+      Later adoption: Scala IDE, ENSIME, sbt, Maven, Gradle, Vim, and other integrations
+      exposed the same formatting engine.
+  usage:
+    - >
+      Command-line users format files or standard input while selecting preferences
+      through flags. Library users embed the formatter, while build and editor
+      integrations apply the same engine automatically.
+    - >
+      No official global configuration-file location is documented for the standalone
+      Homebrew command; preferences are primarily exposed through command options or
+      host-tool configuration.
+related-packages:
+  - id: brew:scalastyle
+    reason: >
+      Use Scalariform to rewrite Scala source layout and Scalastyle to report
+      configurable style or quality violations; their distinct formatter and checker
+      roles make them complementary in legacy Scala quality workflows.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/scala-ide/scalariform#readme
+      - https://github.com/scalastyle/scalastyle#readme
 tags:
   - cli
   - code-style
@@ -57,11 +108,9 @@ provenance:
       Official GitHub README is the primary documentation surface linked by
       source_facts.homepage.
   history-sources:
-    - https://mdr.github.io/scalariform/
-    - https://github.com/scala-ide/scalariform/blob/master/README.rst
     - https://github.com/sbt/sbt-scalariform
-    - https://index.scala-lang.org/sbt/sbt-scalariform
-    - https://formulae.brew.sh/formula/scalariform
+    - https://github.com/scala-ide/scalariform#readme
+    - https://github.com/scala-ide/scalariform/wiki/Command-line-tool
   repo-sources:
     - >
       source_facts.repo already has value https://github.com/scala-ide/scalariform, so
