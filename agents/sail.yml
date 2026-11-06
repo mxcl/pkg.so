@@ -4,29 +4,82 @@ repo: https://github.com/kovshenin/sail
 docs:
   - https://sailed.io/kb
   - https://sailed.io/kb/install
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  unix:
+    - .sail/config.json
+    - ~/.sail-defaults.json
+credentials-file-location:
+  unix:
+    - .sail/config.json
+    - .sail/ssh.key
+    - ~/.sail-defaults.json
 history:
-  - >
-    Sail was introduced by Konstantin Kovshenin in September 2021 as a free, open-source
-    CLI for provisioning and deploying WordPress applications on DigitalOcean. Kovshenin
-    described it as a cleanup and rewrite of scripts he had used for years to manage
-    small WordPress servers, packaged into a single command-line tool for developers who
-    prefer owning their cloud account, server root access, and deployment flow.
-  - >
-    The tool's niche is between one-click WordPress images and managed WordPress hosts.
-    Sail provisions a WordPress-oriented stack on a user's DigitalOcean account, then
-    provides operational commands for deployments, rollbacks, domains, Let's Encrypt
-    certificates, backups, logs, SSH, WP-CLI, database import/export, and blueprints.
-    Its README and knowledgebase position it as a CLI-first server management layer
-    rather than a hosting provider.
-  - >
-    Sail's distribution has mixed Python packaging and system-package ergonomics: the
-    project advertised Homebrew and PyPI availability at launch, the GitHub repository
-    ships an installer script, and the Homebrew formula packages the `sail` executable
-    for macOS and Linux. Practitioners use it when they want repeatable WordPress
-    infrastructure on DigitalOcean without adopting a full managed-hosting control
-    panel.
+  adoption-history:
+    - >
+      Sail's changelog records its first public Homebrew release in September 2021.
+      Official installation documentation subsequently covered an installer for Linux,
+      macOS, and Windows through WSL, Homebrew, and PyPI.
+  package-nerd-significance:
+    - >
+      Sail packages a WordPress-oriented deployment workflow above lower-level
+      DigitalOcean infrastructure. It is notable for keeping application state, SSH
+      material, deployments, backups, rollbacks, domains, and server administration
+      accessible through one project-local CLI.
+  project-history:
+    - >
+      Sail was created as an open-source command-line tool for provisioning, deploying,
+      and managing WordPress applications on DigitalOcean. Its public source is
+      maintained by Konstantin Kovshenin.
+    - >
+      During the 0.9 series, deployment and rollback tracking moved client-side,
+      followed by domains, provisioning, blueprints, and project settings stored under
+      `.sail`. The 0.10 line added namespaces, environments, deployment hooks,
+      cloud-init provisioning, and a broader server-management command set.
+  related-projects:
+    - >
+      Sail provisions WordPress and exposes remote WP-CLI through `sail wp`. It uses
+      DigitalOcean as its cloud provider, while DigitalOcean's doctl offers lower-level,
+      general-purpose management of the same account's infrastructure.
+  sources:
+    - https://github.com/kovshenin/sail
+    - https://github.com/kovshenin/sail/blob/main/CHANGELOG.md
+    - https://raw.githubusercontent.com/kovshenin/sail/main/sail/util.py
+    - https://sailed.io/kb/command-reference/
+    - https://sailed.io/kb/faq/
+  summary:
+    - >
+      Sail is an open-source command-line deployment and server-management toolkit
+      focused on WordPress applications hosted in a user's DigitalOcean account.
+  timeline:
+    - '2021-09-03: First public Homebrew release.'
+    - '2021-09-17: Blueprint support arrives.'
+    - >
+      2021-11-10: The 0.10 line moves core provisioning and domain management
+      client-side and adopts project-local `.sail/config.json`.
+    - '2024-09-21: The changelog records updated Ubuntu, PHP, and Python support.'
+  usage:
+    - >
+      Users initialize a WordPress project, save or supply a DigitalOcean API token, and
+      use Sail to provision a Droplet. Project commands cover deployments, rollbacks,
+      domains, TLS, backups, database transfers, logs, SSH, WP-CLI, profiling, cron
+      jobs, and reusable YAML blueprints.
+related-packages:
+  - id: brew:wp-cli
+    reason: >
+      Use WP-CLI alongside Sail for direct WordPress administration; Sail explicitly
+      provides a `sail wp` command for running WP-CLI on the production host.
+    rel: adjacent_workflow
+    sources:
+      - https://sailed.io/kb/command-reference/
+      - https://developer.wordpress.org/cli/
+  - id: brew:doctl
+    reason: >
+      Choose doctl when you need general DigitalOcean resource administration rather
+      than Sail's opinionated WordPress provisioning and deployment workflow.
+    rel: alternative
+    sources:
+      - https://sailed.io/kb/faq/
+      - https://docs.digitalocean.com/reference/doctl/
 tags:
   - cli
   - deployment
@@ -55,10 +108,11 @@ provenance:
       Official GitHub README points to the Sail Knowledgebase for complete
       documentation; official install page is part of sailed.io Knowledgebase.
   history-sources:
-    - https://konstantin.blog/2021/sail-deploy-wordpress-to-digitalocean/
     - https://github.com/kovshenin/sail
+    - https://github.com/kovshenin/sail/blob/main/CHANGELOG.md
+    - https://raw.githubusercontent.com/kovshenin/sail/main/sail/util.py
+    - https://sailed.io/kb/command-reference/
     - https://sailed.io/kb/faq/
-    - https://formulae.brew.sh/formula/sail
   repo-sources:
     - >
       Official Sail install documentation says to download source files from GitHub with

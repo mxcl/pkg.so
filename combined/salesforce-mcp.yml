@@ -6,28 +6,85 @@ docs:
   - >
     https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_mcp.htm
   - https://github.com/salesforcecli/mcp#readme
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  unix: .vscode/mcp.json
+  windows: .vscode\mcp.json
+credentials-file-location:
+  unix:
+    - ~/.sf/
+    - ~/.sfdx/
+  windows:
+    - '%USERPROFILE%\.sf\'
+    - '%USERPROFILE%\.sfdx\'
 history:
-  - >
-    Salesforce DX MCP Server is Salesforce's open-source Model Context Protocol server
-    for connecting AI coding agents and MCP-capable IDEs to Salesforce orgs. The
-    Salesforce Developer Experience team announced the server on May 30, 2025 as a
-    Developer Preview package published as `@salesforce/mcp` on npm and hosted in the
-    `salesforcecli/mcp` repository.
-  - >
-    The project grew out of the Salesforce CLI ecosystem but is not framed as a thin
-    command wrapper. Salesforce describes it as a local MCP server that works with orgs
-    already authenticated through Salesforce CLI, understands Salesforce DX project
-    configuration, and exposes structured tools for developer outcomes such as listing
-    orgs, retrieving and deploying metadata, running SOQL queries, assigning permission
-    sets, and running Apex tests.
-  - >
-    Practitioners install or invoke it through Node tooling, commonly via `npx
-    @salesforce/mcp`, or through the Homebrew `salesforce-mcp` formula. Configuration
-    happens in MCP client JSON files for tools such as VS Code, Claude Code, Cline,
-    Cursor, and other agentic IDEs, with flags that choose authorized orgs, toolsets,
-    individual tools, telemetry behavior, and non-GA tool access.
+  adoption-history:
+    - >
+      Salesforce released the local server as a Developer Preview in May 2025 for
+      MCP-aware development clients. Official documentation now describes configuration
+      in clients such as VS Code, Cursor, Claude Code, and other MCP hosts, while
+      Agentforce Vibes includes the server preconfigured.
+    - >
+      The Homebrew formula supplies a native package-manager installation path in
+      addition to the official npm-based `@salesforce/mcp` launch flow.
+  package-nerd-significance:
+    - >
+      The package bridges the MCP ecosystem with the mature Salesforce CLI
+      authentication and project model. Instead of duplicating credentials, it operates
+      against orgs already authorized through `sf`, and its selectable toolsets let
+      users limit both capability and language-model context consumption.
+  project-history:
+    - >
+      The Salesforce CLI team began publishing the open-source MCP server in April 2025
+      and announced its Developer Preview on May 30, 2025. Early releases established
+      org selection, metadata deployment and retrieval, toolsets, project context, and
+      Salesforce CLI-backed authentication.
+    - >
+      Subsequent development expanded the server beyond one-to-one CLI command exposure
+      into task-oriented tools for data, metadata, testing, users, mobile development,
+      code analysis, DevOps Center, and Lightning Web Components.
+  related-projects:
+    - >
+      Salesforce CLI is the server's authentication and project foundation: users
+      authorize orgs with `sf org login web`, and the MCP server resolves allowed org
+      aliases, usernames, and default-org settings through that existing CLI
+      environment.
+  sources:
+    - >
+      https://developer.salesforce.com/blogs/2025/06/level-up-your-developer-tools-with-salesforce-dx-mcp
+    - >
+      https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_mcp_server.htm
+    - https://github.com/salesforcecli/mcp
+    - https://github.com/salesforcecli/mcp/blob/main/CHANGELOG.md
+  summary:
+    - >
+      Salesforce DX MCP Server is Salesforce's open-source local Model Context Protocol
+      server for exposing Salesforce development, testing, metadata, and org workflows
+      to MCP-compatible AI clients.
+  timeline:
+    - '2025-04-24: The changelog records the first published package release.'
+    - >
+      2025-05-29: Initial toolsets, directory context, org selection, and metadata
+      workflows are established.
+    - '2025-05-30: Salesforce announces the Developer Preview.'
+    - >
+      2025-07: The early release series adds testing, rate limiting, dynamic tool
+      discovery, and expanded org operations.
+  usage:
+    - >
+      Users first authorize Salesforce orgs with Salesforce CLI, then add the MCP server
+      command and arguments to their chosen MCP client's JSON configuration. `--orgs`
+      restricts accessible orgs, while `--toolsets` and `--tools` select the
+      capabilities exposed to the AI client.
+related-packages:
+  - id: brew:sf
+    reason: >
+      Salesforce CLI is the required adjacent tool for authorizing orgs and establishing
+      the project and default-org context consumed by the MCP server.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/salesforcecli/mcp
+      - >
+        https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-cli-usernames-orgs.html
 category: ai
 package-manager:
   brew: salesforce-mcp
