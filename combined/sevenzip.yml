@@ -9,33 +9,85 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    7-Zip began as Igor Pavlov's Windows file archiver, with the original beta recorded
-    on 1999-01-02 and a 2.00 release on 1999-07-18. Its early releases combined a
-    graphical file manager, Windows shell integration, a FAR Manager plugin, and
-    command-line tools, which helped it occupy both end-user and practitioner roles
-    rather than remaining only a compression library.
-  - >
-    The package's identity is tied to the 7z format and the LZMA family. 7z became the
-    default archive format in the 2.30 beta series in 2001, and the Library of Congress
-    describes 7z as an open, modular archive format supporting multiple compression
-    methods, AES-256 encryption, very large files, Unicode filenames, header
-    compression, and solid compression. The LZMA SDK later made 7-Zip's compression
-    technology reusable by embedders and firmware/toolchain authors, with LZMA/LZMA2
-    positioned for high compression ratio and fast decompression.
-  - >
-    For practitioners, 7-Zip became a default utility for inspecting, creating,
-    extracting, testing, and hashing archives across many formats: 7z, xz, bzip2, gzip,
-    tar, zip, wim for creation/extraction, plus many disk image and installer formats
-    for extraction. Its ecosystem role grew through downstream packaging and ports; the
-    older p7zip filled the Unix-like gap for years, while upstream 7-Zip added Linux and
-    macOS command-line releases in 2021.
-  - >
-    The Homebrew `sevenzip` formula packages the upstream project under aliases such as
-    `7-zip` and `7zip`, with bottle support across macOS and Linux. In package-manager
-    contexts it is mainly a small, scriptable archiver used in build systems, release
-    pipelines, forensic inspection, checksum workflows, and cross-platform archive
-    interchange.
+  adoption-history:
+    - >
+      7-Zip began as a Windows archiver with a graphical file manager, shell
+      integration, and a console client. Its open 7z format and LZMA implementation also
+      spread through other archivers and the independently developed p7zip Unix port.
+    - >
+      Official contemporary 7-Zip distributions include console builds for Linux and
+      macOS as well as Windows editions, making the upstream command-line implementation
+      directly usable across the major desktop platforms.
+  package-nerd-significance:
+    - >
+      7-Zip made high-ratio LZMA compression and solid archives widely accessible
+      through the open 7z container. Package maintainers encounter its formats in source
+      archives, release artifacts, Windows installers, firmware, and archival workflows.
+    - >
+      The Homebrew `sevenzip` package is important because it installs upstream's modern
+      `7zz` console program, which must be distinguished from the older independent
+      p7zip port and its `7z`, `7za`, and `7zr` command variants.
+  project-history:
+    - >
+      Igor Pavlov released the early 7-Zip line in 1999. The project added a Windows
+      GUI, shell integration, TAR, Gzip, RAR extraction, and a new modular console
+      client during 2000.
+    - >
+      The new high-compression 7z format appeared in the 2.30 beta series in 2001,
+      followed by the standalone `7za` command. The format uses an open architecture and
+      supports LZMA, LZMA2, filters, solid compression, Unicode names, and AES-256
+      encryption.
+    - >
+      7-Zip has continued as an open-source archiver, with most code under the LGPL,
+      portions under the BSD 3-clause license, and a restricted unRAR component.
+  related-projects:
+    - p7zip is an independent POSIX port derived from 7-Zip's command-line code.
+    - The LZMA SDK exposes core compression and 7z-decoding components for other software.
+  sources:
+    - https://github.com/ip7z/7zip/blob/main/DOC/readme.txt
+    - https://www.7-zip.org/
+    - https://www.7-zip.org/7z.html
+    - https://www.7-zip.org/download.html
+    - https://www.7-zip.org/history.txt
+  summary:
+    - >
+      7-Zip is Igor Pavlov's open-source file archiver and the reference implementation
+      of the high-compression 7z format and LZMA family.
+  timeline:
+    - '1999: The official history records the early 2.00 release.'
+    - >
+      2000: 7-Zip gained a GUI, Windows shell integration, additional formats, and a new
+      console client.
+    - '2001: The project introduced the 7z format and standalone `7za` command.'
+    - >
+      Modern era: Upstream distributes the full `7zz` console implementation for Linux
+      and macOS as well as Windows.
+  usage:
+    - >
+      Use `7zz` to create, list, test, and extract 7z and numerous other archive
+      formats. The tool is commonly selected for strong compression, solid archives,
+      encrypted 7z or ZIP files, and inspection of formats that base-system archive
+      tools may not recognize.
+related-packages:
+  - id: brew:p7zip
+    reason: >
+      Choose p7zip when compatibility with the traditional Unix `7z`, `7za`, or `7zr`
+      commands matters; it is an independent POSIX port, whereas sevenzip supplies
+      upstream's modern `7zz` implementation.
+    rel: alternative
+    sources:
+      - https://www.7-zip.org/download.html
+      - https://github.com/p7zip-project/p7zip#readme
+  - id: brew:unar
+    reason: >
+      Choose unar primarily for extraction and inspection of a broad long tail of
+      archive formats, including 7-Zip, RAR, StuffIt, and legacy Mac or Amiga formats,
+      rather than for 7-Zip's archive-creation features.
+    rel: alternative
+    sources:
+      - https://www.7-zip.org/
+      - https://theunarchiver.com/
+      - https://theunarchiver.com/command-line
 category: system
 package-manager:
   brew: sevenzip

@@ -9,34 +9,75 @@ config-file-location:
   unix: ./default.sex
 credentials-file-location: null
 history:
-  - >
-    SExtractor, short for Source Extractor, was introduced by Emmanuel Bertin and
-    Stephane Arnouts in a June 1996 Astronomy and Astrophysics Supplement Series paper.
-    The paper presented automated methods for detecting, deblending, measuring, and
-    classifying sources in astronomical images, including neural-network-based
-    star/galaxy separation trained on simulated images.
-  - >
-    Its design target was the data-reduction problem created by large astronomical
-    imaging surveys: process very large images with minimal human intervention while
-    handling a wide range of object shapes and magnitudes. AstrOmatic describes the tool
-    as building catalogues of objects from astronomical images, with a particular
-    orientation toward large-scale galaxy-survey data while remaining useful on
-    moderately crowded star fields.
-  - >
-    SExtractor became one of the standard command-line pieces in optical astronomy
-    pipelines. Practitioners typically feed it FITS images and configuration files, use
-    it for background estimation, source detection, deblending, aperture and shape
-    measurements, and then consume the resulting catalogs in downstream photometry,
-    survey QA, matching, or analysis pipelines. Related documentation and user guides
-    discuss it alongside tools such as DAOPHOT and FOCAS, but its practical niche is
-    broad survey source extraction rather than hand-tuned stellar photometry.
-  - >
-    Packaging reflects that pipeline role. The upstream project is maintained under the
-    AstrOmatic umbrella and mirrored on GitHub; its install notes point Linux users to
-    distribution packages such as Debian and Fedora packages when available, and to the
-    GitHub source package otherwise. The Homebrew formula exposes it as `sextractor`,
-    depends on FITS and numerical libraries such as cfitsio, FFTW, and OpenBLAS, and
-    installs the `sex` and `ldactoasc` command-line tools for local astronomy workflows.
+  adoption-history:
+    - >
+      SExtractor was designed for high-throughput astronomical work, particularly large
+      galaxy surveys, while remaining useful on moderately crowded star fields. Its
+      catalog-based command-line operation made it suitable for repeatable research
+      pipelines.
+    - >
+      The project accumulated support for weight maps, double-image operation, VOTable
+      output, world-coordinate measurements, model fitting, and modern FITS processing.
+      source_facts.package-manager records Homebrew and Fedora packaging.
+  package-nerd-significance:
+    - >
+      SExtractor is a classic scientific Unix package: a focused executable,
+      configuration and parameter files, FITS inputs, machine-readable catalogs, and a
+      long publication-backed history. It turns a specialized astronomical algorithm
+      into a composable pipeline stage.
+    - >
+      Its executable is conventionally named `sex`, which is memorable but creates
+      packaging and shell-discovery quirks. Its `default.sex` configuration convention
+      and companion files are equally characteristic of astronomy software stacks.
+  project-history:
+    - >
+      Emmanuel Bertin began the first SExtractor implementation for Schmidt-plate
+      processing in the early 1990s. A rewritten, pipelined implementation became
+      publicly available in 1994, and the first official 1.0 release followed in 1995.
+    - >
+      Bertin and Stéphane Arnouts documented SExtractor in a 1996 Astronomy and
+      Astrophysics Supplement paper. The 2.x line added improved documentation,
+      large-file and multi-extension FITS support, VOTable output, updated astrometry
+      layers, model fitting, and continued maintenance through the AstrOmatic project.
+  related-projects:
+    - AstrOmatic is the software family and project site under which SExtractor is maintained.
+    - >
+      Astrometry.net can invoke SExtractor instead of its bundled `image2xy` detector
+      when solving astronomical images.
+  sources:
+    - https://github.com/astromatic/sextractor/blob/master/HISTORY
+    - https://sextractor.readthedocs.io/en/latest/Config.html
+    - https://sextractor.readthedocs.io/en/latest/Using.html
+    - https://www.astromatic.net/software/sextractor/
+    - source_facts.package-manager
+  summary:
+    - >
+      SExtractor, short for Source Extractor, is Emmanuel Bertin's command-line program
+      for detecting astronomical sources and producing catalogs from FITS images.
+  timeline:
+    - '1993: The first SExtractor implementation processed Schmidt-plate data.'
+    - '1994: The rewritten SExtractor II had its first public release.'
+    - '1995: SExtractor 1.0 received its first official release.'
+    - '1996: Bertin and Arnouts published the canonical SExtractor paper.'
+    - '1998: SExtractor 2.0 introduced a new major line and documentation.'
+    - "2017: The official history records the main repository's move to GitHub."
+  usage:
+    - >
+      Run `sex` with one or two input images, optionally selecting a configuration with
+      `-c`. Without an explicit file it looks for `default.sex` in the current
+      directory; command-line parameter assignments override configuration values. The
+      output is a catalog accompanied, when requested, by diagnostic images and
+      metadata.
+related-packages:
+  - id: brew:astrometry-net
+    reason: >
+      Astrometry.net can invoke SExtractor with `solve-field --use-source-extractor`,
+      using its detected source positions as input to blind astrometric calibration.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/dstndstn/astrometry.net/blob/main/doc/readme.rst
+      - https://astrometry.net/doc/net/api.html
+      - https://www.astromatic.net/software/sextractor/
 category: science
 package-manager:
   brew: sextractor

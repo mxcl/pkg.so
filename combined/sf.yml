@@ -10,30 +10,83 @@ docs:
 config-file-location:
   unix: sfdx-project.json
   windows: sfdx-project.json
-credentials-file-location: null
+credentials-file-location:
+  unix:
+    - ~/.sf/
+    - ~/.sfdx/
+  windows:
+    - '%USERPROFILE%\.sf\'
+    - '%USERPROFILE%\.sfdx\'
 history:
-  - >
-    Salesforce CLI is the command-line interface for Salesforce DX, the developer
-    workflow Salesforce introduced around source-driven development, scratch orgs,
-    metadata operations, automation, and CI/CD. Salesforce describes the CLI as a single
-    command-line interface for Salesforce DX features, and practitioners use it to
-    authenticate orgs, create and manage orgs, deploy and retrieve metadata, run Apex
-    tests, inspect data, install plugins, and wire Salesforce development into editors
-    and build systems.
-  - >
-    The tool's package history is also a migration story. The older `sfdx` CLI and
-    command style were the center of Salesforce DX workflows for years, but Salesforce
-    deprecated the sfdx version of the CLI in April 2023 and made `sf` v2 generally
-    available on 2023-07-12. The `sf` CLI retained compatibility by aliasing `sfdx` to
-    `sf`, so existing scripts could continue while teams moved toward the shorter `sf`
-    command taxonomy.
-  - >
-    Distribution spans OS installers, TAR files, npm, and operating-system package
-    managers. Salesforce's setup guide calls out `@salesforce/cli` as the npm package,
-    installer and TAR channels for supported operating systems, release-candidate and
-    nightly channels, and CI migration from `sfdx-cli` to `@salesforce/cli`. The
-    Homebrew `sf` formula packages the Node-based CLI as a BSD-3-Clause developer tool
-    and exposes both `sf` and `sfdx` commands for Salesforce projects.
+  adoption-history:
+    - >
+      Salesforce CLI became the automation interface for Salesforce DX workflows,
+      covering org authorization, scratch orgs and sandboxes, metadata synchronization,
+      testing, packaging, data operations, and continuous integration. Its plugin model
+      also lets Salesforce and third parties extend the command set.
+    - >
+      Salesforce preserved migration compatibility by bundling interoperable `sfdx` and
+      `sf` executables beginning in 2021 and later making `sfdx` an alias of `sf`.
+      Existing scripts could continue to run while teams adopted the unified command
+      taxonomy.
+  package-nerd-significance:
+    - >
+      Salesforce CLI packages a large, plugin-oriented Node.js developer tool behind two
+      familiar executable names, `sf` and `sfdx`. Its weekly release practice, oclif
+      architecture, plugin ecosystem, authenticated local state, and extensive CI use
+      make reproducible packaging consequential.
+    - >
+      The transition from `sfdx` v7 and `sf` v1 to the smaller unified `sf` v2 is a
+      notable CLI migration: Salesforce retained command compatibility while changing
+      executable ownership, command taxonomy, and distribution.
+  project-history:
+    - >
+      Salesforce DX established a source-driven workflow around Salesforce metadata,
+      scratch orgs, packaging, and build automation, with the `sfdx` executable serving
+      as its original command-line interface.
+    - >
+      Salesforce announced CLI unification in 2021 and introduced the global `sf`
+      executable for a cross-cloud command taxonomy. The new CLI was designed separately
+      but remained interoperable with established `sfdx` commands.
+    - >
+      `sf` v2 became generally available on July 12, 2023. Salesforce then stopped
+      publishing updates for `sfdx` v7 and `sf` v1, made the `sfdx` command an alias of
+      the supported `sf` v2 executable, and archived the old sfdx-cli repository in
+      2024.
+  related-projects:
+    - Salesforce DX is the source-driven development workflow served by the CLI.
+    - >
+      Salesforce Extensions for Visual Studio Code invoke Salesforce CLI and combine
+      with it to provide an integrated development environment.
+    - oclif is the open-source command-line framework on which Salesforce CLI is based.
+  sources:
+    - https://developer.salesforce.com/blogs/2021/06/announcing-salesforce-cli-unification
+    - https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup
+    - >
+      https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-get-started-dx.html
+    - >
+      https://developer.salesforce.com/docs/platform/sfdx-setup/guide/sfdx-setup-move-to-sf-v2.html
+    - https://github.com/salesforcecli/cli
+  summary:
+    - >
+      Salesforce CLI is Salesforce's extensible command-line interface for Salesforce DX
+      development, org administration, metadata deployment, testing, packaging, and
+      build automation.
+  timeline:
+    - '2021: Salesforce announced CLI unification and the new interoperable `sf` executable.'
+    - >
+      October 2021: Salesforce installers began bundling interoperable `sfdx` v7 and
+      `sf` v1 executables.
+    - 'July 12, 2023: `sf` v2 became generally available and superseded `sfdx` v7 and `sf` v1.'
+    - '2024: Salesforce archived the former `salesforcecli/sfdx-cli` repository.'
+  usage:
+    - >
+      Use `sf` to authenticate Salesforce orgs, generate and manage DX projects, create
+      scratch orgs and sandboxes, deploy or retrieve metadata, run Apex tests,
+      manipulate data, and automate release pipelines. A project's root
+      `sfdx-project.json` defines its DX structure; authenticated org state is stored
+      under the user's Salesforce CLI data directories.
+related-packages: []
 category: developer-tools
 package-manager:
   brew: sf
