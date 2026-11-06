@@ -4,28 +4,67 @@ repo: null
 docs:
   - https://doc.scalingo.com/
   - https://doc.scalingo.com/cli
-config-file-location: null
+config-file-location:
+  unix:
+    - ~/.config/scalingo/
+  windows:
+    - '%USERPROFILE%\.config\scalingo\'
 credentials-file-location: null
 history:
-  - >
-    Scalingo is the command-line client for Scalingo's public PaaS. The upstream
-    repository describes it as the utility for managing Scalingo apps and containers,
-    implemented in Go and released as cross-platform binaries. In ecosystem terms it
-    fills the same slot as other PaaS CLIs: login, app creation, deployment plumbing,
-    add-on management, logs, restarts, scaling, and operational commands live close to
-    the developer's shell.
-  - >
-    Scalingo's deployment model is intentionally Git-centered. Its documentation
-    describes creating an app with the CLI, adding the Scalingo Git remote, and
-    triggering deployments by pushing the main or master branch to Scalingo's Git
-    server. Other docs cover direct archive deployment and CI integrations, making the
-    CLI both a local workflow tool and a building block for automation.
-  - >
-    Distribution spans Scalingo's own precompiled binaries for Linux, macOS, Windows,
-    FreeBSD, and OpenBSD, plus package-manager entries such as Homebrew, apk, and Nix in
-    this package record. Homebrew packages the `scalingo` executable with a BSD-4-Clause
-    license and builds from Go when needed, giving macOS and Linux developers a familiar
-    install path for interacting with Scalingo apps.
+  adoption-history:
+    - >
+      Scalingo distributes the CLI as a cross-platform binary for Linux, macOS, Windows,
+      FreeBSD, and OpenBSD. The supplied package metadata also records distribution
+      through Homebrew, Alpine, and Nix package ecosystems.
+  package-nerd-significance:
+    - >
+      The CLI packages a hosted PaaS control plane into a single shell-oriented
+      executable. It is useful both interactively and in automation, while retaining the
+      Git-push deployment workflow familiar from earlier developer-focused PaaS
+      platforms.
+  project-history:
+    - >
+      Scalingo's official repository describes the project as the Go command-line
+      utility for its public PaaS. Its command set grew into a broad operational
+      interface covering applications, containers, add-ons, databases, deployments,
+      logs, scaling, environment variables, domains, and collaborators.
+  related-projects:
+    - Scalingo's PaaS and web dashboard expose the services managed by the CLI.
+    - >
+      Git is part of Scalingo's documented deployment workflow: the CLI creates or
+      selects an application, while pushes to its Scalingo remote trigger deployments.
+  sources:
+    - https://doc.scalingo.com/platform/deployment/deploy-with-git
+    - https://doc.scalingo.com/tools/cli/introduction
+    - https://doc.scalingo.com/tools/cli/start
+    - https://github.com/Scalingo/cli
+  summary:
+    - >
+      Scalingo CLI is the official command-line client for managing applications,
+      containers, deployments, databases, and other resources on Scalingo's
+      platform-as-a-service.
+  timeline:
+    - >
+      The project established a cross-platform Go CLI as the shell interface to
+      Scalingo's public PaaS.
+    - >
+      The CLI expanded from application management into deployment, database, add-on,
+      observability, and project-management workflows.
+  usage:
+    - >
+      Developers log in, select or detect an application, create and manage resources,
+      inspect logs, scale or restart containers, and run operational commands. In the
+      documented Git workflow, users create an application, add its Scalingo remote, and
+      deploy by pushing a main or master branch.
+related-packages:
+  - id: brew:git
+    reason: >
+      Git is a documented companion because Scalingo applications can be configured as
+      Git remotes and deployed by pushing a main or master branch to the platform.
+    rel: adjacent_workflow
+    sources:
+      - https://doc.scalingo.com/platform/deployment/deploy-with-git
+      - https://git-scm.com/docs
 tags:
   - cli
   - cloud
@@ -54,11 +93,10 @@ provenance:
     - 'Official dedicated documentation domain: https://doc.scalingo.com/.'
     - source_facts.homepage is the official Scalingo CLI documentation.
   history-sources:
-    - https://github.com/Scalingo/cli
-    - https://doc.scalingo.com/tools/cli/start
     - https://doc.scalingo.com/platform/deployment/deploy-with-git
-    - https://doc.scalingo.com/platform/deployment/deploy-from-archive
-    - https://formulae.brew.sh/formula/scalingo
+    - https://doc.scalingo.com/tools/cli/introduction
+    - https://doc.scalingo.com/tools/cli/start
+    - https://github.com/Scalingo/cli
   repo-sources:
     - >
       source_facts.repo already has value https://github.com/Scalingo/cli, so repo is
@@ -72,6 +110,6 @@ category-path:
   - platform-as-a-service
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high

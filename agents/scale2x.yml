@@ -7,24 +7,57 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Scale2x is a pixel-art scaling algorithm and command-line package, not a
-    Scala-family tool despite the name. Andrea Mazzoleni developed the effect in 2001
-    for AdvanceMAME, where the goal was to improve low-resolution game graphics without
-    the blur introduced by ordinary interpolation.
-  - >
-    The algorithm works locally on each source pixel: it looks at a 3-by-3 neighborhood
-    and expands the center pixel into four output pixels using simple equality tests
-    among neighboring pixels. That made Scale2x attractive for emulators and retro-game
-    tools because it preserves hard edges and avoids inventing intermediate colors;
-    Scale3x and Scale4x extend the same family to larger integer scaling factors.
-  - >
-    The Scale2x homepage lists adoption across open-source emulator, game, and graphics
-    projects including AdvanceMAME, ScummVM, Pygame, DOSBox, PrBoom, Nestopia, openMSX,
-    OpenTyrian, and G'MIC. Homebrew packages it as `scale2x` with command-line
-    executables such as `scalex` and `scalerx`, depending on libpng for image handling,
-    so practitioners tend to use it in batch image-processing pipelines or as a
-    reference implementation for retro rendering filters.
+  adoption-history:
+    - >
+      The official project site lists adoption by emulator, game, and graphics projects
+      including AdvanceMAME, ScummVM, DOSBox, Pygame, Nestopia, openMSX, OpenTyrian, and
+      G'MIC.
+  package-nerd-significance:
+    - >
+      Scale2x is a characteristic package from emulator and pixel-art culture: a small,
+      specialized filter whose edge-preserving integer scaling avoids the blur of
+      conventional interpolation. Packaging the reference command-line implementation
+      makes the algorithm convenient for batch graphics pipelines as well as
+      retro-computing experimentation.
+  project-history:
+    - >
+      Andrea Mazzoleni developed Scale2x in 2001 for AdvanceMAME to improve
+      low-resolution game graphics. The same family subsequently grew to include Scale3x
+      and Scale4x effects.
+    - >
+      The algorithm examines a 3-by-3 neighborhood around each source pixel and uses
+      equality tests among neighboring pixels to produce an enlarged image without
+      introducing intermediate colors.
+  related-projects:
+    - AdvanceMAME, for which Scale2x was originally developed.
+    - Scale3x and Scale4x, larger integer-scaling derivatives in the same effect family.
+    - >
+      HQx and xBR, which the official site identifies as slower but more sophisticated
+      alternatives.
+  sources:
+    - https://www.scale2x.it/
+    - https://www.scale2x.it/algorithm.html
+  summary:
+    - >
+      Scale2x is an edge-preserving pixel-art scaling algorithm and command-line
+      graphics package. It enlarges small bitmaps without the smoothing associated with
+      ordinary interpolation.
+  timeline:
+    - '2001: Scale2x was developed for AdvanceMAME.'
+  usage:
+    - >
+      Users apply the scaler to low-resolution bitmap or pixel-art assets when they need
+      a larger integer-scaled image with crisp edges. The packaged scalerx and scalex
+      executables make the effect usable in scripts and conversion pipelines.
+related-packages:
+  - id: brew:hqx
+    reason: >
+      Choose hqx when its more computationally intensive color-interpolating pixel-art
+      filters are preferable to Scale2x's simpler and faster edge-preserving rules.
+    rel: alternative
+    sources:
+      - https://www.scale2x.it/
+      - https://github.com/grom358/hqx
 tags:
   - bitmap
   - cli
@@ -54,10 +87,7 @@ provenance:
     - Official homepage is the project documentation surface.
   history-sources:
     - https://www.scale2x.it/
-    - https://www.scale2x.it/authors
     - https://www.scale2x.it/algorithm.html
-    - https://github.com/amadvance/scale2x/
-    - https://formulae.brew.sh/formula/scale2x
   repo-sources:
     - >
       source_facts.repo already has value https://github.com/amadvance/scale2x, so repo
