@@ -7,27 +7,49 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    rp, also known as rp++, is Axel Souchet's C++ return-oriented-programming gadget
-    finder for PE, ELF, and Mach-O binaries. The upstream README positions it as a fast
-    gadget finder for x86, x64, ARM, and ARM64 targets, which puts it in the
-    exploit-development and reverse-engineering family of tools used to inspect compiled
-    programs after mitigations such as NX/DEP make injected shellcode less
-    straightforward.
-  - >
-    The tool's practical history is tied to the growth of ROP as a standard exploitation
-    technique and CTF topic. ROP Emporium's beginner guide explains ROP as a way to
-    bypass NX/DEP and lists gadget finders such as ropper and ROPGadget among the tools
-    used to collect useful instruction sequences. rp++ occupies the same workflow niche,
-    with a compiled C++ implementation and direct support for the major desktop
-    executable formats.
-  - >
-    Practitioners use rp by pointing it at a binary with `--file` and requesting gadgets
-    with `--rop`, optionally setting a base address with `--va` or analyzing raw code
-    dumps with `--raw`. The README also documents searches for integer and string
-    pointers, which are common when assembling payloads or locating usable constants.
-    Homebrew distributes the tool as `rp`, installed with `brew install rp`, and exposes
-    the `rp-lin` executable in the package metadata.
+  adoption-history:
+    - >
+      rp++ is distributed as a standalone binary and through package collections
+      including Homebrew and Nix. Its appeal comes from supporting the three major
+      executable formats and several processor families in one compact tool.
+  package-nerd-significance:
+    - >
+      rp++ gives exploit developers and reverse engineers a fast, native utility for
+      enumerating return-oriented-programming gadgets without requiring a larger
+      analysis framework. Its cross-format support is especially convenient when moving
+      between Windows, Linux, and Apple targets.
+  project-history:
+    - >
+      Axel Souchet created rp++, also called rp, as a C++ ROP-gadget finder. The project
+      grew from x86 and x64 PE, ELF, and Mach-O analysis to include ARM and ARM64
+      targets, raw code dumps, pointer searches, configurable virtual addresses, and
+      additional host support.
+  related-projects:
+    - >
+      The project belongs to the broader family of exploit-development and
+      binary-analysis tools, but its official documentation presents it specifically as
+      a focused gadget and pointer finder.
+  sources:
+    - https://github.com/0vercl0k/rp/blob/master/README.md
+    - https://github.com/0vercl0k/rp/releases
+    - source_facts.package-manager
+  summary:
+    - >
+      rp++, packaged by Homebrew as rp, is a C++ command-line tool for finding ROP
+      gadgets and useful pointers in PE, ELF, Mach-O, and raw binaries for x86, x64,
+      ARM, and ARM64.
+  timeline:
+    - 'Version 1: The project published its first stable rp++ release.'
+    - 'Version 2.1: ARM64 support and broader gadget-analysis options were added.'
+    - >
+      Later 2.1 releases: Host and target coverage expanded, including AArch64 and
+      OpenBSD work.
+  usage:
+    - >
+      Users pass an executable to `--file` and select the maximum gadget length with
+      `--rop`. `--va` adjusts the assumed load address, while `--raw`, `--search-int`,
+      and `--search-hexa` support raw-code and pointer-search workflows.
+related-packages: []
 category: security
 package-manager:
   brew: rp
