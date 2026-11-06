@@ -8,26 +8,53 @@ credentials-file-location:
   unix:
     - ~/.s3backer_passwd
 history:
-  - >
-    s3backer was created during the first wave of experiments that tried to map Amazon
-    S3 object storage onto familiar Unix storage models. Instead of pretending that S3
-    is a complete POSIX filesystem, it exposes one fixed-size file through FUSE or NBD,
-    splits that file into blocks, and stores each block as a separate S3 object.
-  - >
-    That architecture made it a distinctive alternative to fuller S3 filesystem
-    projects. Users typically put a normal filesystem on top of the exported file via
-    loopback or disk-image mounting, gaining ordinary filesystem semantics from the
-    local kernel while s3backer handles GET, PUT, and DELETE operations against the
-    object store. The approach also made S3's consistency behavior and network latency
-    explicit concerns, so s3backer added MD5 caches, write delays, zero-block elision,
-    encryption/authentication support, and block caching.
-  - >
-    In practice s3backer has been used by storage tinkerers and administrators who want
-    an S3-backed virtual disk, not a general file-sync client. Historical discussion
-    around S3-backed filesystems framed it as high-performing live storage on top of S3,
-    with caveats around backups, cost, block size, cache sizing, and consistency.
-    Distribution packaging in Homebrew, Debian, Ubuntu, Nix, zypper, and FreeBSD ports
-    keeps it available as a specialist tool for people who understand those tradeoffs.
+  adoption-history:
+    - >
+      The official installation guide documents use on Linux and macOS and points to
+      distribution packages, including Homebrew's s3-backer formula. Its enduring niche
+      is among administrators and storage experimenters who want a virtual disk backed
+      by S3 rather than a file-oriented synchronization client.
+  package-nerd-significance:
+    - >
+      s3backer is notable because it deliberately avoids presenting S3 objects as
+      ordinary files. It exposes block storage and lets an existing filesystem supply
+      POSIX semantics, making the package an instructive example of the tradeoffs
+      between object storage, block devices, FUSE, NBD, caching, and consistency.
+  project-history:
+    - >
+      Archie L. Cobbs developed s3backer during the early S3 era; source copyright
+      history begins in 2008 and its manual dates from 2009. The design exposes one
+      fixed-size file, splits it into blocks stored as S3 objects, and supports mounting
+      a conventional filesystem above that virtual device. Later development added
+      extensive cache, encryption, consistency, and NBD facilities.
+  related-projects:
+    - Amazon S3 supplies the underlying object store.
+    - >
+      FUSE provides the traditional userspace filesystem presentation, while newer
+      operation can expose the backing store through NBD.
+    - Conventional filesystems such as ext4 or ZFS can be layered over the exported device.
+  sources:
+    - https://github.com/archiecobbs/s3backer
+    - https://github.com/archiecobbs/s3backer/wiki/Build-and-Install
+    - https://github.com/archiecobbs/s3backer/wiki/Creating-a-New-Filesystem
+    - https://github.com/archiecobbs/s3backer/wiki/ManPage
+  summary:
+    - >
+      s3backer is a FUSE- or NBD-based virtual block device whose fixed-size backing
+      file is divided into blocks stored as Amazon S3 objects.
+  timeline:
+    - "2008: Source copyright history begins for Archie L. Cobbs's s3backer implementation."
+    - '2009: The s3backer manual records the established FUSE-based design.'
+    - >
+      Later development: Block caching, encryption, consistency controls, and NBD
+      operation expanded the original design.
+  usage:
+    - >
+      Users provide an S3 bucket and mount point, then create or mount a conventional
+      filesystem over the single file exported by s3backer. Operational choices include
+      block size, local caching, encryption, consistency checks, and automatic mounting
+      through fstab.
+related-packages: []
 tags:
   - block-storage
   - cli
@@ -54,11 +81,9 @@ provenance:
     - official GitHub README is the documentation surface
   history-sources:
     - https://github.com/archiecobbs/s3backer
-    - https://code.google.com/archive/p/s3backer
-    - https://manpages.ubuntu.com/manpages/jammy/man1/s3backer.1.html
-    - https://www.turnkeylinux.org/blog/exploring-s3-based-filesystems-s3fs-and-s3backer
-    - https://www.freshports.org/filesystems/s3backer/
-    - https://formulae.brew.sh/formula/s3-backer
+    - https://github.com/archiecobbs/s3backer/wiki/Build-and-Install
+    - https://github.com/archiecobbs/s3backer/wiki/Creating-a-New-Filesystem
+    - https://github.com/archiecobbs/s3backer/wiki/ManPage
   repo-sources:
     - source_facts.homepage is the official GitHub project repository
   tags-sources:
