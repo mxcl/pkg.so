@@ -13,28 +13,76 @@ config-file-location:
 credentials-file-location:
   unix: ~/.aws/credentials
 history:
-  - >
-    Sceptre grew out of a practical gap around AWS CloudFormation: CloudFormation
-    supplied the stack service, while teams still needed a repeatable way to organize
-    templates, feed parameters, chain stack outputs, and run deployments across accounts
-    and environments. The project documentation describes Sceptre as a tool for
-    creating, updating, deleting, and inspecting CloudFormation stacks, with an
-    intentionally unopinionated CLI and Python module designed for CI/CD pipelines.
-  - >
-    Its public shape was visible by 2016, when the changelog recorded features such as
-    Troposphere support, stack protection, IAM-role documentation, machine-readable
-    output, named-IAM capability handling, and plugin support for parameter resolvers
-    and hooks. Practitioner writeups later framed it as a Cloudreach-originated tool for
-    putting configuration discipline around native CloudFormation, Jinja2 templates, and
-    Python/Troposphere-generated templates.
-  - >
-    Package users usually keep CloudFormation templates under a templates directory and
-    describe deployable stacks with YAML files under config stack groups. Resolvers make
-    stack outputs usable as inputs to other stacks, while hooks and template handlers
-    let teams wire Sceptre into provisioning workflows without replacing CloudFormation
-    itself. Homebrew distribution gives the CLI a standard macOS/Linux install path for
-    infrastructure engineers who want CloudFormation orchestration rather than a
-    separate state engine.
+  adoption-history:
+    - >
+      Sceptre addressed a practical layer missing from raw CloudFormation tooling:
+      organizing stacks, cascading environment and account configuration, connecting
+      outputs to inputs, and executing deployments consistently across accounts and
+      regions.
+    - >
+      Its CLI and importable Python interface support interactive administration as well
+      as CI/CD pipelines. Homebrew provides a standard packaged installation alongside
+      the project's pip and container distribution methods.
+  package-nerd-significance:
+    - >
+      Sceptre is notable as orchestration around a native cloud service rather than a
+      separate infrastructure state engine. Package users retain CloudFormation as the
+      deployment substrate while gaining repository-oriented configuration, dependency
+      handling, resolvers, hooks, and template handlers.
+  project-history:
+    - >
+      Sceptre was developed to provide a robust deployment and management layer for AWS
+      CloudFormation. Its official documentation says AWS CLI and Boto3 alone did not
+      conveniently provide stack-output chaining, role assumption, or multi-account
+      workflows.
+    - >
+      The project evolved into an enterprise-oriented CLI and Python module supporting
+      plain CloudFormation, Jinja2, and Python-generated templates, with extensibility
+      through resolvers, hooks, and template handlers.
+  related-projects:
+    - AWS CloudFormation is the stack service Sceptre drives.
+    - AWS CLI configures the shared AWS profiles and credentials consumed by Sceptre.
+    - Boto3 is the AWS SDK layer underlying Sceptre's AWS service interactions.
+  sources:
+    - https://docs.sceptre-project.org/latest/docs/get_started.html
+    - https://docs.sceptre-project.org/latest/docs/stack_group_config.html
+    - https://docs.sceptre-project.org/latest/docs/templates.html
+    - https://docs.sceptre-project.org/stable/
+    - https://github.com/Sceptre/sceptre
+  summary:
+    - >
+      Sceptre is a CLI and Python module that organizes, creates, updates, inspects, and
+      deletes AWS CloudFormation stacks from project-based YAML configuration.
+  timeline:
+    - >
+      2016: Early public changelog entries document stack protection, machine-readable
+      output, Troposphere support, and plugin mechanisms.
+    - >
+      Later releases: Sceptre expanded its project model, cascading configuration,
+      template handlers, resolvers, hooks, and CI/CD support.
+    - >
+      Current documentation: Sceptre 4 describes an enterprise-ready CloudFormation
+      orchestration tool usable as a CLI or Python module.
+  usage:
+    - >
+      A Sceptre project normally contains a config directory for cascading StackGroup
+      and stack YAML files and a templates directory for CloudFormation, Jinja2, or
+      Python templates. Commands create, update, inspect, and delete individual stacks
+      or groups.
+    - >
+      Sceptre uses AWS SDK credential resolution. The official tutorial recommends
+      configuring AWS CLI profiles, which populate ~/.aws/config and ~/.aws/credentials;
+      stack-group configuration can select a named profile.
+related-packages:
+  - id: brew:awscli
+    reason: >
+      AWS CLI is Sceptre's documented companion for creating the shared AWS
+      configuration and credential profiles that Sceptre uses to deploy CloudFormation
+      stacks.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.sceptre-project.org/latest/docs/get_started.html
+      - https://github.com/aws/aws-cli
 category: cloud-infrastructure
 package-manager:
   brew: sceptre
