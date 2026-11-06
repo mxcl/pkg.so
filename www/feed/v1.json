@@ -122,8 +122,9 @@
     {
       "id": "new-packages",
       "packageIDs": [
-        "brew:agent-desktop",
         "brew:cask:anydrag",
+        "brew:cask:freellmapi",
+        "brew:agent-desktop",
         "brew:cask:tinycast",
         "brew:sbom-tools",
         "brew:cx",
@@ -132,8 +133,7 @@
         "brew:cask:solidcraft",
         "brew:cask:mactoy",
         "brew:cask:rencal",
-        "brew:cask:thinkrail",
-        "brew:lovable-oj"
+        "brew:cask:thinkrail"
       ],
       "title": "New Packages",
       "type": "newPackages"
@@ -141,8 +141,9 @@
     {
       "id": "recently-updated",
       "packageIDs": [
-        "brew:agent-desktop",
         "brew:cask:anydrag",
+        "brew:cask:freellmapi",
+        "brew:agent-desktop",
         "brew:cask:tinycast",
         "brew:sbom-tools",
         "brew:cx",
@@ -151,8 +152,7 @@
         "brew:gridcraft-cli",
         "brew:cask:openframe-console",
         "brew:cask:solidcraft",
-        "brew:cask:mactoy",
-        "brew:cask:rencal"
+        "brew:cask:mactoy"
       ],
       "title": "Recently Updated",
       "type": "recentlyUpdated"
@@ -874,7 +874,7 @@
       "type": "editorial"
     }
   ],
-  "generatedAt": "2026-11-05T11:39:08Z",
+  "generatedAt": "2026-11-06T07:20:26Z",
   "packages": {
     "brew:agent-desktop": {
       "agentSummary": "Agent Desktop exposes macOS, Windows, and Linux accessibility trees as actionable JSON, giving AI agents native desktop control without screenshot-based targeting or bundled models.",
@@ -1096,25 +1096,33 @@
       "version": "0.13.2"
     },
     "brew:cask:anydrag": {
-      "agentSummary": "AnyDrag moves or resizes macOS windows from anywhere on their surface using modifier gestures, with native-feeling motion, tiling controls, and configurable exclusions.",
+      "agentSummary": "AnyDrag lets macOS users move, resize, maximize, and tile windows by holding configurable modifiers and dragging anywhere, using native window-server behavior for smooth interaction.",
       "assessment": {
         "alternatives": [
-          "BetterTouchTool and other automation suites offer broader customization, while AnyDrag focuses on low-latency window gestures."
+          "Built-in macOS window tiling and dragging",
+          "Other dedicated macOS window managers"
         ],
         "audiences": [
-          "macOS users who frequently arrange windows and prefer mouse or trackpad gestures over title-bar targeting."
+          "Mac users who frequently arrange many windows",
+          "Keyboard-and-mouse users seeking modifier-driven window controls"
         ],
         "caveats": [
-          "Enabling three-finger window movement changes how drags beginning over a window behave, including text-selection gestures."
+          "Accessibility permission is security-sensitive and should be reviewed",
+          "The project documents a one-frame flicker when combined with macOS three-finger drag",
+          "Modifier choices can conflict with application or mouse shortcuts"
         ],
         "complements": [
-          "Pairs naturally with keyboard window managers when occasional pointer-driven placement is still useful."
+          "Existing macOS desktop and multi-display workflows",
+          "Keyboard-centric application launchers"
         ],
         "prerequisites": [
-          "Requires macOS and the system permissions requested by the application; optional three-finger movement also depends on the matching macOS trackpad setting."
+          "macOS 13 or later",
+          "Accessibility permission for input interception and window movement"
         ],
         "useCases": [
-          "Move, resize, maximize, and tile windows through configurable modifier-drag and optional three-finger gestures."
+          "Move a window by dragging anywhere inside it",
+          "Resize or tile windows with configurable gestures",
+          "Send windows between displays"
         ]
       },
       "category": "productivity",
@@ -1151,24 +1159,24 @@
       "homepage": "https://github.com/XueshiQiao/AnyDrag",
       "id": "brew:cask:anydrag",
       "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Aanydrag",
-      "lastUpdatedAt": "2026-11-05T06:42:41Z",
+      "lastUpdatedAt": "2026-11-06T03:36:15Z",
       "manager": "homebrew",
       "repository": "https://github.com/XueshiQiao/AnyDrag",
-      "researchedAt": "2026-11-05T11:39:08Z",
+      "researchedAt": "2026-11-06T07:20:26Z",
       "sources": [
         {
           "kind": "primary",
-          "title": "AnyDrag repository and feature guide",
+          "title": "AnyDrag upstream repository and documentation",
           "url": "https://github.com/XueshiQiao/AnyDrag"
         },
         {
           "kind": "primary",
-          "title": "AnyDrag releases",
-          "url": "https://github.com/XueshiQiao/AnyDrag/releases"
+          "title": "AnyDrag v1.0.0 initial release",
+          "url": "https://github.com/XueshiQiao/AnyDrag/releases/tag/v1.0.0"
         }
       ],
       "upstreamSummary": "Move any window by holding a modifier key and dragging anywhere on it",
-      "version": "26.11.122"
+      "version": "26.11.124"
     },
     "brew:cask:claudoscope": {
       "agentSummary": "Claudoscope turns local Claude Code and Cowork transcripts into a native Mac dashboard for sessions, costs, files, configuration health, and opt-in alerts.",
@@ -1229,6 +1237,92 @@
       ],
       "upstreamSummary": "Menu bar dashboard for Claude Code sessions",
       "version": "1.4.0"
+    },
+    "brew:cask:freellmapi": {
+      "agentSummary": "FreeLLMAPI self-hosts an OpenAI-compatible router across configured model providers, adding prioritized routing, failover, encrypted keys, usage analytics, and desktop or container deployment.",
+      "assessment": {
+        "alternatives": [
+          "Direct integration with each model provider",
+          "Other self-hosted LLM gateways and routers"
+        ],
+        "audiences": [
+          "Developers experimenting with multiple hosted model providers",
+          "Self-hosters wanting one compatible API endpoint"
+        ],
+        "caveats": [
+          "Prompts still travel to the selected upstream provider unless a local endpoint is used",
+          "Free-tier quotas, model availability, and provider policies can change",
+          "A self-hosted router adds key-management, update, and availability responsibilities",
+          "Upstream describes the project as intended for personal experimentation"
+        ],
+        "complements": [
+          "OpenAI-compatible clients and SDKs",
+          "Local model servers exposed through compatible endpoints",
+          "Container monitoring and backup tooling"
+        ],
+        "prerequisites": [
+          "Provider credentials for keyed services that will be enabled",
+          "A supported desktop system or container host",
+          "Operational review of provider terms and data handling"
+        ],
+        "useCases": [
+          "Route OpenAI-compatible requests across configured providers",
+          "Fail over when a provider key is rate-limited or unavailable",
+          "Inspect request, token, latency, and provider analytics"
+        ]
+      },
+      "category": "ai",
+      "discovery": {
+        "admittedAt": "2026-11-02",
+        "analytics": {
+          "30": {
+            "count": 2,
+            "endDate": "2026-11-03",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+            "startDate": "2026-10-04"
+          },
+          "365": {
+            "count": 2,
+            "endDate": "2026-11-03",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
+            "startDate": "2025-11-03"
+          },
+          "90": {
+            "count": 2,
+            "endDate": "2026-11-03",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
+            "startDate": "2026-08-05"
+          }
+        },
+        "firstObservedAt": "2026-11-02",
+        "lastVerifiedAt": null,
+        "recentlyDiscovered": true,
+        "status": "official",
+        "trend": null
+      },
+      "displayName": "FreeLLMAPI",
+      "docs": "https://github.com/tashfeenahmed/freellmapi#readme",
+      "homepage": "https://freellmapi.co/",
+      "id": "brew:cask:freellmapi",
+      "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Afreellmapi",
+      "lastUpdatedAt": "2026-11-06T01:37:34Z",
+      "manager": "homebrew",
+      "repository": "https://github.com/tashfeenahmed/freellmapi",
+      "researchedAt": "2026-11-06T07:20:26Z",
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "FreeLLMAPI upstream repository and documentation",
+          "url": "https://github.com/tashfeenahmed/freellmapi"
+        },
+        {
+          "kind": "primary",
+          "title": "FreeLLMAPI v0.3.0 earliest release",
+          "url": "https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.3.0"
+        }
+      ],
+      "upstreamSummary": "Local OpenAI-compatible LLM router",
+      "version": "0.16.19"
     },
     "brew:cask:ghostex": {
       "agentSummary": "Ghostex combines persistent multi-agent sessions with chat, diff review, worktrees, browser previews, and mobile access, creating a broader workspace than a conventional terminal emulator.",
@@ -4180,98 +4274,6 @@
       "upstreamSummary": "Identity, credentials, and governance for AI agents",
       "version": "1.16.1"
     },
-    "brew:lovable-oj": {
-      "agentSummary": "OJ is experimental Rust-based frontend tooling for React applications, targeting low memory and fast cold starts while adding SSR, Vite-style plugins, builds, and type-checking.",
-      "assessment": {
-        "alternatives": [
-          "Vite remains the mature default with a broader ecosystem; its experimental bundled mode can reload faster in OJ's published comparison"
-        ],
-        "audiences": [
-          "React developers testing lower-memory tooling for CI, agents, or multi-tenant builds",
-          "Early adopters interested in Rust and embedded-V8 frontend infrastructure"
-        ],
-        "caveats": [
-          "The maintainers explicitly label OJ experimental",
-          "Vite compatibility is selective rather than a promise that every plugin and configuration will work",
-          "The project's own benchmark reports slower production builds than Vite for its large reference application"
-        ],
-        "complements": [
-          "Vite-style and Rollup-style plugins through OJ's persistent plugin host",
-          "TanStack Start applications and TypeScript projects using the bundled checker"
-        ],
-        "prerequisites": [
-          "A target supported by rusty_v8 prebuilt libraries",
-          "A compatible React project and willingness to test Vite configuration or plugin behavior"
-        ],
-        "useCases": [
-          "Run development servers and production builds for compatible React applications",
-          "Use streaming server rendering, warm type-checking, or TanStack Start support"
-        ]
-      },
-      "category": "developer-tools",
-      "discovery": {
-        "admittedAt": "2026-10-29",
-        "analytics": {
-          "30": {
-            "count": 51,
-            "endDate": "2026-11-02",
-            "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
-            "startDate": "2026-10-03"
-          },
-          "365": {
-            "count": 51,
-            "endDate": "2026-11-02",
-            "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
-            "startDate": "2025-11-02"
-          },
-          "90": {
-            "count": 51,
-            "endDate": "2026-11-02",
-            "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
-            "startDate": "2026-08-04"
-          }
-        },
-        "firstObservedAt": "2026-10-29",
-        "lastVerifiedAt": null,
-        "recentlyDiscovered": true,
-        "status": "official",
-        "trend": {
-          "endDate": "2026-11-02",
-          "growthPercent": null,
-          "installs30d": 51,
-          "previousMonthlyRate": 0.0,
-          "score": 10.308041,
-          "sources": [
-            "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
-            "https://formulae.brew.sh/api/analytics/install-on-request/90d.json"
-          ],
-          "startDate": "2026-08-04"
-        }
-      },
-      "displayName": "lovable-oj",
-      "docs": "https://github.com/lovablelabs/oj#readme",
-      "homepage": "https://github.com/lovablelabs/oj",
-      "id": "brew:lovable-oj",
-      "installURL": "pkgmgrmgr://install?package=brew%3Alovable-oj",
-      "lastUpdatedAt": "2026-11-01T15:59:50Z",
-      "manager": "homebrew",
-      "repository": "https://github.com/lovablelabs/oj",
-      "researchedAt": "2026-11-02T10:38:47Z",
-      "sources": [
-        {
-          "kind": "primary",
-          "title": "OJ repository, compatibility notes, and benchmarks",
-          "url": "https://github.com/lovablelabs/oj#readme"
-        },
-        {
-          "kind": "primary",
-          "title": "Lovable introduction to OJ",
-          "url": "https://lovable.dev/blog/faster-previews-oj"
-        }
-      ],
-      "upstreamSummary": "Experimental next generation frontend tooling",
-      "version": "0.4.0"
-    },
     "brew:neovim": {
       "agentSummary": "Neovim combines modal editing with a built-in LSP client, letting users connect Kotlin and other language servers through explicit, scriptable configuration.",
       "assessment": {
@@ -5927,7 +5929,7 @@
   },
   "schemaVersion": 1,
   "source": {
-    "generatedAt": "2026-11-05T11:37:31Z",
+    "generatedAt": "2026-11-06T07:18:52Z",
     "url": "https://www.automicvault.com/db.json"
   }
 }
