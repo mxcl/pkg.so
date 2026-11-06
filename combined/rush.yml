@@ -8,26 +8,92 @@ config-file-location:
   unix: /usr/local/etc/rush.rc
 credentials-file-location: null
 history:
-  - >
-    GNU Rush expands to Restricted User SHell. Sergey Poznyakoff's GNU/Puszcza project
-    serves the older Unix administration problem of giving accounts remote access to
-    selected services without giving them a general interactive login environment. The
-    project page describes it as a login shell for users allowed only limited remote
-    access, with Savannah given as an example of the kind of hosted service environment
-    it was built to protect.
-  - >
-    Rush is configured through a rules file rather than through ad hoc wrapper scripts.
-    Administrators can match the requested command line and environment, rewrite or
-    reject requests, apply resource limits, run services in a chroot, and emit localized
-    diagnostics. In practice that makes it useful for service accounts that may need
-    sftp-server, scp, Git, Subversion, CVS, rsync, or upload-only access while still
-    being denied a normal shell.
-  - >
-    The package also reflects its system-administration lineage in its companion tools.
-    `rushwho` and `rushlast` expose live and historical access information, while
-    `rush-po` supports extracting translatable messages from configuration. Homebrew
-    distributes it separately from `rush-parallel`, with the formula explicitly marking
-    the command-name conflict between the GNU shell and the Go parallel runner.
+  adoption-history:
+    - >
+      GNU Rush addresses the established Unix administration pattern of providing
+      SSH-backed service accounts without granting an unrestricted interactive shell.
+      Its official manual includes recipes for scp, rsync, sftp, CVS, Subversion, and
+      Git access.
+    - >
+      The project is distributed through GNU release infrastructure and multiple
+      operating-system package ecosystems, while its configuration remains deliberately
+      administrator-controlled and installation-prefix aware.
+  package-nerd-significance:
+    - >
+      GNU Rush is notable because it packages restricted-shell policy as a rule language
+      rather than a collection of fragile command wrappers. Administrators can match and
+      rewrite requests, alter environments, impose resource limits, change directories,
+      chroot processes, and reject unauthorized operations.
+    - >
+      Its companion programs, rushwho and rushlast, expose active and historical
+      sessions, while rush-po supports localization of configuration messages. The
+      package therefore combines access control, accounting, and administration in a
+      small Unix-oriented suite.
+  project-history:
+    - >
+      Sergey Poznyakoff developed GNU Rush as a Restricted User Shell for sites offering
+      limited remote access to repositories, file-transfer services, and similar
+      resources. The official project page's copyright record begins in 2009.
+    - >
+      The project evolved from its legacy configuration syntax to the versioned 2.0 rule
+      syntax documented by the version 2.2 manual. Interactive sessions became possible
+      in the 1.6 line, although restricted non-interactive service access remains its
+      characteristic role.
+  related-projects:
+    - >
+      OpenSSH commonly launches Rush as the configured login shell. The official manual
+      provides concrete restricted-access configurations for Git, rsync, scp, sftp, CVS,
+      and Subversion.
+  sources:
+    - https://www.gnu.org.ua/software/rush/download.html
+    - https://www.gnu.org.ua/software/rush/manual/rush.html
+    - https://www.gnu.org.ua/software/rush/rush.html
+  summary:
+    - >
+      GNU Rush is a policy-driven restricted login shell for accounts that may run
+      selected remote services but should not receive a general shell. It controls
+      requested commands, environments, filesystem access, and resource consumption
+      through administrator-authored rules.
+  timeline:
+    - '2009: The copyright span on the official GNU Rush project page begins.'
+    - >
+      2022-01-02: The official version 2.2 manual was updated, documenting the modern
+      configuration syntax.
+  usage:
+    - >
+      Administrators install Rush as an account's login shell, define rules in rush.rc,
+      and test those rules with --test or --lint before enabling access. Common policies
+      permit narrowly scoped Git, rsync, scp, or sftp operations while rejecting
+      unrelated commands.
+    - >
+      Rush can also record sessions, show active users with rushwho, review prior
+      sessions with rushlast, run commands in a chroot, and apply per-request limits
+      such as CPU time or virtual memory.
+related-packages:
+  - id: brew:openssh
+    reason: >
+      Use OpenSSH to accept the remote connection and configure GNU Rush as the
+      account's login shell so the resulting SSH session is limited by Rush rules.
+    rel: adjacent_workflow
+    sources:
+      - https://www.gnu.org.ua/software/rush/manual/rush.html
+      - https://www.openssh.com/manual.html
+  - id: brew:git
+    reason: >
+      GNU Rush's documented Git rules let administrators expose repository operations to
+      restricted accounts without granting a general-purpose shell.
+    rel: adjacent_workflow
+    sources:
+      - https://www.gnu.org.ua/software/rush/manual/rush.html
+      - https://git-scm.com/docs
+  - id: brew:rsync
+    reason: >
+      GNU Rush's documented rsync rules can constrain permitted paths and operations for
+      accounts that need controlled remote file synchronization.
+    rel: adjacent_workflow
+    sources:
+      - https://www.gnu.org.ua/software/rush/manual/rush.html
+      - https://rsync.samba.org/documentation.html
 category: security
 package-manager:
   brew: rush

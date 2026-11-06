@@ -5,52 +5,119 @@ repo: https://github.com/rust-lang/rust
 docs:
   - https://doc.rust-lang.org/
   - https://www.rust-lang.org/learn
-config-file-location: null
+config-file-location:
+  unix:
+    - ~/.cargo/config.toml
+    - ~/.cargo/config
+    - .cargo/config.toml
+    - .cargo/config
+  windows:
+    - '%USERPROFILE%\.cargo\config.toml'
+    - '%USERPROFILE%\.cargo\config'
+    - .cargo\config.toml
+    - .cargo\config
 credentials-file-location:
   unix:
     - ~/.cargo/credentials.toml
     - ~/.cargo/credentials
 history:
-  - >
-    Rust began as Graydon Hoare's personal language project at Mozilla in the 2006-2009
-    period, before becoming a Mozilla-sponsored project. The early compiler work was an
-    OCaml-based prehistory rather than the self-hosted rustc that Rust users know from
-    later releases; that lineage matters because many of the language's durable ideas,
-    including algebraic data types, pattern matching, and ownership-oriented safety,
-    were worked through before Rust had a public stable ecosystem.
-  - >
-    Mozilla's investment moved Rust from language experiment toward systems-programming
-    infrastructure. The project targeted the C and C++ problem space: low-level control,
-    predictable performance, and direct access to platform APIs, but with memory-safety
-    and data-race guarantees enforced by the type system rather than by a
-    garbage-collected runtime. By the 1.0 stabilization push, the team was explicitly
-    trading churn for compatibility: APIs such as IO and paths were revised before the
-    beta window so that substantial crates could move to stable Rust without
-    nightly-only features.
-  - >
-    Rust 1.0 shipped on May 15, 2015. The release announcement framed 1.0 as the
-    beginning of a stability promise rather than the end of language design, with a
-    six-week train release model and breaking changes largely outside the stable
-    channel. That commitment was central to adoption: package authors could publish
-    crates without expecting routine source breakage, while compiler and
-    standard-library evolution continued behind edition, feature-gate, and RFC
-    processes.
-  - >
-    Cargo and crates.io are part of Rust's history rather than an add-on. Cargo gave
-    Rust a shared build, dependency, and packaging workflow: a Cargo.toml manifest,
-    reproducible dependency resolution, registry publishing, and conventional commands
-    such as cargo build, cargo test, cargo run, cargo doc, cargo fmt, and cargo clippy.
-    That made the Rust package ecosystem unusually uniform for a systems language, and
-    it let practitioners consume libraries, publish CLIs, and distribute reusable crates
-    without building a project-specific Makefile culture first.
-  - >
-    The Rust Foundation was announced in February 2021 with founding companies AWS,
-    Huawei, Google, Microsoft, and Mozilla, and Mozilla transferred trademark and
-    infrastructure assets including crates.io. The governance and packaging story help
-    explain Rust's ecosystem role: it is both a compiler toolchain distributed by
-    operating-system package managers and rustup, and a crate ecosystem where libraries,
-    command-line utilities, embedded code, WebAssembly components, and systems services
-    are shipped through a common Cargo workflow.
+  adoption-history:
+    - >
+      The Rust project describes its origins as a Mozilla Research project conceived in
+      2010, or 2006 when counting its pre-project work. Rust 1.0 established project
+      direction and governance independent of Mozilla while Mozilla remained a major
+      sponsor.
+    - >
+      Production adoption became visible soon after stabilization: the Rust project's
+      first-anniversary account described Rust code shipping in Firefox and use by
+      companies building storage, infrastructure, and developer services. Rust's
+      memory-safety guarantees and lack of a required garbage-collected runtime made it
+      attractive in systems roles traditionally served by C and C++.
+    - >
+      In 2020 the project announced plans for an independent foundation to hold Rust,
+      Cargo, and crates.io assets and provide durable legal and financial infrastructure
+      beyond any single corporate sponsor.
+  package-nerd-significance:
+    - >
+      Cargo and crates.io made package management part of Rust's default development
+      experience rather than an optional ecosystem convention. Cargo standardizes
+      manifests, dependency resolution, builds, tests, generated documentation,
+      publishing, and installation of binary crates.
+    - >
+      Rust also has a dual distribution culture: operating-system package managers
+      provide integrated compiler packages, while rustup manages upstream channels,
+      targets, and components independently of distribution release schedules. Editions
+      allow language evolution without splitting package interoperability across
+      separate ecosystems.
+  project-history:
+    - >
+      Rust began as a Mozilla Research language project aimed at reliable and efficient
+      systems programming. Its ownership and borrowing model sought memory and thread
+      safety without requiring a garbage collector, while retaining low-level control
+      and predictable performance.
+    - >
+      Cargo and crates.io were publicly launched together in November 2014. Cargo drew
+      on package-manager practices from Bundler and npm while adding Rust-aware parallel
+      builds, tests, documentation, build scripts, publishing, and cross-compilation
+      workflows.
+    - >
+      Rust 1.0 was released on 15 May 2015. The release marked the beginning of the
+      stable compatibility promise and a six-week train release model, allowing library
+      and application authors to depend on stable Rust while language development
+      continued through nightly features, RFCs, and later editions.
+  related-projects:
+    - >
+      Cargo is Rust's package manager and build system and is included in this package.
+      crates.io is the central public registry. rustup is the upstream toolchain
+      installer and channel manager, while rust-analyzer supplies editor and Language
+      Server Protocol integration.
+  sources:
+    - https://blog.rust-lang.org/2014/11/20/Cargo/
+    - https://blog.rust-lang.org/2015/05/15/Rust-1.0/
+    - https://blog.rust-lang.org/2016/05/16/rust-at-one-year/
+    - https://blog.rust-lang.org/2020/08/18/laying-the-foundation-for-rusts-future/
+    - https://doc.rust-lang.org/stable/
+  summary:
+    - >
+      Rust is a systems programming language centered on performance, memory safety, and
+      safe concurrency. Its standard toolchain includes the rustc compiler, Cargo
+      package manager and build tool, rustdoc, rustfmt, and Clippy.
+  timeline:
+    - >
+      2010: Rust is conceived as a Mozilla Research project, with pre-project work
+      dating to 2006.
+    - '2014-11-20: Cargo and crates.io are publicly announced together.'
+    - '2015-05-15: Rust 1.0 establishes the stable compatibility promise.'
+    - '2016: Rust code begins shipping in production Firefox releases.'
+    - '2020-08-18: The project announces plans to establish an independent Rust foundation.'
+  usage:
+    - >
+      Developers use rustc directly for compiler-level work but normally manage projects
+      through Cargo. Cargo.toml declares packages and dependencies, while commands such
+      as cargo build, test, run, doc, fmt, and clippy provide a consistent workflow
+      across libraries and applications.
+    - >
+      Cargo configuration may be global or project-local. Registry authentication can
+      use platform credential providers or token files; the plaintext credentials.toml
+      mechanism should be protected because it may contain publishing tokens.
+related-packages:
+  - id: brew:rustup
+    reason: >
+      Choose rustup when you want the official stable, beta, nightly, target, and
+      component manager instead of a single Rust toolchain maintained on the
+      operating-system package manager's cadence.
+    rel: alternative
+    sources:
+      - https://rust-lang.github.io/rustup/
+      - https://www.rust-lang.org/learn
+  - id: brew:rust-analyzer
+    reason: >
+      Add rust-analyzer to a Rust toolchain for completion, navigation, refactoring,
+      formatting, and Cargo/rustc/Clippy-backed diagnostics in LSP-capable editors.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/rust-lang/rust
+      - https://rust-analyzer.github.io/book/
 category: language-runtime
 package-manager:
   apk: cargo
