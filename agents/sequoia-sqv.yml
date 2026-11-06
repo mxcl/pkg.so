@@ -6,34 +6,61 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    `sqv` is Sequoia-PGP's small OpenPGP signature verifier, carved out for the
-    verification-only side of the ecosystem where tools need a simple, policy-aware
-    substitute for `gpgv`. Its README describes it as a program for verifying detached
-    OpenPGP signatures and explicitly calls it a replacement for `gpgv`, with the
-    important addition that it can apply extra constraints to signatures.
-  - >
-    The motivation is closely tied to software distribution. The Sequoia project page
-    says `sqv` was designed for distribution systems such as Debian, and points to
-    Debian bug 872271, where Daniel Kahn Gillmor requested a simple validation binary
-    able to check signatures against curated keyrings while enforcing constraints such
-    as signing capability, validity windows, key expiry, revocation, and algorithm
-    strength. That lineage explains why `sqv` is smaller and stricter than a general
-    OpenPGP frontend.
-  - >
-    In practice, `sqv` checks that one or more signatures are valid and issued by
-    certificates in supplied keyrings. Its man page documents detached signatures,
-    inline-signed messages, and cleartext signatures, plus controls such as
-    `--not-before`, `--not-after`, signature counts, keyring inputs, output extraction,
-    and cryptographic policy selection. Package maintainers and release engineers use it
-    where a script wants verification semantics without importing a user's full
-    mail/key-management environment.
-  - >
-    The packaging story follows that focused executable model. Homebrew ships
-    `sequoia-sqv`; Debian and Ubuntu expose the shorter `sqv` package name; Alpine,
-    Fedora, Nix, Arch, and openSUSE-style packaging carry Sequoia-branded packages. This
-    makes it a natural dependency for build, release, and archive tooling that wants
-    OpenPGP verification but not a full interactive PGP suite.
+  adoption-history:
+    - >
+      The input records sqv packages across Homebrew, Alpine, Debian, Fedora, Nix, Arch,
+      Ubuntu, and openSUSE. Its focused, stateless role makes it particularly suitable
+      for distribution and build-system verification workflows.
+  package-nerd-significance:
+    - >
+      sqv packages a security-sensitive operation into a small Unix-style command rather
+      than a full key-management suite. Package maintainers care about its ability to
+      apply additional signature constraints and its positioning as a modern replacement
+      for gpgv.
+  project-history:
+    - >
+      The standalone sequoia-sqv project was created in July 2021 as Sequoia PGP's
+      command-line verifier for detached OpenPGP signatures. The official project
+      catalog describes it as a replacement for gpgv designed with software distribution
+      systems such as Debian in mind.
+  related-projects:
+    - >
+      sq is Sequoia's broader OpenPGP command-line interface. Sequoia Chameleon's
+      gpgv-sq frontend instead targets command-line compatibility with gpgv and is
+      documented as feature-complete.
+  sources:
+    - https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg
+    - https://gitlab.com/sequoia-pgp/sequoia-sqv
+    - https://gitlab.com/sequoia-pgp/sequoia-web/-/blob/main/content/projects.md
+    - source_facts.package-manager
+  summary:
+    - >
+      sqv is Sequoia PGP's focused command-line program for verifying detached OpenPGP
+      signatures, including policy and time constraints.
+  timeline:
+    - '2021: The standalone sequoia-sqv project was created.'
+  usage:
+    - >
+      Users supply a detached signature, the signed data, and one or more trusted
+      certificates. sqv verifies the signature subject to its supplied constraints and
+      is intended for automated artifact and software-distribution checks.
+related-packages:
+  - id: brew:sequoia-chameleon-gnupg
+    reason: >
+      Choose Chameleon's feature-complete gpgv-sq when a workflow requires gpgv
+      command-line compatibility; choose sqv for Sequoia's focused verifier interface
+      and additional constraints.
+    rel: alternative
+    sources:
+      - https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg
+      - https://gitlab.com/sequoia-pgp/sequoia-web/-/blob/main/content/projects.md
+  - id: brew:sequoia-sq
+    reason: >
+      Use sq alongside sqv when the workflow also needs signature creation, encryption,
+      decryption, or OpenPGP key and certificate management.
+    rel: adjacent_workflow
+    sources:
+      - https://gitlab.com/sequoia-pgp/sequoia-web/-/blob/main/content/projects.md
 tags:
   - cli
   - cryptography
@@ -58,11 +85,10 @@ provenance:
   docs-sources:
     - Official GitLab README is the best official documentation surface found for sqv.
   history-sources:
-    - https://gitlab.com/sequoia-pgp/sequoia-sqv/-/raw/main/README.md
-    - https://sequoia-pgp.org/projects/
-    - https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=872271
-    - https://www.mankier.com/1/sqv
-    - https://formulae.brew.sh/formula/sequoia-sqv
+    - https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg
+    - https://gitlab.com/sequoia-pgp/sequoia-sqv
+    - https://gitlab.com/sequoia-pgp/sequoia-web/-/blob/main/content/projects.md
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo already provides https://gitlab.com/sequoia-pgp/sequoia-sqv; per

@@ -6,23 +6,74 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Serd is David Robillard's small C RDF syntax library from the Drobilla/LV2
-    ecosystem. It appeared publicly as part of a 2011 LV2 host implementation stack
-    alongside Sord, Lilv, and Suil, where Serd provided the fast, dependency-free Turtle
-    syntax layer needed by audio-plugin hosts and related semantic-web tooling.
-  - >
-    The library is intentionally narrower than older all-in-one RDF stacks: it reads and
-    writes RDF syntaxes such as Turtle, TriG, N-Triples, and N-Quads, with a streaming
-    API built around readers and writers instead of requiring callers to materialize an
-    RDF model. That shape made it useful for large RDF documents, embedded or
-    resource-limited programs, and command-line data plumbing through the bundled
-    `serdi` tool.
-  - >
-    Packaging reflects that low-level role. Homebrew ships Serd as a C library plus the
-    `serdi` executable, while other Unix package managers split it into runtime and
-    development packages for applications that need RDF syntax handling without pulling
-    in heavier semantic-web libraries.
+  adoption-history:
+    - >
+      Serd has been packaged broadly as both a library and the serdi command-line
+      utility. The input records Homebrew, Alpine, Debian, Fedora, MacPorts, Nix, Arch,
+      Ubuntu, and openSUSE mappings, while the official documentation recommends
+      distribution packages as the easiest installation route.
+  package-nerd-significance:
+    - >
+      Serd provides a small, streaming C implementation of the central text formats of
+      the RDF ecosystem. Package maintainers encounter it both directly through serdi
+      and as a low-level component in David Robillard's RDF and LV2 software stack.
+  project-history:
+    - >
+      Serd emerged in 2011 alongside Sord as part of a smaller RDF implementation stack
+      intended for audio software and embedded applications. Early public releases were
+      announced together with the replacement of the heavier Redland-based stack in that
+      environment.
+    - >
+      The project continued through regular source releases and later moved its public
+      development repository to GitLab. Its design centers on streaming readers and
+      writers that can process arbitrarily large RDF documents while still supporting
+      pretty-printing and syntax conversion.
+  related-projects:
+    - >
+      Sord is an in-memory RDF store from the same project family and directly depends
+      on Serd. Raptor is an alternative C RDF parser and serializer with broader syntax
+      coverage, including RDF/XML and RDFa.
+  sources:
+    - https://drobilla.net/
+    - https://drobilla.net/2011/05/25/new-lv2-host-implementation-stack.html
+    - https://drobilla.net/files/serd_sphinx_docs/singlehtml/
+    - https://gitlab.com/drobilla/serd
+    - source_facts.package-manager
+  summary:
+    - >
+      Serd is a lightweight C library and command-line toolkit for streaming, parsing,
+      writing, validating, and converting RDF in Turtle, NTriples, NQuads, and TriG
+      formats.
+  timeline:
+    - '2011: Early Serd releases appeared as part of a smaller RDF and LV2 support stack.'
+    - '2018: The current GitLab project was created.'
+    - >
+      2020s: Continued releases expanded portability and hardened parsing and writing
+      behavior.
+  usage:
+    - >
+      Applications use Serd's reader and writer APIs as streaming endpoints or compose
+      them into processing pipelines. The serdi utility reads RDF, validates or
+      transforms it, and writes another supported RDF syntax without requiring a
+      persistent service or user configuration.
+related-packages:
+  - id: brew:sord
+    reason: >
+      Sord directly depends on Serd and adds an in-memory RDF store for workflows that
+      need indexed graph storage rather than streaming syntax conversion alone.
+    rel: adjacent_workflow
+    sources:
+      - https://gitlab.com/drobilla/sord/-/blob/main/meson.build
+      - https://drobilla.net/2011/05/25/new-lv2-host-implementation-stack.html
+  - id: brew:raptor
+    reason: >
+      Choose Raptor when broader RDF syntax coverage such as RDF/XML or RDFa is
+      required; choose Serd for a smaller streaming implementation focused on Turtle,
+      NTriples, NQuads, and TriG.
+    rel: alternative
+    sources:
+      - https://librdf.org/raptor/
+      - https://drobilla.net/files/serd_sphinx_docs/singlehtml/
 tags:
   - c
   - cli
@@ -52,11 +103,11 @@ provenance:
       Official Drobilla Serd Sphinx documentation covers getting started, command-line
       tools, API, and data model.
   history-sources:
+    - https://drobilla.net/
     - https://drobilla.net/2011/05/25/new-lv2-host-implementation-stack.html
-    - https://drobilla.net/2012/04/17/serd-0-14-0.html
-    - https://github.com/drobilla/serd
-    - https://drobilla.net/docs/serd/
-    - https://formulae.brew.sh/formula/serd
+    - https://drobilla.net/files/serd_sphinx_docs/singlehtml/
+    - https://gitlab.com/drobilla/serd
+    - source_facts.package-manager
   repo-sources:
     - Official GitLab project page describes serd as a lightweight C library for RDF.
     - >
