@@ -9,33 +9,83 @@ config-file-location:
   unix: schemathesis.toml
 credentials-file-location: null
 history:
-  - >
-    Schemathesis started as a Python testing project around 2019; Dmitry Dygalo's
-    October 2020 progress report described it as a little more than a year of work on
-    schema-driven API testing. Its early PyPI descriptions positioned it as a tool for
-    testing web applications from OpenAPI/Swagger and GraphQL specifications, with
-    Hypothesis, hypothesis-jsonschema, and pytest as the core testing stack.
-  - >
-    The project sits at the intersection of contract testing and property-based testing.
-    Instead of asking developers to hand-write cases for every endpoint, Schemathesis
-    reads an API schema and derives inputs, expected response checks, and reproducible
-    failures from that schema. PyPI releases in 2020 documented Swagger 2.0, OpenAPI
-    3.0.x, and GraphQL June 2018 support, and the documentation exposes both a
-    command-line workflow and Python/pytest integration.
-  - >
-    Research adoption gave Schemathesis a sharper identity than many API test
-    generators. The ICSE 2022 paper by Zac Hatfield-Dodds and Dmitry Dygalo presented it
-    as a system for deriving structure- and semantics-aware fuzzers from OpenAPI or
-    GraphQL schemas, usable over HTTP against services in any language or in-process for
-    Python WSGI/ASGI apps. The paper also placed it alongside RESTler and EvoMaster in
-    the API-fuzzing ecosystem.
-  - >
-    Practitioners use Schemathesis as a low-maintenance fuzzing layer in CI: point the
-    CLI, Docker image, GitHub Action, GitLab job, or pytest tests at an OpenAPI or
-    GraphQL schema; add auth headers or hooks when needed; then let generated cases find
-    schema violations, crashes, validation bypasses, and edge cases. Version 4 reworked
-    the core engine, Python API, and pytest integration, reflecting a project that moved
-    from a Python testing library into a dedicated API-testing toolchain.
+  adoption-history:
+    - >
+      Schemathesis developed from a Python testing library into a dedicated API-testing
+      toolchain with a CLI, pytest integration, CI guidance, container workflows, and an
+      extensive release history. Its official repository and documentation position it
+      as a maintained testing system for APIs described by machine-readable schemas.
+  package-nerd-significance:
+    - >
+      Schemathesis makes property-based, schema-driven API testing installable as a
+      conventional command-line package. It is notable for turning OpenAPI, GraphQL, and
+      other supported API descriptions into generated cases, reproducible failures, and
+      stateful scenarios without requiring a separately authored test case for every
+      endpoint.
+  project-history:
+    - >
+      Schemathesis originated as a Python project combining API schemas with
+      property-based testing. Its scope grew beyond basic OpenAPI request generation to
+      include GraphQL, stateful testing, pytest integration, configurable checks,
+      failure reproduction, and multiple reporting and CI workflows.
+    - >
+      The 4.x generation substantially reworked the engine, command-line experience, and
+      Python integration. Ongoing official releases document expansion into additional
+      protocols and richer schema-aware coverage.
+  related-projects:
+    - >
+      Hypothesis supplies the property-based-testing tradition and infrastructure
+      central to Schemathesis's Python ecosystem.
+    - >
+      pytest is an officially documented integration surface for embedding
+      Schemathesis-generated API cases in Python test suites.
+    - OpenAPI and GraphQL schemas provide the contracts from which Schemathesis derives tests.
+  sources:
+    - https://github.com/schemathesis/schemathesis
+    - https://github.com/schemathesis/schemathesis/releases
+    - https://schemathesis.readthedocs.io/en/stable/
+    - https://schemathesis.readthedocs.io/en/stable/configuration/
+  summary:
+    - >
+      Schemathesis is a schema-driven API testing and fuzzing tool that generates test
+      cases from API descriptions and runs them through a CLI or Python test
+      integrations.
+  timeline:
+    - >
+      Early project: Schemathesis began as a Python tool for generating tests from
+      OpenAPI and GraphQL schemas.
+    - >
+      2022: Schemathesis was presented in research on schema-derived, structure- and
+      semantics-aware API fuzzing.
+    - >
+      4.x era: The project reworked its engine, CLI, Python API, and pytest integration
+      while broadening protocol and schema coverage.
+  usage:
+    - >
+      Users point `schemathesis` or `st` at an API schema or application, optionally
+      provide authentication and generation settings, and run generated checks locally
+      or in CI. Failures are reduced into reproducible cases.
+    - >
+      Optional settings live in `schemathesis.toml`. Schemathesis searches the current
+      directory and its parents to the repository root; secrets can be interpolated from
+      environment variables rather than stored in the file.
+related-packages:
+  - id: brew:pytest
+    reason: >
+      Use pytest alongside Schemathesis when API-generated cases need to live within a
+      broader Python test suite; Schemathesis officially provides pytest integration.
+    rel: adjacent_workflow
+    sources:
+      - https://schemathesis.readthedocs.io/en/stable/
+      - https://docs.pytest.org/
+  - id: brew:hurl
+    reason: >
+      Choose Hurl for deterministic, text-file HTTP scenarios and explicit assertions
+      when schema-derived property-based generation is unnecessary.
+    rel: alternative
+    sources:
+      - https://schemathesis.readthedocs.io/en/stable/
+      - https://hurl.dev/docs/manual.html
 category: developer-tools
 package-manager:
   apk: st

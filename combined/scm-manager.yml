@@ -5,30 +5,108 @@ repo: https://github.com/scm-manager/scm-manager
 docs:
   - https://scm-manager.org/docs/latest/en
   - https://www.scm-manager.org
-config-file-location: null
+config-file-location:
+  linux:
+    - /etc/scm/config.yml (Docker, DEB, and RPM installations)
+    - $EXTRACT_PATH/scm-server/conf/config.yml (generic Unix package)
+  macos: $EXTRACT_PATH/scm-server/conf/config.yml
+  windows:
+    - $EXTRACT_PATH\scm-server\conf\config.yml
+    - scm-server.xml (Windows service startup settings)
 credentials-file-location: null
 history:
-  - >
-    SCM-Manager is a Java-based self-hosted source-code management server built around
-    the practical problem of running Git, Mercurial, and Subversion repositories behind
-    one web interface. Its project identity has stayed close to that packaging goal: a
-    single application that avoids hand-editing repository-server configuration,
-    provides central user, group, and permission management, exposes a REST API, and
-    manages the three supported VCS families in the same administrative model.
-  - >
-    The 1.x line documents the older JVM-era distribution constraints, including
-    Mercurial and Java requirements, while the later 2.x generation broadened the
-    product shape from repository hosting into collaboration features such as code
-    review and pull-request style workflows. That evolution made SCM-Manager a bridge
-    for teams that still needed mixed Git, Mercurial, or SVN hosting but wanted workflow
-    conventions more familiar from larger forge products.
-  - >
-    Practitioners use SCM-Manager most often as an on-premises forge for small
-    organizations, regulated environments, and legacy migrations where Git is not the
-    only repository format. Its ecosystem role is deliberately smaller than GitHub or
-    GitLab: it is a repository-management server with plugins, import paths,
-    Docker/Helm-style deployment options, and package-manager entries such as Homebrew
-    for installing the `scm-server` executable.
+  adoption-history:
+    - >
+      SCM-Manager established a niche as a lightweight, self-hosted forge for
+      organizations that needed one administrative surface for Git, Mercurial, and
+      Subversion. Its lack of a mandatory external database or web server and its plugin
+      system supported small-team and on-premises deployments.
+    - >
+      The 2.x redesign modernized the interface and REST architecture while preserving
+      straightforward installation and extensibility. Version 3 consolidated server
+      configuration into `config.yml`, retained plugin compatibility through an adapter,
+      and moved the runtime baseline to a newer Java generation.
+  package-nerd-significance:
+    - >
+      SCM-Manager is notable because it still treats Git, Mercurial, and Subversion as
+      first-class repository types behind one UI. For package users it provides a
+      comparatively compact, extensible forge without requiring the larger
+      infrastructure footprint associated with all-in-one DevOps platforms.
+  project-history:
+    - >
+      SCM-Manager began as a Java server intended to make sharing and administering Git,
+      Mercurial, and Subversion repositories straightforward over HTTP. Its central
+      model combined repository hosting, users, groups, permissions, and plugins without
+      requiring administrators to hand-edit individual repository-server configurations.
+    - >
+      The long-running 1.x series was followed by a ground-up 2.x frontend and API
+      redesign. The stable 2.0 release in 2020 introduced a new React-based interface,
+      namespace-based repository identifiers, semantic versioning, and a Level 3 REST
+      API.
+    - >
+      The 3.x line, introduced in 2024, was primarily a technical modernization. It
+      consolidated server settings into one YAML file or environment variables, raised
+      the Java baseline, and preserved compatibility for existing plugins.
+  related-projects:
+    - >
+      Git, Mercurial, and Subversion are the three version-control systems supported by
+      the core installation.
+    - >
+      The SCM-Manager plugin center adds authentication, workflow, code-review, CI, and
+      other integrations.
+    - >
+      Docker and Kubernetes are documented deployment paths alongside native platform
+      packages.
+  sources:
+    - https://scm-manager.org/
+    - https://scm-manager.org/blog/posts/2019-06-28-scm-manager-2-development/
+    - https://scm-manager.org/blog/posts/2020-06-05-scm-manager-2-0-0/
+    - https://scm-manager.org/blog/posts/2024-01-16-scm-manager-3-0-0/
+    - https://scm-manager.org/docs/latest/en
+    - https://scm-manager.org/download/archive/
+  summary:
+    - >
+      SCM-Manager is a self-hosted source-code management server that administers Git,
+      Mercurial, and Subversion repositories through one web interface and plugin
+      ecosystem.
+  timeline:
+    - '2010: Public milestone builds of SCM-Manager 1 appeared.'
+    - '2011: SCM-Manager 1.0 was released.'
+    - '2014: SCM-Manager 2 reached its first milestone during a long architectural redesign.'
+    - >
+      2020: SCM-Manager 2.0 delivered the redesigned UI, REST architecture, namespaces,
+      and semantic versioning.
+    - >
+      2024: SCM-Manager 3.0 consolidated configuration and modernized the Java runtime
+      baseline.
+  usage:
+    - >
+      Administrators run `scm-server`, create the initial administrator during first
+      startup, and manage repositories, users, groups, permissions, authentication, and
+      most settings through the web interface. Git, Mercurial, and Subversion
+      repositories share a common administrative model.
+    - >
+      Server startup, networking, logging, HTTPS, directories, and other low-level
+      settings use `config.yml` or environment-variable overrides. Plugins add code
+      review, CI, authentication, and other workflows.
+related-packages:
+  - id: brew:forgejo
+    reason: >
+      Choose Forgejo for a community-governed, Git-only forge with pull requests,
+      issues, and actions when Mercurial and Subversion hosting are unnecessary.
+    rel: alternative
+    sources:
+      - https://scm-manager.org/
+      - https://forgejo.org/docs/latest/user/
+  - id: brew:gitea
+    reason: >
+      Choose Gitea for a lightweight Git-only development platform with integrated
+      issues, pull requests, packages, and CI features rather than SCM-Manager's
+      multi-VCS focus.
+    rel: alternative
+    sources:
+      - https://scm-manager.org/
+      - https://docs.gitea.com/
 category: developer-tools
 package-manager:
   brew: scm-manager

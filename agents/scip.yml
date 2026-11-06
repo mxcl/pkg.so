@@ -7,35 +7,112 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    SCIP, short for Solving Constraint Integer Programs, comes from the Zuse Institute
-    Berlin optimization community. ZIB history slides place related roots in SoPlex in
-    1996 and SIP in 1998, then date the beginning of SCIP development to October 2002
-    under Tobias Achterberg. The first public version, 0.80, appeared in September 2005,
-    and version 1.00 became part of the ZIB Optimization Suite in September 2007.
-  - >
-    The solver's history is tied to research and industrial optimization problems rather
-    than a single application domain. Early development connected constraint programming
-    with chip-design verification; later milestones in ZIB material cite gas-transport
-    optimization, supply-chain management, the 2009 Beale-Orchard-Hays Prize for
-    Achterberg, and a 2011 Google Research Award. Those milestones explain why SCIP
-    became both a competitive solver and a framework: it had to host many constraint
-    handlers, cuts, heuristics, branching rules, and problem classes.
-  - >
-    In the optimization ecosystem, SCIP is both a standalone solver for MIP, MINLP,
-    pseudo-Boolean, and constraint integer programming models and a branch-cut-and-price
-    framework for solver developers. The project describes it as a highly flexible
-    academically developed solver with detailed access to the solution process. Within
-    the SCIP Optimization Suite it works with SoPlex for LP solving, Zimpl for algebraic
-    modeling, and companion projects such as GCG, PaPILO, and UG.
-  - >
-    Packaging changed materially when SCIP moved from the ZIB Academic License to Apache
-    2.0 beginning with version 8.0.3; older releases remain under the ZIB Academic
-    License. That license shift made operating-system and language-ecosystem packaging
-    easier, which is reflected by availability through Homebrew and other package
-    managers. Practitioners use the scip executable to solve model files and use library
-    bindings or interfaces when they need custom constraints, decomposition, exact
-    solving modes, or deep solver instrumentation.
+  adoption-history:
+    - >
+      SCIP grew from an academic solver project into both a competitive optimization
+      engine and an extensible research framework. Its plugin architecture supports work
+      on constraint handlers, cuts, heuristics, branching rules, decomposition, and
+      specialized problem classes.
+    - >
+      Its inclusion in the SCIP Optimization Suite and interfaces from modeling systems
+      and programming languages broadened practical adoption. The move of current SCIP
+      releases to Apache-2.0 materially improved its suitability for operating-system
+      and language-ecosystem packaging.
+  package-nerd-significance:
+    - >
+      SCIP is unusual among packaged solvers because it exposes the internals of the
+      solving process while remaining useful as a standalone CLI. Installing it brings
+      both a production-capable MIP/MINLP solver and a framework for optimization
+      research, with close integration into a suite of specialized companion packages.
+  project-history:
+    - >
+      SCIP—Solving Constraint Integer Programs—originated at the Zuse Institute Berlin.
+      Development began in 2002 under Tobias Achterberg, building on ZIB's earlier
+      optimization work including SoPlex and SIP.
+    - >
+      The first public SCIP release appeared in 2005, and the solver joined the ZIB
+      Optimization Suite in 2007. Research and industrial applications drove expansion
+      across mixed-integer linear and nonlinear optimization, constraint integer
+      programming, and branch-cut-and-price.
+    - >
+      Current SCIP is maintained as part of the SCIP Optimization Suite alongside
+      SoPlex, GCG, Zimpl, PaPILO, and UG. It serves as both a solver and a framework
+      with detailed access to the solution process.
+  related-projects:
+    - SoPlex supplies linear-programming capabilities within the SCIP ecosystem.
+    - GCG extends SCIP with generic decomposition and branch-price-and-cut methods.
+    - Zimpl provides an algebraic modeling language that can generate models for SCIP.
+    - PaPILO supplies solver-independent presolve and postsolve infrastructure.
+    - UG provides parallelization infrastructure for branch-and-bound solvers.
+  sources:
+    - https://github.com/scipopt/scip
+    - https://scipopt.org/
+    - https://scipopt.org/20years/slides/pfetsch.pdf
+    - https://scipopt.org/scip/doc/html/index.php
+  summary:
+    - >
+      SCIP is an open-source solver and extensible framework for mixed-integer linear
+      and nonlinear programming, constraint integer programming, and
+      branch-cut-and-price.
+  timeline:
+    - '1996: Development of the related SoPlex LP solver began at ZIB.'
+    - 'October 2002: SCIP development began.'
+    - 'September 2005: The first public SCIP release was published.'
+    - 'September 2007: SCIP became part of the ZIB Optimization Suite.'
+    - >
+      2022: Current SCIP releases transitioned to the Apache-2.0 license beginning with
+      the 8.0.3 line.
+  usage:
+    - >
+      Users invoke `scip` to load and solve supported optimization models interactively
+      or in batch mode. Developers embed the library or write plugins when custom
+      constraints, branching, heuristics, decomposition, exact modes, or deep solver
+      instrumentation are required.
+    - >
+      Within the SCIP Optimization Suite, SCIP is commonly combined with SoPlex for LP
+      solving, Zimpl for model generation, PaPILO for presolve, and GCG for
+      decomposition.
+related-packages:
+  - id: brew:highs
+    reason: >
+      Choose HiGHS for a permissively licensed, high-performance LP and MIP solver with
+      a narrower linear-optimization focus and straightforward language integrations.
+    rel: alternative
+    sources:
+      - https://scipopt.org/scip/doc/html/index.php
+      - https://ergo-code.github.io/HiGHS/
+  - id: brew:cbc
+    reason: >
+      Choose Cbc for an open-source COIN-OR branch-and-cut MILP solver when nonlinear
+      constraints and SCIP's deeper constraint-programming framework are unnecessary.
+    rel: alternative
+    sources:
+      - https://scipopt.org/scip/doc/html/index.php
+      - https://github.com/coin-or/Cbc#readme
+  - id: brew:glpk
+    reason: >
+      Choose GLPK when GNU MathProg modeling and a GPL-licensed LP/MIP toolkit are
+      preferred over SCIP's MINLP and plugin-framework capabilities.
+    rel: alternative
+    sources:
+      - https://scipopt.org/scip/doc/html/index.php
+      - https://www.gnu.org/software/glpk/
+  - id: brew:soplex
+    reason: >
+      Use SoPlex alongside SCIP as the suite's dedicated linear-programming solver for
+      LP relaxations and standalone LP workflows.
+    rel: adjacent_workflow
+    sources:
+      - https://scipopt.org/
+      - https://soplex.zib.de/
+  - id: brew:papilo
+    reason: >
+      Use PaPILO with SCIP for solver-independent presolve and postsolve; the official
+      PaPILO workflow directly supports SCIP as a backend.
+    rel: adjacent_workflow
+    sources:
+      - https://scipopt.org/
+      - https://github.com/scipopt/papilo#readme
 tags:
   - c
   - cli
@@ -68,12 +145,10 @@ provenance:
     - Official homepage links online documentation for code and getting started.
     - source_facts.homepage is the official SCIP Optimization Suite website.
   history-sources:
-    - https://www.scipopt.org/
     - https://github.com/scipopt/scip
-    - https://www.zib.de/userpage/berthold/Berthold_SCIP.pdf
-    - https://www.scipopt.org/doc-3.2.0/html/FAQ.php
-    - https://arxiv.org/pdf/2112.08872
-    - https://formulae.brew.sh/formula/scip
+    - https://scipopt.org/
+    - https://scipopt.org/20years/slides/pfetsch.pdf
+    - https://scipopt.org/scip/doc/html/index.php
   repo-sources:
     - >
       GitHub README states the original instance is hosted at git.zib.de and the GitHub
