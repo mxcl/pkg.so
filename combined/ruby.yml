@@ -10,56 +10,110 @@ config-file-location: null
 credentials-file-location:
   unix: ~/.gem/credentials
 history:
-  - >
-    Ruby is the object-oriented scripting language created by Yukihiro Matsumoto, known
-    as Matz. The official Ruby FAQ places the language's birth on 24 February 1993, when
-    Matsumoto was discussing the possibility of a genuine object-oriented scripting
-    language; he drew on Perl's practicality, Smalltalk's object model, Lisp's
-    functional flavor, and ideas from Eiffel and Ada. Ruby 0.95 was posted to Japanese
-    domestic newsgroups in December 1995, already carrying features that became part of
-    Ruby's identity: iterators, exception handling, garbage collection, classes, mixins,
-    and closures.
-  - >
-    Ruby's early growth was first concentrated in Japan, then expanded through mailing
-    lists, documentation, and books. Ruby 1.0 arrived in 1996, Ruby-Talk helped
-    English-language adoption, and Programming Ruby, the Pickaxe book, became a major
-    bridge for English-speaking programmers. The language's design goal was not only
-    object orientation but programmer happiness: concise blocks, open classes,
-    metaprogramming, regular-expression-friendly text processing, and a standard library
-    aimed at scripting, network programming, system glue, and application development.
-  - >
-    Ruby's international adoption accelerated with Ruby on Rails, the web framework
-    extracted by David Heinemeier Hansson from 37signals' Basecamp work and released as
-    open source in 2004. Rails popularized convention over configuration, migrations,
-    generators, Active Record-style persistence, and fast database-backed web
-    application development. That Rails wave made Ruby a default language for many
-    startups, consultancies, internal tools, and SaaS products, and it pushed Ruby
-    packaging, deployment, testing, and version-management tools into everyday use.
-  - >
-    The runtime line also evolved materially. Ruby 1.8 became a long-lived baseline;
-    Ruby 1.9 introduced major compatibility changes and the YARV virtual machine
-    lineage; Ruby 2.x and 3.x focused on performance, keyword argument cleanup,
-    concurrency experiments, static-analysis-adjacent tooling such as RBS and TypeProf,
-    debugging tools, and JIT work. Ruby 3.2 made YJIT non-experimental and added
-    WASI-based WebAssembly support, while Ruby 3.3 added the Prism parser, Lrama parser
-    generator usage, RJIT, and more YJIT improvements.
-  - >
-    Ruby's package ecosystem is centered on RubyGems and Bundler. RubyGems provides the
-    gem format, the gem command, and the public RubyGems.org host, and Ruby has bundled
-    RubyGems by default since Ruby 1.9. Bundler made per-application dependency
-    resolution and lockfiles routine for Rails applications, gems, and command-line
-    tools. Practitioners use ruby, gem, bundle, rake, irb, erb, rdoc, ri, rdbg, RBS,
-    TypeProf, Minitest, and related executables as a language runtime plus packaging and
-    development toolkit.
-  - >
-    The Homebrew ruby formula packages the mainstream Ruby interpreter for macOS and
-    Linux users who want a newer or more isolated runtime than the operating system
-    Ruby. Homebrew builds bottles, exposes the ruby and gem executables, depends on
-    libraries such as OpenSSL and libyaml, and places gem-installed command-line
-    programs under a versioned RubyGems bin directory. The input record shows the same
-    runtime distributed broadly across apk, Debian, Fedora, MacPorts, Nix, Pacman,
-    Scoop, Ubuntu, Chocolatey, and openSUSE, which reflects Ruby's role as both a
-    language runtime and a dependency of many developer tools.
+  adoption-history:
+    - >
+      Ruby's early growth was concentrated in Japan before expanding internationally
+      through mailing lists, documentation, books, and user groups. The official Ruby
+      site describes mass acceptance by 2006 and attributes much of the growth to Ruby
+      on Rails.
+    - >
+      Ruby is distributed by package managers on major operating systems and also has a
+      mature ecosystem of dedicated installers and version managers. RubyGems and
+      Bundler made packaged libraries, declared dependencies, and application lockfiles
+      routine parts of Ruby development.
+  package-nerd-significance:
+    - >
+      Ruby is both an end-user language runtime and the foundation of the gem packaging
+      ecosystem. Native extensions, interpreter ABI changes, default gems, RubyGems,
+      Bundler, OpenSSL and compiler dependencies, and parallel interpreter installations
+      are recurring concerns for package maintainers.
+    - >
+      Its ecosystem clearly separates runtime installation, version selection, package
+      publication, and application dependency locking, producing durable tools such as
+      ruby-build, ruby-install, rbenv, chruby, RubyGems, and Bundler.
+  project-history:
+    - >
+      Yukihiro Matsumoto began designing Ruby in 1993 while seeking a genuinely
+      object-oriented, easy-to-use scripting language. Ruby 0.95 was posted to Japanese
+      newsgroups in December 1995, beginning its public life.
+    - >
+      Ruby evolved from the long-lived 1.8 series through the virtual-machine and
+      language changes of 1.9, the compatibility-focused 2.x line, and the performance,
+      concurrency, parsing, and tooling work of the 3.x and 4.x eras.
+  related-projects:
+    - >
+      RubyGems supplies Ruby's package format and package-management command, while
+      Bundler resolves application dependency sets. JRuby and mruby target the JVM and
+      embedded systems respectively; ruby-build and ruby-install build selected
+      interpreter releases.
+  sources:
+    - https://bundler.io/
+    - https://guides.rubygems.org/
+    - https://www.ruby-lang.org/en/about/
+    - https://www.ruby-lang.org/en/documentation/
+    - https://www.ruby-lang.org/en/documentation/faq/1/
+    - https://www.ruby-lang.org/en/documentation/installation/
+  summary:
+    - >
+      Ruby is an open-source, dynamically typed programming language created by Yukihiro
+      Matsumoto. It emphasizes programmer productivity, a consistent object model,
+      expressive scripting, and a broad library and application ecosystem.
+  timeline:
+    - '1993-02-24: Matsumoto began the work that became Ruby.'
+    - '1995-12: Ruby 0.95 was released publicly in Japan.'
+    - '1996: Ruby 1.0 established the first stable series.'
+    - '2006: The official Ruby site recorded mass international acceptance.'
+    - '2020: Ruby 3.0 began the 3.x series.'
+  usage:
+    - >
+      Users invoke `ruby` to execute programs, `irb` for interactive work, `gem` to
+      manage packaged libraries, and `bundle` to resolve an application's declared
+      dependencies. Development teams often select an exact interpreter with a version
+      manager and commit `Gemfile` and `Gemfile.lock` for repeatable application
+      environments.
+related-packages:
+  - id: brew:ruby-build
+    reason: >
+      ruby-build compiles selected Ruby implementations and versions, making it useful
+      when a project needs an interpreter other than the single system-packaged Ruby.
+    rel: adjacent_workflow
+    sources:
+      - https://www.ruby-lang.org/en/documentation/installation/
+      - https://github.com/rbenv/ruby-build
+  - id: brew:ruby-install
+    reason: >
+      ruby-install builds Ruby implementations into selectable directories and is an
+      alternative installation path when multiple or customized runtimes are needed.
+    rel: adjacent_workflow
+    sources:
+      - https://www.ruby-lang.org/en/documentation/installation/
+      - https://github.com/postmodern/ruby-install
+  - id: brew:rbenv
+    reason: >
+      rbenv selects among installed Ruby versions per user or project, complementing the
+      runtime when development must follow a project's pinned interpreter.
+    rel: adjacent_workflow
+    sources:
+      - https://www.ruby-lang.org/en/documentation/installation/
+      - https://github.com/rbenv/rbenv
+  - id: brew:jruby
+    reason: >
+      JRuby is an alternative Ruby implementation for users who need JVM deployment,
+      Java-library integration, or JVM threading behavior instead of the standard Ruby
+      implementation.
+    rel: alternative
+    sources:
+      - https://www.jruby.org/
+      - https://www.ruby-lang.org/en/about/
+  - id: brew:mruby
+    reason: >
+      mruby is an alternative, lightweight Ruby implementation intended for embedding in
+      native applications and constrained environments rather than general-purpose CRuby
+      workloads.
+    rel: alternative
+    sources:
+      - https://mruby.org/about/
+      - https://www.ruby-lang.org/en/about/
 category: language-runtime
 package-manager:
   apk: ruby
