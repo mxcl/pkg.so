@@ -6,33 +6,78 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    rom-tools is Homebrew's packaging of command-line utilities built from the MAME
-    project rather than a separate upstream application. MAME began in 1997 when Nicola
-    Salmoria merged several stand-alone arcade-machine emulators into the first Multiple
-    Arcade Machine Emulator, and the project later framed its mission as preservation of
-    digital hardware and arcade history.
-  - >
-    The tools package exposes the non-emulator utilities that grew around MAME's
-    preservation workflow. MAME documentation lists utilities such as chdman for
-    Compressed Hunks of Data images, romcmp for data comparison and integrity checks on
-    binary dumps, unidasm for disassembly, castool and floptool for media images,
-    imgtool for disk and filesystem images, and laserdisc tools such as ldresample and
-    ldverify.
-  - >
-    Practitioners use these programs around ROM-set maintenance, media conversion, and
-    archival verification. romcmp helps identify dump errors, stuck bits, address-line
-    problems, duplicate data, and near matches between ROM sets. chdman is widely used
-    to create, inspect, compress, and convert CHD disk images, a lossless format
-    developed in the MAME ecosystem and reused by emulator users for optical and
-    hard-disk media.
-  - >
-    The package-manager story reflects a split between full emulator packages and
-    helper-tool packages. Debian ships a mame-tools package containing these
-    command-line utilities, while Homebrew exposes a rom-tools formula with executables
-    such as castool, chdman, floptool, imgtool, jedutil, romcmp, rom-split, srcclean,
-    testkeys, and unidasm. That separation lets users install maintenance tools without
-    treating MAME only as an arcade front-end.
+  adoption-history:
+    - >
+      The tools followed MAME across DOS, Windows, Unix-like systems, and macOS,
+      becoming part of emulator packaging and preservation workflows. Their formats and
+      validation behavior matter to emulator users, archival projects, ROM-set
+      maintainers, and downstream front ends.
+    - >
+      Homebrew's rom-tools formula exposes the utilities independently of the complete
+      emulator, which is useful for servers, archival workstations, and scripted
+      pipelines that need image conversion or validation without an interactive MAME
+      installation.
+  package-nerd-significance:
+    - >
+      MAME's tools are package-nerd staples because they operate on the artifacts around
+      emulation rather than merely launching games. CHD creation and verification, ROM
+      comparison, disk-image manipulation, disassembly, programmable-logic dumps, and
+      laserdisc validation are all reproducible command-line operations.
+    - >
+      They also demonstrate the boundary between software packages and user-supplied
+      preservation data: installing the binaries does not provide copyrighted ROM or
+      media images.
+  project-history:
+    - >
+      Nicola Salmoria released MAME 0.1 on February 5, 1997. The project rapidly
+      expanded beyond its first arcade targets, with MacMAME appearing that February,
+      X/MAME in April, vector-game support in July, and MAME32 later that month.
+    - >
+      As MAME's preservation scope grew, it developed supporting formats and utilities.
+      Built-in ZIP support arrived in 1998, while CHD support later provided a
+      compressed container for hard disks, optical media, and other large images. The
+      external tool suite evolved alongside these needs.
+    - >
+      MAME ultimately expanded from an arcade emulator into a multi-purpose framework
+      for documenting and preserving many kinds of electronic hardware. Its command-line
+      tools remain usable independently for media preparation, inspection, validation,
+      and development.
+  related-projects:
+    - >
+      The tools are developed in the main MAME source repository and generally
+      distributed alongside MAME.
+    - >
+      MESS broadened MAME's preservation scope beyond arcade systems and was ultimately
+      merged into MAME.
+  sources:
+    - https://docs.mamedev.org/tools/chdman.html
+    - https://docs.mamedev.org/tools/imgtool.html
+    - https://docs.mamedev.org/tools/index.html
+    - https://docs.mamedev.org/tools/othertools.html
+    - https://wiki.mamedev.org/index.php?title=MAME_0.1
+    - https://www.mamedev.org/history-temp.php
+  summary:
+    - >
+      MAME ROM Tools is a package of command-line utilities built from the MAME project
+      for manipulating, converting, comparing, validating, and inspecting ROM dumps and
+      emulated media images.
+  timeline:
+    - '1997: MAME 0.1 was released.'
+    - '1998: MAME added built-in ZIP support as ROM-set handling matured.'
+    - >
+      2000s: CHD and its associated management tooling became central to large-media
+      preservation workflows.
+    - 'Present: The external tools are maintained and documented with the main MAME project.'
+  usage:
+    - >
+      chdman creates, converts, extracts, and verifies CHD media images; imgtool
+      manipulates files inside supported disk images; castool and floptool work with
+      cassette and floppy formats.
+    - >
+      Utilities such as romcmp, jedutil, unidasm, ldverify, pngcmp, nltool, and nlwav
+      support dump comparison, programmable-logic data, disassembly, laserdisc
+      verification, regression testing, and MAME development.
+related-packages: []
 tags:
   - cli
   - disk-images
@@ -63,12 +108,12 @@ provenance:
       Official MAME Documentation has a dedicated External Tools section covering tools
       included in this package.
   history-sources:
-    - https://www.mamedev.org/?p=438
+    - https://docs.mamedev.org/tools/chdman.html
+    - https://docs.mamedev.org/tools/imgtool.html
     - https://docs.mamedev.org/tools/index.html
     - https://docs.mamedev.org/tools/othertools.html
-    - https://packages.debian.org/sid/mame-tools
-    - https://formulae.brew.sh/formula/rom-tools
-    - https://github.com/mamedev/mame
+    - https://wiki.mamedev.org/index.php?title=MAME_0.1
+    - https://www.mamedev.org/history-temp.php
   repo-sources:
     - >
       source_facts.repo is already populated, so repo enrichment was intentionally not
