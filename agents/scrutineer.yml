@@ -8,7 +8,9 @@ docs:
 config-file-location:
   unix:
     - ./scrutineer.yaml
-credentials-file-location: null
+credentials-file-location:
+  unix:
+    - ./data/operator-token
 history:
   adoption-history:
     - >
@@ -62,6 +64,32 @@ history:
       skill fans out into metadata, dependency, advisory, static-analysis,
       threat-modeling, and model-backed audit tasks, after which the operator verifies
       findings and controls disclosure through explicit workflow gates.
+related-packages:
+  - id: brew:docker
+    reason: >
+      Docker is Scrutineer's default supported runtime for launching isolated, ephemeral
+      scan containers with read-only source mounts and controlled egress.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/alpha-omega-security/scrutineer
+      - https://docs.docker.com/
+  - id: brew:podman
+    reason: >
+      Choose rootless Podman as Scrutineer's documented alternative container runtime
+      when an unprivileged host-side isolation posture is preferred.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/alpha-omega-security/scrutineer
+      - https://podman.io/docs
+  - id: brew:semgrep
+    reason: >
+      Use Semgrep alongside Scrutineer because its built-in Semgrep skill runs security
+      and secrets rulesets and normalizes their matches into Scrutineer's triage
+      workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/alpha-omega-security/scrutineer/blob/main/docs/skills.md
+      - https://semgrep.dev/docs/
 tags:
   - ai-agents
   - application-security
