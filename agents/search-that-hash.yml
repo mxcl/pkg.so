@@ -7,27 +7,83 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Search-That-Hash is a Python security CLI from the HashPals/Jayy001/bee-san tool
-    family that automates the tedious first pass of hash cracking: identify the hash
-    type, query common online cracking services, and fall back to Hashcat when API
-    lookups do not recover a value. Its README presents the tool as a fast wrapper
-    around public hash-cracking sites, Name-That-Hash identification, JSON-oriented
-    output/API behavior, and an offline mode for sensitive material.
-  - >
-    The release history is concentrated in early 2021. PyPI shows the package name
-    `search-that-hash` reaching 0.2.8 on March 28, 2021 after a rapid series of
-    January-March releases, while the GitHub release notes around 0.2.x mention
-    packaging work, config-file support, API changes, Hashcat fixes, and the switch to
-    GPLv3-era licensing. Homebrew and MacPorts later made it available as a packaged
-    command for macOS users under the `search-that-hash`/`sth` interface.
-  - >
-    Practitioners use it in OSINT, CTF, password-audit, and breach-triage workflows
-    where a dumped hash list needs quick classification and opportunistic lookup before
-    spending GPU time. OSINT tool collections describe it as useful for investigating
-    data leaks, while the upstream README cautions that closed online APIs should not be
-    trusted with sensitive personal data and points users to offline Hashcat for those
-    cases.
+  adoption-history:
+    - >
+      The tool is distributed through PyPI, Homebrew, MacPorts, and Winget. Its
+      approachable `sth` command and CTF-oriented workflow helped it reach users who
+      wanted to check several hash-search services without visiting each service
+      manually.
+    - >
+      The project warns that external services may not offer suitable privacy for
+      sensitive hashes and directs those users to offline mode or Hashcat itself.
+  package-nerd-significance:
+    - >
+      Search-That-Hash packages a complete hash-triage pipeline: identify a likely
+      format, consult external cracking sources, and fall back to local Hashcat work
+      when no result is found.
+    - >
+      For security-tool collectors, its significance comes from connecting lightweight
+      identification and online lookup with a heavyweight local cracking engine rather
+      than implementing another standalone cracker.
+  project-history:
+    - >
+      Search-That-Hash was developed to automate submitting hashes to multiple cracking
+      services and collecting results quickly. The project credits Hashbuster as an
+      inspiration.
+    - >
+      It became part of a small family of security tools alongside Name That Hash and
+      Ciphey. Name That Hash performs the format identification used by
+      Search-That-Hash, while Hashcat supplies its offline fallback.
+  related-projects:
+    - Name That Hash identifies candidate hash formats and supplies cracking-tool context.
+    - Hashcat performs the offline cracking fallback.
+    - >
+      Ciphey is presented by the maintainers as a related tool for automatically
+      decoding and decrypting broader classes of input.
+  sources:
+    - https://github.com/Jayy001/Search-That-Hash
+    - https://github.com/Jayy001/Search-That-Hash/wiki
+    - https://github.com/bee-san/Name-That-Hash
+    - https://github.com/hashcat/hashcat
+    - source_facts.package-manager
+  summary:
+    - >
+      Search-That-Hash is a GPL-licensed CLI that identifies hashes, searches external
+      hash-cracking services, and can pass unresolved input to Hashcat for local
+      processing.
+  timeline:
+    - "2020: The project's official GitHub wiki was established."
+    - >
+      The project subsequently integrated Name That Hash for identification and Hashcat
+      as an offline fallback.
+  usage:
+    - >
+      Users run `sth` or `search-that-hash` with one or more hashes. Online mode queries
+      supported external sources; offline mode invokes Hashcat and accepts a wordlist
+      through `-w`.
+    - >
+      Because online searches disclose hashes to third-party services, sensitive or
+      personal material should be handled with offline mode or Hashcat directly. The
+      official documentation mentions `config.json` for Windows-specific Hashcat setup
+      but does not document a stable cross-platform file location.
+related-packages:
+  - id: brew:name-that-hash
+    reason: >
+      Use Name That Hash when you only need local hash-type identification and Hashcat
+      or John mode suggestions; Search-That-Hash embeds it before attempting online
+      lookup or cracking.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/Jayy001/Search-That-Hash#readme
+      - https://github.com/bee-san/Name-That-Hash#readme
+  - id: brew:hashcat
+    reason: >
+      Use Hashcat directly for private, offline, GPU-accelerated password recovery, or
+      let Search-That-Hash invoke it when online sources do not return a match.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/Jayy001/Search-That-Hash#readme
+      - https://github.com/hashcat/hashcat
 tags:
   - cli
   - hash-cracking
@@ -57,10 +113,10 @@ provenance:
       installation, and usage.
   history-sources:
     - https://github.com/Jayy001/Search-That-Hash
-    - https://pypi.org/project/search-that-hash/
-    - https://ports.macports.org/port/search-that-hash/
-    - https://formulae.brew.sh/formula/search-that-hash
-    - https://github.com/cipher387/osint_stuff_tool_collection
+    - https://github.com/Jayy001/Search-That-Hash/wiki
+    - https://github.com/bee-san/Name-That-Hash
+    - https://github.com/hashcat/hashcat
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo is empty; source_facts.homepage redirects to the canonical
@@ -77,6 +133,6 @@ category-path:
   - hash-cracking
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high

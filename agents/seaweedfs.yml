@@ -4,40 +4,90 @@ repo: null
 docs:
   - https://github.com/seaweedfs/seaweedfs/wiki
   - https://github.com/seaweedfs/seaweedfs#readme
-config-file-location: null
+config-file-location:
+  unix:
+    - ./filer.toml
+    - ~/.seaweedfs/filer.toml
+    - /usr/local/etc/seaweedfs/filer.toml
+    - /etc/seaweedfs/filer.toml
 credentials-file-location: null
 history:
-  - >
-    SeaweedFS is Chris Lu's distributed storage system for blobs, object storage,
-    file-system semantics, and data-lake style workloads. Its design began as a
-    small-file blob store inspired by Facebook's Haystack paper: rather than making a
-    central metadata server track every file chunk, SeaweedFS has the master track
-    volumes and lets volume servers manage file offsets and sizes. That keeps hot
-    metadata close to the storage node and gives the project its repeated O(1)
-    disk-access framing.
-  - >
-    The architecture evolved upward from that blob-store core. A master server assigns
-    volume IDs and file keys, volume servers store the actual bytes, and clients can
-    cache volume-location lookups. The Filer layer adds directory semantics by mapping
-    file paths to one or more blob IDs and storing that metadata in common databases
-    such as Redis, Cassandra, MySQL, PostgreSQL, SQLite, TiDB, CockroachDB, Etcd, and
-    others. The same base system also exposes HTTP access, FUSE mounting, S3-compatible
-    object storage, HDFS-oriented integration, replication, erasure coding, tiered
-    storage, and cross-cluster replication features.
-  - >
-    SeaweedFS sits in the distributed-storage ecosystem as a pragmatic alternative to
-    heavier file and object systems when the workload contains many small objects and
-    operators want direct control over topology. Its README explicitly compares it with
-    HDFS, GlusterFS, Ceph, and MinIO: HDFS is framed around large files, Ceph and
-    GlusterFS around general distributed filesystem semantics, and SeaweedFS around
-    cacheable volume lookups, small-file efficiency, and horizontally adding volume
-    servers.
-  - >
-    Practitioners deploy it as the `weed` binary, Docker image, Kubernetes component, S3
-    endpoint, FUSE-backed filesystem, or internal blob/object backend. Package managers
-    such as Homebrew, Nix, Arch, and Alpine carry it as a Go-built storage tool, while
-    production discussions commonly revolve around master/filer/volume topologies, S3
-    gateway behavior, replication settings, garbage collection, and capacity layout.
+  adoption-history:
+    - >
+      SeaweedFS grew from a compact distributed blob store into a storage platform with
+      a hierarchical filer, S3 gateway, POSIX FUSE mount, WebDAV, cloud tiering,
+      cross-cluster replication, and lakehouse interfaces.
+    - >
+      The supplied package facts show distribution through Homebrew, Alpine, Nix, and
+      Arch packaging. Upstream additionally maintains container images, a Helm chart, a
+      Kubernetes operator, and a CSI driver, reflecting adoption from local package
+      installs through clustered orchestration.
+  package-nerd-significance:
+    - >
+      SeaweedFS is a classic single-binary infrastructure package: the `weed` executable
+      contains numerous server roles, gateways, administrative commands, and maintenance
+      tools, making substantial storage functionality available from one installation.
+    - >
+      Package and systems users care about its small-file-oriented architecture,
+      independently scalable volume and filer layers, O(1) blob lookup, S3
+      compatibility, and the ability to start a development object store with one
+      command before growing into a multi-node deployment.
+  project-history:
+    - >
+      SeaweedFS began as a simple distributed system with two stated objectives: store
+      billions of files and serve them quickly. Its volume design groups many files into
+      larger storage volumes so locating a blob remains a constant-time operation.
+    - >
+      The architecture later added the Filer for filesystem paths and pluggable metadata
+      stores, followed by S3, WebDAV, SFTP, FUSE, replication, erasure coding, cloud
+      caching and tiering, and Kubernetes deployment tooling.
+    - >
+      More recent development broadened the project from file and object storage into a
+      data-lake and lakehouse platform, including S3 Tables, Iceberg and Lance catalog
+      integration, and compatibility testing for SDK, policy, IAM, and encryption
+      behavior.
+  related-projects:
+    - The Kubernetes operator and CSI driver are maintained as official companion projects.
+    - AWS S3 clients and SDKs can use the S3-compatible gateway.
+    - >
+      Apache Iceberg, Lance, Spark, Trino, Dremio, DuckDB, and other query engines are
+      documented lakehouse integrations.
+  sources:
+    - https://github.com/seaweedfs/seaweedfs
+    - https://github.com/seaweedfs/seaweedfs/blob/master/REST_API.md
+    - https://github.com/seaweedfs/seaweedfs/blob/master/weed/command/filer.go
+    - https://github.com/seaweedfs/seaweedfs/wiki
+    - source_facts.package-manager
+  summary:
+    - >
+      SeaweedFS is an Apache-licensed distributed storage system for blobs, filesystem
+      paths, S3-compatible objects, and lakehouse data. It scales capacity through
+      volume servers while filer and gateway services can scale independently.
+  timeline:
+    - >
+      2015: Early public SeaweedFS development established its master-and-volume storage
+      model.
+    - >
+      The project later added the Filer, S3 gateway, FUSE mount, replication, and
+      Kubernetes integrations.
+    - >
+      2026: Official documentation presented SeaweedFS as a unified object store, POSIX
+      filesystem, and lakehouse with S3 Tables.
+  usage:
+    - >
+      For a small development deployment, `weed mini` starts the storage services and S3
+      endpoint together. Larger installations run master, volume, filer, and gateway
+      roles separately and add capacity by starting volume servers.
+    - >
+      `filer.toml` is searched in the current directory, `~/.seaweedfs`,
+      `/usr/local/etc/seaweedfs`, and `/etc/seaweedfs`, in that order. Other service
+      configuration and S3 identity files can be generated or selected explicitly, so no
+      single credentials-file location applies.
+    - >
+      The S3 gateway can use access and secret keys from a user-selected JSON
+      configuration, a filer-managed configuration, or `AWS_ACCESS_KEY_ID` and
+      `AWS_SECRET_ACCESS_KEY`; unauthenticated development operation is also supported.
+related-packages: []
 tags:
   - cli
   - data-lake
@@ -68,9 +118,10 @@ provenance:
       Documentation and also contains quick start and architecture material.
   history-sources:
     - https://github.com/seaweedfs/seaweedfs
-    - https://seaweedfs.com/
-    - https://formulae.brew.sh/formula/seaweedfs
-    - https://news.ycombinator.com/item?id=39235593
+    - https://github.com/seaweedfs/seaweedfs/blob/master/REST_API.md
+    - https://github.com/seaweedfs/seaweedfs/blob/master/weed/command/filer.go
+    - https://github.com/seaweedfs/seaweedfs/wiki
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo already has a value; per instruction, repo returned as null and

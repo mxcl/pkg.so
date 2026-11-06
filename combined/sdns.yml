@@ -9,26 +9,75 @@ config-file-location:
   unix: /sdns.conf
 credentials-file-location: null
 history:
-  - >
-    SDNS is a Go-written recursive DNS resolver by Semih Alev, positioned around
-    privacy, DNSSEC validation, and resolver performance rather than as a thin
-    forwarding stub. Its documentation places it in the same practitioner space as
-    Unbound, BIND, and PowerDNS Recursor: a self-hosted resolver that can speak to
-    authoritative servers, cache answers, validate DNSSEC, and expose operational knobs
-    for production service.
-  - >
-    The project grew into a distribution-friendly command service. Its docs describe
-    installation through `go install`, prebuilt GitHub release archives, Docker images,
-    Docker Compose, Homebrew, Snapcraft, and Arch AUR, with generated config defaults
-    such as `/sdns.conf`. The feature set widened beyond classic UDP/TCP DNS to DoT,
-    DoH, DoQ, QNAME minimization, blocklists, Prometheus metrics, API control, dnstap
-    logging, DNS64, Kubernetes DNS integration, and reflection-attack detection.
-  - >
-    Practitioners use SDNS when they want a compact recursive resolver with modern
-    encrypted-DNS endpoints and security/privacy controls in one daemon. It fits
-    homelab, edge, and small service deployments where running a full resolver stack is
-    acceptable but the operator also wants container images, Go module distribution,
-    Homebrew service management, and readable configuration.
+  adoption-history:
+    - >
+      SDNS is distributed for several operating systems and through Homebrew, Winget,
+      Snap, Arch packaging, Linux packages, and upstream release binaries. Its adoption
+      niche is privacy-oriented self-hosted DNS infrastructure rather than a
+      general-purpose DNS client.
+  package-nerd-significance:
+    - >
+      SDNS packages modern recursive-DNS features—DNSSEC validation, encrypted DNS
+      transports, policy controls, Prometheus metrics, and configuration validation—in a
+      single Go daemon. It is particularly interesting as a newer alternative to
+      long-established resolver packages.
+  project-history:
+    - >
+      SDNS was created as a high-performance recursive DNS resolver focused on privacy
+      and DNSSEC validation. Its official repository credits the earlier grimd resolver
+      as an inspiration.
+    - >
+      The project subsequently expanded beyond conventional UDP and TCP DNS to DNS over
+      TLS, HTTPS, and QUIC, while adding operational features such as response-policy
+      zones, conditional forwarding, blocklists, metrics, and a configuration-validation
+      gate.
+  related-projects:
+    - The project identifies grimd as an inspiration and uses the miekg/dns Go library.
+    - Unbound and Knot Resolver occupy the same validating recursive-resolver category.
+  sources:
+    - https://github.com/semihalev/sdns
+    - https://sdns.dev/docs/
+    - https://sdns.dev/docs/reference/cli/
+    - source_facts.package-manager
+  summary:
+    - >
+      SDNS is an MIT-licensed recursive DNS resolver written in Go. It resolves from the
+      DNS root, validates answers with DNSSEC, caches results, and supports encrypted
+      DNS transports.
+  timeline:
+    - >
+      2026: The project moved its detailed operational documentation from the README to
+      sdns.dev.
+    - >
+      2026: The documented resolver gained broader policy, encrypted-transport, and
+      configuration-validation coverage.
+  usage:
+    - >
+      A first run creates the default `sdns.conf` in the current working directory.
+      Operators can select another file with `--config` and validate it before
+      deployment with `sdns --test --config FILE`.
+    - >
+      Users typically run SDNS as a local or network DNS service, then query it with a
+      client such as `dig`. The first recursive query primes root and trust-anchor
+      state; later answers can be served from cache.
+related-packages:
+  - id: brew:unbound
+    reason: >
+      Choose Unbound when you want a mature, broadly packaged validating recursive cache
+      with extensive operational documentation and a conventional daemon configuration
+      model.
+    rel: alternative
+    sources:
+      - https://sdns.dev/docs/
+      - https://unbound.docs.nlnetlabs.nl/en/latest/
+  - id: brew:knot-resolver
+    reason: >
+      Choose Knot Resolver when you want a DNSSEC-validating recursive resolver with
+      CZ.NIC's programmable policy and module architecture.
+    rel: alternative
+    sources:
+      - https://sdns.dev/docs/
+      - https://www.knot-resolver.cz/documentation/latest/
 category: networking
 package-manager:
   brew: sdns

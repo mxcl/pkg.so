@@ -8,24 +8,64 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Seam CLI is the command-line companion to Seam's API for controlling connected
-    physical-world resources such as locks, access systems, thermostats, sensors,
-    devices, workspaces, and connect webviews. Seam introduced the CLI in a December 22,
-    2023 product post as a way to make API exploration and device control possible from
-    a terminal or from an online CLI embedded in the Seam Console.
-  - >
-    The tool is packaged as a TypeScript/Node CLI and distributed through npm and
-    Homebrew. Its README and docs emphasize interactive command discovery: `seam`
-    prompts for missing properties, suggests resource identifiers such as device IDs,
-    and can run API calls such as creating connect webviews, listing devices, unlocking
-    doors, creating access codes, and selecting workspaces.
-  - >
-    Within the Seam ecosystem, the CLI plays the role that `aws`, `gh`, or `stripe` CLIs
-    play for their platforms: it is a developer and support workflow tool, useful for
-    onboarding, manual API exploration, inspecting API responses, testing endpoints
-    before writing SDK code, and reaching functionality that may not have an equivalent
-    console screen.
+  adoption-history:
+    - >
+      Seam distributes the CLI through Homebrew, npm, Scoop, Nix, the Arch User
+      Repository, standalone binaries, and its own installer. An online form of the CLI
+      is also available inside Seam Console.
+    - >
+      Homebrew Core packages the CLI without the optional Seam Wizard, while Seam's own
+      cask includes that additional workflow.
+  package-nerd-significance:
+    - >
+      The CLI gives package users an interactive, scriptable surface over a commercial
+      device API without requiring them to build a small SDK program for every
+      inspection or test.
+    - >
+      Its cross-package-manager distribution and generated command surface make it
+      useful for API exploration, shell automation, demonstrations, and troubleshooting
+      connected-device integrations.
+  project-history:
+    - >
+      Seam CLI was developed as the command-line counterpart to the Seam API and
+      Console. Its command tree exposes API methods and can prompt interactively for
+      missing parameters using suggestions from the active workspace.
+    - >
+      The project later expanded its distribution beyond the Node.js package to signed
+      standalone binaries and packages for Homebrew, Scoop, Nix, and Arch Linux. Seam
+      also offers the same exploratory workflow through an online CLI in its Console.
+  related-projects:
+    - Seam Console supplies workspaces, API keys, personal access tokens, and an online CLI.
+    - >
+      Seam Wizard is an optional setup assistant included by the project's Homebrew cask
+      but not by the Homebrew Core formula.
+    - The official Seam SDKs use the same API and `SEAM_API_KEY` authentication convention.
+  sources:
+    - https://github.com/seamapi/cli
+    - https://www.seam.co/docs/core-concepts/authentication
+    - https://www.seam.co/docs/core-concepts/authentication/api-keys
+    - https://www.seam.co/docs/developer-tools/seam-cli
+    - source_facts.package-manager
+  summary:
+    - >
+      Seam CLI is an interactive command-line client for exploring, testing, and
+      automating the Seam connected-device API.
+  timeline:
+    - The project began as a Node.js CLI for the Seam API.
+    - >
+      It subsequently added signed standalone binaries and distribution through several
+      operating-system package managers.
+  usage:
+    - >
+      Commands execute after all required parameters have been provided; missing values
+      can be prompted interactively, while `--non-interactive` makes incomplete commands
+      fail for automation.
+    - >
+      For local development and CLI use, Seam recommends a personal access token or
+      workspace API key. Credentials are supplied through API authorization or the
+      `SEAM_API_KEY` environment variable; the official documentation does not identify
+      a credentials file.
+related-packages: []
 category: developer-tools
 package-manager:
   brew: seam
