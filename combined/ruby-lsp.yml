@@ -7,34 +7,89 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Ruby LSP was created at Shopify as part of a broader Ruby developer-experience push.
-    Shopify introduced it publicly in February 2023 as a language server meant to bring
-    editor features to any editor with an LSP client, contrasting it with earlier Ruby
-    language servers such as Sorbet, Steep, TypeProf, and Solargraph by emphasizing
-    accurate non-typechecking analysis rather than mandatory type annotations.
-  - >
-    The project reflects a shift in Ruby tooling from editor-specific plugins to shared
-    language-server infrastructure. Before LSP-based tooling, Ruby editor support had to
-    be recreated separately for VS Code, Vim, Emacs, Sublime Text, and other editors.
-    Ruby LSP centralizes features such as go to definition, completion, hover
-    documentation, symbol search, diagnostics, formatting, semantic highlighting,
-    folding, code actions, ERB handling, rename, references, and test-related code
-    lenses behind one server protocol.
-  - >
-    Its ecosystem role is strongest in Rails-heavy and gem-heavy projects, where dynamic
-    Ruby and framework DSLs make static tooling difficult. Shopify describes the server
-    as opinionated and tailored for Ruby with Rails, and the documentation exposes an
-    add-on system used by companion gems such as Ruby LSP Rails and Ruby LSP RSpec.
-    Practitioners usually get it through the VS Code extension, install the ruby-lsp gem
-    for other editors, or rely on editor integrations for Neovim, Emacs, Sublime Text,
-    and Zed.
-  - >
-    Packaging sits at both RubyGems and system-package layers. The executable is a Ruby
-    gem command, but Homebrew, Nix, and Arch also package ruby-lsp for users who want
-    editor tooling installed outside an application Gemfile. The server creates a
-    composed bundle so it can hook into a project's dependencies without requiring every
-    project to list ruby-lsp as an application dependency.
+  adoption-history:
+    - >
+      Shopify positioned Ruby LSP as a cross-editor Ruby development service built on
+      the Language Server Protocol. An official Visual Studio Code extension and
+      documented integrations for other editors made the same server features usable
+      across development environments.
+    - >
+      Project-aware Bundler integration and an add-on system encouraged Rails, RSpec,
+      formatter, and linter integrations without forcing all framework-specific behavior
+      into the core server.
+  package-nerd-significance:
+    - >
+      Ruby LSP turns the contents of a Ruby bundle into a discoverable editor service
+      rather than treating language intelligence as an isolated global installation. Its
+      composed bundle, add-on activation, dependency discovery, formatter selection, and
+      interpreter compatibility make package composition part of the editor experience.
+  project-history:
+    - >
+      Shopify built Ruby LSP as a modern Ruby implementation of the Language Server
+      Protocol and introduced it publicly in February 2023. The project emphasized
+      accurate editor assistance without requiring a typechecking regime.
+    - >
+      The server developed navigation, completion, diagnostics, formatting, refactoring,
+      test, debugging, ERB, and semantic-highlighting features. Its add-on API lets gems
+      contribute framework- or tool-specific capabilities.
+  related-projects:
+    - >
+      RuboCop can supply formatting and diagnostics, rubyfmt has a Ruby LSP add-on, and
+      framework add-ons include Ruby LSP Rails and Ruby LSP RSpec. Solargraph is an
+      older alternative Ruby language server.
+  sources:
+    - https://shopify.engineering/improving-the-developer-experience-with-ruby-lsp
+    - https://shopify.github.io/ruby-lsp/
+    - https://shopify.github.io/ruby-lsp/add-ons.html
+    - https://shopify.github.io/ruby-lsp/composed-bundle.html
+    - https://shopify.github.io/ruby-lsp/editors.html
+  summary:
+    - >
+      Ruby LSP is Shopify's open-source Language Server Protocol implementation for
+      Ruby, providing editor features such as navigation, completion, diagnostics,
+      formatting, refactoring, test integration, and debugging support.
+  timeline:
+    - '2023-02-24: Shopify publicly introduced Ruby LSP.'
+    - '2023: Editor integrations and project-aware composed bundles matured.'
+    - '2024: Add-on-based Rails and ecosystem integrations expanded.'
+    - >
+      2020s: Continued development consolidated Ruby editor workflows around shared LSP
+      infrastructure.
+  usage:
+    - >
+      Most users install an editor integration and open a Bundler-managed Ruby project.
+      The server discovers the project's Ruby environment, generates a composed bundle
+      under `.ruby-lsp`, indexes project and dependency source, and exposes features
+      over LSP. Formatter, linter, indexing, and add-on options are supplied by the
+      editor client rather than a stable Ruby LSP-specific configuration file.
+related-packages:
+  - id: brew:solargraph
+    reason: >
+      Solargraph is an alternative Ruby language server with YARD- and RBS-aware
+      analysis and broad editor integrations; choose between it and Ruby LSP based on
+      the analysis model and editor workflow required.
+    rel: alternative
+    sources:
+      - https://shopify.engineering/improving-the-developer-experience-with-ruby-lsp
+      - https://solargraph.org/guides
+      - https://github.com/castwide/solargraph#readme
+  - id: brew:rubocop
+    reason: >
+      Ruby LSP can use project-installed RuboCop for formatting and diagnostics,
+      surfacing the same configured checks inside supported editors.
+    rel: adjacent_workflow
+    sources:
+      - https://shopify.github.io/ruby-lsp/
+      - https://shopify.github.io/ruby-lsp/vscode-extension.html
+      - https://docs.rubocop.org/rubocop/latest/
+  - id: brew:rubyfmt
+    reason: >
+      rubyfmt provides an official Ruby LSP add-on, allowing its opinionated formatter
+      to be selected through the language-server workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://shopify.github.io/ruby-lsp/
+      - https://github.com/fables-tales/rubyfmt#readme
 category: developer-tools
 package-manager:
   brew: ruby-lsp
