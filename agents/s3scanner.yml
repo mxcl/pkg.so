@@ -10,25 +10,54 @@ config-file-location:
     - ~/.s3scanner/config.yml
 credentials-file-location: null
 history:
-  - >
-    S3Scanner is a security and reconnaissance tool for finding open or misconfigured
-    object-storage buckets. The GitHub repository was created in June 2017 and describes
-    the tool as a way to scan misconfigured S3 buckets across S3-compatible APIs. Its
-    scope grew beyond AWS bucket checks to providers such as DigitalOcean, DreamHost,
-    GCP, Linode, Scaleway, and custom endpoints.
-  - >
-    Its practical role is simple: feed it one bucket name, a file of bucket names, or a
-    queue of work, then inspect existence, region, and permission signals, optionally
-    enumerating objects. The README emphasizes multi-threaded scanning, permission
-    checks, JSON output, Postgres storage, RabbitMQ integration, and Docker support.
-    That places S3Scanner in bug-bounty, red-team, and defensive cloud-audit workflows
-    where large candidate wordlists and machine-readable results matter.
-  - >
-    The project also moved with the tooling ecosystem. Release notes for v3.0.0 record a
-    Go rewrite, and the README lists installation routes through Go, Docker, Homebrew,
-    BlackArch, Kali, Parrot OS, winget, and Nix. Its README also names reconftw,
-    reNgine, and axiom among users, which matches its role as a component inside broader
-    reconnaissance pipelines rather than a general-purpose S3 client.
+  adoption-history:
+    - >
+      S3Scanner is packaged through Homebrew, Nix, and Windows Package Manager according
+      to source_facts.package-manager, giving the security utility coverage on macOS,
+      Linux, and Windows.
+  package-nerd-significance:
+    - >
+      S3Scanner packages a focused cloud-security check into a portable CLI: it can test
+      bucket existence and permissions at scale without requiring credentials for its
+      basic public-exposure checks. Its provider abstraction also makes the S3 API
+      ecosystem—not only AWS—the audit surface.
+  project-history:
+    - >
+      The project's official wiki documents early performance and testing work by 2018.
+      The current Go implementation expands the original bucket-auditing purpose across
+      AWS and multiple S3-compatible providers, with optional PostgreSQL and RabbitMQ
+      integrations.
+  related-projects:
+    - >
+      The tool can emit JSON lines for processing with jq and can save findings to
+      PostgreSQL. RabbitMQ provides an optional queue-based input workflow for larger
+      scanning jobs.
+  sources:
+    - https://github.com/sa7mon/S3Scanner#readme
+    - https://github.com/sa7mon/S3Scanner/wiki
+    - source_facts.package-manager
+  summary:
+    - >
+      S3Scanner is a command-line security tool for identifying exposed or misconfigured
+      buckets across AWS and other S3-compatible object-storage providers.
+  timeline:
+    - >
+      2018: The official wiki documented early performance results and a
+      bucket-permission testing matrix.
+    - >
+      2024: The project-maintained container and Go implementation were documented in
+      support discussions for large-scale bucket checks.
+  usage:
+    - >
+      Users provide exactly one input source: a bucket name, a file containing bucket
+      names, or a RabbitMQ queue. Optional enumeration inspects exposed objects, while
+      JSON output can be piped into tools such as jq.
+    - >
+      A configuration file is needed only for features such as PostgreSQL output,
+      RabbitMQ input, or custom object-storage providers. Increasing worker threads
+      scans more buckets concurrently but does not parallelize enumeration within a
+      bucket.
+related-packages: []
 tags:
   - bucket-audit
   - cli
@@ -56,11 +85,9 @@ provenance:
   docs-sources:
     - official GitHub README contains features, usage, quick start, and installation
   history-sources:
-    - https://github.com/sa7mon/S3Scanner
-    - https://api.github.com/repos/sa7mon/S3Scanner
-    - https://github.com/sa7mon/S3Scanner/releases
-    - https://raw.githubusercontent.com/sa7mon/S3Scanner/main/README.md
-    - https://formulae.brew.sh/formula/s3scanner
+    - https://github.com/sa7mon/S3Scanner#readme
+    - https://github.com/sa7mon/S3Scanner/wiki
+    - source_facts.package-manager
   repo-sources:
     - source_facts.repo already supplied; per instructions not rechecked
   tags-sources:
@@ -72,6 +99,6 @@ category-path:
   - cloud-security
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high

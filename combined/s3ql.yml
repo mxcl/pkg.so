@@ -9,31 +9,73 @@ config-file-location:
 credentials-file-location:
   unix: ~/.s3ql/authinfo2
 history:
-  - >
-    S3QL was created by Nikolaus Rath in 2008, in an era when S3 was the dominant cloud
-    object store and Rath described the Linux cloud-filesystem landscape as lacking
-    built-in compression, encryption, and deduplication. The project took a different
-    path from native-object mounters: it presents a Unix filesystem while storing its
-    own structured data on online storage backends such as Amazon S3, Google Storage,
-    OpenStack Swift, Rackspace CloudFiles, Backblaze B2, local storage, and other
-    S3-compatible services.
-  - >
-    The resulting tool is closer to a cloud-backed backup/archive filesystem than a
-    transparent S3 directory view. S3QL supports hard links, symlinks, Unix permissions,
-    extended attributes, compression, AES encryption with integrity checks, block-level
-    deduplication, immutable trees, and copy-on-write snapshots. Its implementation
-    stores metadata in a database, caches that metadata locally, and uploads remote
-    updates asynchronously, which makes metadata-heavy operations less tied to
-    object-store latency.
-  - >
-    Practitioners initialize a backend with mkfs.s3ql, mount it with mount.s3ql, and
-    then point backup software or ordinary filesystem tools at the mount. That workflow
-    is attractive when the object store is the durable backend but the user wants
-    POSIX-ish semantics, deduplicated encrypted storage, snapshots, and repair tooling.
-    The cost is interoperability: unlike s3fs, the bucket contents are S3QL's storage
-    format rather than normal application objects. Packaging in Homebrew, Debian, and
-    Nix reflects a specialized but durable niche for people willing to trade object
-    transparency for filesystem features.
+  adoption-history:
+    - >
+      S3QL is distributed through Homebrew, Debian, and Nix according to
+      source_facts.package-manager. The project is developed primarily on Linux, while
+      its documentation records successful use on macOS, FreeBSD, and NetBSD.
+  package-nerd-significance:
+    - >
+      S3QL appeals to filesystem and backup enthusiasts because it layers compression,
+      encryption, block-level deduplication, immutable trees, and copy-on-write
+      snapshots over commodity object stores. Unlike clients that expose native objects
+      directly, it maintains its own filesystem metadata and object representation.
+  project-history:
+    - >
+      Nikolaus Rath created S3QL in 2008 to provide compressed, encrypted, and
+      deduplicated cloud storage without tying users to a particular backup program.
+      Amazon S3 was the principal cloud object store at the time, and eventual
+      consistency shaped the original design.
+    - >
+      The project matured into a production-oriented Unix filesystem supporting Amazon
+      S3, Google Cloud Storage, OpenStack Swift, and other backends. It later adopted
+      semantic versioning and continued revising its backend, metadata, concurrency, and
+      recovery architecture.
+  related-projects:
+    - >
+      s3fs addresses the same broad mounting problem but preserves native S3 objects and
+      implements a smaller POSIX subset. S3QL instead stores a managed block and
+      metadata representation to provide features such as hard links, deduplication,
+      encryption, immutable trees, and snapshots.
+  sources:
+    - https://github.com/s3ql/s3ql#readme
+    - https://www.rath.org/s3ql-docs/about.html
+    - https://www.rath.org/s3ql-docs/authinfo.html
+    - https://www.rath.org/s3ql-vs-zfs-on-nbd.html
+    - source_facts.package-manager
+  summary:
+    - >
+      S3QL is a full-featured Unix filesystem that stores data in cloud object services
+      and adds compression, encryption, deduplication, immutable trees, and
+      copy-on-write snapshots.
+  timeline:
+    - >
+      2008: Nikolaus Rath created S3QL for compressed, encrypted, and deduplicated cloud
+      backups.
+    - >
+      2016: The project began using semantic versioning for compatibility-significant
+      releases.
+    - >
+      2022: The creator documented how changes in object storage and local filesystems
+      had altered S3QL's original design context.
+  usage:
+    - >
+      A typical workflow initializes an object-storage backend with `mkfs.s3ql`, mounts
+      it with `mount.s3ql`, runs ordinary applications or backup software against the
+      mount, and cleanly unmounts it with `umount.s3ql`.
+    - >
+      Backend credentials, encryption passphrases, storage URLs, and shared backend
+      options can be stored in `~/.s3ql/authinfo2`; users should protect that file
+      because it may contain both service credentials and the filesystem passphrase.
+related-packages:
+  - id: brew:s3fs
+    reason: >
+      Choose s3fs when files must remain directly accessible as native S3 objects and a
+      smaller POSIX subset is acceptable.
+    rel: alternative
+    sources:
+      - https://github.com/s3fs-fuse/s3fs-fuse#readme
+      - https://github.com/s3ql/s3ql#readme
 category: cloud-infrastructure
 package-manager:
   brew: s3ql
