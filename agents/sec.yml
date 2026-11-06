@@ -7,29 +7,71 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    SEC, the Simple Event Correlator, is a Perl-based event-correlation tool by Risto
-    Vaarandi with roots in early-2000s Unix monitoring practice. SourceForge lists the
-    project registration date as December 14, 2001, and later papers and documentation
-    describe it as a lightweight, platform-independent, rule-based correlator rather
-    than a database-backed event-management suite.
-  - >
-    The tool became known among sysadmins and security engineers because it treats log
-    lines and other text streams as events, matches them with regular expressions or
-    Perl subroutines, and correlates them through configuration rules over time windows.
-    A 2004 USENIX LISA paper on real-time log analysis used SEC for plain-text log
-    monitoring and contrasted it with tools such as swatch, logsurfer, and LoGS; a 2012
-    ISSA Journal article described SEC as an open-source Unix tool used for network
-    fault management, IDS and firewall messages, system and application monitoring, and
-    fraud detection.
-  - >
-    SEC's packaging story mirrors its Unix-tool nature. It can run as a daemon, in a
-    terminal, or in pipelines; it reads files, named pipes, or standard input; and it
-    emits actions by running programs, writing files, sending network messages, or
-    calling Perl code. Homebrew, Debian, Ubuntu, Fedora-style package collections, and
-    Nix package it as `sec`, preserving a small operational tool used where teams want
-    deterministic correlation rules without adopting a full SIEM or event-management
-    platform.
+  adoption-history:
+    - >
+      SEC has been packaged across Homebrew, Debian, Ubuntu, Fedora-family
+      distributions, and Nix, reflecting its long-standing role as a portable Unix
+      event-processing utility.
+  package-nerd-significance:
+    - >
+      SEC is notable for providing stateful, real-time event correlation without a
+      database or a large observability platform. Its Perl implementation,
+      stream-oriented design, and rule files make it useful in small, composable
+      monitoring stacks.
+  project-history:
+    - >
+      SEC, the Simple Event Correlator, has been publicly available since March 23,
+      2001. It began as a comparatively small Perl event-correlation tool and
+      accumulated a broad rule language and substantially larger official documentation
+      over time.
+  related-projects:
+    - >
+      The official FAQ documents workflows in which rsyslog or syslog-ng collects events
+      and feeds them to SEC through files or pipes.
+  sources:
+    - https://simple-evcorr.github.io/
+    - https://simple-evcorr.github.io/FAQ.html
+    - https://simple-evcorr.github.io/SEC-tutorial.pdf
+    - https://simple-evcorr.github.io/man.html
+    - source_facts.package-manager
+  summary:
+    - >
+      SEC is a platform-independent event-correlation engine that reads line-oriented
+      event streams, recognizes patterns, maintains correlation state in memory, and
+      triggers actions from declarative rules.
+  timeline:
+    - '2001: SEC became publicly available under GPLv2.'
+    - '2015: An official paper documented techniques for building scalable SEC configurations.'
+    - >
+      2020s: The maintained tutorial and man page continued to document the expanded
+      rule engine.
+  usage:
+    - >
+      Operators pass one or more rule files with --conf and read events from files,
+      named pipes, or standard input. SEC can run interactively, in a pipeline, as a
+      daemon, or as several task-specific processes.
+    - >
+      Rules can write files, execute programs, call Perl routines, and send events to
+      TCP or UDP services. SIGHUP and SIGABRT support configuration reload workflows,
+      with SIGABRT providing a soft restart intended to preserve correlation state.
+related-packages:
+  - id: brew:rsyslog
+    reason: >
+      Use rsyslog to ingest and route high-volume logs into SEC when SEC should focus on
+      correlation rules rather than collection; SEC officially documents rsyslog
+      integration through monitored files or a pipe.
+    rel: adjacent_workflow
+    sources:
+      - https://simple-evcorr.github.io/FAQ.html
+      - https://github.com/rsyslog/rsyslog
+  - id: brew:syslog-ng
+    reason: >
+      Use syslog-ng to collect, parse, and forward logs into SEC; SEC's official FAQ
+      provides a program-destination configuration for feeding SEC over a pipe.
+    rel: adjacent_workflow
+    sources:
+      - https://simple-evcorr.github.io/FAQ.html
+      - https://github.com/syslog-ng/syslog-ng
 tags:
   - cli
   - event-correlation
@@ -59,12 +101,10 @@ provenance:
       provides introduction, installation, and file documentation.
   history-sources:
     - https://simple-evcorr.github.io/
-    - https://sourceforge.net/projects/simple-evcorr/
-    - >
-      https://www.usenix.org/publications/library/proceedings/lisa04/tech/full_papers/rouillard/rouillard.pdf
-    - >
-      https://ccdcoe.org/library/publications/security-event-processing-with-simple-event-correlator/
-    - https://formulae.brew.sh/formula/sec
+    - https://simple-evcorr.github.io/FAQ.html
+    - https://simple-evcorr.github.io/SEC-tutorial.pdf
+    - https://simple-evcorr.github.io/man.html
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo already has a value; per instruction, repo returned as null and

@@ -8,19 +8,73 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Selecta is Gary Bernhardt's compact fuzzy selector, written as a Unix-style filter
-    for interactive choice. Its README says it was originally written to select things
-    from Vim, but it deliberately has no Vim dependency: callers pass candidate lines on
-    stdin, Selecta opens the terminal for interaction, and the chosen line is printed on
-    stdout.
-  - >
-    That design made Selecta useful beyond editor file picking. It fits into shell
-    pipelines for selecting files, command names, help topics, identifiers, or any
-    generated list, while staying intentionally ignorant of the tool that produced the
-    list or consumes the selection. In package-manager terms, the Homebrew formula
-    packages a small Ruby command whose ecosystem role is closer to a composable
-    terminal primitive than a full editor plugin.
+  adoption-history:
+    - >
+      Selecta is distributed through Homebrew and can otherwise be installed as a
+      standalone script. Its README deliberately rejects gem-only installation because
+      the selector is intended to remain available independently of the active Ruby
+      environment.
+  package-nerd-significance:
+    - >
+      Selecta exemplifies the Unix-filter approach to interactive fuzzy finding: it owns
+      neither file discovery nor the action performed after selection. That small
+      interface makes it easy to compose with shells, Git, editors, and arbitrary
+      line-generating commands.
+  project-history:
+    - >
+      Selecta was originally written to select files from Vim, but was designed without
+      a Vim dependency and expanded into a general fuzzy selector for any line-oriented
+      list.
+    - >
+      The project remained intentionally narrow: it reads candidates from standard
+      input, interacts through /dev/tty, and writes the chosen line to standard output
+      without caching, indexing, or performing an action itself.
+  related-projects:
+    - >
+      Its README places the interface in the tradition of editor fuzzy finders such as
+      Command-T and ctrlp, while its filter design also overlaps with later
+      general-purpose command-line finders such as fzf and peco.
+  sources:
+    - https://github.com/garybernhardt/selecta
+    - https://github.com/garybernhardt/selecta/blob/master/EXAMPLES.md
+    - source_facts.package-manager
+  summary:
+    - >
+      Selecta is an interactive command-line fuzzy selector that consumes
+      newline-delimited choices on standard input and emits the selected line on
+      standard output.
+  timeline:
+    - 'Origins: Selecta was created for fuzzy file selection from terminal Vim.'
+    - >
+      Generalization: Its editor-independent stdin/stdout interface made it usable from
+      shells, Git, Zsh, and other command-line workflows.
+  usage:
+    - >
+      Pipe a list of candidates into selecta and use its output as an argument to
+      another command. It opens /dev/tty for interaction, leaving standard input and
+      output available for composition.
+    - >
+      The official examples cover file opening in Vim, command history, Git branches and
+      commits, processes, directories, and other lists. Selecta has no persistent
+      configuration or credentials file.
+related-packages:
+  - id: brew:fzf
+    reason: >
+      Choose fzf for a more feature-rich fuzzy finder with built-in filesystem walking,
+      extensive bindings, previews, and broader shell integration while retaining the
+      same stdin-to-selection workflow.
+    rel: alternative
+    sources:
+      - https://github.com/garybernhardt/selecta
+      - https://github.com/junegunn/fzf
+  - id: brew:peco
+    reason: >
+      Choose peco when multiple selection, range selection, configurable key bindings,
+      and switchable exact, regular-expression, or fuzzy filters are useful.
+    rel: alternative
+    sources:
+      - https://github.com/garybernhardt/selecta
+      - https://github.com/peco/peco
 category: developer-tools
 package-manager:
   brew: selecta
