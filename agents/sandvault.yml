@@ -3,23 +3,82 @@ display-name: SandVault
 repo: null
 docs:
   - https://github.com/webcoyote/sandvault#readme
-config-file-location: null
+config-file-location:
+  macos:
+    - ~/.config/codeofhonor/sandvault/authorized_keys.d/*
+    - /Users/Shared/sv-$USER/user/
 credentials-file-location: null
 history:
-  - >
-    SandVault is a macOS-focused sandboxing tool for local AI-agent workflows. Its
-    public README frames `sv` as a manager for a limited macOS user account plus
-    `sandbox-exec`, intended to run shell commands and coding agents such as Claude
-    Code, OpenAI Codex, OpenCode, and Gemini with less access to the developer's normal
-    account than an unsandboxed session.
-  - >
-    The package sits in the small but growing class of agent-safety tools that trade
-    full virtual-machine isolation for a lighter local-user boundary. Practitioners use
-    it to start agent shells (`sv codex`, `sv claude`, `sv shell`) in a shared workspace
-    under `/Users/Shared/sv-$USER`, keeping credentials and ordinary home-directory
-    state outside the agent's default reach. Homebrew distributes it as a macOS formula
-    with prebuilt bottles, which makes it fit the same installation path as the
-    developer CLIs it is designed to wrap.
+  adoption-history:
+    - >
+      SandVault is distributed through Homebrew and directly from its official
+      repository. Its supported agent list spans several prominent coding-agent CLIs,
+      indicating that it is intended as a shared isolation layer rather than a wrapper
+      around one vendor.
+    - >
+      The project later added optional AgentsView integration so sandboxed agent
+      sessions can be indexed beside sessions created by host-side agents.
+  package-nerd-significance:
+    - >
+      SandVault represents a package category created by locally executing AI agents: a
+      lightweight security boundary that composes operating-system accounts, filesystem
+      permissions, macOS `sandbox-exec`, and ordinary package-installed agent CLIs.
+    - >
+      It is also notable for treating agent state as durable package-adjacent data:
+      tools can be installed once inside the limited account, repositories live in a
+      shared workspace, and session data can be selectively exposed to a local
+      dashboard.
+  project-history:
+    - >
+      SandVault began as a macOS shell-oriented tool for running commands and AI coding
+      agents under a separate limited user account. It combines user-account isolation
+      with a `sandbox-exec` profile while retaining a shared workspace for deliberate
+      collaboration with the host user.
+    - >
+      The project expanded to support multiple agents, repository cloning, SSH access to
+      the limited account, browser automation, iOS Simulator bridging, native in-sandbox
+      tool installation, and AgentsView session mirroring. Its changelog records
+      continuing hardening of credential, keychain, permission, and integration
+      behavior.
+  related-projects:
+    - >
+      AgentsView can index and display session data produced by agents running inside
+      SandVault.
+    - >
+      Claude Code, OpenAI Codex, OpenCode, Gemini CLI, pi, and Muse Code are supported
+      agent commands managed by SandVault.
+  sources:
+    - https://github.com/webcoyote/sandvault#readme
+    - https://github.com/webcoyote/sandvault/blob/main/CHANGELOG.md
+  summary:
+    - >
+      SandVault is a macOS command-line isolation layer for AI coding agents and shell
+      commands, using a limited user account plus `sandbox-exec` rather than a full
+      virtual machine.
+  timeline:
+    - >
+      Early project: Established limited-user and `sandbox-exec` isolation with a shared
+      workspace.
+    - '2026: Expanded first-class agent support and AgentsView integration.'
+    - '2026: Added dedicated-keychain handling and managed SSH public-key configuration.'
+  usage:
+    - >
+      Typical commands such as `sv claude`, `sv codex`, or `sv shell` run an agent or
+      shell under the limited account. `sv-clone` copies a repository into the shared
+      workspace before opening it with an agent.
+    - >
+      Users should understand that this is a lightweight macOS boundary, not a virtual
+      machine. The documented `--no-sandbox` mode weakens isolation, while browser and
+      iOS automation deliberately bridge selected host facilities into the sandbox.
+related-packages:
+  - id: cask:agentsview
+    reason: >
+      SandVault provides a dedicated setup command that mirrors sandboxed coding-agent
+      sessions into AgentsView for local history, search, and cost inspection.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/webcoyote/sandvault#readme
+      - https://github.com/kenn-io/agentsview
 tags:
   - ai
   - ai-agents
@@ -48,9 +107,8 @@ provenance:
   docs-sources:
     - Official GitHub repository README is the primary documentation surface.
   history-sources:
-    - https://github.com/webcoyote/sandvault
-    - https://formulae.brew.sh/formula/sandvault
-    - https://mikemcquaid.com/sandboxed-agent-worktrees-my-coding-and-ai-setup-in-2026/
+    - https://github.com/webcoyote/sandvault#readme
+    - https://github.com/webcoyote/sandvault/blob/main/CHANGELOG.md
   repo-sources:
     - >
       source_facts.repo is already set to https://github.com/webcoyote/sandvault; per

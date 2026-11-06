@@ -12,36 +12,82 @@ config-file-location:
     - /usr/local/etc/sane.d/dll.d/*
 credentials-file-location: null
 history:
-  - >
-    SANE, short for Scanner Access Now Easy, emerged in the Unix scanning world in 1996.
-    A sane-devel history thread places the first ChangeLog entry on 1996-11-16, an early
-    SANE standard version on 1996-11-17, and SANE 0.1 around 1996-11-27. The project
-    answered a practical driver problem: scanners, cameras, and frame grabbers had
-    vendor-specific protocols, while TWAIN was tied to a different
-    application-and-driver model.
-  - >
-    `sane-backends` is the driver and plumbing half of that architecture. SANE
-    deliberately separates frontends from backends: applications talk to a stable API,
-    while each backend handles a scanner family or transport. The Ubuntu `sane(7)` page
-    describes `sane-backends` as containing many backends, documentation, networking
-    support, and the `scanimage` command-line frontend; the same documentation names
-    `saned` plus the `net` backend as the mechanism for sharing scanners across
-    machines.
-  - >
-    That separation made SANE the normal substrate for scanner support on Linux and
-    other Unix-like systems. GUI frontends, document workflows, and scripts can all use
-    the same backend inventory, while administrators debug device discovery with tools
-    such as `sane-find-scanner` and `scanimage -L`. The ecosystem also treats scanner
-    support as a packaging problem: distributions split common files, libraries,
-    daemons, and device backends differently, and Homebrew packages `sane-backends` with
-    imaging and USB/SNMP dependencies for macOS and Linux users.
-  - >
-    Practitioners reach for SANE when a scanner needs to be exposed to scripts, desktop
-    scanning apps, network clients, or PDF/OCR pipelines without writing an
-    application-specific driver. Its long tail of backend man pages reflects its role as
-    both hardware compatibility layer and operations manual: success often depends on
-    the exact scanner chipset, firmware, USB permissions, and entries in `sane.d`
-    configuration files.
+  adoption-history:
+    - >
+      SANE became the common Unix scanner abstraction by separating device-specific
+      backends from command-line, desktop, and network-transparent frontends. That
+      architecture allows many applications to reuse the same device support.
+    - >
+      The backend package is carried across Homebrew and major Linux and Unix-like
+      package ecosystems. The project maintains a device-support database and a long
+      list of independent frontends built against its interface.
+  package-nerd-significance:
+    - >
+      SANE Backends is classic hardware-enablement infrastructure: installing or
+      upgrading one package can make many scanner models available to every compatible
+      frontend on the system.
+    - >
+      Its backend/frontend split, loadable driver modules, prefix-sensitive
+      configuration directory, and optional `saned` network daemon make it a package
+      where build flags, filesystem layout, permissions, and device access matter as
+      much as the executable version.
+  project-history:
+    - >
+      SANE was created to provide a standardized, open interface to raster
+      image-acquisition devices on Unix-like systems. Its design separates the user
+      interface from hardware drivers, reducing duplication and enabling command-line
+      and network-transparent scanning.
+    - >
+      The `sane-backends` distribution grew to include device backends, the `scanimage`
+      command-line frontend, scanner discovery utilities, the `saned` network daemon,
+      and API documentation. Development later moved to the SANE project's official
+      GitLab infrastructure while the project continued publishing stable backend
+      releases.
+  related-projects:
+    - XSane is a feature-rich graphical SANE frontend.
+    - >
+      GNOME Document Scanner, historically named Simple Scan, offers a simpler desktop
+      workflow over SANE.
+    - The separate sane-frontends distribution contains xscanimage, xcam, and scanadf.
+  sources:
+    - https://gitlab.com/sane-project/backends
+    - https://www.sane-project.org/intro.html
+    - https://www.sane-project.org/sane-frontends.html
+    - https://www.sane-project.org/source.html
+  summary:
+    - >
+      SANE Backends provides the drivers, libraries, command-line utilities, and network
+      daemon behind standardized scanner access on Unix-like systems.
+  timeline:
+    - 'Early project: Defined an open backend/frontend API for Unix image-acquisition devices.'
+    - '2015: The current official backends repository was created on GitLab.'
+    - '2020–2025: The project continued regular stable 1.x backend releases.'
+  usage:
+    - >
+      Use `sane-find-scanner` to help locate attached hardware and `scanimage` to list
+      devices or acquire images from the command line. Desktop frontends use the same
+      backend libraries.
+    - >
+      Backend-specific settings live under the SANE configuration directory.
+      `SANE_CONFIG_DIR` can override or extend the search path, and network scanning
+      through `saned` requires careful access-control and service configuration.
+related-packages:
+  - id: brew:simple-scan
+    reason: >
+      GNOME Document Scanner provides a streamlined graphical document-scanning workflow
+      on top of the device access supplied by SANE Backends.
+    rel: adjacent_workflow
+    sources:
+      - https://www.sane-project.org/sane-frontends.html
+      - https://apps.gnome.org/SimpleScan/
+  - id: brew:xsane
+    reason: >
+      XSane is the more feature-rich graphical SANE frontend for users who need preview,
+      correction, batch, copy, multipage, or GIMP-oriented scanning workflows.
+    rel: adjacent_workflow
+    sources:
+      - https://www.sane-project.org/sane-frontends.html
+      - https://gitlab.com/sane-project/frontend/xsane
 category: system
 package-manager:
   apk: sane-backends

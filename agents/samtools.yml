@@ -7,34 +7,89 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    SAMtools is one of the foundation tools of high-throughput sequencing. It was
-    published with the Sequence Alignment/Map format in 2009, when SAM and its binary
-    counterpart BAM were becoming the practical standard for storing read alignments
-    from next-generation sequencing. The original package combined a parser/library with
-    command-line utilities for conversion, sorting, merging, indexing, pileup
-    generation, variant calling, duplicate handling, and text-based alignment viewing.
-  - >
-    The project became infrastructure because it sat at the file-format boundary used by
-    aligners, variant callers, QC tools, and genome-analysis workflows. The 2021 "Twelve
-    years of SAMtools and BCFtools" paper describes SAMtools and BCFtools as widely used
-    programs across countless genomic pipelines, installed more than one million times
-    via Bioconda, and used by other software projects as well as end-user workflows.
-  - >
-    A major packaging and architecture shift happened with the 1.0 release in August
-    2014: shared low-level format support was split into HTSlib, variant-file work into
-    BCFtools, and alignment-file commands into SAMtools. That split gave third-party
-    tools a real C API for SAM/BAM/CRAM and let SAMtools focus on practitioner commands
-    such as `view`, `sort`, `merge`, `index`, `faidx`, `flagstat`, `stats`, `depth`,
-    `markdup`, `mpileup`, `fastq`, and `tview`.
-  - >
-    Distribution is unusually broad for a scientific CLI: SAMtools is packaged by
-    Homebrew, Debian, Ubuntu, Fedora, MacPorts, Nix, openSUSE, and Bioconda, with source
-    and documentation hosted through htslib.org and GitHub. In daily bioinformatics work
-    it is the default vocabulary for inspecting alignment files, converting SAM/BAM/CRAM
-    streams, indexing coordinate-sorted files, collecting alignment statistics,
-    extracting regions, and wiring alignment data into downstream variant and coverage
-    analysis.
+  adoption-history:
+    - >
+      SAMtools became core bioinformatics infrastructure through broad use in sequencing
+      pipelines. The project's 2021 retrospective describes SAMtools and BCFtools as
+      widely used across numerous software projects and genomic pipelines.
+    - >
+      Its availability through Homebrew and major Linux and scientific package
+      ecosystems reflects its role as a standard command-line layer between aligners,
+      variant-analysis tools, archives, and reproducible workflows.
+  package-nerd-significance:
+    - >
+      SAMtools is a canonical scientific CLI package: a relatively compact installation
+      exposes an extensive toolbox for formats that underpin modern sequencing
+      workflows.
+    - >
+      Its split into SAMtools, BCFtools, and HTSlib is particularly important to
+      maintainers because the command suite, variant tools, and shared I/O library can
+      be packaged and upgraded independently while remaining tightly coordinated.
+  project-history:
+    - >
+      Heng Li wrote the original C implementation of SAMtools in connection with the
+      SAM/BAM formats and the 1000 Genomes Project. The SAM format and SAMtools were
+      described publicly in 2009.
+    - >
+      The original combined codebase was subsequently divided into three coordinated
+      projects: SAMtools for alignment operations, BCFtools for variant data, and HTSlib
+      for shared high-throughput sequencing I/O.
+    - >
+      In 2014 the HTSlib-based 1.x line replaced the standalone 0.1.x line, adding the
+      newer library architecture and CRAM support. Development has continued through
+      regular releases and additions such as multithreaded decoding, duplicate marking,
+      coverage reporting, and reference extraction.
+  related-projects:
+    - HTSlib provides the underlying sequencing-file library and related utilities.
+    - BCFtools handles VCF/BCF variant calling and manipulation in the same project family.
+    - >
+      The SAM/BAM and CRAM specifications are maintained through the samtools hts-specs
+      project.
+  sources:
+    - https://github.com/samtools/samtools
+    - https://github.com/samtools/samtools/blob/develop/NEWS.md
+    - https://www.htslib.org/doc/samtools.html
+    - https://www.htslib.org/download/
+  summary:
+    - >
+      SAMtools is a long-running suite of command-line utilities for viewing,
+      converting, sorting, indexing, querying, and summarizing SAM, BAM, and CRAM
+      sequencing-alignment data.
+  timeline:
+    - '2009: The SAM format and SAMtools were described in Bioinformatics.'
+    - '2013: Development moved to GitHub during the standalone 0.1.x era.'
+    - '2014: SAMtools 1.0 introduced the HTSlib-based architecture and CRAM support.'
+    - >
+      2021: The project published a retrospective covering twelve years of SAMtools and
+      BCFtools.
+  usage:
+    - >
+      Users commonly pipe SAMtools subcommands together to convert alignments,
+      coordinate- or name-sort records, build indexes, extract genomic regions, gather
+      alignment statistics, and prepare files for downstream analysis.
+    - >
+      SAMtools operates naturally on standard input and output, supports indexed
+      regional access, and can access supported remote resources through HTSlib.
+      Reference handling requires particular care in CRAM workflows.
+related-packages:
+  - id: brew:htslib
+    reason: >
+      Install HTSlib when developing against the sequencing I/O API or when you need
+      companion utilities such as bgzip, htsfile, and tabix outside the SAMtools command
+      suite.
+    rel: adjacent_workflow
+    sources:
+      - https://www.htslib.org/download/
+      - https://github.com/samtools/htslib
+  - id: brew:bcftools
+    reason: >
+      Use BCFtools alongside SAMtools when a sequencing workflow proceeds from
+      SAM/BAM/CRAM alignment processing to VCF/BCF variant calling and manipulation.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/samtools/samtools
+      - https://www.htslib.org/download/
+      - https://github.com/samtools/bcftools
 tags:
   - bam
   - bioinformatics
@@ -67,14 +122,10 @@ provenance:
       Official HTSlib documentation page hosts SAMtools manuals and links to the
       samtools manual page.
   history-sources:
-    - https://academic.oup.com/bioinformatics/article/25/16/2078/204688
-    - https://academic.oup.com/gigascience/article/10/2/giab008/6137722
-    - https://www.htslib.org/
     - https://github.com/samtools/samtools
-    - https://raw.githubusercontent.com/samtools/samtools/develop/README
-    - https://anaconda.org/bioconda/samtools
-    - https://formulae.brew.sh/formula/samtools
-    - https://api.github.com/repos/samtools/samtools
+    - https://github.com/samtools/samtools/blob/develop/NEWS.md
+    - https://www.htslib.org/doc/samtools.html
+    - https://www.htslib.org/download/
   repo-sources:
     - >
       source_facts.repo is already populated with https://github.com/samtools/samtools;
