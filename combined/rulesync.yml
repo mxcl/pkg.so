@@ -13,25 +13,62 @@ config-file-location:
     - rulesync.local.jsonc
 credentials-file-location: null
 history:
-  - >
-    Rulesync is a young TypeScript/Node.js CLI created in June 2025 for the problem that
-    appeared as AI coding agents multiplied: each tool wanted its own rules, commands,
-    MCP settings, ignore files, subagents, skills, hooks, or permissions format. Instead
-    of hand-maintaining Claude Code, Cursor, Codex CLI, Copilot, Gemini-lineage, and
-    other agent files separately, Rulesync treats `.rulesync/` as the source tree and
-    generates tool-specific files from it.
-  - >
-    The README describes three main workflows: initialize a project with sample rule
-    files, fetch reusable rule or skill material, and generate outputs for selected
-    targets and features. It also supports import and direct conversion, so teams can
-    move existing files such as `CLAUDE.md`, `.cursorrules`, or GitHub Copilot
-    instructions into a unified representation without committing to every Rulesync
-    feature.
-  - >
-    In packaging terms, Rulesync is a Node CLI published through npm and made available
-    through Homebrew with a `node` dependency. Practitioners use it when they run more
-    than one AI coding assistant in the same repository and want reviewable,
-    reproducible generation of the files those assistants discover.
+  adoption-history:
+    - >
+      Rulesync expanded from basic rules generation into bidirectional configuration
+      management covering rules, MCP servers, commands, subagents, skills, hooks, and
+      permissions for numerous AI coding tools. Its official releases and Homebrew
+      packaging make that workflow available as a conventional CLI installation.
+  package-nerd-significance:
+    - >
+      Rulesync addresses a packaging problem created by the rapid proliferation of
+      coding-agent configuration formats: teams can retain one source representation and
+      generate tool-specific files instead of manually maintaining parallel
+      configurations.
+  project-history:
+    - >
+      Rulesync was created by dyoshikawa as an open-source CLI for generating and
+      importing configuration used by AI coding agents. The project evolved into a
+      broader synchronization layer with declarative sources, local overrides,
+      schema-backed JSONC configuration, and support for plugin component directories.
+  related-projects:
+    - >
+      Rulesync officially targets tools including Codex CLI, Claude Code, Cursor, GitHub
+      Copilot, Gemini CLI, and OpenCode, translating supported configuration features to
+      and from their native layouts.
+  sources:
+    - https://github.com/dyoshikawa/rulesync
+    - https://rulesync.dyoshikawa.com/
+    - https://rulesync.dyoshikawa.com/guide/configuration
+    - https://rulesync.dyoshikawa.com/reference/supported-tools.html
+  summary:
+    - >
+      Rulesync is an open-source CLI that centralizes configuration for multiple AI
+      coding agents and generates or imports their tool-specific files.
+  timeline:
+    - 'Initial phase: Rulesync focused on generating shared rules for AI coding tools.'
+    - >
+      Expansion: Import support and additional configuration surfaces turned it into a
+      bidirectional synchronization tool.
+    - >
+      Later development: Declarative sources, skills, hooks, permissions, plugin
+      packaging, and broader agent support were added.
+  usage:
+    - >
+      Users create `rulesync.jsonc` at a project root, select target coding tools and
+      features, then generate the corresponding native files. `rulesync.local.jsonc`
+      supplies machine-specific overrides and takes precedence over the shared project
+      configuration.
+related-packages:
+  - id: cask:codex
+    reason: >
+      Codex is a terminal coding agent for which Rulesync can generate and import
+      supported project configuration, so the two tools form a documented
+      configuration-management workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://rulesync.dyoshikawa.com/reference/supported-tools.html
+      - https://github.com/openai/codex
 category: ai
 package-manager:
   brew: rulesync
