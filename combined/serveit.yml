@@ -7,21 +7,53 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    ServeIt is Gary Bernhardt's Ruby tool for previewing generated static content in a
-    browser, with its GitHub repository created in February 2015. The project was
-    designed around a deliberately synchronous model: when a browser request arrives,
-    ServeIt checks for changed files, runs a user-supplied build command when needed,
-    blocks until the command finishes, and then serves the resulting files. That made it
-    a small alternative to asynchronous file-watcher workflows that could show stale
-    output.
-  - >
-    The tool occupies a narrow static-site and writing workflow niche rather than a
-    general web-framework role. Its README examples cover rendering Markdown while
-    writing, previewing blogs, books, and README files, and delegating actual builds to
-    tools such as make, rake, grunt, or multimarkdown. Homebrew core packages it as
-    brew:serveit, depending on Ruby and distributing the serveit executable for users
-    who want the workflow without hand-installing the script.
+  adoption-history:
+    - >
+      ServeIt is distributed through Homebrew according to the supplied package
+      metadata. Its official README also documents direct Ruby use and the additional
+      WEBrick requirement for newer Ruby installations.
+  package-nerd-significance:
+    - >
+      ServeIt represents a deliberately small alternative to asynchronous file watchers:
+      it couples a static server to a user-selected build command and performs
+      rebuilding in the request path, leaving dependency tracking to tools such as Make
+      or Rake.
+  project-history:
+    - >
+      Gary Bernhardt developed ServeIt around a synchronous preview model. Instead of
+      rebuilding in the background when a watcher fires, it checks for filesystem
+      changes when a request arrives and blocks that request until the selected command
+      completes.
+  related-projects:
+    - Guard
+    - Make
+    - Rake
+    - MultiMarkdown
+  sources:
+    - https://github.com/garybernhardt/serveit
+    - source_facts.package-manager
+  summary:
+    - >
+      ServeIt is a Ruby command-line server for previewing static or generated content
+      while automatically rebuilding changed content before responding.
+  timeline:
+    - 'Initial design: Combined static serving with request-triggered, synchronous rebuilding.'
+    - 'Later compatibility: Documented WEBrick installation for use with Ruby 3.0 and later.'
+  usage:
+    - >
+      Run `serveit` to serve the current directory at `http://localhost:8000`, or pass a
+      build command such as `serveit 'multimarkdown README.md > README.html'`. Use `-s`
+      to select a generated output directory and `-i` to ignore paths.
+related-packages:
+  - id: brew:serve
+    reason: >
+      Choose serve when no rebuild step is needed and features such as TLS, Basic
+      Authentication, CORS, structured logging, or a health endpoint matter; ServeIt
+      specializes in synchronous rebuild-on-request previews.
+    rel: alternative
+    sources:
+      - https://github.com/garybernhardt/serveit
+      - https://github.com/syntaqx/serve
 category: developer-tools
 package-manager:
   brew: serveit

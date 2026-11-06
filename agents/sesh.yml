@@ -10,21 +10,100 @@ config-file-location:
     - ~/.config/sesh/sesh.toml
 credentials-file-location: null
 history:
-  - >
-    sesh is Josh Medeski's Go-based smart tmux session manager, with its repository
-    created in December 2023. It grew out of Medeski's earlier
-    t-smart-tmux-session-manager plugin: the sesh README describes that shell plugin as
-    useful but limited, then positions sesh as a from-scratch CLI written in Go so
-    session discovery, naming, and connection could be faster, typed, and easier to
-    extend beyond a shell script.
-  - >
-    The project sits in the terminal-productivity ecosystem around tmux, zoxide, fuzzy
-    finders, and per-project configuration. Users list tmux sessions, configured
-    sessions, and zoxide directories, then connect to or create sessions from a picker,
-    a shell binding, or a tmux popup. The package is distributed through Homebrew, Go
-    install, AUR, Conda, Nix, shell completions, and launcher integrations such as
-    Raycast and Ulauncher, which reflects its role as glue between terminal multiplexers
-    and project-navigation tools.
+  adoption-history:
+    - >
+      The official README documents installation through Homebrew, Linux repositories
+      and packages, Conda, Nix, and `go install`. The supplied metadata independently
+      records Homebrew and Nix packaging.
+    - >
+      Sesh grew from a tmux-oriented command into a broader terminal workflow layer with
+      configurable sessions and windows, interactive picker integrations, repository
+      cloning, directory creation, worktree workflows, shell completions, and launcher
+      extensions.
+  package-nerd-significance:
+    - >
+      Sesh packages a common dotfiles pattern—combining tmux, a directory frecency
+      database, and a fuzzy picker—into one versioned CLI. It is notable for treating
+      existing tmux sessions, configured sessions, tmuxinator projects, and zoxide
+      directories as one selectable inventory.
+  project-history:
+    - >
+      Josh Medeski describes Sesh as the successor to the earlier
+      `t-smart-tmux-session-manager` plugin. The project was rewritten in Go to replace
+      the limitations of a background Bash script and to provide a more extensible
+      session-management foundation.
+    - >
+      The project initially centered on smart tmux session creation using zoxide.
+      Subsequent releases added declarative `sesh.toml` sessions, a built-in picker,
+      wildcard configuration, window and worktree management, caching, and additional
+      platform support.
+  related-projects:
+    - t-smart-tmux-session-manager
+    - tmux
+    - zoxide
+    - tmuxinator
+    - fzf
+    - Gum
+  sources:
+    - https://github.com/joshmedeski/sesh
+    - https://github.com/joshmedeski/sesh/releases
+    - source_facts.package-manager
+  summary:
+    - >
+      Sesh is a Go command-line session manager that combines tmux sessions, frequently
+      used zoxide directories, and declarative project configuration.
+  timeline:
+    - >
+      Project origin: Replaced the author's `t-smart-tmux-session-manager` Bash plugin
+      with a Go CLI.
+    - >
+      Version 2 era: Expanded configuration, picker, window, worktree, cache, and
+      packaging workflows.
+  usage:
+    - >
+      After configuring tmux and zoxide, use `sesh list` to enumerate candidates and
+      `sesh connect TARGET` to create or attach to a session. It is commonly invoked
+      from a shell key binding or tmux popup with its built-in picker, fzf, television,
+      or Gum.
+    - >
+      Create `$XDG_CONFIG_HOME/sesh/sesh.toml` or `~/.config/sesh/sesh.toml` for named
+      sessions, startup commands, windows, wildcard rules, previews, and source
+      ordering; `--config` selects another file.
+related-packages:
+  - id: brew:tmux
+    reason: >
+      Sesh creates, lists, attaches to, and switches tmux sessions, so tmux is its
+      primary session backend and the essential companion for its documented default
+      workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/joshmedeski/sesh
+      - https://github.com/tmux/tmux
+  - id: brew:zoxide
+    reason: >
+      Sesh uses zoxide's frecency-ranked directory database to surface projects and
+      update directory history when sessions are connected.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/joshmedeski/sesh
+      - https://github.com/ajeetdsouza/zoxide
+  - id: brew:gum
+    reason: >
+      Sesh officially supports Gum as an interactive filter for selecting a session,
+      making it a useful alternative picker in shell and tmux bindings.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/joshmedeski/sesh
+      - https://github.com/charmbracelet/gum
+  - id: brew:tmuxinator
+    reason: >
+      Sesh can include and resolve tmuxinator-defined projects alongside tmux,
+      configuration, and zoxide sources, allowing existing tmuxinator layouts to
+      participate in its unified session picker.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/joshmedeski/sesh
+      - https://github.com/tmuxinator/tmuxinator
 tags:
   - cli
   - session-manager
@@ -51,9 +130,8 @@ provenance:
       surfaces.
   history-sources:
     - https://github.com/joshmedeski/sesh
-    - https://api.github.com/repos/joshmedeski/sesh
-    - https://joshmedeski.com/posts/smart-tmux-sessions-with-sesh/
-    - https://formulae.brew.sh/api/formula/sesh.json
+    - https://github.com/joshmedeski/sesh/releases
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo already has https://github.com/joshmedeski/sesh; per
