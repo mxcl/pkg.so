@@ -11,33 +11,69 @@ config-file-location:
     - SConscript
 credentials-file-location: null
 history:
-  - >
-    SCons came out of the Software Carpentry build-tool effort. Steven Knight's ScCons
-    design, influenced by the earlier Perl-based Cons utility, won the Software
-    Carpentry build competition in August 2000; the first SCons release followed on
-    December 13, 2001 under the MIT license. The name settled into "Software
-    CONStruction," and the project kept the contest's basic premise: replace ad hoc
-    Makefile conventions with a programmable, cross-platform build tool.
-  - >
-    The defining SCons choice is that build descriptions are Python programs, normally
-    named `SConstruct` and split into `SConscript` files. That gives practitioners
-    normal Python control flow and library access while the build engine handles
-    dependency scanning, builders, construction environments, target signatures, and
-    command execution. SCons positioned itself as an improved Make substitute with some
-    Autoconf/Automake-style configuration behavior and cache concepts similar to ccache.
-  - >
-    SCons earned a durable role among projects that want a build tool rather than a
-    build-system generator. It is especially visible in large native-code or
-    simulation/game-engine codebases where a Python build script can encode platform
-    decisions directly. Godot documents SCons as its main engine build system, and gem5
-    documents an SCons-based tree built from a root `SConstruct` plus distributed
-    `SConscript` files.
-  - >
-    The tradeoff that shaped its adoption is the same one that made it attractive: SCons
-    is flexible because the build logic is executable Python, but it does not generate
-    the IDE/project-file ecosystem associated with CMake. Package managers treat it as a
-    standalone Python build tool and ship the `scons`, `sconsign`, and related
-    executables across Unix-like and Windows package ecosystems.
+  adoption-history:
+    - >
+      SCons developed into a cross-platform build system supporting many compiled and
+      generated-file workflows. The supplied metadata records packages across Homebrew,
+      Alpine, Debian, Fedora, MacPorts, Nix, Arch, Scoop, Ubuntu, and openSUSE
+      ecosystems.
+  package-nerd-significance:
+    - >
+      SCons is notable for replacing Make's specialized configuration language with
+      Python while combining dependency scanning, configuration tests, parallel builds,
+      and build caching in one system.
+    - >
+      For package maintainers, its Python-based build descriptions offer substantial
+      flexibility but also make the availability and behavior of the SCons runtime part
+      of a project's reproducible-build surface.
+  project-history:
+    - >
+      SCons originated as the ScCons design that won the Software Carpentry SC Build
+      competition in August 2000. It descended from the Perl-based Cons utility, which
+      itself drew ideas from Jam.
+    - >
+      Steven Knight and the original development group redesigned the Cons architecture
+      around Python, adding improved parallel-build behavior, extensible builders, and
+      separation between the build engine and its interface. The project was renamed
+      SCons after becoming independent of Software Carpentry.
+  related-projects:
+    - Cons is SCons's direct architectural predecessor.
+    - Jam influenced Cons and therefore forms part of SCons's design lineage.
+    - >
+      GNU Make is the classic build tool for which SCons officially presents itself as a
+      cross-platform substitute.
+  sources:
+    - https://www.scons.org/
+    - https://www.scons.org/doc/latest/HTML/scons-user.html
+    - https://www.scons.org/faq.html
+    - source_facts.package-manager
+  summary:
+    - >
+      SCons is a Python-based, cross-platform software construction tool with automatic
+      dependency analysis and integrated configuration and caching features.
+  timeline:
+    - 'August 2000: The ScCons design won the Software Carpentry SC Build competition.'
+    - >
+      Early project history: ScCons was renamed SCons as it became independent of
+      Software Carpentry.
+    - >
+      Ongoing adoption: SCons became available across major Unix-like and Windows
+      package ecosystems.
+  usage:
+    - >
+      A project normally places its top-level build logic in `SConstruct`; that file may
+      load subsidiary `SConscript` files. Users invoke `scons` to evaluate the Python
+      build description, scan dependencies, and construct requested targets.
+related-packages:
+  - id: brew:make
+    reason: >
+      GNU Make is the conventional makefile-driven alternative; choose SCons when Python
+      build descriptions and integrated dependency/configuration logic are preferable,
+      or Make for the ubiquitous traditional workflow.
+    rel: alternative
+    sources:
+      - https://www.scons.org/
+      - https://www.gnu.org/software/make/manual/
 category: developer-tools
 package-manager:
   apk: scons

@@ -6,28 +6,69 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    OpenSSF Scorecard was launched in 2020 as an automated way to assign security-health
-    scores to open source repositories. The project came from the supply-chain security
-    concern that dependency choice had become too easy compared with the amount of
-    evidence needed to judge a project's security posture. Its original goal was to
-    generate machine-readable signals that could inform human reviews or automated
-    dependency policy.
-  - >
-    Scorecard became one of the Open Source Security Foundation's practical supply-chain
-    tools. The CLI and service run checks for repository practices such as security
-    policy, code review, testing, fuzzing, static analysis, dependency pinning, token
-    permissions, and signed releases, with each check scored from 0 to 10 and combined
-    into a weighted aggregate score. The project documentation is careful to frame those
-    scores as heuristics rather than definitive security certification.
-  - >
-    Practitioners use Scorecard in three main modes: maintainers run it to find
-    hardening work in their own repositories, consumers use scores to compare or gate
-    dependencies, and ecosystem operators use public scan data to study security posture
-    across many projects. The official GitHub Action publishes results, supports SARIF
-    output for code-scanning dashboards, and can feed the public Scorecard dataset;
-    GitHub also integrated Scorecard information into dependency review so pull requests
-    can surface dependency security posture.
+  adoption-history:
+    - >
+      The project expanded from a GitHub-oriented command-line analyzer into a broader
+      OpenSSF service with a GitHub Action, public repository scans, an API, and a web
+      viewer.
+    - >
+      A 2022 OpenSSF update reported more than 40 unique contributors during 2021 and
+      introduced Scorecards v4 with a GitHub Action and a more granular 0–10 rating
+      model. OpenSSF later reported weekly scanning of more than one million
+      repositories.
+  package-nerd-significance:
+    - >
+      Scorecard turned software-supply-chain hygiene into package-consumer metadata: its
+      automated checks let maintainers, dependency reviewers, and policy systems examine
+      repository practices alongside conventional package facts.
+    - >
+      It is especially relevant to package maintainers because its checks cover release
+      signing, dependency pinning, packaging, vulnerability handling, CI, code review,
+      branch protection, and other practices that affect trust in upstream artifacts.
+  project-history:
+    - >
+      OpenSSF launched the project in November 2020 under the name Security Scorecards
+      to generate automated security assessments for open-source projects. The naming
+      was later standardized as OpenSSF Scorecard.
+    - >
+      The initial design focused on objective, automatable checks that could evaluate
+      upstream projects without requiring maintainer participation and provide
+      actionable remediation guidance.
+  related-projects:
+    - >
+      The official Scorecard GitHub Action continuously evaluates repositories and can
+      publish findings through GitHub code scanning.
+    - >
+      The OpenSSF web viewer and API expose precomputed results for dependency review
+      and automation.
+  sources:
+    - https://github.com/ossf/scorecard#readme
+    - https://openssf.org/2022/01/
+    - https://openssf.org/blog/2020/11/06/
+    - https://openssf.org/scorecard/
+    - https://scorecard.dev/
+  summary:
+    - >
+      OpenSSF Scorecard assesses open-source repositories against automated security and
+      software-supply-chain checks, producing detailed findings and an aggregate
+      security score.
+  timeline:
+    - 'November 2020: OpenSSF launched Security Scorecards.'
+    - >
+      2021: The project grew to more than 40 unique contributors, according to OpenSSF's
+      v4 announcement.
+    - 'January 2022: Scorecards v4 introduced a GitHub Action and a granular 0–10 rating model.'
+    - >
+      2024: OpenSSF documented the shortened OpenSSF Scorecard name and migration of the
+      website to scorecard.dev.
+  usage:
+    - >
+      Users can run the `scorecard` CLI against a repository, select particular checks,
+      request detailed findings, and emit text or JSON. Maintainers can instead install
+      the official GitHub Action for recurring evaluation and code-scanning integration.
+      GitHub API authentication is supplied through environment tokens rather than a
+      documented Scorecard credentials file.
+related-packages: []
 tags:
   - cli
   - metrics
@@ -58,15 +99,11 @@ provenance:
       Official GitHub README includes Overview, Using Scorecard, Checks, and scoring
       documentation sections: https://github.com/ossf/scorecard#readme
   history-sources:
-    - https://openssf.org/blog/2020/11/06/security-scorecards-for-open-source-projects/
-    - https://github.com/ossf/scorecard
+    - https://github.com/ossf/scorecard#readme
+    - https://openssf.org/2022/01/
+    - https://openssf.org/blog/2020/11/06/
+    - https://openssf.org/scorecard/
     - https://scorecard.dev/
-    - https://github.com/ossf/scorecard-action
-    - >
-      https://github.blog/changelog/2024-03-20-openssf-scorecard-info-is-now-available-in-the-dependency-review-action/
-    - >
-      https://openssf.org/blog/2023/03/20/improving-supply-chain-security-ibm-as-a-user-and-a-contributor-to-open-source-security-foundation-scorecard/
-    - https://formulae.brew.sh/formula/scorecard
   repo-sources:
     - >
       source_facts.repo already provides https://github.com/ossf/scorecard; per

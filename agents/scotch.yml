@@ -6,34 +6,80 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    SCOTCH is a scientific-computing graph toolkit from the LaBRI/INRIA Bordeaux
-    ecosystem, associated with Francois Pellegrini's work on static mapping and graph
-    partitioning. Its early research problem was static mapping: assigning communicating
-    processes to machine architectures by recursively bipartitioning both process and
-    architecture graphs. That research line expanded into a software package for graph
-    and mesh partitioning, graph clustering, and sparse matrix ordering.
-  - >
-    The package grew from sequential graph partitioning into sparse-matrix ordering by
-    nested dissection and then into PT-SCOTCH, the parallel extension. Version 4.0,
-    released as free/libre software in 2006, was a major rewrite; version 5.0 added
-    PT-SCOTCH and parallel graph ordering; version 5.1 added parallel graph
-    partitioning. Those milestones explain why many HPC package names distinguish
-    `scotch` from `ptscotch` libraries even when they are built from the same source
-    distribution.
-  - >
-    Practitioners use SCOTCH either through command-line programs such as `gpart`,
-    `gmap`, `gord`, and their distributed-graph counterparts, or through
-    libSCOTCH/libPTSCOTCH C and Fortran interfaces embedded in solvers and simulation
-    codes. Its core use is to divide graph or mesh workloads into balanced subproblems
-    while minimizing communication, or to reorder sparse matrices so direct
-    factorizations produce less fill-in.
-  - >
-    In the ecosystem, SCOTCH sits beside METIS, ParMETIS, KaHIP, Zoltan, and other
-    partitioning frameworks as one of the standard packages made available by Linux
-    distributions, HPC module systems, and scientific build stacks. Its CeCILL-C
-    licensing and package-manager presence make it practical for open scientific codes
-    that need graph partitioning without vendoring a private partitioner.
+  adoption-history:
+    - >
+      SCOTCH evolved from a research implementation into a reusable suite of
+      command-line programs and C and Fortran libraries. Its free-software releases
+      enabled integration into third-party scientific and engineering software.
+    - >
+      The project introduced PT-SCOTCH for distributed graphs, MPI-based parallel
+      operation, and later hybrid MPI and thread parallelism. The supplied metadata
+      records packages across Homebrew, Debian-family distributions, Fedora, MacPorts,
+      Nix, Arch, and openSUSE.
+  package-nerd-significance:
+    - >
+      SCOTCH is infrastructure rather than a typical desktop application: package
+      maintainers encounter it beneath sparse solvers, mesh software, simulation codes,
+      and high-performance-computing stacks.
+    - >
+      Its combination of sequential and distributed libraries, C and Fortran interfaces,
+      MPI support, and METIS compatibility makes build variants and dependency choices
+      consequential for scientific package graphs.
+  project-history:
+    - >
+      François Pellegrini's official project history dates the first line of SCOTCH to 2
+      December 1992. The project developed at LaBRI and became part of work by INRIA
+      Bordeaux's TADaaM team.
+    - >
+      Version 4.0, released in 2006, was the first free-software distribution and
+      represented a major rewrite. Version 5.0 introduced PT-SCOTCH in 2007, and version
+      5.1 added parallel graph partitioning in 2008.
+    - >
+      Version 6.0 marked the project's twentieth anniversary in 2012. Version 7.0
+      followed in 2021 after six years of development, expanding dynamic threading,
+      hybrid parallelism, reproducibility controls, and execution contexts.
+  related-projects:
+    - PT-SCOTCH is the distributed-memory parallel component of the same software family.
+    - >
+      METIS addresses overlapping graph partitioning and sparse-matrix-ordering tasks;
+      SCOTCH provides compatibility libraries for major METIS interfaces.
+  sources:
+    - https://www.labri.fr/en/valorisation/logiciels/scotch
+    - https://www.labri.fr/perso/pelegrin/papers/scotch_user4.0.pdf
+    - https://www.labri.fr/perso/pelegrin/scotch/
+    - https://www.labri.fr/perso/pelegrin/scotch/scotch_fr.html
+    - source_facts.package-manager
+  summary:
+    - >
+      SCOTCH is a scientific-computing suite of programs and libraries for graph and
+      mesh partitioning, static mapping, graph clustering, and sparse-matrix ordering.
+  timeline:
+    - '2 December 1992: Development began with the first line of SCOTCH.'
+    - 'February 2006: SCOTCH 4.0 became the first free-software distribution.'
+    - 'August 2007: SCOTCH 5.0 introduced PT-SCOTCH.'
+    - 'September 2008: SCOTCH 5.1 added parallel graph partitioning.'
+    - '2 December 2012: SCOTCH 6.0 marked twenty years of development.'
+    - "October 2021: Inria's GitLab became the sole official source repository."
+    - >
+      December 2021: SCOTCH 7.0 introduced major shared-memory and hybrid-parallel
+      improvements.
+  usage:
+    - >
+      Users invoke standalone tools for graph mapping, partitioning, ordering,
+      conversion, and validation, or link libSCOTCH from C or Fortran. PT-SCOTCH uses
+      MPI and threads for graphs distributed across multiple compute nodes. Strategy
+      strings allow algorithms to be selected and parameterized at runtime.
+related-packages:
+  - id: brew:metis
+    reason: >
+      METIS is an alternative for serial graph and mesh partitioning and sparse-matrix
+      ordering; SCOTCH is particularly attractive when its general static mapping,
+      strategy system, or METIS-compatible and PT-SCOTCH workflows are needed.
+    rel: alternative
+    sources:
+      - https://www.labri.fr/perso/pelegrin/scotch/
+      - https://www.labri.fr/perso/pelegrin/scotch/scotch_fr.html
+      - https://karypis.github.io/glaros/software/metis/overview.html
 tags:
   - cli
   - graph-clustering
@@ -64,15 +110,11 @@ provenance:
       source_facts.homepage is the official Inria GitLab project and best official
       documentation surface available in the supplied facts.
   history-sources:
+    - https://www.labri.fr/en/valorisation/logiciels/scotch
+    - https://www.labri.fr/perso/pelegrin/papers/scotch_user4.0.pdf
     - https://www.labri.fr/perso/pelegrin/scotch/
-    - https://gitlab.inria.fr/scotch/scotch
-    - https://link.springer.com/chapter/10.1007/3-540-61142-8_588
-    - >
-      https://drops.dagstuhl.de/storage/16dagstuhl-seminar-proceedings/dsp-vol09061/DagSemProc.09061.9/DagSemProc.09061.9.pdf
-    - https://hal.science/hal-00410327/document
-    - https://arxiv.org/abs/0907.1375
-    - https://docs.archer2.ac.uk/software-libraries/scotch/
-    - https://formulae.brew.sh/formula/scotch
+    - https://www.labri.fr/perso/pelegrin/scotch/scotch_fr.html
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo already provides https://gitlab.inria.fr/scotch/scotch; per
