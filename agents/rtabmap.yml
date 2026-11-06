@@ -7,46 +7,63 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    RTAB-Map, short for Real-Time Appearance-Based Mapping, originated in robotics
-    research by Mathieu Labbe and Francois Michaud. The early work focused on
-    appearance-based loop-closure detection for large-scale and long-term operation,
-    with memory management to keep online processing bounded. Papers in 2011 and 2013
-    describe the loop-closure and memory-management foundations that later became the
-    recognizable RTAB-Map approach.
-  - >
-    The project was distributed as an open-source library in 2013 and then expanded from
-    loop-closure detection into full simultaneous localization and mapping. Its core
-    model is graph-based SLAM: visual or lidar observations create nodes and
-    constraints, accepted loop closures add graph constraints, and a graph optimizer
-    reduces accumulated error. The public project describes support for RGB-D, stereo,
-    and lidar inputs, plus 6DoF mapping with handheld sensors or 3D lidar and 3DoF
-    mapping on robots with laser rangefinders.
-  - >
-    RTAB-Map's adoption was helped by the robotics ecosystem around ROS. The upstream
-    site points ROS users to `rtabmap` and `rtabmap_ros` package documentation, and the
-    ROS package has been used to generate 3D point clouds and 2D occupancy grids for
-    navigation. Binary ROS distribution, Docker images, standalone desktop tools,
-    command-line utilities, and builds for Ubuntu, macOS, Windows, Raspberry Pi, and
-    mobile/AR platforms made the package accessible to researchers and robot builders
-    who needed a ready SLAM stack rather than only a paper implementation.
-  - >
-    The 2019 Journal of Field Robotics paper positioned RTAB-Map as an open-source lidar
-    and visual SLAM library for large-scale and long-term online operation. It describes
-    the package as a way to implement and compare 3D and 2D SLAM solutions across
-    sensors, compute budgets, and robot platforms, using datasets such as KITTI, EuRoC,
-    TUM RGB-D, and MIT Stata Center. Later work on multi-session and
-    illumination-invariant relocalization reflects how the project is used in
-    long-running robotics experiments where a map must survive viewpoint, lighting, and
-    sensor changes.
-  - >
-    Practitioners use RTAB-Map both as a library and as a tool suite. The Homebrew
-    package exposes many executables for calibration, camera capture, console runs,
-    database viewing, export, report generation, map cleanup, lidar viewing, odometry
-    testing, recovery, and dataset processing. In robot deployments it is commonly tuned
-    through ROS launch files and parameters, fed by RGB-D cameras, stereo cameras,
-    lidar, wheel odometry, or IMU-derived motion, and used to create maps that
-    downstream navigation stacks can consume.
+  adoption-history:
+    - >
+      RTAB-Map is available as a standalone application and library, through ROS
+      integration, and through package managers including Homebrew and Nix. Official
+      installation material covers Linux, macOS, Windows, Raspberry Pi, mobile
+      platforms, and containers.
+  package-nerd-significance:
+    - >
+      RTAB-Map packages a substantial visual and LiDAR SLAM stack behind both a desktop
+      application and numerous focused command-line tools. It is especially useful to
+      robotics practitioners who want an inspectable SQLite-backed mapping workflow
+      rather than a single opaque appliance.
+  project-history:
+    - >
+      RTAB-Map was developed by Mathieu Labbé and collaborators as a real-time
+      appearance-based mapping approach. Its central design combines bag-of-words
+      loop-closure detection, graph optimization, and memory management intended to keep
+      long-running mapping practical.
+    - >
+      The project grew from visual loop-closure research into a portable C++ library and
+      application supporting RGB-D cameras, stereo cameras, 2D and 3D LiDAR, odometry,
+      database inspection, map export, localization, and ROS-based robot deployments.
+  related-projects:
+    - >
+      The official installation documentation points ROS users to rtabmap_ros. RTAB-Map
+      also integrates optional optimization and reconstruction components such as g2o,
+      GTSAM, Ceres, OctoMap, and libpointmatcher.
+  sources:
+    - https://github.com/introlab/rtabmap/blob/master/website/index.md
+    - https://github.com/introlab/rtabmap/releases
+    - https://github.com/introlab/rtabmap/wiki/Installation
+    - https://introlab.github.io/rtabmap/
+    - https://introlab.github.io/rtabmap/api/latest/
+    - source_facts.package-manager
+  summary:
+    - >
+      RTAB-Map is an open-source graph-based SLAM library and standalone application for
+      RGB-D, stereo, and LiDAR mapping and localization.
+  timeline:
+    - >
+      2019: A Journal of Field Robotics paper documented RTAB-Map as an open-source
+      library for large-scale, long-term online operation.
+    - '2021: The project announced an iOS application using LiDAR-equipped iPhones and iPads.'
+    - >
+      2020s: Continued releases expanded sensor, optimizer, reconstruction, mobile, ROS,
+      and command-line workflows.
+  usage:
+    - >
+      Users can run the graphical `rtabmap` application for interactive mapping or use
+      console programs to record sensors, inspect and reprocess databases, export point
+      clouds and meshes, evaluate trajectories, and perform calibration.
+    - >
+      Parameters can be supplied through the GUI, API maps, command-line `--Param`
+      options, or explicitly selected INI files. Because the official API accepts
+      caller-selected configuration filenames rather than documenting one fixed
+      configuration location, no default config path is asserted here.
+related-packages: []
 tags:
   - cli
   - computer-vision
@@ -78,16 +95,12 @@ provenance:
       tutorials, tools, and FAQ.
     - Official wiki installation page documents supported standalone and ROS setups.
   history-sources:
+    - https://github.com/introlab/rtabmap/blob/master/website/index.md
+    - https://github.com/introlab/rtabmap/releases
+    - https://github.com/introlab/rtabmap/wiki/Installation
     - https://introlab.github.io/rtabmap/
-    - https://arxiv.org/abs/2403.06341
-    - >
-      https://www.semanticscholar.org/paper/RTAB%E2%80%90Map-as-an-open%E2%80%90source-lidar-and-visual-and-for-Labb%C3%A9-Michaud/e28ebcc38b8735a679a18362bdb0d008913f0ec3
-    - >
-      https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2022.801886/full
-    - https://wiki.ros.org/rtabmap_ros
-    - https://github.com/introlab/rtabmap
-    - https://github.com/introlab/rtabmap_ros
-    - https://formulae.brew.sh/formula/rtabmap
+    - https://introlab.github.io/rtabmap/api/latest/
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo already contains https://github.com/introlab/rtabmap, so repo is

@@ -9,23 +9,66 @@ config-file-location:
   macos: ~/Library/Application Support/rtk/config.toml
 credentials-file-location: null
 history:
-  - >
-    RTK belongs to the AI-coding utility wave: small command-line tools that sit between
-    ordinary developer commands and an LLM-backed coding assistant. Public project
-    material describes rtk-ai's RTK, also expanded as Rust Token Killer, as a Rust
-    single-binary CLI proxy that filters and compresses command output before it is
-    placed into an assistant context. The project page in the AI Native Landscape
-    records rtk-ai as the author and gives 2026-01-22 as the open-source date, which
-    makes its historical record much thinner than older Unix media and networking tools.
-  - >
-    The package is positioned around common development commands rather than a special
-    file format or service. Its README documents filters for commands such as directory
-    listings, file reads, ripgrep output, Git status/diff/log, language test runners,
-    Docker listings, and lint tools. The packaging story is deliberately low-friction:
-    Homebrew, an install script for Linux and macOS, Cargo installation from Git, and
-    prebuilt binaries for macOS, Linux, and Windows. The documented initialization paths
-    target Claude Code, Gemini CLI, Codex, Cursor, and Windsurf, so practitioners use it
-    as an adjunct to agentic coding sessions rather than as a standalone build tool.
+  adoption-history:
+    - >
+      RTK is distributed as a single command-line binary and is packaged for Homebrew,
+      Nix, Scoop, WinGet, and other ecosystems recorded in the supplied package facts.
+      Its integrations target AI coding agents and hook-capable development
+      environments.
+    - >
+      The project broadened from filtering common development-command output to include
+      savings analytics, configurable pipelines, agent initialization, and an optional
+      provider-traffic proxy.
+  package-nerd-significance:
+    - >
+      RTK reflects a new package category created by agentic development: Unix commands
+      are unchanged for humans, but their output is transformed before entering a
+      language-model context. Package users care because verbose test, build, Git, and
+      search output consumes both context space and metered tokens.
+  project-history:
+    - >
+      RTK, also described by the project as Rust Token Killer, was created as a local
+      CLI proxy for reducing the volume of routine development-command output consumed
+      by coding agents. It is implemented as a portable Rust binary.
+    - >
+      The project subsequently exposed its filtering behavior through configuration and
+      composable pipeline files, while adding commands that estimate and report saved
+      context. Its documentation distinguishes the Apache-licensed CLI from separately
+      licensed engine and proxy components.
+  related-projects:
+    - >
+      Official documentation describes integrations with supported AI coding agents and
+      an optional `rtk-proxy` daemon. The proxy can sit between an agent and its model
+      provider, while the core CLI filters local command output.
+  sources:
+    - https://github.com/rtk-ai/rtk#readme
+    - https://github.com/rtk-ai/rtk/blob/develop/CHANGELOG.md
+    - https://www.rtk-ai.app/docs/
+    - source_facts.package-manager
+  summary:
+    - >
+      RTK is a command-line proxy that rewrites and compresses common development-tool
+      output before an AI coding agent reads it, reducing context and token consumption.
+  timeline:
+    - >
+      Initial phase: RTK focused on filtering verbose output from common developer
+      commands for coding agents.
+    - >
+      Later development: The project added savings analytics, agent setup, configurable
+      pipelines, and an optional provider-traffic proxy.
+  usage:
+    - >
+      Users initialize RTK for a supported coding agent and then invoke ordinary
+      development commands through its wrappers or installed hooks. Commands such as
+      `rtk gain` summarize estimated savings, while `rtk discover` identifies missed
+      optimization opportunities.
+    - >
+      Global behavior is controlled by `config.toml`; advanced users can add
+      `pipeline.toml` and filter configuration. The core command-filtering CLI does not
+      require its own credentials, and the optional proxy is documented as borrowing
+      credentials already supplied by the calling agent rather than establishing a
+      separate RTK credential file.
+related-packages: []
 category: ai
 package-manager:
   brew: rtk

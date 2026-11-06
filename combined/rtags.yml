@@ -8,30 +8,88 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    RTags emerged from the C and C++ editor tooling problem that older tag generators
-    handled only approximately. Classic tools such as ctags, etags, cscope, and GNU
-    Global worked well enough for many C projects, but C++'s templates, overloads,
-    namespaces, macros, and build-dependent include paths made lexical tagging
-    unreliable. RTags chose a client/server design around Clang so the indexer could
-    parse code with the same compilation knowledge used by the compiler.
-  - >
-    The project, maintained under Anders Bakken's GitHub account, presents itself as a
-    client/server indexer for C, C++, Objective-C, and Objective-C++ with Emacs
-    integration. Its daemon `rdm` keeps a persistent file-based database, while the `rc`
-    client submits compilation databases or build-wrapper events and queries
-    definitions, declarations, references, symbol names, diagnostics, rename operations,
-    and Clang fix-its. The name remained RTags after an early intent to build on Roberto
-    Raggi's C++ parser, even though the implementation followed Clang instead.
-  - >
-    RTags found its niche among Emacs users working on large native-code projects before
-    language-server tooling became the default path. Blog guides from 2016 show the
-    typical workflow: build RTags with LLVM/Clang, generate or capture
-    `compile_commands.json` using CMake, Bear, or wrapper scripts, start `rdm`, import
-    the project with `rc -J`, and wire Emacs packages such as `rtags`, `company-rtags`,
-    `flycheck-rtags`, `helm-rtags`, or Spacemacs C/C++ support to jump to definitions
-    and references. Homebrew, MacPorts, Nix, and some Linux package sets packaged it for
-    developers who preferred editor-native navigation over a full IDE.
+  adoption-history:
+    - >
+      RTags became particularly associated with Emacs through `rtags.el` and companion
+      integrations for completion, diagnostics, checking, and navigation. Its official
+      repository also documents use from the command line through the `rc` client.
+    - >
+      The supplied package facts record distribution through Homebrew and several other
+      Unix-oriented package ecosystems, reflecting a specialized but durable audience
+      among C and C++ developers.
+  package-nerd-significance:
+    - >
+      RTags represents the service-oriented branch of pre-language-server code
+      navigation: a persistent Clang-backed daemon maintains semantic indexes while
+      lightweight clients and editor integrations query them. It offers more precise C++
+      understanding than lexical tag generators, at the cost of a heavier indexing
+      workflow.
+  project-history:
+    - >
+      Anders Bakken created RTags as a client/server indexer for C, C++, Objective-C,
+      and Objective-C++. The project initially intended to use Roberto Raggi's C++
+      parser, and its name recognizes Raggi, but adopted Clang after Raggi recommended
+      it.
+    - >
+      RTags was positioned as a semantic improvement over ctags, etags, cscope, and GNU
+      Global for complex C++ source. It stores persistent references, declarations,
+      definitions, and symbols and continually reindexes changed files.
+  related-projects:
+    - >
+      The official README explicitly contrasts RTags with ctags, etags, cscope, and GNU
+      Global. It also documents workflows using JSON compilation databases and tools
+      such as Bear to capture compiler commands.
+  sources:
+    - https://github.com/Andersbakken/rtags#readme
+    - https://github.com/Andersbakken/rtags/releases
+    - https://github.com/Andersbakken/rtags/wiki
+    - source_facts.package-manager
+  summary:
+    - >
+      RTags is a Clang-based client/server source indexer that provides semantic
+      navigation, reference lookup, renaming, diagnostics, and editor integration for
+      C-family code.
+  timeline:
+    - >
+      Early project: RTags was named for Roberto Raggi, although the implementation
+      ultimately used Clang rather than Raggi's parser.
+    - >
+      Ongoing development: The project accumulated Emacs integrations and persistent
+      compilation-database-based indexing workflows.
+  usage:
+    - >
+      A typical workflow starts the `rdm` daemon, supplies a JSON compilation database
+      to `rc`, and then queries the resulting index from Emacs or the command line.
+    - >
+      RTags is strongest when accurate C++ parsing and live reindexing matter. Users
+      must provide real compiler commands, commonly through CMake's compilation-database
+      output or Bear. No single official user configuration-file location is clearly
+      documented, so none is asserted.
+related-packages:
+  - id: brew:universal-ctags
+    reason: >
+      Choose Universal Ctags for a lightweight, multi-language tags-file workflow when
+      RTags' persistent Clang daemon and compilation database are unnecessary.
+    rel: alternative
+    sources:
+      - https://github.com/Andersbakken/rtags#readme
+      - https://docs.ctags.io/
+  - id: brew:global
+    reason: >
+      Choose GNU GLOBAL for persistent source-tree tag databases, editor integration,
+      and generated cross-reference views without RTags' Clang-based daemon.
+    rel: alternative
+    sources:
+      - https://github.com/Andersbakken/rtags#readme
+      - https://www.gnu.org/software/global/manual/
+  - id: brew:cscope
+    reason: >
+      Choose cscope for the classic terminal and editor-based C source-browsing
+      workflow, especially on older or very large C codebases.
+    rel: alternative
+    sources:
+      - https://github.com/Andersbakken/rtags#readme
+      - https://cscope.sourceforge.net/
 category: developer-tools
 package-manager:
   brew: rtags
