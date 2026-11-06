@@ -7,31 +7,78 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    SeqKit was introduced by Wei Shen, Shuai Le, Yang Li, and Fuquan Hu in a PLOS ONE
-    paper published on October 5, 2016. The paper framed it as a response to routine
-    FASTA and FASTQ manipulation being split across tools with uneven performance and
-    burdensome installation requirements.
-  - >
-    The original design emphasized cross-platform distribution and speed: SeqKit is
-    written in Go, distributed as statically linked binaries, and intended to run on
-    major operating systems without a complex runtime stack. That packaging choice
-    helped it become a practical command-line tool for bioinformatics labs, HPC modules,
-    and workflow scripts.
-  - >
-    Practitioners use SeqKit as a Unix-style sequence-processing toolkit for format
-    conversion, searching, filtering, sampling, splitting, sorting, indexing, and
-    summarizing FASTA/FASTQ data. Its documentation highlights automatic FASTA/FASTQ and
-    sequence-type detection, parallelized CPU-heavy operations, and fast gzip handling
-    via pgzip, while NIH Biowulf documents it as a cluster module for interactive and
-    batch jobs.
-  - >
-    SeqKit's adoption is also visible in citation and packaging contexts: the project
-    asks users to cite the 2016 paper and the later SeqKit2 paper from 2024, and it is
-    distributed through GitHub releases, Bioconda, Homebrew, Debian, Ubuntu, and Nix. In
-    bioinformatics practice it fills the same niche as a dependable command-line staple:
-    small enough for shell pipelines, broad enough to replace many ad hoc FASTA/Q
-    one-liners.
+  adoption-history:
+    - >
+      SeqKit's cross-platform, statically linked distribution reduced installation
+      friction for laboratories, workstations, containers, and compute clusters. The
+      input records packages in Homebrew, Debian, Ubuntu, and Nix, while the official
+      installation documentation also covers Bioconda and other binary-oriented
+      channels.
+  package-nerd-significance:
+    - >
+      SeqKit is a bioinformatics “Swiss Army knife” packaged as a single Go executable.
+      It combines a broad command surface with compressed-stream support and
+      Unix-pipeline behavior, avoiding the runtime and dependency stacks associated with
+      many scientific scripting tools.
+  project-history:
+    - >
+      Wei Shen, Shuai Le, Yan Li, and Fuquan Hu introduced SeqKit in 2016 as a
+      cross-platform, high-performance toolkit for manipulating FASTA and FASTQ files.
+      The accompanying PLOS ONE paper described its focus on speed, portability, and a
+      consistent command-line interface.
+    - >
+      The project continued expanding beyond basic sequence conversion and selection.
+      Its 2.x line added a wider set of sequence, alignment, streaming, indexing,
+      validation, and summary operations, and the maintainers published a SeqKit2 paper
+      in 2024.
+  related-projects:
+    - >
+      The official benchmark directly compares SeqKit with seqtk and several other
+      FASTA/FASTQ tools. The documentation also uses csvtk in pipelines that turn
+      SeqKit's tabular output into summaries and plots.
+  sources:
+    - https://bioinf.shenwei.me/seqkit/
+    - https://bioinf.shenwei.me/seqkit/benchmark/
+    - https://bioinf.shenwei.me/seqkit/download/
+    - https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0163962
+  summary:
+    - >
+      SeqKit is a cross-platform command-line toolkit for searching, transforming,
+      validating, indexing, sampling, splitting, and summarizing FASTA and FASTQ
+      sequence data.
+  timeline:
+    - >
+      2016: SeqKit's first public release appeared and its introductory PLOS ONE paper
+      was published.
+    - '2021: SeqKit 2.0 delivered major FASTA/FASTQ performance improvements.'
+    - >
+      2024: The maintainers published the SeqKit2 paper describing its expanded sequence
+      and alignment toolkit.
+  usage:
+    - >
+      SeqKit is commonly placed in shell pipelines to filter records, extract
+      subsequences, search identifiers or motifs, convert formats, compute statistics,
+      sample reads, remove duplicates, split files, and create FASTA indexes. It accepts
+      standard input and multiple compressed formats and writes results to standard
+      output or a selected file.
+related-packages:
+  - id: brew:seqtk
+    reason: >
+      Choose seqtk for a smaller zlib-only C utility covering core FASTA/FASTQ
+      transformations; choose SeqKit when you need its substantially broader subcommand
+      set, validation, or compressed-output support.
+    rel: alternative
+    sources:
+      - https://bioinf.shenwei.me/seqkit/benchmark/
+      - https://github.com/lh3/seqtk#readme
+  - id: brew:csvtk
+    reason: >
+      SeqKit's official tutorials pipe tabular sequence output into csvtk for downstream
+      table processing and plotting.
+    rel: adjacent_workflow
+    sources:
+      - https://bioinf.shenwei.me/seqkit/tutorial/
+      - https://bioinf.shenwei.me/csvtk/
 category: science
 package-manager:
   brew: seqkit

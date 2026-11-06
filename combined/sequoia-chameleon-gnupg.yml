@@ -4,41 +4,112 @@ homepage: https://sequoia-pgp.org
 repo: https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg
 docs:
   - https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg/-/blob/main/README.md
-config-file-location: null
+config-file-location:
+  unix:
+    - $GNUPGHOME/gpg.conf
+    - /etc/crypto-policies/back-ends/sequoia.config
 credentials-file-location:
   unix:
     - $GNUPGHOME
     - $GNUPGHOME/pubring.cert.d
 history:
-  - >
-    Sequoia Chameleon GnuPG is Sequoia-PGP's compatibility layer for the GnuPG
-    command-line interface. It builds `gpg-sq` and `gpgv-sq`, reimplementing the
-    familiar `gpg` and `gpgv` entry points on top of Sequoia's Rust OpenPGP
-    implementation. That role matters because GnuPG is deeply embedded in package
-    managers, mail clients, password-store workflows, release verification scripts, and
-    wrapper libraries such as GPGME.
-  - >
-    The Chameleon grew out of Sequoia's broader attempt to modernize OpenPGP tooling:
-    Sequoia began as a Rust implementation focused on safety, correctness, and
-    library-first integration, with its first public release in 2018 and `sq` following
-    as a general CLI in 2021. The Chameleon 0.1 release was announced in December 2022,
-    with support from NLnet's NGI Assure program, specifically to make migration
-    possible for software that expects GnuPG-compatible command behavior.
-  - >
-    `gpgv-sq` is positioned as the low-risk path: it is stateless and intended as a
-    replacement for `gpgv` in verification-only workflows. `gpg-sq` covers a growing
-    subset of common GnuPG commands, relies on `gpg-agent` for secret-key operations,
-    and can use an overlay certificate store under `$GNUPGHOME/pubring.cert.d` so GnuPG
-    state is not directly rewritten. The project also documents deliberate divergences
-    from GnuPG, including stricter weak-algorithm handling, no short key IDs, no
-    `--use-embedded-filename`, and Sequoia-specific trust models.
-  - >
-    Packaging reflects its bridge role. Homebrew ships it as `sequoia-chameleon-gnupg`;
-    Fedora documents installing the package and using an activation script or PATH shim
-    so `gpg` and `gpgv` resolve to the Sequoia implementations in a user session;
-    Debian, Arch, Nix, Alpine, MacPorts, and other systems carry corresponding packages.
-    Practitioners use it when they want Sequoia's OpenPGP engine while keeping scripts,
-    tests, or applications that still shell out to GnuPG-style commands.
+  adoption-history:
+    - >
+      The Chameleon is packaged across Homebrew, Alpine, Debian, Fedora, MacPorts, Nix,
+      Arch, and Ubuntu according to the supplied package facts. Fedora's Sequoia
+      integration documentation also presents `gpg-sq` and `gpgv-sq` as installable
+      GnuPG-compatible commands.
+    - >
+      Its adoption strategy is intentionally incremental: users can invoke `gpg-sq`
+      directly, put a compatibility shim earlier in `PATH`, or replace the system `gpg`
+      command. The project documents how to switch back and how to synchronize state
+      changes when both implementations are used.
+  package-nerd-significance:
+    - >
+      The package gives users a Rust-based OpenPGP implementation while preserving the
+      command names and interface expected by scripts and applications built around
+      GnuPG. It is especially interesting as a compatibility-layer package: executable
+      precedence, `gpgconf`, GPGME, agent state, certificate stores, and system crypto
+      policy all affect whether it behaves as a drop-in replacement.
+    - >
+      It also illustrates a careful migration pattern. Public certificates are written
+      to an openpgp-cert-d overlay rather than directly changing GnuPG's keybox, while
+      secret-key operations continue through `gpg-agent`.
+  project-history:
+    - >
+      The Sequoia PGP project created the Chameleon in 2021 to reimplement the `gpg` and
+      `gpgv` interfaces on top of Sequoia's OpenPGP implementation. The goal was
+      compatibility with established GnuPG-oriented workflows without reproducing every
+      internal design choice.
+    - >
+      The project subsequently expanded its supported command subset, integrated
+      Sequoia's certificate store and trust model, and documented deliberate divergences
+      from GnuPG, including stronger rejection of weak algorithms and refusal of
+      selected unsafe behaviors. `gpgv-sq` is described as feature-complete, while
+      `gpg-sq` implements a growing subset of commonly used operations.
+  related-projects:
+    - >
+      GnuPG is the interface-compatible implementation the Chameleon can replace.
+      Sequoia's `sq` is its native, subcommand-oriented sibling and can share the
+      openpgp-cert-d certificate store. GPGME-based applications are relevant downstream
+      consumers because their engine discovery depends on `gpgconf` and command-path
+      setup.
+  sources:
+    - https://book.sequoia-pgp.org/openpgp_and_ssh.html
+    - https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg
+    - https://sequoia-pgp.org/blog/2023/04/08/sequoia-sq/
+    - https://sequoia-pgp.org/blog/2024/12/13/202412-sequoia-fedora/
+  summary:
+    - >
+      Sequoia Chameleon GnuPG is a Sequoia-based reimplementation of the `gpg` and
+      `gpgv` command interfaces, shipped as `gpg-sq` and `gpgv-sq` for compatibility
+      with existing OpenPGP workflows.
+  timeline:
+    - '2021: The public Sequoia Chameleon repository was created.'
+    - >
+      2023: Chameleon 0.3 integrated Sequoia's certificate store and local trust root
+      alongside GnuPG keyring discovery.
+    - '2024: Sequoia documented packaged `gpg-sq` and `gpgv-sq` integration in Fedora.'
+  usage:
+    - >
+      Users can invoke `gpg-sq` and `gpgv-sq` explicitly or arrange for compatibility
+      names earlier in `PATH`. The commands cover signature creation and verification,
+      encryption and decryption, key listing, import and export, and selected trust
+      operations. Secret-key operations rely on GnuPG's `gpg-agent`, while public
+      certificates can be maintained in Sequoia's overlay store.
+    - >
+      When using Chameleon and GnuPG side by side, users should perform state-changing
+      actions consistently or export Chameleon changes back into GnuPG. System-wide
+      replacement also requires ensuring that `gpgconf` reports the Chameleon command to
+      applications such as those using GPGME.
+related-packages:
+  - id: brew:gnupg
+    reason: >
+      Choose GnuPG for the mature, fully implemented reference command suite; choose
+      Chameleon when you want Sequoia's implementation and security choices behind a
+      substantially GnuPG-compatible interface.
+    rel: alternative
+    sources:
+      - >
+        https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg#sequoias-reimplementation-of-the-gnupg-interface
+      - https://gnupg.org/documentation/index.html
+  - id: brew:sequoia-sq
+    reason: >
+      Use Sequoia's native `sq` CLI alongside Chameleon for subcommand-oriented
+      certificate and trust management through their shared Sequoia certificate-store
+      workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://sequoia-pgp.org/blog/2023/04/08/sequoia-sq/
+      - https://book.sequoia-pgp.org/openpgp_and_ssh.html
+  - id: brew:gpgme
+    reason: >
+      Chameleon can provide the GnuPG-compatible engine used by GPGME-based applications
+      when its `gpg` and `gpgconf` shims are placed correctly in the command path.
+    rel: adjacent_workflow
+    sources:
+      - https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg#switching-to-sequoias-gpg-sq
+      - https://www.gnupg.org/documentation/manuals/gpgme/
 category: security
 package-manager:
   apk: sequoia-chameleon-gnupg
