@@ -6,28 +6,73 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Microsoft's `sbom-tool` grew out of the company's internal SBOM work after the 2021
-    U.S. cybersecurity executive order increased demand for machine-readable software
-    bills of materials. Microsoft described its earlier effort as a conversion of
-    existing proprietary build-manifest tooling into SPDX JSON, with the goal of
-    producing SBOMs for official builds, integrating generation into CI/CD systems, and
-    distributing a cross-platform executable for non-standard build environments.
-  - >
-    The public tool was open sourced as a general-purpose, build-time SBOM generator for
-    Windows, Linux, and macOS. Its core workflow is supply-chain documentation: scan
-    build inputs with Microsoft's Component Detection libraries, enrich component
-    metadata through ClearlyDefined, hash files in a build drop, and emit SPDX 2.2 or
-    SPDX 3.0 manifests under a `_manifest` directory. It also validates SBOMs, redacts
-    file references from SBOMs, and supports API use through a NuGet package.
-  - >
-    Practitioners use `sbom-tool` in release pipelines rather than as an interactive
-    inventory browser. A typical invocation supplies the shipped artifact directory,
-    source or build-components directory, package name, version, supplier, and namespace
-    base; CI integrations for GitHub Actions and Azure DevOps automate the same step at
-    build time. The project's distribution reflects that pipeline role: GitHub release
-    binaries, Homebrew, WinGet, a .NET global tool, Docker builds, Nix, Scoop, and
-    Winget packaging all make the generator easy to place on build agents.
+  adoption-history:
+    - >
+      Microsoft distributes SBOM Tool as platform-specific executables and documents
+      installation through Homebrew and WinGet. Its CI/CD guidance places SBOM
+      generation alongside compilation so the resulting manifest can travel with build
+      artifacts.
+  package-nerd-significance:
+    - >
+      SBOM Tool packages component discovery, license enrichment, SPDX serialization,
+      validation, and build-pipeline integration into one CLI. It is especially relevant
+      to supply-chain practitioners who need a Microsoft-supported SPDX producer for
+      heterogeneous build artifacts.
+  project-history:
+    - >
+      Microsoft developed SBOM Tool as a cross-platform .NET application for producing
+      software bills of materials. The project uses Microsoft's Component Detection
+      libraries to discover dependencies and ClearlyDefined to supplement component
+      license information.
+  related-projects:
+    - >
+      Microsoft Component Detection supplies the component-discovery libraries used by
+      SBOM Tool.
+    - ClearlyDefined supplies license metadata used to enrich detected components.
+    - SPDX defines the SBOM formats emitted by the tool.
+  sources:
+    - https://github.com/microsoft/sbom-tool/blob/main/README.md
+    - https://github.com/microsoft/sbom-tool/blob/main/docs/sbom-tool-cli-reference.md
+    - https://github.com/microsoft/sbom-tool/blob/main/docs/setting-up-github-actions.md
+    - https://github.com/microsoft/sbom-tool/releases
+  summary:
+    - >
+      SBOM Tool is Microsoft's command-line generator and validator for SPDX-compatible
+      software bills of materials. It scans build outputs and component source paths,
+      then writes a manifest beneath the build drop or a selected manifest directory.
+  timeline:
+    - '2020s: Microsoft released SBOM Tool as an open-source, cross-platform SBOM generator.'
+    - >
+      Later releases: The project expanded its documented formats from SPDX 2.2 to
+      include SPDX 3.0.
+    - >
+      Current era: Official binaries, package-manager installation, API use, validation,
+      and CI/CD integration are documented.
+  usage:
+    - >
+      A typical generation run identifies a build-output directory, the source or
+      component directory, and package metadata. The generated manifest normally appears
+      under an `_manifest` directory; validation mode checks an artifact against an
+      existing manifest. No persistent user configuration or credentials file is
+      prescribed by the official CLI documentation.
+related-packages:
+  - id: brew:syft
+    reason: >
+      Choose Syft when SBOM generation must cover container images and filesystems or
+      emit CycloneDX as well as SPDX; SBOM Tool is centered on build artifacts and
+      Microsoft's SPDX workflow.
+    rel: alternative
+    sources:
+      - https://github.com/microsoft/sbom-tool/blob/main/README.md
+      - https://github.com/anchore/syft#readme
+  - id: brew:sbomqs
+    reason: >
+      Run sbomqs after SBOM Tool when the generated SPDX document needs an additional
+      quality and compliance assessment.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/microsoft/sbom-tool/blob/main/README.md
+      - https://github.com/interlynk-io/sbomqs/blob/main/docs/getting-started.md
 tags:
   - cli
   - compliance
@@ -54,12 +99,10 @@ provenance:
       source_facts.repo is the official Microsoft GitHub project; README is the primary
       official documentation surface
   history-sources:
-    - >
-      https://devblogs.microsoft.com/engineering-at-microsoft/generating-software-bills-of-materials-sboms-with-spdx-at-microsoft/
-    - >
-      https://devblogs.microsoft.com/engineering-at-microsoft/microsoft-open-sources-software-bill-of-materials-sbom-generation-tool/
-    - https://github.com/microsoft/sbom-tool
-    - https://formulae.brew.sh/formula/sbom-tool
+    - https://github.com/microsoft/sbom-tool/blob/main/README.md
+    - https://github.com/microsoft/sbom-tool/blob/main/docs/sbom-tool-cli-reference.md
+    - https://github.com/microsoft/sbom-tool/blob/main/docs/setting-up-github-actions.md
+    - https://github.com/microsoft/sbom-tool/releases
   repo-sources:
     - source_facts.repo already provided; per instructions repo returned as null
   tags-sources:

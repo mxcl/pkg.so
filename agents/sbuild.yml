@@ -8,24 +8,83 @@ config-file-location:
     - SBuild.scala
 credentials-file-location: null
 history:
-  - >
-    SBuild is a Scala-based build system for JVM-oriented projects, with both the tool
-    and its build files written in Scala. Its public site presents it as a 'magic-free'
-    build tool, and the reference manual centers the command-line executable `sbuild`
-    plus `SBuild.scala` build files rather than a separate declarative format.
-  - >
-    The project appeared during the period when Scala users were experimenting with
-    stronger typed build definitions beyond Ant and Maven conventions. SBuild 0.4 added
-    target caching in 2013, and Homebrew packages version 0.7.7 as a Scala-based build
-    system with an OpenJDK dependency. Its adoption appears modest beside sbt: it is
-    best read as a niche JVM/Scala build-tool experiment rather than a dominant
-    ecosystem default.
-  - >
-    Practitioners who choose SBuild write build logic directly in Scala and invoke named
-    targets through the `sbuild` CLI. The package name has a distribution-context
-    wrinkle: outside Homebrew, `sbuild` is also associated with Debian's source-package
-    build tooling, so package indexes can conflate unrelated ecosystems. In this record,
-    the relevant package is the Scala SBuild tool from sbuild.org.
+  adoption-history:
+    - >
+      SBuild developed an ecosystem of plugins for Java and Scala compilation, Ant
+      tasks, Eclipse Aether dependency resolution, Eclipse integration, Jenkins, JBake,
+      and other JVM-oriented workflows. Its adoption remained specialized compared with
+      the larger Maven, Gradle, and sbt communities.
+    - >
+      The official GitHub organization now presents the main source repository as an
+      archive, making SBuild chiefly relevant to maintaining existing builds and
+      understanding an alternative Scala-scripted build design.
+  package-nerd-significance:
+    - >
+      SBuild is a compact example of a dependency-driven JVM build system whose build
+      description is ordinary compiled Scala. Its emphasis on a single explicit
+      buildfile, parallel target execution, change detection, and isolated plugins
+      offers a distinctive contrast to Maven conventions and sbt's scoped settings
+      model.
+  project-history:
+    - >
+      Tobias Roeser and ToToTec developed SBuild as a fast, flexible build tool aimed
+      primarily at JVM projects. The official news archive records its first public
+      release in July 2012.
+    - >
+      The project switched from Subversion to Git in November 2013 and moved its
+      repositories and issue tracking to GitHub. The 0.7 line introduced and refined a
+      plugin system, while maintenance releases continued through 2014.
+  related-projects:
+    - >
+      Scala is both SBuild's implementation language and the language used for
+      `SBuild.scala` buildfiles.
+    - Ant tasks and Eclipse Aether could be integrated through SBuild's plugin system.
+    - Dedicated Eclipse and Jenkins integrations were published by the project.
+  sources:
+    - https://github.com/SBuild-org/sbuild
+    - https://sbuild.org/
+    - https://sbuild.org/doc/sbuild/0.7.7/
+    - https://sbuild.org/news/
+    - https://sbuild.org/releases/
+  summary:
+    - >
+      SBuild is a dependency-driven, Scala-based build system aimed mainly at JVM
+      projects. It compiles an explicit `SBuild.scala` buildfile, executes only the
+      requested targets and their dependencies, and uses change detection and parallel
+      execution to avoid unnecessary work.
+  timeline:
+    - '2012-07-29: First public release.'
+    - '2013-11: The source repository moved from Subversion to Git.'
+    - '2013-12: SBuild repositories moved to GitHub and the 0.7 plugin system arrived.'
+    - '2014-12-17: SBuild 0.7.7 was announced.'
+    - '2025: The owner archived the main GitHub source repository.'
+  usage:
+    - >
+      A project normally keeps its build logic in `SBuild.scala`; `sbuild --create-stub`
+      creates a starter file, and target names are passed on the command line. An
+      alternate buildfile can be selected with `--buildfile` or `-f`.
+    - >
+      User-wide parallel-job settings may be placed in `~/.sbuildrc`. The tool compiles
+      a changed build script before executing its dependency graph and reuses the
+      compiled script on subsequent runs.
+related-packages:
+  - id: brew:sbt
+    reason: >
+      Choose sbt for an actively documented Scala and Java build ecosystem with
+      dependency management and interactive tasks; choose SBuild when maintaining its
+      explicit single-Scala-buildfile workflow.
+    rel: alternative
+    sources:
+      - https://sbuild.org/
+      - https://www.scala-sbt.org/2.x/docs/en/
+  - id: brew:mill
+    reason: >
+      Choose Mill for a modern Scala-scripted JVM build with explicit cached tasks when
+      migrating away from an archived SBuild project.
+    rel: alternative
+    sources:
+      - https://github.com/SBuild-org/sbuild
+      - https://mill-build.org/mill/index.html
 tags:
   - automation
   - build-system
@@ -50,10 +109,11 @@ provenance:
       source_facts.homepage is the official project site and best available
       documentation surface in the supplied official fields
   history-sources:
+    - https://github.com/SBuild-org/sbuild
     - https://sbuild.org/
     - https://sbuild.org/doc/sbuild/0.7.7/
-    - https://sbuild.org/news/2013/02/23/Target-caching-in-SBuild-0.4.html
-    - https://formulae.brew.sh/formula/sbuild
+    - https://sbuild.org/news/
+    - https://sbuild.org/releases/
   repo-sources:
     - >
       source_facts.repo is empty; source_facts.source-archive is served from the
@@ -69,6 +129,6 @@ category-path:
   - scala
 display-name-confidence: high
 docs-confidence: medium
-history-confidence: medium
+history-confidence: high
 repo-confidence: medium
 tags-confidence: high

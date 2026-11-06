@@ -8,25 +8,81 @@ config-file-location:
   unix: '*.sby'
 credentials-file-location: null
 history:
-  - >
-    SymbiYosys, installed as the `sby` command, is the front-end driver for Yosys-based
-    formal hardware verification flows. The project is licensed under ISC with copyright
-    attributed to Claire Xenia Wolf in 2016, placing it in the open-source EDA wave
-    around Yosys and SAT/SMT-backed verification of Verilog designs.
-  - >
-    Its ecosystem role is orchestration rather than synthesis. A `.sby` file declares
-    tasks, options, engines, scripts, and files; `sby` then runs bounded model checks,
-    unbounded safety proofs, liveness proofs, or cover checks using Yosys and solver
-    backends. That gives hardware engineers a reproducible command-line wrapper around
-    formal jobs that would otherwise require hand-written solver and Yosys invocations.
-  - >
-    Practitioners use SymbiYosys to keep verification recipes next to HDL sources, run
-    multiple task variants from one file, and rerun failing proofs while iterating on
-    assertions. The documentation's FIFO walkthrough shows the common workflow: write
-    SystemVerilog/Verilog properties, define tasks such as bounded checking or cover
-    mode, run `sby fifo.sby`, and inspect counterexamples when assertions fail.
-    Packaging through Homebrew, Nix, FreeBSD ports, and source installs makes it part of
-    a portable open EDA toolchain.
+  adoption-history:
+    - >
+      SymbiYosys became part of YosysHQ's broader open hardware toolchain and is
+      distributed in both the free OSS CAD Suite and the commercial Tabby CAD Suite.
+      Those suites bundle SBY with Yosys and supported solver dependencies.
+  package-nerd-significance:
+    - >
+      SBY provides the orchestration layer that turns Yosys, formal engines, and SAT/SMT
+      solvers into repeatable project-level verification jobs. Its text-based `.sby`
+      format makes solver selection, source preparation, proof modes, task matrices, and
+      output directories inspectable and suitable for version control.
+  project-history:
+    - >
+      SymbiYosys originated in the Yosys ecosystem as a front end for formal hardware
+      verification; its license notice dates the project to 2016. It subsequently moved
+      under YosysHQ stewardship and gained a dedicated manual, application notes,
+      autotuning support, and distribution through YosysHQ's CAD suites.
+  related-projects:
+    - Yosys reads and transforms the hardware design before the selected formal engine runs.
+    - >
+      SBY can drive multiple engines and solvers, including `smtbmc`, ABC, AIGER tools,
+      BTOR-based engines, Z3, and Yices.
+    - >
+      OSS CAD Suite and Tabby CAD Suite distribute SBY together with its surrounding
+      toolchain.
+  sources:
+    - https://github.com/YosysHQ/sby
+    - https://github.com/YosysHQ/sby/blob/main/COPYING
+    - https://yosyshq.readthedocs.io/projects/sby/en/latest/
+    - https://yosyshq.readthedocs.io/projects/sby/en/latest/reference.html
+  summary:
+    - >
+      SymbiYosys, invoked as `sby`, is YosysHQ's front-end driver for Yosys-based formal
+      hardware verification. It supports bounded and unbounded safety checks, cover-test
+      generation, and liveness verification.
+  timeline:
+    - "2016: The project's license notice dates SymbiYosys to this year."
+    - "2020s: SBY became a documented component of YosysHQ's OSS CAD Suite and Tabby CAD Suite."
+    - >
+      Current era: YosysHQ maintains dedicated usage, file-format, engine, autotuning,
+      and application-note documentation.
+  usage:
+    - >
+      Users describe one or more verification tasks in a `.sby` file, selecting modes,
+      engines, Yosys scripts, and input files. Running `sby design.sby` executes the
+      default tasks, while task names select subsets and command-line flags control work
+      directories and setup.
+    - >
+      SBY can also accept a directory containing `config.sby`. No credentials file is
+      required by the documented local verification workflow.
+related-packages:
+  - id: brew:yosys
+    reason: >
+      Yosys is the synthesis and design-transformation engine beneath SBY's documented
+      formal-verification flows, so it is the primary companion tool.
+    rel: adjacent_workflow
+    sources:
+      - https://yosyshq.readthedocs.io/projects/sby/en/latest/
+      - https://github.com/YosysHQ/yosys
+  - id: brew:yices2
+    reason: >
+      Use Yices 2 as an SMT solver in SBY workflows that select the documented `smtbmc`
+      engine; the SBY installation guide lists it as a supported component.
+    rel: adjacent_workflow
+    sources:
+      - https://yosyshq.readthedocs.io/projects/sby/en/latest/
+      - https://yices.csl.sri.com/yices2-documentation.html
+  - id: brew:z3
+    reason: >
+      Use Z3 as another solver backend for SBY's documented `smtbmc` engine when its SMT
+      capabilities suit the proof workload.
+    rel: adjacent_workflow
+    sources:
+      - https://yosyshq.readthedocs.io/projects/sby/en/latest/reference.html
+      - https://microsoft.github.io/z3guide/
 category: developer-tools
 package-manager:
   brew: sby
