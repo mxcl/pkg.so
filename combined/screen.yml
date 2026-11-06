@@ -12,38 +12,91 @@ config-file-location:
     - ~/.screenrc
 credentials-file-location: null
 history:
-  - >
-    GNU Screen is one of the classic Unix terminal multiplexers. It originated in the
-    late 1980s work of Oliver Laumann and Carsten Bormann, with the manual and man page
-    crediting Laumann as the original creator and later maintenance by Wayne Davison,
-    Juergen Weigert, Michael Schroeder, Micah Cowan, Sadrul Habib Chowdhury, Amadeusz
-    Slawinski, Alexander Naumov, and the GNU Project. Its basic model is older than
-    tabbed terminal emulators: one physical terminal can host many virtual terminals,
-    each with VT100/ANSI emulation and independent programs.
-  - >
-    Screen's signature adoption driver was detach and reattach. Programs running inside
-    a screen session continue after the controlling terminal disappears, so SSH users,
-    dial-up users, system administrators, and long-running build or batch-job workflows
-    could survive network drops and move between terminals. The tool also accumulated
-    scrollback, copy/paste, session sharing, split windows, logging, command bindings,
-    and `.screenrc` customization, which made it both a survival tool and a lightweight
-    text-mode window manager.
-  - >
-    By the 2000s, Screen was standard infrastructure on Unix-like servers and appeared
-    in distribution base repositories, shell tutorials, operations runbooks, and HPC
-    habits. tmux later became a common alternative, but Screen retained value because it
-    was already packaged almost everywhere and because many systems had it installed
-    before tmux was available. The Homebrew package follows the same distribution
-    pattern as Alpine, Debian, Fedora, MacPorts, Nix, Arch, Ubuntu, and openSUSE
-    packages.
-  - >
-    Upstream development had long quiet periods, followed by renewed maintainership and
-    release activity. The 4.2.0 announcement in April 2014 represented a visible restart
-    of maintenance, and GNU Screen 5.0.0 was announced on August 29, 2024 with changes
-    such as authentication updates, multi-window input commands, and truecolor controls.
-    Practitioners still use `screen -S name`, `screen -r`, logging, shared sessions, and
-    `.screenrc` bindings for remote administration, serial-console work, resilient
-    shells, and keeping terminal jobs independent of a single login.
+  adoption-history:
+    - >
+      Screen's detach-and-reattach model became especially valuable to dial-up users,
+      remote administrators, SSH users, serial-console operators, and people running
+      long-lived builds or batch jobs. A program inside a detached session continues
+      running when its controlling terminal disappears.
+    - >
+      By the 2000s, Screen was common infrastructure in Unix-like distribution
+      repositories, server runbooks, and high-performance-computing workflows. The input
+      records packages across Alpine, Homebrew, Debian, Fedora, MacPorts, Nix, Arch
+      Linux, Ubuntu, and openSUSE.
+  package-nerd-significance:
+    - >
+      GNU Screen is one of the foundational terminal-multiplexer packages. It made
+      persistent remote shells a portable user-space capability long before tabbed
+      terminal emulators and modern remote-development systems became commonplace.
+    - >
+      It remains relevant because it is mature, scriptable, broadly packaged, and often
+      already available on conservative or remote systems. Its `.screenrc` conventions
+      also represent an early and durable part of Unix dotfile culture.
+  project-history:
+    - >
+      GNU Screen originated in Oliver Laumann's late-1980s work and evolved through
+      contributions and maintenance by Wayne Davison, Juergen Weigert, Michael
+      Schroeder, Micah Cowan, Sadrul Habib Chowdhury, Amadeusz Slawinski, Alexander
+      Naumov, and others. The official manual describes its roots as a merge of Wayne
+      Davison's customized 2.3PR7 and enhancements to Laumann's 2.0.
+    - >
+      Its core abstraction is a set of virtual terminals hosted behind one physical
+      terminal. Over time Screen added detach and reattach, scrollback, copy and paste,
+      logging, multiuser session sharing, split regions, customizable command bindings,
+      and VT100/ANSI emulation.
+  related-projects:
+    - >
+      tmux is the principal modern alternative, using a client-server model with
+      sessions, windows, and panes.
+    - >
+      Byobu can wrap GNU Screen or tmux with function-key bindings, status
+      notifications, profile management, and a configuration interface.
+  sources:
+    - https://ftp.gnu.org/gnu/screen/
+    - https://www.gnu.org/software/screen/
+    - https://www.gnu.org/software/screen/manual/screen.html
+    - source_facts.package-manager
+  summary:
+    - >
+      GNU Screen is a classic Unix terminal multiplexer and VT100/ANSI terminal emulator
+      that keeps terminal programs running across detachments and connection loss.
+  timeline:
+    - 'Late 1980s: Oliver Laumann created the early Screen versions.'
+    - >
+      1990s–2000s: Detachable sessions became a standard remote-administration and
+      long-running-job workflow on Unix-like systems.
+    - >
+      2014: The GNU archive records the 4.2 release line after a long period of quieter
+      maintenance.
+    - '2024: GNU Screen 5.0.0 began a new major release line.'
+  usage:
+    - >
+      Users commonly start a named session with `screen -S name`, detach it, and later
+      reconnect with `screen -r`. Additional commands create virtual terminals, switch
+      windows, split the display, copy scrollback, enable logging, or share a session.
+    - >
+      System-wide and per-user initialization files define bindings, startup programs,
+      terminal behavior, logging, status lines, and other defaults. Environment
+      variables can override the normal screenrc locations.
+related-packages:
+  - id: brew:tmux
+    reason: >
+      Choose tmux for a modern client-server multiplexer centered on sessions, windows,
+      and panes; choose Screen when its long-established commands, configuration, or
+      presence on older systems matters.
+    rel: alternative
+    sources:
+      - https://www.gnu.org/software/screen/
+      - https://github.com/tmux/tmux/wiki
+  - id: brew:byobu
+    reason: >
+      Byobu can run on top of GNU Screen and adds function-key shortcuts, status
+      notifications, profile management, split layouts, and an interactive configuration
+      layer.
+    rel: adjacent_workflow
+    sources:
+      - https://byobu.org/
+      - https://www.gnu.org/software/screen/
 category: system
 package-manager:
   apk: screen

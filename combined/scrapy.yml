@@ -15,35 +15,72 @@ config-file-location:
     - scrapy.cfg
 credentials-file-location: null
 history:
-  - >
-    Scrapy began inside Mydeco, a London furniture aggregation startup that needed
-    repeatable web data collection at a scale that ad hoc Python scripts could not
-    sustain. Shane Evans' team had built core crawling pieces for Mydeco, and Pablo
-    Hoffman of Insophia helped turn that internal framework into a reusable open source
-    project. Zyte's retrospective records that the name combines "Scrape" and "Python"
-    and that the project was released under the BSD license in August 2008.
-  - >
-    The framework's early technical identity came from treating scraping as a structured
-    application rather than a pile of scripts. Scrapy wrapped asynchronous crawling,
-    request scheduling, downloader middleware, spiders, item pipelines, XPath/CSS
-    selectors, and export feeds into one Python framework. Its documentation describes
-    it as usable not only for scraping pages, but also for data mining, information
-    processing, historical archival, API extraction, and general-purpose crawling.
-  - >
-    Scrapinghub, later renamed Zyte, became the corporate steward in 2011 and built
-    hosted and commercial services around the same ecosystem. Scrapy 1.0.0 arrived on
-    June 19, 2015, marking a stability milestone after years of production use. Scrapy
-    2.0.0 on March 3, 2020 removed Python 2 support and added partial coroutine syntax
-    plus experimental asyncio support, allowing the Twisted-based crawler to fit better
-    into newer Python async code.
-  - >
-    Scrapy's adoption is strongest among Python developers building maintainable
-    crawlers, price and catalog monitors, research datasets, journalism and archival
-    crawlers, and large extraction pipelines. Practitioners usually define spiders for
-    site behavior, keep parsing logic close to callbacks, use middleware for
-    throttling/auth/proxies, and feed results through item pipelines or exporters.
-    Distribution through PyPI, conda-forge, Homebrew, and Linux packages made it a
-    standard installable framework rather than a copy-pasted scraping recipe.
+  adoption-history:
+    - >
+      Scrapy became a reusable framework rather than merely a page-download utility by
+      combining asynchronous scheduling, selectors, spiders, middleware, pipelines, feed
+      exporters, throttling, caching, and session handling behind a stable extension
+      model.
+    - >
+      Its distribution through Python packaging and operating-system repositories made
+      the `scrapy` command available both to application developers and to
+      shell-oriented data workflows. A plugin ecosystem grew around download handlers,
+      browser automation, storage backends, monitoring, and deployment.
+  package-nerd-significance:
+    - >
+      Scrapy is a defining package in the Python web-extraction ecosystem because it
+      provides an entire crawl engine rather than only an HTTP client or HTML parser.
+      Installing it brings a composable runtime for scheduling, retries, throttling,
+      extraction, transformation, and export.
+    - >
+      Its layered settings and project-local `scrapy.cfg` convention make Scrapy
+      projects friendly to reproducible automation while still allowing machine-wide and
+      per-user defaults.
+  project-history:
+    - >
+      Scrapy's official documentation describes it as an application framework for
+      crawling websites and extracting structured data. Although created for web
+      scraping, its model also supports API extraction and general-purpose crawling.
+    - >
+      The 0.x series established spiders, selectors, asynchronous crawling, middleware,
+      pipelines, and feed export. Scrapy 1.0, released in 2015, marked an API-stability
+      milestone and declared subsequent releases production-ready. Later development
+      added broader coroutine and asyncio interoperability while retaining the
+      framework's extension architecture.
+  related-projects:
+    - Twisted historically supplied Scrapy's asynchronous networking foundation.
+    - >
+      Scrapyd provides a service-oriented deployment and scheduling workflow for Scrapy
+      projects, while third-party extensions add browser rendering and specialized
+      storage or monitoring.
+  sources:
+    - https://docs.scrapy.org/en/latest/intro/overview.html
+    - https://docs.scrapy.org/en/latest/news.html
+    - https://docs.scrapy.org/en/latest/topics/commands.html
+    - https://github.com/scrapy/scrapy/blob/master/docs/versioning.rst
+    - source_facts.package-manager
+  summary:
+    - >
+      Scrapy is a Python application framework for asynchronous website crawling and
+      structured-data extraction.
+  timeline:
+    - >
+      0.x era: Scrapy established its spider, selector, scheduler, middleware, pipeline,
+      and feed-export model.
+    - "2015: Scrapy 1.0 was released as the project's API-stability milestone."
+    - >
+      Later development: Coroutine and asyncio interoperability expanded while the
+      established extension interfaces remained central.
+  usage:
+    - >
+      A small job can be run from a single spider file with `scrapy runspider`; larger
+      projects use `scrapy startproject`, project settings, named spiders, pipelines,
+      and middleware.
+    - >
+      Crawls can follow links asynchronously, control concurrency and download delays,
+      respect robots policies, maintain cookies and sessions, export JSON, CSV, or XML
+      feeds, and store output locally or through supported storage backends.
+related-packages: []
 category: data
 package-manager:
   brew: scrapy

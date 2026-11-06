@@ -6,23 +6,91 @@ docs:
   - https://github.com/nccgroup/ScoutSuite/wiki
   - https://github.com/nccgroup/ScoutSuite#readme
 config-file-location: null
-credentials-file-location: null
+credentials-file-location:
+  unix:
+    - ~/.aws/credentials
+    - ~/.aws/config
+    - ~/.aws/cli/cache/
 history:
-  - >
-    Scout Suite is NCC Group's open source cloud-security auditing tool, developed for
-    consultant and auditor workflows rather than continuous-agent monitoring. Its README
-    frames the tool as a way to collect cloud-provider configuration through APIs,
-    highlight risk areas, and produce a point-in-time security-oriented view that can be
-    inspected offline. That design made it useful for penetration tests, cloud
-    configuration reviews, and evidence-gathering where teams need a portable HTML
-    report rather than another hosted console.
-  - >
-    The project succeeded AWS-focused Scout2: older Scout Suite package metadata points
-    users to the final Scout2 release and says further fixes would land in Scout Suite.
-    The rewrite broadened the model from AWS-only assessment into a multi-cloud tool
-    covering AWS, Azure, Google Cloud Platform, and alpha support for additional
-    providers and Kubernetes. Packaging on PyPI, Homebrew, MacPorts, and Nix reflects
-    its role as a Python CLI run from an assessor's workstation or automation host.
+  adoption-history:
+    - >
+      Scout Suite developed from a cloud-account auditing utility into a multi-cloud
+      assessment tool. Its official provider list covers AWS, Azure, Google Cloud,
+      Alibaba Cloud, Oracle Cloud Infrastructure, Kubernetes, and DigitalOcean, with
+      maturity varying by provider.
+    - >
+      Package-manager distribution and a Docker workflow make the tool usable outside a
+      Python development environment, while provider-CLI integration lets auditors reuse
+      credentials already configured for cloud administration.
+  package-nerd-significance:
+    - >
+      Scout Suite packages a broad collection of cloud API inventory and security checks
+      into a locally runnable auditing tool. It is particularly useful for point-in-time
+      reviews where an auditor wants a navigable report without granting a continuously
+      running service access to the environment.
+    - >
+      Its reliance on existing provider SDK and CLI authentication is operationally
+      important: package installation supplies the scanner, but credential lifecycle and
+      permissions remain with the cloud provider's established tooling.
+  project-history:
+    - >
+      NCC Group describes Scout Suite as an open-source tool designed by security
+      consultants and auditors to assess cloud security posture. It gathers
+      configuration data through provider APIs, highlights risk areas, and generates a
+      report for offline inspection.
+    - >
+      The project expanded from provider-specific cloud auditing into a common
+      multi-cloud interface, adding provider authentication strategies, rulesets,
+      exceptions, compliance support, report export, and automation-oriented utilities.
+  related-projects:
+    - >
+      Cloud-provider CLIs and SDK credential chains supply the authentication context
+      used by many Scout Suite workflows.
+    - >
+      Prowler is another open-source cloud security assessment platform, with CLI and
+      self-hosted interfaces and a broader current set of officially listed cloud, SaaS,
+      infrastructure-as-code, Kubernetes, and container providers.
+  sources:
+    - https://github.com/nccgroup/ScoutSuite
+    - https://github.com/nccgroup/ScoutSuite/wiki
+    - https://github.com/nccgroup/ScoutSuite/wiki/Amazon-Web-Services
+    - https://github.com/nccgroup/ScoutSuite/wiki/Azure
+    - source_facts.package-manager
+  summary:
+    - >
+      Scout Suite is NCC Group's open-source multi-cloud security-auditing tool for
+      collecting cloud configuration, identifying risk areas, and producing
+      point-in-time reports.
+  timeline:
+    - >
+      Early project: Scout Suite established API-driven cloud configuration collection
+      and offline HTML reporting.
+    - >
+      Later development: Provider coverage and authentication methods expanded beyond
+      AWS to multiple public clouds and Kubernetes.
+    - >
+      Current workflow: The project supports interactive auditing, report export, custom
+      rules and exceptions, and automation helpers.
+  usage:
+    - >
+      Users run `scout` with a provider name and an appropriate authentication mode.
+      Scout Suite calls provider APIs, evaluates the collected configuration, and
+      generates a local HTML report containing findings and account structure.
+    - >
+      AWS workflows can reuse SDK profiles in `~/.aws/credentials` and role
+      configuration in `~/.aws/config`; Azure and GCP workflows may instead use provider
+      CLIs, browser authentication, managed identities, or explicitly supplied
+      service-account files.
+related-packages:
+  - id: brew:prowler
+    reason: >
+      Choose Prowler when you need its larger current provider matrix, compliance-check
+      catalog, remediation guidance, or self-hosted web application; choose Scout Suite
+      for its point-in-time, locally generated cloud-configuration report workflow.
+    rel: alternative
+    sources:
+      - https://github.com/nccgroup/ScoutSuite
+      - https://docs.prowler.com/introduction
 category: security
 package-manager:
   brew: scoutsuite

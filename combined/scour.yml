@@ -7,20 +7,68 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Scour is a Python SVG optimizer and cleaner that grew out of the early web-SVG
-    tooling ecosystem. The project documentation credits Jeff "codedread" Schiller and
-    Louis Simard with the original 2010 development, with later maintenance moving
-    through GitLab and then the scour-project GitHub organization. Its niche is
-    deliberately practical: take SVG output from editors such as Inkscape or Illustrator
-    and remove redundant metadata, structure, comments, IDs, and formatting while
-    preserving visual rendering.
-  - >
-    Practitioners use Scour as a command-line post-processor in asset pipelines, release
-    builds, icon preparation, and web publishing workflows where plain SVG or compressed
-    SVGZ size matters. Its distribution reflects that utility-tool role: it is published
-    on PyPI, exposed as the `scour` executable, and packaged by Homebrew, Debian/Ubuntu,
-    Arch, Nix, and openSUSE-derived package sets.
+  adoption-history:
+    - >
+      Scour has been distributed through Python packaging and several operating-system
+      package managers. The input records packages for Homebrew, Debian, Ubuntu, Nix,
+      Arch Linux, and openSUSE, making it available both as a Python module and a
+      conventional command-line utility.
+  package-nerd-significance:
+    - >
+      Scour is useful when a Python-native, scriptable SVG optimizer is preferable to
+      the Node.js-centered SVG optimization ecosystem. Its standard-input and
+      standard-output support also makes it suitable for build pipelines and shell
+      composition.
+  project-history:
+    - >
+      Scour is an Apache-licensed SVG optimizer and cleaner originally developed by Jeff
+      Schiller and Louis Simard. It removes editor metadata and redundant SVG structure
+      while aiming to preserve the rendered result.
+    - >
+      The project was repackaged as a Python module and moved to GitHub during the 0.26
+      release cycle. Subsequent development expanded Python compatibility, deterministic
+      output, path optimization, identifier handling, and configurable levels of
+      aggressive cleaning.
+  related-projects:
+    - >
+      Scour has historically been usable as an Inkscape extension, while also operating
+      independently through its command-line and Python interfaces.
+    - >
+      SVGO addresses the same SVG optimization problem through a Node.js library, CLI,
+      and plugin architecture.
+  sources:
+    - https://github.com/scour-project/scour
+    - https://github.com/scour-project/scour/blob/master/HISTORY.md
+    - source_facts.package-manager
+  summary:
+    - >
+      Scour is a Python-based command-line tool and library for reducing SVG file size
+      by removing redundant data and optimizing document structure.
+  timeline:
+    - >
+      2009: The official history records early public 0.x releases and
+      Inkscape-extension work.
+    - '2013: Scour was repackaged as a Python module and development moved to GitHub.'
+    - >
+      2015–2017: Development added Python 3 support, deterministic output, stronger path
+      optimization, and additional cleaning controls.
+  usage:
+    - >
+      The basic workflow is `scour -i input.svg -o output.svg`; files may also be passed
+      positionally or streamed through standard input and output.
+    - >
+      Users can choose conservative optimization or enable more aggressive operations
+      such as view-box creation, metadata and comment removal, identifier shortening,
+      precision reduction, and SVGZ output.
+related-packages:
+  - id: brew:svgo
+    reason: >
+      Choose SVGO when a Node.js library, JavaScript configuration, and plugin-based
+      optimizer fit the build stack better than Scour's Python API and CLI.
+    rel: alternative
+    sources:
+      - https://github.com/scour-project/scour
+      - https://github.com/svg/svgo/blob/main/README.md
 category: media
 package-manager:
   brew: scour
