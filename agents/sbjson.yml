@@ -6,27 +6,75 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    SBJson is Stig Brautaset's Objective-C JSON parser/generator, begun in 2007 under
-    the older JSON Framework name before adopting the SBJson branding. It filled an
-    important Cocoa-era gap before JSON support was a standard part of Apple's developer
-    stack: Mac and iPhone developers could embed a small BSD-licensed Objective-C
-    library and convert JSON into Foundation objects without bringing in a larger
-    web-service framework.
-  - >
-    The package's distinguishing feature became streaming and chunk-based parsing.
-    Version 3 documentation described parsing documents split across multiple NSData
-    chunks, and the later SBJson 5 line is organized around feeding UTF-8 chunks to a
-    parser that emits each root document, array, or top-level array element. That made
-    it useful for slow network responses and large JSON documents where practitioners
-    wanted lower apparent latency or less memory pressure than full-buffer parsing.
-  - >
-    SBJson moved through Cocoa distribution channels as the ecosystem changed: manual
-    source embedding and framework linking in early iOS/Mac projects, CocoaPods podspecs
-    for dependency-managed apps, Carthage compatibility, and a Homebrew command-line
-    package exposing `sbjson` as a parser/reformatter. The library's package-nerd appeal
-    is less about a CLI and more about a long-lived Objective-C implementation whose
-    major-versioned symbols let multiple SBJson generations coexist in one application.
+  adoption-history:
+    - >
+      SBJson was adopted in Cocoa projects through manual source inclusion and later
+      through CocoaPods and Carthage. Its official installation guidance prefers
+      CocoaPods while retaining instructions for Carthage and source embedding.
+    - >
+      The Homebrew package exposes the project's `sbjson` command-line parser and
+      reformatter, extending a library primarily known in Objective-C application
+      development into shell workflows.
+  package-nerd-significance:
+    - >
+      SBJson is notable for stream- and chunk-oriented parsing: applications can begin
+      handling JSON before an entire network response or large document is buffered.
+    - >
+      Its major-versioned public symbols allow several SBJson generations to coexist in
+      one application, a deliberate compatibility strategy that is unusual and useful
+      when maintaining older Cocoa dependency graphs.
+  project-history:
+    - >
+      SBJson developed as a strict Objective-C JSON parser and generator. Its current
+      fifth-generation design centers on feeding UTF-8 chunks to parser callbacks and on
+      incremental handling of root documents or top-level array entries.
+    - >
+      The project adopted semantic versioning and deliberately reserves incompatible API
+      changes for major releases. The official repository maintains both the Objective-C
+      framework and an `sbjson` command-line utility.
+  related-projects:
+    - >
+      CocoaPods and Carthage are documented distribution methods for embedding SBJson in
+      Apple-platform applications.
+    - >
+      The official repository includes example projects for chunked delivery and JSON
+      reformatting.
+  sources:
+    - https://github.com/SBJson/SBJson
+    - https://github.com/SBJson/SBJson#readme
+    - https://github.com/SBJson/SBJson/releases
+  summary:
+    - >
+      SBJson is a strict Objective-C JSON parser and generator whose defining feature is
+      incremental, chunk-based parsing; its package also supplies the `sbjson` CLI for
+      parsing and reformatting JSON.
+  timeline:
+    - >
+      Early project generations: SBJson is distributed as an embeddable Objective-C JSON
+      framework.
+    - 'Later ecosystem: CocoaPods and Carthage become documented installation routes.'
+    - >
+      SBJson 5 era: The API emphasizes chunk-based parsing, major-versioned symbols, and
+      an accompanying reformatter CLI.
+  usage:
+    - >
+      Objective-C applications feed UTF-8 data chunks to SBJson parser objects and
+      receive complete documents or array entries through callbacks, reducing buffering
+      and apparent latency for large or streamed inputs.
+    - >
+      At the command line, `sbjson` reads files or standard input and can validate,
+      reformat, sort keys, accept multiple root documents, unwrap top-level arrays, and
+      adjust nesting depth.
+related-packages:
+  - id: brew:jq
+    reason: >
+      Choose jq when you need a general JSON query and transformation language in shell
+      pipelines; choose `sbjson` for strict validation and straightforward reformatting
+      backed by SBJson's parser behavior.
+    rel: alternative
+    sources:
+      - https://github.com/SBJson/SBJson#readme
+      - https://jqlang.org/manual/
 tags:
   - cli
   - json
@@ -51,14 +99,9 @@ provenance:
       source_facts.repo is the official GitHub project; README is the primary official
       documentation surface
   history-sources:
-    - https://www.brautaset.org/about.html
-    - https://sbjson.org/news.html
-    - https://sbjson.org/api/3.0/
-    - https://cocoapods.org/pods/SBJson
-    - >
-      https://github.com/CocoaPods/Specs/blob/master/Specs/a/8/5/SBJson/5.0.3/SBJson.podspec.json
+    - https://github.com/SBJson/SBJson
+    - https://github.com/SBJson/SBJson#readme
     - https://github.com/SBJson/SBJson/releases
-    - https://formulae.brew.sh/formula/sbjson
   repo-sources:
     - source_facts.repo already provided; per instructions repo returned as null
   tags-sources:
@@ -72,6 +115,6 @@ category-path:
   - json
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high

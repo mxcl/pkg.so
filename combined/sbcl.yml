@@ -11,38 +11,112 @@ config-file-location:
     - ~/.sbclrc
 credentials-file-location: null
 history:
-  - >
-    Steel Bank Common Lisp is a high-performance implementation of ANSI Common Lisp with
-    a native compiler, runtime, debugger, statistical profiler, code coverage tooling,
-    and extensions around the standard language. Its own history page traces most of its
-    code to CMU CL, the Carnegie Mellon University Common Lisp implementation.
-  - >
-    SBCL forked from the main CMUCL branch in December 1999. The fork emphasized
-    maintainability and reproducible bootstrapping: a built SBCL system should
-    correspond to its source in a controlled way, and developers should be able to make
-    deep changes without being trapped by opaque build artifacts. The name preserves the
-    CMUCL lineage by alluding to Andrew Carnegie's steel fortune and Andrew Mellon's
-    banking fortune.
-  - >
-    Although SBCL and CMUCL shared many fundamentals, including compiler architecture
-    and runtime support ideas, SBCL deliberately removed some older CMUCL complexity and
-    non-ANSI special cases. That made it attractive as a serious open-source Common Lisp
-    for people who wanted native-code performance, threads on several platforms,
-    portable source builds, and a permissive licensing mix inherited from CMUCL: largely
-    public domain code with BSD-style terms for some subsystems.
-  - >
-    SBCL became a default choice in the Common Lisp ecosystem because it combines fast
-    compiled code with the interactive workflow Lisp users expect. A common development
-    setup runs SBCL under Emacs through SLIME or SLY, loads systems through ASDF, pulls
-    libraries through Quicklisp or another Lisp dependency manager, and iterates at a
-    REPL while compiling individual functions or files.
-  - >
-    For delivery, SBCL is also used to build scripts, services, and command-line
-    applications. Its `sb-ext:save-lisp-and-die` facility can write a core image or
-    standalone executable containing both the saved Lisp image and the SBCL runtime,
-    which gives Common Lisp projects a deployment path beyond starting a raw REPL.
-    Package managers distribute SBCL widely under the `sbcl` executable; Homebrew builds
-    it with ECL as a build dependency and ships bottles for macOS and Linux.
+  adoption-history:
+    - >
+      SBCL became one of the principal implementations in the Common Lisp ecosystem by
+      combining native compilation and interactive development with a maintainable,
+      routinely buildable open-source system. Official binaries and distribution
+      packages cover numerous Unix-like systems, macOS, and Windows.
+    - >
+      A common development setup runs SBCL beneath Emacs using SLIME or SLY, loads
+      systems through ASDF, and adds third-party libraries through a Common Lisp
+      dependency manager. Package managers broadly distribute the `sbcl` executable,
+      making it a frequent baseline implementation for Common Lisp projects and CI.
+  package-nerd-significance:
+    - >
+      SBCL is package-nerd significant because it packages both a native runtime
+      executable and a Lisp core image, supports reproducible bootstrapping from another
+      Common Lisp implementation, and exposes implementation-specific image-building
+      facilities.
+    - >
+      It is also a useful reference point for Common Lisp packaging: implementation
+      choice affects generated FASL compatibility, native-code performance, threading,
+      garbage collection, startup images, and delivery of standalone applications.
+  project-history:
+    - >
+      SBCL derives from CMUCL, the Common Lisp implementation developed at Carnegie
+      Mellon University. It forked from the main CMUCL branch in December 1999 with a
+      stronger emphasis on maintainability, controlled correspondence between source and
+      built systems, and routine bootstrapping.
+    - >
+      The name acknowledges that lineage through Andrew Carnegie's steel fortune and
+      Andrew Mellon's banking fortune. SBCL retained major compiler and runtime
+      foundations from CMUCL while simplifying older extensions and making extensive
+      architectural changes.
+  related-projects:
+    - CMUCL is SBCL's direct ancestor.
+    - >
+      GNU CLISP, ECL, and Armed Bear Common Lisp are alternative Common Lisp
+      implementations with different portability, embedding, and virtual-machine
+      tradeoffs.
+    - >
+      Buildapp uses SBCL's image-saving model to turn loaded Common Lisp systems into
+      executable applications.
+  sources:
+    - https://www.sbcl.org/
+    - https://www.sbcl.org/getting.html
+    - https://www.sbcl.org/history.html
+    - https://www.sbcl.org/manual/
+  summary:
+    - >
+      Steel Bank Common Lisp is a high-performance ANSI Common Lisp implementation with
+      a native compiler, interactive runtime, debugger, profiler, and implementation
+      extensions.
+  timeline:
+    - '1999-12: SBCL forks from the main CMUCL branch.'
+    - >
+      2000s: SBCL develops into an independently maintained, routinely bootstrappable
+      Common Lisp implementation.
+    - >
+      Present: SBCL is distributed across major operating-system and language-oriented
+      package managers.
+  usage:
+    - >
+      Users run `sbcl` as an interactive REPL, execute scripts with `--script`, compile
+      Lisp source, load ASDF systems, or embed startup customization in initialization
+      files.
+    - >
+      The system initialization file is `$SBCL_HOME/sbclrc`, falling back to
+      `/etc/sbclrc`; the user initialization file is `~/.sbclrc`. Neither file is
+      required, and command-line options can override or disable them.
+    - >
+      Applications can use `sb-ext:save-lisp-and-die` to save Lisp images or executable
+      artifacts containing the runtime and loaded application state.
+related-packages:
+  - id: brew:ecl
+    reason: >
+      Choose ECL when embedding Common Lisp in C or compiling through a C toolchain is
+      central; choose SBCL for its native optimizing compiler and mature saved-image
+      runtime.
+    rel: alternative
+    sources:
+      - https://ecl.common-lisp.dev/static/manual/What-is-ECL.html
+      - https://www.sbcl.org/
+  - id: brew:clisp
+    reason: >
+      Choose GNU CLISP for its portable bytecode-oriented interpreter and scripting
+      workflow; choose SBCL when native compilation and runtime performance are higher
+      priorities.
+    rel: alternative
+    sources:
+      - https://clisp.sourceforge.io/
+      - https://www.sbcl.org/
+  - id: brew:abcl
+    reason: >
+      Choose Armed Bear Common Lisp for JVM hosting and direct Java integration; choose
+      SBCL for a native Common Lisp runtime independent of the JVM.
+    rel: alternative
+    sources:
+      - https://abcl.org/faq.shtml
+      - https://www.sbcl.org/
+  - id: brew:buildapp
+    reason: >
+      Buildapp works with SBCL to load a Common Lisp application, select an entry point,
+      and save it as an executable image.
+    rel: adjacent_workflow
+    sources:
+      - https://www.xach.com/lisp/buildapp/
+      - https://www.sbcl.org/manual/
 category: language-runtime
 package-manager:
   apk: sbcl
