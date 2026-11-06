@@ -7,53 +7,72 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    RRDtool, the Round Robin Database Tool, was created by Tobias Oetiker as the
-    time-series storage and graphing component that MRTG needed after MRTG outgrew its
-    original log format and graph-generation model. Oetiker announced RRDtool 1.0.0 on
-    July 16, 1999, describing it as the data storage, management, and graphing part of
-    MRTG broken out and done as a separate tool. The announcement emphasized compact
-    fixed-size storage, faster operation than MRTG, configurable graphing, Unix
-    portability, and use from shell or Perl wrappers.
-  - >
-    The design is based on round-robin archives: fixed-size circular data stores that
-    overwrite old samples instead of letting log files grow without bound. RRDtool
-    stores numerical time-series data, consolidates samples over several resolutions,
-    and can generate graph images from the stored archives. That model fit network
-    counters especially well, but the tutorial and project documentation describe uses
-    for temperatures, voltages, server load averages, power use, visitor counts, and
-    other sensor-like measurements.
-  - >
-    RRDtool became tightly linked with MRTG deployment history. The MRTG integration
-    documentation explains that setting `LogFormat: rrdtool` causes MRTG to convert old
-    `.log` files into `.rrd` databases, update those databases with RRDtool, and stop
-    generating all graph pages on each polling cycle. The documented benefit was a large
-    runtime reduction because data collection and storage became separate from graph
-    rendering, with CGI front ends such as 14all.cgi, routers2.cgi, and mrtg-rrd
-    generating graphs on demand.
-  - >
-    Its ecosystem role expanded beyond MRTG into a general embedded time-series engine
-    for monitoring systems. The official site calls RRDtool an open-source
-    industry-standard data logging and graphing system for time-series data, usable from
-    shell scripts and from Perl, Python, Ruby, Lua, or Tcl applications. The GitHub
-    repository continues the 1.x line in C and describes RRDtool as a program for
-    maintaining a database of time-series data plus a charting program for graphing
-    stored data.
-  - >
-    The 1.x release line accumulated the features expected from a long-lived monitoring
-    primitive: language bindings, command-line tools such as `rrdcreate`, `rrdupdate`,
-    `rrdinfo`, `rrdcached`, and `rrdcgi`, graphing back ends, and distribution packages
-    across Unix-like systems. Homebrew packages RRDtool with dependencies such as cairo,
-    pango, libpng, glib, gettext, and harfbuzz, which mirrors the tool's dual identity
-    as both database library and graph renderer.
-  - >
-    Practitioners use RRDtool less like a general database and more like a durable file
-    format plus graphing engine for bounded telemetry. A typical workflow creates an
-    `.rrd` file with data-source and archive definitions, feeds it from cron jobs,
-    daemons, SNMP pollers, or monitoring systems, and generates graphs for dashboards or
-    diagnostics. Its enduring appeal is operational predictability: disk use is defined
-    when the database is created, old data is consolidated rather than manually pruned,
-    and graph generation can be separated from collection.
+  adoption-history:
+    - >
+      RRDtool became a durable Unix monitoring component because applications can update
+      fixed-size time-series databases and generate graphs without running a
+      general-purpose database server. Its official site documents bindings for shell,
+      Perl, Python, Ruby, Lua, and Tcl workflows, and the input records packages across
+      numerous Unix-like package ecosystems.
+  package-nerd-significance:
+    - >
+      RRDtool is a foundational monitoring package whose round-robin archives retain
+      bounded historical data through automatic consolidation. Package users encounter
+      it beneath network monitoring, graphing, and appliance-style systems even when
+      they rarely invoke its CLI directly.
+  project-history:
+    - >
+      Tobias Oetiker developed RRDtool from ideas and limitations encountered in MRTG.
+      It separated high-performance time-series storage and graph generation into a
+      reusable command-line tool and library.
+    - >
+      The project developed a broad command suite for creating, updating, fetching,
+      exporting, tuning, graphing, and inspecting round-robin databases, plus
+      `rrdcached` for write caching and language bindings for application integration.
+  related-projects:
+    - >
+      RRDtool originated from MRTG, and MRTG officially supports replacing its native
+      rateup logger with RRDtool. This pairing improves logging performance and gives
+      graphing workflows more flexibility.
+  sources:
+    - https://oss.oetiker.ch/mrtg/doc/mrtg-rrd.en.html
+    - https://oss.oetiker.ch/rrdtool/
+    - https://oss.oetiker.ch/rrdtool/doc/index.en.html
+    - https://oss.oetiker.ch/rrdtool/doc/rrdtool.en.html
+    - https://oss.oetiker.ch/rrdtool/tut/rrdtutorial.en.html
+    - source_facts.package-manager
+  summary:
+    - >
+      RRDtool is Tobias Oetiker's fixed-size time-series data logging and graphing
+      system. It stores data in round-robin archives, consolidates older samples, and
+      generates graphs while keeping storage requirements predictable.
+  timeline:
+    - >
+      1990s: RRDtool originated from Oetiker's work on MRTG and its time-series logging
+      requirements.
+    - '2000s: RRDtool became a common storage and graphing backend for Unix monitoring systems.'
+    - >
+      2010s: The project added and refined caching, export, remote-access, and
+      integration facilities while retaining its fixed-size archive model.
+  usage:
+    - >
+      Create an RRD with fixed data sources and retention archives, feed timestamped
+      samples with `rrdupdate`, retrieve consolidated values with `rrdfetch`, and
+      generate images with `rrdgraph`. Use `rrdcached` when many databases need buffered
+      updates.
+    - >
+      RRD files themselves hold the database definition and data; the core tool does not
+      document a single shared user configuration-file or credential-file location.
+related-packages:
+  - id: brew:mrtg
+    reason: >
+      Use MRTG to poll SNMP devices or external commands and feed their measurements
+      into RRDtool; MRTG officially documents RRDtool as its higher-performance, more
+      flexible logging backend.
+    rel: adjacent_workflow
+    sources:
+      - https://oss.oetiker.ch/mrtg/doc/mrtg-rrd.en.html
+      - https://oss.oetiker.ch/rrdtool/doc/rrdtool.en.html
 category: system
 package-manager:
   apk: librrd
