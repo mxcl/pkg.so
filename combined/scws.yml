@@ -7,23 +7,64 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    SCWS, short for Simple Chinese Word Segmentation, is a Chinese tokenizer by hightman
-    that reached its first prototype at the end of 2005. It was written for a practical
-    web-search and PHP ecosystem rather than as an academic NLP framework: a pure-C
-    segmentation library, command-line tools, dictionaries, and a PHP extension.
-  - >
-    The project uses a word-frequency dictionary plus recognition rules for names,
-    places, numbers, eras, and related patterns. Its own documentation frames the
-    algorithm as mechanical and intentionally modest, with enough accuracy for small
-    search engines, keyword extraction, and PHP applications that need Chinese text
-    split into searchable terms.
-  - >
-    Distribution has centered on source builds, the `scws` command-line executable,
-    `scws-gen-dict` for dictionary conversion, and the PHP extension. The package
-    remains useful where a lightweight native segmenter is preferable to larger
-    machine-learning NLP stacks, especially for search indexing, keyword extraction, and
-    applications that need GBK or UTF-8 Chinese segmentation with custom dictionaries.
+  adoption-history:
+    - >
+      SCWS developed alongside the Chinese-language PHP and search ecosystem. The
+      project supplies a C library, command-line programs, and a PHP extension, and the
+      official site identifies Xunsearch as a full-text search system built with SCWS
+      and Xapian.
+    - >
+      The Homebrew formula makes the command-line tools and library available to macOS
+      package-manager users.
+  package-nerd-significance:
+    - >
+      SCWS is a compact, dependency-free C implementation of dictionary-based Chinese
+      word segmentation. Package users obtain both an embeddable library and utilities
+      for segmentation and XDB dictionary conversion.
+    - >
+      Its support for GBK and UTF-8, custom text or XDB dictionaries, and rule-based
+      recognition reflects the practical requirements of long-lived Chinese search and
+      PHP installations.
+  project-history:
+    - >
+      Developer hightman released the first SCWS prototype at the end of 2005. Pure-PHP
+      PSCWS implementations followed during 2006–2007, while the substantially complete
+      SCWS pre-release appeared in June 2007 and the first stable release followed in
+      March 2008.
+    - >
+      The project added PHP and Windows support, multiple dictionaries, text
+      dictionaries, keyword-oriented compound segmentation, and multithread-oriented
+      library facilities. Its source moved to GitHub in 2013.
+  related-projects:
+    - PSCWS is the earlier pure-PHP branch of the segmentation work.
+    - Xunsearch combines SCWS with Xapian in a Chinese full-text search system.
+  sources:
+    - 'Official documentation: https://www.xunsearch.com/scws/docs.php'
+    - 'Official project site and release history: https://www.xunsearch.com/scws/'
+    - 'Official repository: https://github.com/hightman/scws'
+    - 'Package availability: source_facts.package-manager'
+  summary:
+    - >
+      SCWS, short for Simple Chinese Word Segmentation, is a C library and command-line
+      toolkit for dictionary- and rule-based Chinese word segmentation.
+  timeline:
+    - '2005: The first SCWS prototype was released.'
+    - '2007-06-09: The substantially complete 0.0.1 pre-release appeared.'
+    - '2008-03-08: SCWS 1.0.0 was released.'
+    - '2010-01-28: SCWS 1.1.0 added text and multiple-dictionary support.'
+    - '2013-01-15: The source moved to GitHub.'
+    - '2016-02-24: SCWS 1.2.3 added PHP 7 compatibility.'
+  usage:
+    - >
+      The `scws` command segments a supplied string or file, or reads lines from
+      standard input. Users can select GBK or UTF-8, load XDB or text dictionaries,
+      provide a recognition-rule file, filter parts of speech, and extract
+      high-frequency words.
+    - >
+      Applications can embed libscws through its C API or use the PHP extension. The
+      companion `scws-gen-dict` program converts text dictionaries into the project's
+      XDB format.
+related-packages: []
 category: developer-tools
 package-manager:
   brew: scws
