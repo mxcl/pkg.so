@@ -8,34 +8,76 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Shapelib is one of the old, small C libraries that helped make ESRI Shapefile
-    interoperability boring in open-source GIS software. Frank Warmerdam's project
-    documentation dates the source to 1998 and the default license text to 1999, with
-    the core library later offered under either MIT-style terms or LGPL-2.0-or-later.
-    Its homepage states the practical purpose directly: read, write, and update ESRI
-    Shapefiles and their associated DBF attribute files from simple C programs.
-  - >
-    The library's importance follows from the shapefile format's role as a common
-    working and interchange format for vector data with attributes. Shapelib's
-    documentation explains the classic three-file shape set: .shp for geometry, .shx for
-    index records, and .dbf for xBase attributes. That minimal, C-oriented model gave
-    GIS programmers a way to inspect and generate shapefiles without depending on
-    ArcView or a large GIS runtime.
-  - >
-    Shapelib also became infrastructure inside larger geospatial stacks. Its own
-    resource page notes use within OGR, points users needing a higher-level multi-format
-    C++ library toward OGR, and lists bindings or wrappers for languages and
-    environments including Perl, Python, Delphi, Tcl, .NET, PHP, Ruby, FORTRAN, and
-    command-line conversion tools. The release history shows the library evolving slowly
-    around portability, build systems, DBF behavior, spatial-index support, GDAL
-    synchronization, CMake/pkg-config integration, and safety fixes.
-  - >
-    Practitioners encounter the package in two ways: as libshp/libshp-dev for compiling
-    geospatial utilities, and as a toolbox of small commands such as shpinfo, shpdump,
-    shpcreate, dbfdump, dbfcreate, shprewind, csv2shp, and related repair/conversion
-    helpers. Its packaging across Unix-like distributions reflects that quiet role: it
-    is not a full GIS application, but a dependable shapefile plumbing layer.
+  adoption-history:
+    - >
+      Shapelib became infrastructure within larger open-source GIS stacks and acquired
+      bindings or wrappers for numerous programming environments. Its official site
+      specifically notes its use within OGR.
+    - >
+      Supplied package metadata records development or runtime packages across Homebrew,
+      Alpine, Debian, Fedora, MacPorts, Nix, Arch, Ubuntu and openSUSE.
+  package-nerd-significance:
+    - >
+      Shapelib is a classic small-C-library package: users encounter it both as a
+      linkable `libshp` development dependency and as a toolbox of focused commands for
+      inspecting, creating, repairing and converting shapefile and DBF data.
+    - >
+      Its narrow scope makes it useful where a full GIS runtime would be excessive,
+      while its long history and plain C API make it easy for other languages and
+      utilities to wrap.
+  project-history:
+    - >
+      Frank Warmerdam developed Shapelib to let simple C programs read, write and update
+      ESRI Shapefiles and associated DBF attribute files. The source history dates to
+      1998, and the library later became available under either MIT-style terms or
+      LGPL-2.0-or-later.
+    - >
+      Maintenance has emphasized portability, DBF behavior, spatial indexing,
+      build-system support, synchronization with GDAL's internal shapefile code and
+      fixes for malformed input.
+  related-projects:
+    - >
+      The official site identifies OGR, now part of GDAL, as the higher-level
+      multi-format C++ option and notes that OGR uses Shapelib. Shapelib itself remains
+      the smaller, shapefile-specific C interface.
+  sources:
+    - http://shapelib.maptools.org/
+    - https://github.com/OSGeo/shapelib
+    - https://github.com/OSGeo/shapelib/blob/master/ChangeLog
+    - https://github.com/OSGeo/shapelib/blob/master/web/index.html
+    - source_facts.package-manager
+  summary:
+    - >
+      Shapelib is a compact C library and command-line toolkit for reading, writing and
+      updating ESRI Shapefile geometry and associated DBF attribute data.
+  timeline:
+    - "1998: Shapelib's documented source history begins."
+    - >
+      1999: The change history records early 1.2 releases and the addition of LGPL
+      licensing as an option.
+    - '2012: Shapelib 1.3.0 is released.'
+    - >
+      2016: Version 1.4.0 introduces a major Autotools build overhaul and
+      synchronization with GDAL's shapefile driver.
+    - '2019: Version 1.5.0 is released after further GDAL synchronization.'
+  usage:
+    - >
+      C programs use the Shapelib API to open, inspect, create and update `.shp`, `.shx`
+      and `.dbf` files. The distribution also includes small utilities for dumping,
+      creating, adding, sorting, repairing and converting shapefile data.
+    - >
+      Users needing multiple geospatial formats or a higher-level interface are directed
+      by the official project toward OGR/GDAL.
+related-packages:
+  - id: brew:gdal
+    reason: >
+      Choose Shapelib for a small shapefile-specific C API and utility set; choose
+      GDAL/OGR when the workflow needs a higher-level library and support for many
+      raster and vector formats.
+    rel: alternative
+    sources:
+      - http://shapelib.maptools.org/
+      - https://gdal.org/en/stable/
 category: data
 package-manager:
   apk: shapelib

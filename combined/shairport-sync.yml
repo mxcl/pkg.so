@@ -10,29 +10,70 @@ config-file-location:
   macos: /usr/local/etc/shairport-sync.conf
 credentials-file-location: null
 history:
-  - >
-    Shairport Sync descends from the Shairport line of AirTunes and AirPlay receiver
-    software. The upstream project describes it as a substantial rewrite and fork of
-    Shairport 1.0, crediting work by James Wah, James Laird, and other Shairport
-    contributors; Ubuntu's man page summarizes the lineage as Mike Brady developing
-    shairport-sync from James Laird's original Shairport. That heritage is important
-    because AirPlay receiver behavior came from community analysis of Apple's
-    unpublished protocols, not from a vendor SDK for generic Unix receivers.
-  - >
-    The project found its niche on Linux, FreeBSD, and OpenBSD machines used as network
-    audio endpoints. Unlike a simple audio dump receiver, Shairport Sync emphasizes
-    timing: it aims to play audio at the timestamp requested by the AirPlay source,
-    which enables multi-room playback when devices share the same source. Its README
-    recommends stable, low-power, headless systems with ALSA and a real DAC for the best
-    synchronization, while still supporting sndio, PipeWire, PulseAudio, unix pipes, and
-    stdout for less specialized setups.
-  - >
-    Packaging made Shairport Sync a common ingredient in DIY audio systems: a Raspberry
-    Pi, small Linux box, or BSD host can appear as an AirPlay speaker without a full
-    desktop. The maintained project added integration surfaces such as metadata output,
-    MQTT, an MPRIS-like interface, D-Bus, DSP hooks, and optional AirPlay 2 builds with
-    documented limitations. Practitioners use it both as an appliance daemon and as a
-    bridge into larger home-audio or automation stacks.
+  adoption-history:
+    - >
+      Shairport Sync found a durable niche on low-power Linux and BSD systems used as
+      network-audio endpoints. Supplied package metadata records distribution through
+      Homebrew, Alpine, Debian, Fedora, MacPorts, Nix, Arch, Ubuntu and openSUSE.
+    - >
+      Its usefulness expanded beyond basic playback through metadata output, MQTT,
+      D-Bus, an MPRIS-like interface, DSP hooks and documented AirPlay 2 support.
+  package-nerd-significance:
+    - >
+      Shairport Sync turns a Raspberry Pi, small server or Unix workstation into a
+      package-managed AirPlay receiver. Its focus on accurate timing makes it especially
+      relevant to DIY synchronized and multi-room audio installations.
+    - >
+      The package also illustrates a common appliance-style Unix stack: a background
+      daemon, mDNS discovery, a system configuration file and selectable audio backends
+      such as ALSA, PipeWire, PulseAudio and sndio.
+  project-history:
+    - >
+      Shairport Sync is a substantial rewrite of Shairport 1.0, whose contributors
+      included James Wah and James Laird. The official project credits community
+      analysis of Apple's unpublished AirPlay protocols as the foundation for its
+      functionality.
+    - >
+      The project developed from a classic AirPlay audio receiver into a maintained
+      AirPlay and AirPlay 2 player with multiple audio outputs, metadata interfaces,
+      remote control and home-automation integration.
+  related-projects:
+    - >
+      Shairport 1.0 is its direct predecessor. The official documentation also
+      identifies NQPTP as part of AirPlay 2 builds and shairport-sync-metadata-reader as
+      an example consumer of its metadata stream.
+  sources:
+    - https://github.com/mikebrady/shairport-sync
+    - https://github.com/mikebrady/shairport-sync/blob/master/BUILD.md
+    - https://github.com/mikebrady/shairport-sync/blob/master/CONFIGURATION%20FLAGS.md
+    - https://github.com/mikebrady/shairport-sync/blob/master/RELEASENOTES.md
+    - source_facts.package-manager
+  summary:
+    - >
+      Shairport Sync is an AirPlay and AirPlay 2 audio player for Unix-like systems,
+      designed for synchronized playback on stable, often headless audio endpoints.
+  timeline:
+    - 'Shairport lineage: The project begins as a substantial rewrite of Shairport 1.0.'
+    - >
+      Version 2.3.1: Configuration-file support is introduced for settings beyond legacy
+      command-line options.
+    - >
+      Version 2.8.5: The configuration location becomes controlled by the build-time
+      `sysconfdir`.
+    - >
+      Current generation: The project supports classic AirPlay and documented AirPlay 2
+      builds.
+  usage:
+    - >
+      Operators run Shairport Sync as a daemon so Apple devices and compatible senders
+      discover the host as an AirPlay output. The configuration selects the advertised
+      name, audio backend, device, synchronization behavior and optional integration
+      interfaces.
+    - >
+      Linux builds conventionally set `sysconfdir` to `/etc`; the default BSD-style
+      prefix is `/usr/local/etc`. A different configuration can be supplied with the
+      `-c` option.
+related-packages: []
 category: media
 package-manager:
   apk: shairport-sync
