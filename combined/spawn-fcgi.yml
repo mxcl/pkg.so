@@ -50,6 +50,23 @@ history:
       Administrators use spawn-fcgi to start FastCGI backends independently from the web
       server, commonly binding a socket and dropping privileges before handing requests
       to an application server.
+related-packages:
+  - id: brew:lighttpd
+    reason: >
+      Use spawn-fcgi with lighttpd when FastCGI application processes should be started,
+      privilege-separated, and supervised independently from the web server.
+    rel: adjacent_workflow
+    sources:
+      - https://blog.lighttpd.net/articles/2009/04/03/spawn-fcgi-removed-from-lighttpd-1-4/
+      - https://redmine.lighttpd.net/projects/lighttpd/wiki/Mod_fastcgi
+  - id: brew:fcgiwrap
+    reason: >
+      fcgiwrap executes traditional CGI programs behind a FastCGI endpoint, and its
+      official README recommends spawn-fcgi as one way to launch that endpoint.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/gnosek/fcgiwrap#readme
+      - https://git.lighttpd.net/lighttpd/spawn-fcgi/src/branch/master/README.md
 category: networking
 package-manager:
   apk: spawn-fcgi
