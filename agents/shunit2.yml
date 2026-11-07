@@ -6,26 +6,62 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    shUnit2 is Kate Ward's xUnit-style test framework for Bourne-compatible shell
-    scripts. Its own background section says it was created while developing log4sh,
-    where scripts that passed under Bash on Linux failed under /bin/sh on Solaris; the
-    project filled a gap Ward found after looking for a portable shell unit-test
-    framework and not finding one adequate for that cross-shell problem.
-  - >
-    The package occupies the small but durable niche of test harnesses that can be
-    sourced from plain shell tests or run as a command. Practitioners write test*
-    functions plus optional oneTimeSetUp, setUp, tearDown, and oneTimeTearDown hooks,
-    then use assertions in a style deliberately modeled after JUnit and PyUnit. That
-    made it useful for projects that want tests for POSIX-ish shell without rewriting
-    the code under test in another language.
-  - >
-    Distribution history shows adoption beyond a single upstream tarball: Debian
-    packages it under shunit2, Ubuntu ships a manpage that documents both direct command
-    invocation and sourcing the executable, Arch packages it in Extra, Homebrew ships
-    version 2.1.8, and Pants exposes shUnit2 as the shell-test backend tool. Its
-    ecosystem role is therefore less a large framework and more a conventional,
-    package-manager-friendly fixture for shell projects that want xUnit semantics.
+  adoption-history:
+    - >
+      shUnit2 is packaged across numerous Unix-oriented package managers and Linux
+      distributions, including Homebrew, Alpine, Debian, Fedora, MacPorts, Nix, Arch,
+      Ubuntu, and openSUSE. That breadth suits its goal of testing portable shell code
+      across heterogeneous environments.
+  package-nerd-significance:
+    - >
+      shUnit2 is a small, sourceable test harness that gives ordinary shell projects
+      familiar xUnit assertions and lifecycle hooks without requiring tests to be
+      rewritten in another language.
+  project-history:
+    - >
+      Kate Ward originally developed shUnit2 while testing log4sh. Code that worked
+      under Bash on Linux failed under `/bin/sh` on Solaris, and no existing shell-test
+      framework adequately covered the resulting portability requirements.
+  related-projects:
+    - >
+      Its design follows the xUnit tradition represented by JUnit and PyUnit. ShellSpec
+      and bats-core are later shell-testing frameworks with different syntax, shell
+      support, and feature sets.
+  sources:
+    - https://github.com/kward/shunit2
+    - https://shellspec.info/comparison.html
+    - source_facts.package-manager
+  summary:
+    - shUnit2 is an xUnit-style unit-testing framework for Bourne-compatible shell scripts.
+  timeline:
+    - '2000s: shUnit2 originated as the portable test framework for the log4sh project.'
+    - '2018: The official project established its shunit2-users discussion forum.'
+  usage:
+    - >
+      Define `test*` functions and optional `oneTimeSetUp`, `setUp`, `tearDown`, and
+      `oneTimeTearDown` hooks, then source the `shunit2` library or invoke the packaged
+      runner. The framework discovers and executes the test functions and reports
+      assertion results.
+related-packages:
+  - id: brew:shellspec
+    reason: >
+      Choose ShellSpec when you want BDD-style specifications, built-in mocks,
+      parameterized tests, and broader reporting features while retaining POSIX-shell
+      support.
+    rel: alternative
+    sources:
+      - https://shellspec.info/comparison.html
+      - https://github.com/kward/shunit2
+  - id: brew:bats-core
+    reason: >
+      Choose bats-core for Bash-specific tests with TAP output and its `run`-oriented
+      syntax; shUnit2 is the better fit for traditional xUnit semantics across
+      Bourne-compatible shells.
+    rel: alternative
+    sources:
+      - https://bats-core.readthedocs.io/en/stable/
+      - https://shellspec.info/comparison.html
+      - https://github.com/kward/shunit2
 tags:
   - cli
   - shell
@@ -55,11 +91,8 @@ provenance:
       quickstart and function reference sections.
   history-sources:
     - https://github.com/kward/shunit2
-    - https://packages.debian.org/bookworm/shunit2
-    - https://manpages.ubuntu.com/manpages/jammy/man1/shunit2.1.html
-    - https://archlinux.org/packages/extra/any/shunit2/
-    - https://www.pantsbuild.org/dev/reference/subsystems/shunit2
-    - https://formulae.brew.sh/formula/shunit2
+    - https://shellspec.info/comparison.html
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo already provides https://github.com/kward/shunit2, so repo is

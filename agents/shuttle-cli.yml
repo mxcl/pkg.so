@@ -9,27 +9,44 @@ config-file-location:
     - <project-root>/shuttle.yaml
 credentials-file-location: null
 history:
-  - >
-    Lunar Way's shuttle is a Go CLI for sharing build and deployment behavior across
-    many projects regardless of their implementation language. The repository was
-    created in 2018, and Lunar Way introduced it publicly in January 2019 as tooling for
-    a polyglot microservices environment where many services needed common build and
-    deploy behavior without copying scripts into every repository.
-  - >
-    The design centers on a project-local shuttle.yaml pointing at a reusable shuttle
-    plan. A plan.yaml defines scripts, arguments, templates, and actions; the plan can
-    live locally or in a separate Git repository, so teams can evolve shared deployment
-    recipes while projects keep only their variables and overrides. The README also
-    documents Go actions for replacing shell-only scripts with compiled action code when
-    a richer developer experience is worth it.
-  - >
-    Practitioners use shuttle as internal platform tooling rather than as an end-user
-    deployment platform. Its README says Lunar Way used it heavily for production
-    deploys while the project was marked beta, and the feature list emphasizes fetching
-    plans from repositories, overriding local scripts/templates, inspecting plan
-    documentation, and running commands such as shuttle run build tag=v1. Homebrew
-    distributes the formula as shuttle-cli to avoid name ambiguity while installing the
-    executable as shuttle.
+  adoption-history:
+    - >
+      The official README says Lunar Way used shuttle heavily for production deployments
+      while still labeling the project beta. Upstream documents binaries for macOS and
+      Linux, use in GitHub Actions, Homebrew distribution, and source builds.
+  package-nerd-significance:
+    - >
+      shuttle is internal-platform tooling packaged as a portable CLI: it centralizes
+      build and deployment behavior without forcing every service to use the same
+      implementation language or duplicate scripts.
+  project-history:
+    - >
+      Lunar Way developed shuttle for sharing build and deployment tooling across many
+      projects regardless of their technology stacks. Its design separates reusable
+      plans from project-specific configuration.
+  related-projects:
+    - >
+      A shuttle project references a reusable local or Git-hosted plan. Plans can
+      contain scripts, templates, shell actions, or Go actions, while the consuming
+      repository keeps its variables and overrides in `shuttle.yaml`.
+  sources:
+    - https://github.com/lunarway/shuttle
+    - source_facts.package-manager
+  summary:
+    - >
+      shuttle is a Go CLI for defining and sharing build and deployment plans across
+      heterogeneous projects.
+  timeline:
+    - >
+      2010s: Lunar Way created shuttle to centralize build and deployment practices
+      across a polyglot project portfolio.
+  usage:
+    - >
+      Place `shuttle.yaml` in the project root and point it to a local or Git-hosted
+      plan containing `plan.yaml`. Run named plan scripts with `shuttle run`, inspect
+      the active plan with `shuttle plan`, and use project variables or overrides where
+      local behavior must differ.
+related-packages: []
 tags:
   - build-tools
   - cli
@@ -49,9 +66,7 @@ provenance:
     - Official GitHub README https://github.com/lunarway/shuttle#readme.
   history-sources:
     - https://github.com/lunarway/shuttle
-    - https://medium.com/lunar-way-blog/introducing-shuttle-520df3483882
-    - https://api.github.com/repos/lunarway/shuttle
-    - https://formulae.brew.sh/formula/shuttle-cli
+    - source_facts.package-manager
   repo-sources:
     - source_facts.repo is already populated; prompt requires repo null.
   tags-sources:
@@ -63,6 +78,6 @@ category-path:
   - developer-tools
 display-name-confidence: high
 docs-confidence: high
-history-confidence: medium
+history-confidence: high
 repo-confidence: high
 tags-confidence: high

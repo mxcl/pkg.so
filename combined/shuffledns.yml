@@ -7,34 +7,60 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    shuffleDNS is a ProjectDiscovery reconnaissance tool written in Go as a wrapper
-    around MassDNS. Its README positions it as a way to enumerate valid subdomains using
-    active bruteforce and to resolve supplied subdomain lists while filtering wildcard
-    DNS, with stdin/stdout support for automation pipelines.
-  - >
-    The project belongs to the DNS reconnaissance stage of penetration testing and
-    bug-bounty workflows. ProjectDiscovery’s reconnaissance material separates passive
-    subdomain discovery from active enumeration: passive tools collect public records,
-    while active bruteforcing sends DNS queries for candidate names. shuffleDNS fits
-    after or beside tools such as subfinder: it can take passively discovered names on
-    stdin and resolve them, or combine a target domain, resolver list, and wordlist to
-    brute-force candidate subdomains.
-  - >
-    Its core dependency explains its ecosystem role. MassDNS is a high-performance DNS
-    stub resolver built for bulk lookups and reconnaissance, capable of huge lookup
-    volumes but prone to false positives when public resolvers, wildcard domains, or DNS
-    poisoning contaminate results. shuffleDNS packages that speed into a
-    ProjectDiscovery-style CLI and adds wildcard handling, modes for bruteforce,
-    resolve, and filter, NDJSON output, resolver and trusted-resolver inputs, and
-    examples that chain cleanly with other recon tools.
-  - >
-    Distribution follows the Go security-tool pattern: upstream documents Go-module
-    installation from `github.com/projectdiscovery/shuffledns/cmd/shuffledns`, while
-    Homebrew and Nix provide package-manager installs. Practitioners use it with
-    resolver lists, wordlists such as commonspeak or Assetnote-style lists, and
-    downstream probes to turn candidate DNS names into a cleaner set of valid subdomains
-    for asset inventory, exposure mapping, and authorized security testing.
+  adoption-history:
+    - >
+      The project follows the common Go security-tool distribution model, with upstream
+      module installation supplemented by Homebrew and Nix packages. Its stdin and
+      stdout support makes it suitable for composable reconnaissance pipelines.
+  package-nerd-significance:
+    - >
+      shuffleDNS packages MassDNS's high-volume resolution into a
+      reconnaissance-oriented CLI with wildcard filtering, distinct bruteforce, resolve,
+      and filter modes, resolver inputs, and structured output.
+  project-history:
+    - >
+      ProjectDiscovery built shuffleDNS on MassDNS to enumerate valid subdomains through
+      active bruteforce and resolve candidate lists while suppressing wildcard-DNS false
+      positives.
+  related-projects:
+    - >
+      MassDNS performs the underlying bulk DNS resolution. The official README
+      demonstrates piping passive discoveries from subfinder into shuffleDNS for
+      validation and deduplication.
+  sources:
+    - https://github.com/projectdiscovery/shuffledns
+    - source_facts.package-manager
+  summary:
+    - >
+      shuffleDNS is a ProjectDiscovery reconnaissance utility that wraps MassDNS for
+      active subdomain enumeration and wildcard-aware DNS resolution.
+  timeline:
+    - >
+      2010s: ProjectDiscovery introduced shuffleDNS as a MassDNS-based component of its
+      composable reconnaissance toolchain.
+  usage:
+    - >
+      Supply a domain, resolver list, and wordlist for active bruteforcing, or pass
+      candidate subdomains by file or standard input in resolve mode. The resulting
+      unique, valid names can feed later HTTP probing or security-assessment stages.
+related-packages:
+  - id: brew:massdns
+    reason: >
+      MassDNS is shuffleDNS's required bulk-resolution engine; choose it directly when
+      you need its lower-level high-performance DNS interface without shuffleDNS's
+      wildcard-handling workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/projectdiscovery/shuffledns
+      - https://github.com/blechschmidt/massdns
+  - id: brew:subfinder
+    reason: >
+      Pipe subfinder's passive subdomain discoveries into shuffleDNS to resolve them and
+      retain unique, valid results, as demonstrated by shuffleDNS's official workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/projectdiscovery/shuffledns
+      - https://docs.projectdiscovery.io/opensource/subfinder/overview
 category: security
 package-manager:
   brew: shuffledns
