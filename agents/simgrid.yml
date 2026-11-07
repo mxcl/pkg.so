@@ -8,34 +8,78 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    SimGrid began in the late 1990s around research on scheduling parallel scientific
-    applications on heterogeneous distributed platforms. The official history traces the
-    project to Henri Casanova's 1999 postdoctoral work in the AppLeS group at UC San
-    Diego, where simulation became a way to run repeatable experiments instead of
-    depending only on scarce, noisy distributed testbeds.
-  - >
-    The early SimGrid releases focused on scheduling and grid-computing experiments,
-    then broadened as Arnaud Legrand, Martin Quinson, Frédéric Suter, and other
-    researchers expanded the modeling and software architecture. Papers from 2003 onward
-    present SimGrid as a framework for simulating distributed applications, and later
-    retrospectives describe its evolution from a one-laboratory tool into an
-    international research instrument for large-scale distributed systems.
-  - >
-    Its ecosystem role is unusual for a package manager entry: SimGrid is both a library
-    and an experimental methodology. Researchers and engineers use it to prototype,
-    evaluate, and compare algorithms and platform designs for grids, clouds,
-    peer-to-peer systems, HPC workloads, and MPI applications. The suite provides APIs
-    and tools such as S4U, SimDag, SMPI, tesh, smpirun, and model-checking support, so
-    studies can simulate application behavior on described virtual platforms rather than
-    just replaying traces.
-  - >
-    Distribution follows the needs of research software and teaching environments.
-    SimGrid is available as source, through Debian and Ubuntu development packages such
-    as libsimgrid-dev, through Homebrew and Nix, and through Python packaging for
-    bindings. In practice, users install it to compile simulator programs, run SMPI
-    workloads with smpicc/smpicxx and smpirun, validate examples in courses, or
-    reproduce published experiments with controlled platform and workload descriptions.
+  adoption-history:
+    - >
+      SimGrid grew from a small scheduling-research tool into an international research
+      framework used across high-performance computing, cloud computing, workflow
+      scheduling, peer-to-peer systems, volunteer computing, fog computing, and network
+      research. The input records Homebrew, Nix, Debian, and Ubuntu packages.
+    - >
+      Its distribution model serves both research and teaching: users install a
+      development library, language bindings, MPI compiler wrappers, launch tools,
+      examples, and experimental utilities to build repeatable simulation studies.
+  package-nerd-significance:
+    - >
+      SimGrid is simultaneously a library, a research instrument, and a family of
+      compatibility tools. Packaging it exposes C++, Python, simulated-MPI,
+      model-checking, tracing, testing, and platform-description surfaces whose
+      reproducibility and deprecation behavior matter to published experiments.
+    - >
+      Its `smpicc`, `smpicxx`, and `smpirun` wrappers make an especially unusual
+      package-manager surface: familiar MPI toolchain commands are redirected into
+      controlled simulation rather than an ordinary cluster runtime.
+  project-history:
+    - >
+      SimGrid originated in 1999 when Henri Casanova, working with the AppLeS group at
+      UC San Diego, generalized an ad hoc simulator written with Arnaud Legrand into
+      SimGrid 1.0. Its initial purpose was repeatable evaluation of scheduling
+      algorithms for heterogeneous distributed scientific platforms.
+    - >
+      The 2001–2003 SimGrid 2 generation introduced independently running simulated
+      processes and a more realistic network model. SimGrid 3 subsequently replaced the
+      original engine with SURF, added APIs such as SimDag, and substantially improved
+      scalability.
+    - >
+      Later work broadened the project beyond grid scheduling. SMPI enabled simulation
+      of MPI applications; model checking, cloud and peer-to-peer models, Python
+      bindings, energy models, and the S4U interface made SimGrid useful for performance
+      prediction and correctness research across many distributed-system domains.
+  related-projects:
+    - >
+      SMPI is SimGrid's environment for executing or replaying MPI applications under
+      simulation. SimGrid can also use ns-3 as an optional packet-level network model,
+      trading SimGrid's usual analytical models for lower-level network simulation.
+  sources:
+    - https://simgrid.org/doc/latest/
+    - https://simgrid.org/doc/latest/Release_Notes.html
+    - https://simgrid.org/doc/latest/app_s4u.html
+    - https://simgrid.org/doc/latest/app_smpi.html
+    - https://simgrid.org/history.html
+    - source_facts.package-manager
+  summary:
+    - >
+      SimGrid is a research framework for simulating distributed computer systems,
+      predicting performance and energy use, studying abstract algorithms, simulating
+      MPI applications, and exploring some correctness properties.
+  timeline:
+    - '1999: Henri Casanova packaged the first general SimGrid framework at UC San Diego.'
+    - '2001: Work on the MSG process-oriented layer began for decentralized scheduling studies.'
+    - '2003: Improved network modeling and merged development produced SimGrid 2.'
+    - >
+      2005: The SURF engine replaced the original simulation foundation and enabled
+      major scalability gains.
+    - >
+      2011: SMPI, model checking, and broader distributed-system models were active
+      parts of the project.
+    - '2023: S4U became the main interface for algorithm simulations.'
+  usage:
+    - >
+      Researchers write C++, C, or Python simulator programs that describe actors,
+      computation, communication, storage, and a virtual platform; SimGrid predicts
+      their timing and resource behavior. MPI developers use the SMPI compiler wrappers
+      and `smpirun` to execute or replay applications with simulated communications and
+      controlled platform descriptions.
+related-packages: []
 tags:
   - cli
   - cloud
@@ -65,13 +109,12 @@ provenance:
       Official SimGrid documentation site provides introduction, installation, and full
       latest docs.
   history-sources:
+    - https://simgrid.org/doc/latest/
+    - https://simgrid.org/doc/latest/Release_Notes.html
+    - https://simgrid.org/doc/latest/app_s4u.html
+    - https://simgrid.org/doc/latest/app_smpi.html
     - https://simgrid.org/history.html
-    - https://simgrid.org/
-    - https://pypi.org/project/simgrid/
-    - https://arxiv.org/abs/1309.1630
-    - https://simgrid.org/publications.html
-    - https://packages.debian.org/bookworm/libsimgrid-dev
-    - https://formulae.brew.sh/formula/simgrid
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo is already populated with

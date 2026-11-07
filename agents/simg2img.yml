@@ -6,21 +6,61 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    android-simg2img is a standalone port of Android's libsparse utilities for
-    converting Android sparse images to raw filesystem images and back. The motivation
-    is practical packaging: Android image tools live in the Android Open Source Project
-    build tree rather than the Android SDK, so this project gives firmware modders,
-    device bring-up engineers, and build-system maintainers the useful sparse-image
-    converters without requiring a full Android checkout.
-  - >
-    The tool sits in the Android image-distribution workflow. Android sparse images
-    reduce transfer and storage size by representing unused chunks compactly; simg2img
-    expands those files into raw ext4-style images for inspection, mounting, repair, or
-    repacking, while img2simg and related utilities perform the reverse or adjacent
-    conversions. It is packaged by Homebrew, MacPorts, Nix, Debian-family
-    android-sdk-libsparse-utils packages, Guix, and embedded Linux layers because it is
-    small, stable plumbing around a common Android file format.
+  adoption-history:
+    - >
+      The input records Homebrew, MacPorts, and Nix packages. This package-manager
+      distribution addresses the project's stated goal of making Android image utilities
+      available without building the full Android source tree.
+  package-nerd-significance:
+    - >
+      android-simg2img is a classic extraction of small, stable utilities from a very
+      large upstream build system. Packaging it gives firmware engineers and Android
+      hobbyists access to the AOSP sparse-image format without an Android platform
+      checkout or SDK build chain.
+  project-history:
+    - >
+      The project is a standalone port of Android's AOSP libsparse image utilities. Its
+      official README explains that Android's image tools are not part of the Android
+      SDK and that the port exists to avoid the complex build chain otherwise required
+      to obtain them.
+    - >
+      The repository includes `simg2img`, `img2simg`, `simg2simg`, and `append2simg`,
+      covering conversion between Android sparse and raw images as well as sparse-image
+      manipulation.
+  related-projects:
+    - >
+      AOSP libsparse defines the underlying sparse-image tooling. Android SDK
+      Platform-Tools supplies fastboot, which flashes Android system images to devices.
+  sources:
+    - https://developer.android.com/tools/releases/platform-tools
+    - https://github.com/anestisb/android-simg2img
+    - source_facts.package-manager
+  summary:
+    - >
+      android-simg2img is a standalone collection of AOSP-derived tools for converting
+      Android sparse filesystem images to raw images and back.
+  timeline:
+    - >
+      2014: The standalone port was published to make AOSP libsparse utilities easier to
+      build independently.
+    - >
+      2025: Repository maintenance incorporated portability and correctness fixes while
+      retaining the compact command-line scope.
+  usage:
+    - >
+      A typical workflow runs `simg2img system.img system.raw.img` to expand a sparse
+      Android image into a raw filesystem image suitable for inspection or filesystem
+      tooling. `img2simg` performs the reverse conversion, while `simg2simg` and
+      `append2simg` manipulate sparse images.
+related-packages:
+  - id: cask:android-platform-tools
+    reason: >
+      After creating or inspecting Android system images with simg2img, Platform-Tools
+      provides fastboot for flashing a system image to an unlocked Android device.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/anestisb/android-simg2img
+      - https://developer.android.com/tools/releases/platform-tools
 tags:
   - android
   - cli
@@ -46,12 +86,9 @@ provenance:
   docs-sources:
     - No dedicated docs site found; official GitHub README contains build and usage examples.
   history-sources:
+    - https://developer.android.com/tools/releases/platform-tools
     - https://github.com/anestisb/android-simg2img
-    - https://android.googlesource.com/platform/system/core/+/master/libsparse/
-    - https://2net.co.uk/tutorial/android-sparse-image-format
-    - https://packages.debian.org/sid/utils/android-sdk-libsparse-utils
-    - https://packages.guix.gnu.org/packages/simg2img/1.1.5/
-    - https://formulae.brew.sh/formula/simg2img
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo is already populated with
@@ -67,6 +104,6 @@ category-path:
   - android
 display-name-confidence: high
 docs-confidence: medium
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high
