@@ -8,31 +8,92 @@ config-file-location:
     - pyproject.toml
 credentials-file-location: null
 history:
-  - >
-    SIP is a Python binding generator for C and C++ libraries. It was written by Phil
-    Thompson and grew out of the PyQt ecosystem: the tool was first released in 1998,
-    originally to generate the Python bindings for the Qt toolkit.
-  - >
-    The name reflects its origin as a smaller, more specialized alternative to SWIG.
-    Thompson described SIP as a response to SWIG's general-purpose design, which he felt
-    did not produce C++ bindings for Python as well as a focused tool could. That origin
-    shaped SIP's niche: it is not a general foreign-function layer, but a code generator
-    driven by .sip specification files that look like reduced and annotated C/C++
-    headers.
-  - >
-    SIP became the binding infrastructure behind PyQt and related Riverbank packages,
-    then broadened into a reusable build system for other C and C++ libraries. A SIP
-    project combines .sip API descriptions with pyproject.toml metadata; SIP generates C
-    or C++ extension code, exposes a sip module for runtime and ABI support, and
-    provides build frontends such as sip-build, sip-install, sip-sdist, and sip-wheel.
-  - >
-    Its packaging story follows modern Python distribution rather than the older
-    extension-module style alone. SIP implements a PEP 517-compliant backend, can build
-    source distributions and wheels for PyPI, can be installed with pip, and is also
-    packaged by major Linux distributions. Practitioners use it when a C++ API needs
-    Pythonic bindings with ownership rules, overloaded methods, virtual methods,
-    templates, exceptions, type stubs, and integration across multiple generated
-    extension modules.
+  adoption-history:
+    - >
+      SIP became the binding infrastructure behind PyQt and was subsequently generalized
+      for other C and C++ libraries. The official repository also identifies wxPython as
+      a user.
+    - >
+      Modern SIP follows Python's packaging conventions: its build system is PEP 517
+      compliant and can produce source distributions and wheels through standard Python
+      build frontends.
+  package-nerd-significance:
+    - >
+      SIP sits at the boundary between native toolchains and Python packaging. A package
+      may involve C or C++ headers, annotated .sip specifications, generated extension
+      code, Python ABI selection, and wheel metadata in one build.
+    - >
+      It matters especially to maintainers of PyQt-related packages because binding
+      generation, runtime ABI support, and Python distribution are coordinated rather
+      than treated as unrelated steps.
+  project-history:
+    - >
+      Phil Thompson originally developed SIP in 1998 to create PyQt, the Python bindings
+      for the Qt GUI toolkit. It later became suitable for generating Python bindings
+      for other C and C++ libraries.
+    - >
+      SIP evolved from a code generator into a collection of binding and build tools. A
+      modern project describes the wrapped API in .sip files, defines its build in
+      pyproject.toml, and uses SIP to generate and compile the extension modules.
+    - >
+      The current build system supports PEP 517, source distributions, wheels, ABI
+      targeting, type information, ownership rules, overloaded functions, virtual
+      methods, and extensibility through project-specific code and plugins.
+  related-projects:
+    - PyQt was SIP's original use case and remains central to its ecosystem.
+    - PyQt-builder extends SIP's build system for PyQt and projects that extend PyQt.
+    - >
+      wxPython is identified by the official SIP repository as another binding set
+      generated using SIP.
+  sources:
+    - https://github.com/Python-SIP/sip
+    - https://python-sip.readthedocs.io/en/stable/command_line_tools.html
+    - https://python-sip.readthedocs.io/en/stable/introduction.html
+    - https://python-sip.readthedocs.io/en/stable/pyproject_toml.html
+  summary:
+    - >
+      SIP is a binding generator and PEP 517 build system for exposing C and C++
+      libraries as Python extension modules.
+  timeline:
+    - '1998: SIP was originally developed to generate PyQt.'
+    - 'Later: SIP was generalized for bindings to other C and C++ libraries.'
+    - >
+      Modern era: SIP adopted a PEP 517-compliant build system centered on
+      pyproject.toml, source distributions, and wheels.
+  usage:
+    - >
+      A project supplies one or more .sip specification files resembling annotated C or
+      C++ headers and a pyproject.toml describing the build. SIP generates native
+      extension code and compiles or packages it.
+    - >
+      The command suite includes frontends for building, installing, generating runtime
+      modules, creating source distributions, and creating wheels.
+related-packages:
+  - id: brew:swig
+    reason: >
+      Choose SWIG when one interface definition must target several programming
+      languages; choose SIP for Python-specific bindings and its integrated PEP 517
+      build workflow.
+    rel: alternative
+    sources:
+      - https://www.swig.org/
+      - https://python-sip.readthedocs.io/en/stable/introduction.html
+  - id: brew:pyqt-builder
+    reason: >
+      PyQt-builder extends SIP's build system with Qt-specific compilation support for
+      building PyQt and projects that extend it.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/Python-PyQt/PyQt-builder
+      - https://python-sip.readthedocs.io/en/stable/introduction.html
+  - id: brew:pyqt
+    reason: >
+      PyQt is SIP's original binding project, so SIP is directly relevant when building
+      or extending the Python bindings for Qt.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/Python-SIP/sip
+      - https://www.riverbankcomputing.com/software/pyqt/intro
 tags:
   - bindings
   - build-tool
@@ -61,10 +122,10 @@ provenance:
     - Official documentation page lists the SIP documentation contents and version.
     - source_facts.homepage points to the official Read the Docs documentation.
   history-sources:
-    - https://python-sip.readthedocs.io/en/stable/introduction.html
-    - https://dot.kde.org/2006/08/09/phil-thompson-talks-about-pyqt/
-    - https://pypi.org/project/sip/4.19.6/
     - https://github.com/Python-SIP/sip
+    - https://python-sip.readthedocs.io/en/stable/command_line_tools.html
+    - https://python-sip.readthedocs.io/en/stable/introduction.html
+    - https://python-sip.readthedocs.io/en/stable/pyproject_toml.html
   repo-sources:
     - >
       Official SIP documentation links to the Python-SIP/sip GitHub project;
