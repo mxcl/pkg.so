@@ -60,6 +60,26 @@ history:
       The documented workflow starts the socket_vmnet daemon with a gateway and socket
       path, then runs QEMU through socket_vmnet_client. The README also documents Lima
       integration, noting that Lima has built-in support for socket_vmnet since v0.12.0.
+related-packages:
+  - id: brew:lima
+    reason: >
+      Lima directly manages socket_vmnet-backed shared and bridged networks, making it
+      the primary companion for creating Linux virtual machines with routable macOS
+      networking.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/lima-vm/socket_vmnet#lima
+      - https://github.com/lima-vm/lima/blob/master/templates/default.yaml
+  - id: brew:qemu
+    reason: >
+      Choose QEMU's built-in vmnet backend when running the whole VM process as root is
+      acceptable; choose socket_vmnet to keep QEMU unprivileged behind a small root-run
+      networking daemon.
+    rel: alternative
+    sources:
+      - >
+        https://github.com/lima-vm/socket_vmnet#how-is-socket_vmnet-related-to-qemu-builtin-vmnet-support
+      - https://www.qemu.org/docs/master/system/invocation.html
 tags:
   - cli
   - macos
