@@ -8,35 +8,73 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    SILE, short for Simon's Improved Layout Engine, began as Simon Cozens's attempt to
-    revisit TeX-style automated typesetting with a more hackable implementation model.
-    Cozens described the project as having started in 2012 and presented it to the TeX
-    community as a typesetting system influenced by TeX but written from scratch in Lua,
-    with particular interest in unattended document production and scripts outside the
-    Latin typographic mainstream.
-  - >
-    The first public SILE release, v0.9.0, was announced on 29 August 2014. The project
-    positioned itself near TeX rather than office word processors: it reads structured
-    source documents and produces PDF output, while borrowing page-layout ideas such as
-    frames from desktop publishing systems. Its core appeal to package authors is that
-    much of the engine is exposed as Lua, so users can define classes, packages,
-    inputters, outputters, and other extensions without rebuilding the program.
-  - >
-    SILE's ecosystem role is that of a programmable, TeX-adjacent PDF typesetter for
-    people who want precise page composition but do not want to inherit TeX macro
-    programming. Practitioners use it for books, manuals, multilingual layouts, DocBook
-    or XML-to-PDF flows, and experiments in document design. The project documentation
-    emphasizes frames, grid typesetting, direct XML processing, Lua extensibility, and
-    packages that live close to their documentation.
-  - >
-    The packaging story moved beyond the core executable as the extension system
-    matured. The v0.14.0 release notes describe more robust third-party module support
-    and the use of LuaRocks for SILE add-ons; projects such as resilient.sile and
-    markdown.sile show how book, invoice, Markdown, and Djot workflows can sit on top of
-    the engine. The command-line tool is also distributed through system package
-    managers such as Homebrew, Nix, pacman, and distro packages, which makes it
-    available as both a document build dependency and an interactive typesetting tool.
+  adoption-history:
+    - >
+      SILE developed a cross-platform packaging surface that includes Homebrew and
+      distribution packages. Its official documentation also describes LuaRocks as the
+      distribution mechanism for third-party SILE packages, extending the core
+      typesetter with reusable classes and modules.
+  package-nerd-significance:
+    - >
+      SILE is notable as a programmable, Lua-based typesetting engine that borrows TeX's
+      separation of content from layout without reproducing TeX's implementation.
+      Package users get a command-line PDF production system plus a modular extension
+      ecosystem.
+  project-history:
+    - >
+      SILE—Simon's Improved Layout Engine—was created by Simon Cozens as a modern
+      typesetting system inspired by TeX. The project implemented its typesetting logic
+      in Lua, developed its own PDF-output stack, and evolved support for structured
+      document classes, packages, OpenType shaping, and multiple input formats.
+  related-projects:
+    - TeX is SILE's principal historical and conceptual comparison.
+    - Lua and LuaRocks provide its implementation and extension ecosystem.
+    - libtexpdf provides its default PDF backend.
+  sources:
+    - https://github.com/sile-typesetter/sile
+    - https://github.com/sile-typesetter/sile/blob/master/CHANGELOG.md
+    - https://sile-typesetter.org/blog/whats-happening-in-sile-development/
+    - https://sile-typesetter.org/lua-api/
+    - https://sile-typesetter.org/manual
+  summary:
+    - >
+      SILE is a programmable typesetting system that turns structured text into
+      carefully laid-out PDF documents using a Lua-based engine and extensible document
+      classes and packages.
+  timeline:
+    - >
+      2014: An official development post documented work toward shipping SILE's own PDF
+      library.
+    - '2021: The 0.12 series added substantial OpenType MATH support.'
+    - '2022: The 0.14 series moved third-party package distribution toward LuaRocks.'
+    - >
+      Current: SILE maintains a versioned user manual, Lua API reference, packaged CLI,
+      and extension ecosystem.
+  usage:
+    - >
+      Authors write structured SILE input in a text editor and run the sile command to
+      produce PDF output. Advanced users select document classes, load packages, adjust
+      namespaced settings, or extend the engine and document model with Lua modules.
+related-packages:
+  - id: brew:typst
+    reason: >
+      Typst is an alternative modern markup-based typesetter with an integrated
+      scripting language, fast incremental compilation, and an official web editor,
+      while SILE emphasizes Lua programmability and extensible document classes.
+    rel: alternative
+    sources:
+      - https://typst.app/docs/
+      - https://github.com/typst/typst
+      - https://sile-typesetter.org/manual
+  - id: brew:tectonic
+    reason: >
+      Tectonic is the alternative to choose when existing TeX or LaTeX compatibility
+      matters, whereas SILE uses its own document model and Lua extension system.
+    rel: alternative
+    sources:
+      - https://tectonic-typesetting.github.io/book/latest/introduction/
+      - https://github.com/tectonic-typesetting/tectonic
+      - https://sile-typesetter.org/manual
 category: productivity
 package-manager:
   brew: sile
