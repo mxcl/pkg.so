@@ -12,35 +12,61 @@ credentials-file-location:
     - /etc/shibboleth/sp-signing-key.pem
     - /etc/shibboleth/sp-encrypt-key.pem
 history:
-  - >
-    Shibboleth Service Provider is the web-server-facing half of the Shibboleth identity
-    stack, rooted in the early-2000s higher-education federated identity work around
-    SAML. The Shibboleth Consortium describes the software as open-source
-    identity-management infrastructure adopted by academic institutions, identity
-    federations, and commercial organizations, with a membership model funding long-term
-    maintenance.
-  - >
-    The SP's ecosystem role is deliberately different from an application framework. It
-    sits beside Apache HTTP Server, IIS, or other supported web-serving environments,
-    handles SAML protocol work, consumes federation metadata, manages service-provider
-    entity identifiers, and exposes released identity attributes to protected web
-    applications. Berkeley's CalNet documentation describes the IdP/SP split, with shibd
-    acting as the daemon that handles attribute-related SAML back-channel work.
-  - >
-    Operational practice is configuration-heavy and federation-heavy. Deployers create
-    or receive SP metadata, choose a persistent entityID, maintain shibboleth2.xml and
-    attribute maps or policies, provision signing and encryption keys, register the
-    service with an institutional identity team or federation registry, test with shibd
-    -t or platform equivalents, and then move from staging to production metadata.
-    SWITCH and University of Michigan deployment guides show this pattern in
-    institutional SSO workflows.
-  - >
-    Packaging mirrors the C++ and web-server integration stack. Homebrew distributes
-    shibboleth-sp with dependencies such as httpd, OpenSAML, XMLTooling-C,
-    XML-Security-C, Xerces-C, OpenSSL, APR, and log4shib; Debian and Ubuntu commonly
-    expose it through libapache2-mod-shib. For practitioners, the package is less a
-    standalone CLI than a daemon, web-server module, and metadata toolchain used to
-    'Shibbolize' services inside university, research, and federation environments.
+  adoption-history:
+    - >
+      Shibboleth was quickly adopted by research and education institutions and identity
+      federations, later spreading to commercial organisations. The Consortium describes
+      it as one of the world's most widely used identity-management systems.
+    - >
+      The Service Provider became a common package at the web-application edge: it
+      integrates with supported web servers, consumes federation metadata, establishes
+      SAML sessions, and exposes identity attributes to protected applications.
+  package-nerd-significance:
+    - >
+      The SP is a foundational federated-identity package whose operational footprint
+      spans a daemon, web-server modules, XML metadata, signing and encryption keys,
+      schema files, logs, and caches. Packaging must preserve locally modified
+      configuration and private credentials carefully across upgrades.
+  project-history:
+    - >
+      The Shibboleth Project emerged from an Internet2 middleware initiative in 2000 and
+      connected early with the OASIS SAML work. Scott Cantor led much of the initial
+      design and implementation that became the Service Provider code base.
+    - >
+      The first Shibboleth release arrived in 2003. Continued adoption across national
+      research and education networks, universities, and other organisations led Jisc,
+      Internet2, and SWITCH to establish the Shibboleth Consortium in 2013 to fund and
+      govern ongoing development.
+  related-projects:
+    - >
+      The Service Provider is one product in the Shibboleth suite, alongside the
+      Identity Provider, Embedded Discovery Service, and Metadata Aggregator.
+  sources:
+    - https://shibboleth.atlassian.net/wiki/spaces/SP3/overview
+    - https://www.shibboleth.net/about-us/history-of-the-consortium/
+    - https://www.shibboleth.net/about-us/the-shibboleth-project/
+    - https://www.shibboleth.net/about-us/the-shibboleth-team/scott-cantor/
+  summary:
+    - >
+      Shibboleth Service Provider is the native Shibboleth component that protects web
+      applications and participates in SAML federations. It integrates with web servers,
+      delegates protocol work to `shibd`, and supplies authenticated identity
+      information to applications.
+  timeline:
+    - '2000: Shibboleth emerged from an Internet2 middleware initiative.'
+    - '2003: Shibboleth 1.0 was released and adopted by research and education communities.'
+    - '2003–2013: Adoption expanded through academic, federation, and commercial deployments.'
+    - '2013: Jisc, Internet2, and SWITCH founded the Shibboleth Consortium.'
+  usage:
+    - >
+      Deployers configure federation metadata, application identities, sessions,
+      attribute handling, and credentials in `shibboleth2.xml` and related files under
+      the installation prefix's `etc/shibboleth` directory.
+    - >
+      The signing and encryption private keys must be protected as operational
+      credentials. The official packaging guidance notes that modified files in the
+      configuration directory should not be replaced during upgrades.
+related-packages: []
 tags:
   - authentication
   - cli
@@ -72,14 +98,10 @@ provenance:
       Official Shibboleth Service Provider 3 Confluence space is the current
       documentation surface for all 3.x releases.
   history-sources:
-    - https://www.shibboleth.net/
     - https://shibboleth.atlassian.net/wiki/spaces/SP3/overview
-    - https://shibboleth.atlassian.net/wiki/spaces/CONCEPT/pages/928645134/EntityNaming
-    - >
-      https://calnet.berkeley.edu/calnet-technologists/single-sign/shibbolethsaml-overview-and-terminology
-    - https://help.switch.ch/aai/guides/sp/configuration/
-    - https://documentation.its.umich.edu/node/766
-    - https://formulae.brew.sh/formula/shibboleth-sp
+    - https://www.shibboleth.net/about-us/history-of-the-consortium/
+    - https://www.shibboleth.net/about-us/the-shibboleth-project/
+    - https://www.shibboleth.net/about-us/the-shibboleth-team/scott-cantor/
   repo-sources:
     - >
       Official Shibboleth Source Code Access page says public repositories moved to

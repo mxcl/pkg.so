@@ -7,27 +7,79 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Shimmy is a Rust local-inference server built around the idea of a small single
-    binary exposing OpenAI-compatible endpoints for local GGUF models. Its changelog
-    records an initial 0.1.0 release on September 2, 2025, with chat-completions
-    compatibility, native generation endpoints, model listing and discovery commands,
-    GGUF support through llama.cpp integration, SafeTensors detection, and integration
-    notes for tools such as VS Code Copilot-style clients, Continue.dev, Cursor, and
-    generic OpenAI clients.
-  - >
-    The project sits in the same practitioner niche as other local model servers, but
-    emphasizes low setup cost: point OpenAI-compatible tools at a local server, let the
-    CLI discover models, and run without a Python application stack. Later releases
-    moved toward a Rust/WebGPU engine called Airframe, all-GPU-backend binary
-    distribution, model auto-discovery paths including LM Studio-style caches, and fewer
-    source-build requirements.
-  - >
-    Packaging is part of the pitch. The changelog names GitHub Releases, crates.io, npm,
-    Docker Hub, and PyPI distribution, while Homebrew ships shimmy as a formula with
-    Rust and CMake build dependencies. Its audience is developers experimenting with
-    local LLM workflows who want a lightweight OpenAI API replacement over GGUF models
-    rather than a larger model-management platform.
+  adoption-history:
+    - >
+      Shimmy is distributed as a Rust crate, Homebrew formula, release binary, container
+      image, and wrapper packages. Its OpenAI-compatible interface is designed to let
+      SDKs and development tools point at a local server with minimal client changes.
+    - >
+      The project also added discovery of existing Ollama model directories and
+      published integration guidance for editor and OpenAI-client workflows, positioning
+      it as a compact server for users who already have local GGUF models.
+  package-nerd-significance:
+    - >
+      Shimmy represents the single-binary, local-AI packaging trend: the server, API
+      compatibility layer, model discovery, and GPU runtime are delivered without a
+      Python environment. Package enthusiasts may prefer it when a small Rust/WebGPU
+      service is more attractive than a larger model-management stack.
+  project-history:
+    - >
+      Shimmy's initial public release appeared in September 2025 as a compact
+      alternative to Ollama, using a llama.cpp-backed inference path and exposing
+      OpenAI-compatible and native endpoints.
+    - >
+      During the 1.x line it expanded model discovery, editor integrations, platform
+      packaging, and GPU support. Version 2.0 in May 2026 replaced the default llama.cpp
+      backend with Airframe, a pure-Rust WebGPU inference engine; subsequent releases
+      focused on model-family certification and API compatibility.
+  related-projects:
+    - >
+      Airframe is Shimmy's underlying pure-Rust WebGPU inference engine. Shimmy supplies
+      the server and compatibility APIs around that engine.
+    - >
+      The project can discover existing Ollama model directories, easing experimentation
+      alongside an Ollama installation.
+  sources:
+    - https://github.com/Michael-A-Kuykendall/shimmy
+    - https://github.com/Michael-A-Kuykendall/shimmy/blob/main/CHANGELOG.md
+    - https://github.com/Michael-A-Kuykendall/shimmy/blob/main/docs/CONFIGURATION.md
+    - https://github.com/Michael-A-Kuykendall/shimmy/releases
+  summary:
+    - >
+      Shimmy is a local inference server for GGUF models. It provides OpenAI-compatible,
+      native, Ollama-compatible, Anthropic-compatible, diagnostic, and WebSocket
+      surfaces from a Rust binary backed by the Airframe WebGPU engine.
+  timeline:
+    - '2025: Initial release introduced GGUF inference and OpenAI-compatible endpoints.'
+    - >
+      2025: The 1.x series expanded cross-platform packaging, model discovery,
+      integrations, and GPU support.
+    - '2026: Version 2.0 made the pure-Rust Airframe WebGPU engine the default runtime.'
+    - >
+      2026: Later 2.x releases expanded certified model coverage and added OpenAPI
+      documentation.
+  usage:
+    - >
+      Point Shimmy at a GGUF model, start `shimmy serve`, and configure compatible
+      clients to use its local HTTP endpoint. The CLI also supports model discovery,
+      listing, probing, and direct generation.
+    - >
+      Configuration is documented through command-line options and `SHIMMY_*`
+      environment variables rather than a persistent configuration file.
+      `SHIMMY_API_KEY` can protect non-loopback service access, but it is an environment
+      value rather than a documented credentials file.
+related-packages:
+  - id: brew:ollama
+    reason: >
+      Choose Ollama for its model-library and model-management workflow; choose Shimmy
+      when a smaller OpenAI-compatible GGUF server with a pure-Rust WebGPU runtime is
+      preferable.
+    rel: alternative
+    sources:
+      - https://github.com/Michael-A-Kuykendall/shimmy#readme
+      - https://github.com/Michael-A-Kuykendall/shimmy/blob/main/CHANGELOG.md
+      - https://docs.ollama.com/
+      - https://docs.ollama.com/api
 tags:
   - ai
   - cli
@@ -63,8 +115,8 @@ provenance:
   history-sources:
     - https://github.com/Michael-A-Kuykendall/shimmy
     - https://github.com/Michael-A-Kuykendall/shimmy/blob/main/CHANGELOG.md
-    - https://crates.io/crates/shimmy/1.3.3
-    - https://formulae.brew.sh/formula/shimmy
+    - https://github.com/Michael-A-Kuykendall/shimmy/blob/main/docs/CONFIGURATION.md
+    - https://github.com/Michael-A-Kuykendall/shimmy/releases
   repo-sources:
     - >
       source_facts.repo already provides https://github.com/Michael-A-Kuykendall/shimmy;
@@ -82,6 +134,6 @@ category-path:
   - model-tools
 display-name-confidence: high
 docs-confidence: high
-history-confidence: medium
+history-confidence: high
 repo-confidence: high
 tags-confidence: high
