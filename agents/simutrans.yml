@@ -12,29 +12,60 @@ config-file-location:
     - simutrans/pakfilefolder/config/simuconf.tab
 credentials-file-location: null
 history:
-  - >
-    Simutrans is a long-running transport simulation game that began with Hansjorg
-    Malthaner, known as Hajo, in 1997. The official project history says Malthaner
-    developed it through 2004, after which it was handed to The Simutrans Team in 2005;
-    the GitHub README credits continued development to a contributor team led by Markus
-    Pristovsek, known as Prissi. Project materials describe it as freeware and open
-    source under the Artistic License.
-  - >
-    The game built its identity around a data-heavy transport economy rather than only
-    track laying. Players connect cities, industries, attractions, passengers, mail, and
-    goods across road, rail, tram, ship, air, monorail, and maglev networks. Its pakset
-    system is central to both gameplay and distribution: pak64, pak128, and other
-    paksets define tile size, art style, vehicles, economics, difficulty, and supply
-    chains, so different paksets feel like different games on the same engine.
-  - >
-    Simutrans also has a distinctive contributor workflow for package nerds. The GitHub
-    repository is documented as a mirror of the main SVN repository, with patches and
-    bug reports routed through the Simutrans forums instead of ordinary GitHub pull
-    requests. Practitioners who build or extend it care about the engine executable,
-    pakset assets, the makeobj tool used to compile pak data, translation tooling,
-    server/network utilities, and configuration such as simuconf.tab. Distribution spans
-    the official website, Steam, SourceForge-style archives, and Linux/macOS package
-    managers, with Steam treating paksets as free DLC or Workshop-style content.
+  adoption-history:
+    - >
+      The input records Homebrew, Ubuntu, and openSUSE packages. Upstream is now
+      deprecated and directs users to v2ray-plugin, leaving simple-obfs primarily as a
+      compatibility package for older Shadowsocks deployments.
+  package-nerd-significance:
+    - >
+      simple-obfs represents the composable SIP003-plugin approach: obfuscation remained
+      a small replaceable process instead of becoming part of the proxy core. Its
+      deprecation also illustrates how distributions retain compatibility tools after an
+      ecosystem moves to a successor.
+  project-history:
+    - >
+      The Shadowsocks project developed simple-obfs as a C and libev-based obfuscating
+      tunnel with separate `obfs-local` and `obfs-server` programs. It could run
+      independently or as the plugin transport for Shadowsocks clients and servers.
+    - >
+      The official release series refined the plugin interface and failover behavior
+      before reaching 0.0.5. Upstream later deprecated the project and named
+      v2ray-plugin as its successor.
+  related-projects:
+    - >
+      simple-obfs was designed for use with Shadowsocks, particularly SIP003-capable
+      implementations such as shadowsocks-libev. Its official successor is v2ray-plugin.
+  sources:
+    - https://github.com/shadowsocks/simple-obfs#readme
+    - https://github.com/shadowsocks/simple-obfs/blob/master/doc/obfs-local.asciidoc
+    - https://github.com/shadowsocks/simple-obfs/blob/master/doc/obfs-server.asciidoc
+    - https://github.com/shadowsocks/simple-obfs/releases
+    - source_facts.package-manager
+  summary:
+    - >
+      simple-obfs is a deprecated Shadowsocks plugin and standalone tunnel that applies
+      lightweight HTTP- or TLS-style obfuscation to TCP traffic.
+  timeline:
+    - '2016: Early releases refined the SIP003 interface and added failover behavior.'
+    - '2017: Release 0.0.5 fixed a MinGW build problem.'
+    - 'Later: Upstream deprecated simple-obfs in favor of v2ray-plugin.'
+  usage:
+    - >
+      Operators run `obfs-local` on the client and `obfs-server` remotely, either as
+      standalone tunnels or through the Shadowsocks plugin options. Both commands accept
+      an explicitly selected JSON file with `-c`; upstream does not document a fixed
+      default configuration-file location.
+related-packages:
+  - id: brew:shadowsocks-libev
+    reason: >
+      shadowsocks-libev supplies the `ss-local` and `ss-server` processes that the
+      official simple-obfs instructions connect to through plugin or standalone tunnel
+      mode.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/shadowsocks/simple-obfs#readme
+      - https://github.com/shadowsocks/shadowsocks-libev#readme
 tags:
   - cli
   - game
@@ -63,12 +94,11 @@ provenance:
       Official Simutrans help page links the official wiki manual; official develop page
       and GitHub README document source/build contribution information.
   history-sources:
-    - https://simutrans.net/index.html.en
-    - https://github.com/simutrans/simutrans
-    - >
-      https://store.steampowered.com/news/posts/?appids=434520&enddate=1659460179&feed=steam_community_announcements
-    - https://formulae.brew.sh/formula/simutrans
-    - source_facts.executables
+    - https://github.com/shadowsocks/simple-obfs#readme
+    - https://github.com/shadowsocks/simple-obfs/blob/master/doc/obfs-local.asciidoc
+    - https://github.com/shadowsocks/simple-obfs/blob/master/doc/obfs-server.asciidoc
+    - https://github.com/shadowsocks/simple-obfs/releases
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo is empty; official Simutrans develop page lists Git access, and

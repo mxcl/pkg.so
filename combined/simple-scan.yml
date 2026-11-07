@@ -8,26 +8,71 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    simple-scan began as Robert Ancell's attempt to make Linux scanning less
-    intimidating than XSane. A December 2009 manual page credits Ancell as the author,
-    and a March 2010 LWN article framed Simple Scan as a GTK front end for SANE intended
-    to replace XSane for users who wanted a stable, friendly scanner workflow. Ancell's
-    April 2010 release note announced the 1.0 line and said the project had been
-    proposed for GNOME 3.0 and would follow the GNOME release schedule.
-  - >
-    The project later became GNOME's Document Scanner application while retaining the
-    simple-scan package and executable name. Its ecosystem role is intentionally close
-    to the hardware stack: SANE provides scanner support, GTK/GNOME provides the desktop
-    interface, and the app concentrates on common document tasks such as scanning text
-    or photos, cropping, rotating, printing, exporting to PDF, and saving image files.
-  - >
-    Packaging reflects that split identity between GNOME app and Unix package. Debian
-    places simple-scan in the GNOME section and describes it as an easy-to-use SANE
-    frontend; Arch ships the simple-scan command and manual; Homebrew packages the GNOME
-    document scanner with GTK4, libadwaita, libgusb, and sane-backends dependencies.
-    Practitioners use it as the no-fuss GUI path for flatbed and ADF scanners,
-    especially when they want a quick PDF or image file instead of a scanning suite.
+  adoption-history:
+    - >
+      The input records packages across Alpine, Homebrew, Debian, Fedora, Nix, Arch,
+      Ubuntu, and openSUSE. That broad distribution reflects its role as GNOME's
+      straightforward graphical frontend to the widely packaged SANE scanner stack.
+  package-nerd-significance:
+    - >
+      The project retains the Unix package and executable name `simple-scan` while
+      presenting itself to desktop users as Document Scanner. It is a clear example of a
+      friendly desktop application layered over separately packaged hardware-enablement
+      infrastructure.
+  project-history:
+    - >
+      The application originated under the Simple Scan name and developed into GNOME's
+      Document Scanner. GNOME has continued refining its intentionally simple interface
+      around common scanning tasks rather than exposing every backend control.
+    - >
+      The application uses SANE for scanner support and concentrates on assembling
+      pages, cropping and rotating scans, printing, and exporting documents as PDF or
+      image files.
+  related-projects:
+    - >
+      SANE provides the scanner backend used by Document Scanner. XSane is a more
+      control-heavy graphical frontend to the same SANE architecture.
+  sources:
+    - https://apps.gnome.org/SimpleScan/
+    - https://blogs.gnome.org/aday/2017/05/16/new-simple-scan-designs/
+    - https://help.gnome.org/simple-scan/index.html
+    - source_facts.package-manager
+  summary:
+    - >
+      Document Scanner, packaged and invoked as simple-scan, is GNOME's easy-to-use
+      application for scanning text and photographs through SANE.
+  timeline:
+    - "2009: The Simple Scan name was established in the project's early GNOME-era materials."
+    - >
+      2017: GNOME published a substantial interface redesign centered on clearer
+      document and feeder workflows.
+    - >
+      Current: GNOME distributes the application as Document Scanner while retaining the
+      simple-scan project and command names.
+  usage:
+    - >
+      Users select a scanner, choose text or image mode, scan one or more pages,
+      optionally crop or rotate them, and save the result as PDF or an image format.
+      Automatic document feeders and page reordering support multipage workflows.
+related-packages:
+  - id: brew:xsane
+    reason: >
+      XSane is the stronger alternative when users need detailed SANE controls,
+      enhancement functions, batch workflows, or GIMP integration instead of Document
+      Scanner's streamlined interface.
+    rel: alternative
+    sources:
+      - https://apps.gnome.org/SimpleScan/
+      - https://sane-project.org/sane-frontends.html
+      - https://gitlab.com/sane-project/frontend/xsane
+  - id: brew:sane-backends
+    reason: >
+      SANE Backends provides the device-support layer that Document Scanner uses to
+      communicate with supported scanners.
+    rel: adjacent_workflow
+    sources:
+      - https://apps.gnome.org/SimpleScan/
+      - https://sane-project.org/
 category: productivity
 package-manager:
   apk: simple-scan
