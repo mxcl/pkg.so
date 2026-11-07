@@ -9,28 +9,80 @@ config-file-location:
   unix: slither.config.json
 credentials-file-location: null
 history:
-  - >
-    Slither was introduced by Trail of Bits on October 19, 2018 as the first open-source
-    static analysis framework for Solidity. The project came from smart-contract
-    auditing needs: rather than only running a fixed linter, auditors and researchers
-    needed reusable parsing, control-flow, inheritance, expression, and data-flow
-    machinery for Ethereum contracts.
-  - >
-    The framework's technical identity is SlithIR, an intermediate representation used
-    to make Solidity analyses easier to write and maintain. Trail of Bits' 2019 WETSEB
-    paper and follow-up writeup positioned Slither as a fast, extensible smart-contract
-    analyzer that compares favorably with other open-source tools in speed, robustness,
-    and false-positive balance. Its scope expanded from vulnerability detection to
-    optimization detection, contract comprehension, assisted review, and custom analyses
-    through a Python API.
-  - >
-    Practitioners use Slither as both a command-line scanner and a tool suite. The PyPI
-    package `slither-analyzer` installs `slither` plus utilities for upgradeability
-    checks, ERC conformance, property generation, flattening, formatting, storage reads,
-    path finding, and similarity analysis. In Solidity and Vyper security workflows it
-    is commonly run before manual review, inside CI, or from security containers such as
-    Trail of Bits' Ethereum security toolbox; Homebrew and Nix package it for developers
-    who want the analyzer available from a system package manager.
+  adoption-history:
+    - >
+      Slither became part of Trail of Bits' Crytic smart-contract security toolchain and
+      supports CI, GitHub code scanning, pre-commit, Hardhat, Foundry, and other
+      Solidity build workflows. Homebrew and Nix package it for system-level
+      installation.
+  package-nerd-significance:
+    - >
+      Slither gives package-manager users a substantial smart-contract auditing suite
+      behind one installation. Besides the main analyzer, it supplies commands for
+      upgradeability checks, ERC conformance, storage inspection, contract flattening,
+      mutation testing, and custom analysis development.
+  project-history:
+    - >
+      Trail of Bits introduced Slither publicly in 2018 as an open-source Solidity
+      static-analysis framework. Its architecture centers on SlithIR, an intermediate
+      representation designed to support precise vulnerability detectors,
+      program-information printers, and reusable Python analyses.
+    - >
+      A 2019 WETSEB publication documented the framework academically. The project
+      subsequently expanded beyond Solidity vulnerability detection to Vyper support, CI
+      integration, upgradeability analysis, storage inspection, contract comprehension,
+      and other audit-oriented tools.
+  related-projects:
+    - >
+      Slither uses crytic-compile to work with Solidity build frameworks. Trail of Bits
+      also develops solc-select for compiler switching and Echidna for property-based
+      smart-contract fuzzing.
+  sources:
+    - https://blog.trailofbits.com/2018/10/19/slither-a-solidity-static-analysis-framework/
+    - https://crytic.github.io/slither/slither.html
+    - https://github.com/crytic/slither
+    - https://github.com/crytic/slither/blob/master/docs/src/Usage.md
+    - https://github.com/crytic/slither/releases
+  summary:
+    - >
+      Slither is Trail of Bits' extensible static-analysis framework for Solidity and
+      Vyper. It combines vulnerability detectors, contract-information printers, an
+      analysis API, and a suite of supporting smart-contract tools.
+  timeline:
+    - '2018: Trail of Bits publicly introduced Slither.'
+    - '2019: Slither was described in a WETSEB research publication.'
+    - >
+      Later development: Support expanded to Vyper, GitHub code scanning, modern
+      Solidity build systems, and additional audit tools.
+  usage:
+    - >
+      Developers commonly run `slither .` at a Hardhat or Foundry project root, select
+      detectors when needed, and place persistent options in `slither.config.json` or
+      `slither.conf.json`. Command-line options override the configuration file.
+    - >
+      Auditors use Slither before and alongside manual review or dynamic testing to find
+      vulnerability patterns, inspect inheritance and data flow, check upgradeability,
+      and build custom analyses.
+related-packages:
+  - id: brew:solc-select
+    reason: >
+      Use solc-select alongside Slither to install and switch among Solidity compiler
+      versions; Slither's official documentation specifically recommends it when a build
+      framework does not manage the compiler.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/crytic/slither
+      - https://github.com/crytic/slither/blob/master/docs/src/Usage.md
+      - https://github.com/crytic/solc-select
+  - id: brew:echidna
+    reason: >
+      Add Echidna when static analysis should be followed by property-based
+      smart-contract fuzzing; Echidna officially uses Slither to extract information
+      before fuzzing campaigns.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/crytic/echidna
+      - https://github.com/crytic/slither
 category: security
 package-manager:
   brew: slither-analyzer

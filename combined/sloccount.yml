@@ -8,29 +8,89 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    SLOCCount is David A. Wheeler's suite for counting physical Source Lines of Code
-    across large, multi-language software trees. Wheeler developed it originally to
-    measure GNU/Linux systems, and used it in papers and essays estimating the size,
-    effort, and cost represented by Linux distributions and the Linux kernel. That
-    origin explains both its breadth and its old-school packaging shape: it is a
-    collection of language-specific counters and helper programs rather than a single
-    monolithic binary.
-  - >
-    The tool reports physical SLOC and automatically determines which files are source
-    files and which languages they use. Its default reports also include effort and cost
-    estimates based on the original COCOMO model, a choice Wheeler later described as a
-    pragmatic fit because physical SLOC was easier to compute consistently across very
-    large sets of open-source programs. The manual documents the tradeoff: it is
-    valuable for broad size and cost approximations, but it does not try to report
-    logical lines, complexity, or every possible language metric.
-  - >
-    Practitioners use SLOCCount for historical comparisons, due-diligence estimates,
-    distribution-scale measurements, and quick language breakdowns of source trees. Its
-    long distribution tail is visible in package managers: Homebrew, Debian, Ubuntu,
-    Fedora, Alpine, Arch, MacPorts, and related systems ship it, often exposing not only
-    `sloccount` but also helper commands such as `c_count`, `python_count`,
-    `compute_all`, and `get_sloc_details`.
+  adoption-history:
+    - >
+      Wheeler used SLOCCount in published measurements of GNU/Linux distributions and
+      the Linux kernel, while other researchers applied it to Debian and CPAN. The
+      official site records Debian packaging and operation on GNU/Linux, FreeBSD, macOS,
+      and Windows through Cygwin.
+    - >
+      Its package footprint later spread across Homebrew and numerous Linux and Unix
+      package managers, preserving a classic software-measurement tool long after newer
+      counters appeared.
+  package-nerd-significance:
+    - >
+      SLOCCount is historically important because it connected line counting with
+      distribution-scale open-source measurement and COCOMO effort, schedule, and cost
+      estimation. Its suite-like packaging exposes many language-specific counters and
+      helper executables rather than only one front-end binary.
+    - >
+      It also influenced later counters: cloc explicitly incorporates SLOCCount code,
+      while modern scc describes itself as a faster tool with SLOCCount-like COCOMO
+      reporting.
+  project-history:
+    - >
+      David A. Wheeler developed SLOCCount to measure physical source lines in entire
+      GNU/Linux distributions. The tool automatically identifies source languages,
+      filters duplicates and generated files heuristically, and aggregates
+      language-specific counters.
+    - >
+      The documented release line reached version 2.26 by 2004. Wheeler subsequently
+      moved maintenance, discussion, issue tracking, and source control to SourceForge.
+  related-projects:
+    - >
+      The official SLOCCount site identifies cloc as a related counter incorporating
+      some SLOCCount code and describes companion visualization tools that consume
+      SLOCCount output.
+  sources:
+    - https://dwheeler.com/sloccount/
+    - https://dwheeler.com/sloccount/sloccount.html
+    - https://github.com/AlDanial/cloc
+    - https://sourceforge.net/p/sloccount/code
+  summary:
+    - >
+      SLOCCount is David A. Wheeler's suite for counting physical source lines across
+      large, multilingual software systems and estimating development effort, schedule,
+      and cost with COCOMO.
+  timeline:
+    - 'Original development: Wheeler created SLOCCount to measure a GNU/Linux distribution.'
+    - "2004: The published user's guide documented SLOCCount 2.26."
+    - 'Later maintenance: Project support and source control moved to SourceForge.'
+  usage:
+    - >
+      The usual invocation is `sloccount <source-directory>`. It recursively identifies
+      source files, counts nonblank noncomment physical lines, summarizes results by
+      language or project, and emits COCOMO estimates.
+    - >
+      Repeated analysis can reuse intermediate results from the default `~/.slocdata`
+      data directory with `--cached`; this is runtime data rather than a configuration
+      file.
+related-packages:
+  - id: brew:cloc
+    reason: >
+      Choose cloc for a more actively evolved counter with repository, archive, diff,
+      and many output-format features; cloc officially credits and incorporates code
+      from SLOCCount.
+    rel: alternative
+    sources:
+      - https://dwheeler.com/sloccount/
+      - https://github.com/AlDanial/cloc
+  - id: brew:scc
+    reason: >
+      Choose scc for a fast compiled counter that retains COCOMO-style estimates while
+      adding complexity, unique-line, and modern report features.
+    rel: alternative
+    sources:
+      - https://dwheeler.com/sloccount/
+      - https://github.com/boyter/scc
+  - id: brew:tokei
+    reason: >
+      Choose Tokei when fast cross-platform code, comment, and blank-line totals matter
+      more than SLOCCount's COCOMO estimation and language-specific helper suite.
+    rel: alternative
+    sources:
+      - https://dwheeler.com/sloccount/
+      - https://github.com/XAMPPRocky/tokei
 category: developer-tools
 package-manager:
   apk: sloccount
