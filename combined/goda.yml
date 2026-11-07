@@ -1,11 +1,81 @@
 id: brew:goda
-display-name: goda
+display-name: Goda
 homepage: https://github.com/loov/goda
 repo: https://github.com/loov/goda
+docs:
+  - https://github.com/loov/goda#readme
+config-file-location: null
+credentials-file-location: null
+history:
+  adoption-history:
+    - >
+      Goda is distributed as a Go-installable command and through Homebrew. Its README
+      presents it as a complementary layer over the standard Go toolchain for developers
+      who need more complicated dependency queries, graph inspection, or binary-size
+      analysis.
+  package-nerd-significance:
+    - >
+      Goda gives Go package maintainers a query language for package sets and dependency
+      relationships rather than limiting them to individual `go list` or `go mod`
+      invocations. Its ability to emit Graphviz-compatible graphs and investigate
+      binary-size contributors makes it particularly useful when auditing dependency
+      growth.
+  project-history:
+    - >
+      Loov created Goda as a toolkit for determining what a Go program uses. The project
+      grew around dependency listing and graphing, then added analysis aimed at reducing
+      binary size, including cut-set, symbol-weight, weight-difference, and dead-code
+      investigations.
+  related-projects:
+    - >
+      The Go command supplies the package and module information Goda analyzes, while
+      Graphviz renders Goda's graph output.
+  sources:
+    - https://github.com/loov/goda#readme
+    - https://go.dev/cmd/go/
+    - https://graphviz.org/documentation/
+  summary:
+    - >
+      Goda is a command-line toolkit for querying, graphing, and measuring dependencies
+      in Go programs.
+  timeline:
+    - >
+      Project evolution: Dependency queries and graph output were joined by commands for
+      binary-size and dead-code analysis.
+  usage:
+    - >
+      Users run `goda list` and `goda graph` with set-like package expressions to
+      inspect direct or transitive dependencies. Graph output can be piped to Graphviz,
+      while `goda cut`, `goda weight`, and `goda weight-diff` help investigate
+      dependency and binary-size costs.
+related-packages:
+  - id: brew:graphviz
+    reason: >
+      Use Graphviz to render the DOT graph output produced by `goda graph` into SVG or
+      other visual formats.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/loov/goda#readme
+      - https://graphviz.org/documentation/
+  - id: brew:go
+    reason: >
+      Use the standard Go toolchain for ordinary package and module operations, then add
+      Goda when dependency queries become too complex for `go list` or `go mod` alone.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/loov/goda#how-it-differs-from-go-list-or-go-mod
+      - https://go.dev/cmd/go/
+category: developer-tools
 package-manager:
   brew: goda
 package-manager-url: https://formulae.brew.sh/formula/goda
 license: MIT
+tags:
+  - binary-size
+  - cli
+  - dependency-analysis
+  - dependency-graph
+  - go
 description: Go dependency analysis toolkit
 executables:
   - goda
