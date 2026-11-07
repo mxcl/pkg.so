@@ -11,7 +11,8 @@ config-file-location:
     - <core-or-collection>/conf/solrconfig.xml
     - <core-or-collection>/conf/managed-schema.xml
     - <core-or-collection>/conf/schema.xml
-credentials-file-location: null
+credentials-file-location:
+  unix: $SOLR_HOME/security.json
 history:
   adoption-history:
     - >
@@ -71,6 +72,25 @@ history:
       Solr's config files, Java runtime assumptions, service wrappers, and
       version-specific upgrade notes directly affect local development and production
       search clusters.
+related-packages:
+  - id: brew:zookeeper
+    reason: >
+      SolrCloud uses Apache ZooKeeper for live-node and collection state plus
+      centralized configsets, making ZooKeeper part of the documented distributed
+      deployment workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://solr.apache.org/guide/solr/latest/getting-started/cluster-types.html
+      - https://zookeeper.apache.org/
+  - id: brew:opensearch
+    reason: >
+      OpenSearch is an alternative Lucene-based distributed engine for application
+      search and analytics, with additional emphasis on log, metric, trace, and vector
+      workloads.
+    rel: alternative
+    sources:
+      - https://solr.apache.org/guide/solr/latest/index.html
+      - https://docs.opensearch.org/latest/getting-started/
 category: data
 package-manager:
   brew: solr
