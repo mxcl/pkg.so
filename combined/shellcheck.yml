@@ -17,40 +17,70 @@ config-file-location:
     - '%APPDATA%/shellcheckrc'
 credentials-file-location: null
 history:
-  - >
-    ShellCheck is Vidar Holen's Haskell static-analysis tool for shell scripts, with its
-    public GitHub repository created on November 17, 2012. Holen's own project history
-    says it began in 2012 as an IRC bot on #bash at Freenode, where the goal was to
-    classify recurring BashFAQ and BashPitfalls mistakes automatically from buggy
-    scripts posted by users.
-  - >
-    That origin explains ShellCheck's unusually educational style. It was designed to be
-    helpful on the first pass over a broken script, not merely to enforce formatting
-    rules. The README describes goals spanning beginner syntax mistakes, intermediate
-    semantic traps, and subtle portability or robustness caveats; its diagnostics are
-    paired with stable SC warning codes and wiki pages that explain why a construct is
-    risky and how to fix it.
-  - >
-    ShellCheck helped define shell linting as a normal part of developer tooling. It
-    analyzes sh and Bash-family scripts from a web UI, a terminal command, editor
-    integrations, and CI systems. The README documents use from Vim, Emacs, Sublime,
-    Pulsar/Atom, VS Code, Makefiles, Travis CI, CircleCI, GitHub Actions, Trunk Code
-    Quality, and other services, with machine-readable output formats such as JSON,
-    CheckStyle XML, GCC-compatible warnings, and colored text.
-  - >
-    Its implementation and adoption also made it a notable Haskell project. Holen's 2020
-    retrospective says ShellCheck became GitHub's most-starred Haskell repository after
-    a mention in MIT SIPB's safe shell scripting guide, and notes that Google and
-    Facebook independently adopted it. The same post discusses Parsec parser work,
-    QuickCheck-heavy tests, standalone binary distribution, and the practical cost of
-    shipping Haskell tooling to a mainstream shell-scripting audience.
-  - >
-    Distribution is unusually broad for a shell tool: the README lists Cabal, Stack,
-    Debian/Ubuntu, Arch, Gentoo, EPEL, Fedora, FreeBSD, Homebrew, MacPorts, OpenBSD,
-    openSUSE, Solus, Chocolatey, winget, Scoop, conda-forge, Snap, Docker images, Nix,
-    Flox, and precompiled release archives. Practitioners use it interactively while
-    writing scripts, as an editor diagnostic engine, and as a CI gate for infrastructure
-    scripts where quoting, globbing, word splitting, and portability bugs are expensive.
+  adoption-history:
+    - >
+      ShellCheck moved from an IRC service to a broadly distributed command-line,
+      editor, and CI tool. Its official README documents integrations with editors and
+      continuous-integration systems, while source_facts.package-manager lists packages
+      across Alpine, Homebrew, Debian, Fedora, MacPorts, Nix, Arch, Ubuntu, openSUSE,
+      Chocolatey, Scoop, and WinGet.
+  package-nerd-significance:
+    - >
+      ShellCheck made semantic shell-script linting a routine package-manager install
+      and CI step. Its stable SC diagnostic identifiers and explanatory wiki turn terse
+      warnings about quoting, word splitting, portability, and control flow into durable
+      review vocabulary across projects.
+  project-history:
+    - >
+      Vidar Holen started ShellCheck in 2012 as an IRC bot on Freenode's #bash channel.
+      Its original purpose was to recognize recurring BashFAQ and BashPitfalls mistakes
+      in scripts posted for help, which shaped its emphasis on useful first-pass
+      explanations rather than style enforcement alone.
+    - >
+      The project grew into a Haskell static analyzer for sh, Bash, Dash, Ksh, and
+      BusyBox-oriented scripts. Later releases added fix suggestions, project
+      configuration, optional checks, machine-readable formats, and data-flow analysis.
+  related-projects:
+    - >
+      ShellCheck grew out of the educational culture surrounding the Wooledge BashFAQ
+      and BashPitfalls collections.
+    - >
+      Shellharden explicitly treats ShellCheck as prior art and concentrates on applying
+      a narrower set of quoting-related corrections.
+  sources:
+    - https://github.com/koalaman/shellcheck#readme
+    - https://github.com/koalaman/shellcheck/blob/master/CHANGELOG.md
+    - https://github.com/koalaman/shellcheck/blob/master/shellcheck.1.md
+    - https://www.vidarholen.net/contents/blog/?p=859
+    - source_facts.package-manager
+  summary:
+    - >
+      ShellCheck is a static-analysis and linting tool for shell scripts, designed to
+      find syntax errors, semantic pitfalls, portability problems, and subtle failure
+      modes that ordinary shell execution may not expose clearly.
+  timeline:
+    - "2012: ShellCheck begins as an IRC bot on Freenode's #bash channel."
+    - >
+      2019: The 0.7.0 release adds fix suggestions, optional checks, and project-level
+      .shellcheckrc support.
+    - '2022: The 0.9.0 release introduces data-flow analysis.'
+    - '2025: The 0.11.0 release expands checks and platform support.'
+  usage:
+    - >
+      Users run ShellCheck over scripts locally, through editor diagnostics, or as a CI
+      gate. Shell selection can come from a shebang or command-line option; warnings can
+      be controlled with inline directives, command options, or shellcheckrc files
+      discovered from the script directory upward and in user configuration locations.
+related-packages:
+  - id: brew:shellharden
+    reason: >
+      Use Shellharden alongside ShellCheck when you want a reviewable transformation for
+      quoting-related findings; ShellCheck provides the broader analysis and
+      explanations, while Shellharden can apply its narrower corrections.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/koalaman/shellcheck#readme
+      - https://github.com/anordal/shellharden#readme
 category: developer-tools
 package-manager:
   apk: shellcheck

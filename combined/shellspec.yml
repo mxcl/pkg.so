@@ -8,28 +8,84 @@ config-file-location:
   unix: <project-root>/.shellspec
 credentials-file-location: null
 history:
-  - >
-    ShellSpec was released in 2019 as a Behavior-Driven Development test framework for
-    shell scripts. Its author describes the motivation as wanting an RSpec-like dev/test
-    tool for cross-platform shell scripts and shell libraries, with readable, reliable
-    tests and features that did not disappear merely because the implementation language
-    was shell.
-  - >
-    The project grew in the gap between older shell test frameworks such as shUnit2 and
-    Bats-core. ShellSpec's own comparison notes the author's concerns about reliability,
-    Bash-only assumptions, weak output assertions, and missing isolation in existing
-    tools. The result is a POSIX-shell-oriented framework with nested/scoped specs,
-    mocking, parameterized tests, coverage support, parallel execution, and a focus on
-    shell functions as unit-testable units rather than only whole-command black-box
-    tests.
-  - >
-    For practitioners, ShellSpec is a CI-friendly way to put shell libraries and
-    installer scripts under tests across dash, bash, ksh, zsh, BusyBox ash, BSD shells,
-    and other POSIX-like environments. The implementation intentionally keeps
-    dependencies small and mostly shell/POSIX-command based, which matters for tiny
-    containers, build images, and portability-sensitive projects. Homebrew packaging
-    gives macOS and Linux users a familiar install path alongside the upstream installer
-    and source repository.
+  adoption-history:
+    - >
+      ShellSpec established itself as a modern alternative to older shell test
+      frameworks by supporting many POSIX shells and environments while retaining small
+      runtime dependencies. source_facts.package-manager records Alpine, Homebrew, and
+      Nix packaging.
+    - >
+      Its official site documents CI testing across numerous historical and current
+      shells and confirmed operation on Linux, macOS, Windows, BSD, Solaris, and AIX,
+      making portability testing a central adoption case.
+  package-nerd-significance:
+    - >
+      ShellSpec gives package maintainers an RSpec-like BDD framework without adding a
+      language runtime to minimal images. Its cross-shell matrix, mocking, coverage
+      integration, parallel execution, and project-local option files make shell
+      libraries and installer scripts testable as first-class software.
+  project-history:
+    - >
+      ShellSpec's initial public release appeared in February 2019. Its author created
+      it as a development and testing tool for cross-platform shell scripts and
+      libraries, aiming for readable, reliable tests and an RSpec-like experience
+      without sacrificing features because the implementation language was shell.
+    - >
+      The design responded directly to perceived limitations in shUnit2 and Bats-core.
+      ShellSpec emphasized scoped nested blocks, portable execution across POSIX shells,
+      shell-function unit testing, built-in mocking, parameterized tests, quick reruns,
+      coverage integration, and parallel execution.
+  related-projects:
+    - >
+      The official documentation compares ShellSpec directly with shUnit2 and Bats-core,
+      distinguishing ShellSpec's BDD DSL and broad POSIX-shell support from shUnit2's
+      xUnit style and Bats-core's Bash-only model.
+    - RSpec is the explicit design inspiration named by ShellSpec's author.
+  sources:
+    - https://github.com/shellspec/shellspec#readme
+    - https://github.com/shellspec/shellspec/blob/master/CHANGELOG.md
+    - https://shellspec.info/
+    - https://shellspec.info/comparison.html
+    - https://shellspec.info/why.html
+    - source_facts.package-manager
+  summary:
+    - >
+      ShellSpec is a BDD unit-testing framework for shell scripts and shell functions.
+      It supports Bash, Dash, Ksh, Zsh, BusyBox ash, BSD shells, and other
+      POSIX-compatible environments while providing mocking, parameterized tests,
+      coverage, and parallel execution.
+  timeline:
+    - '2019-02-06: Version 0.5.0 is published as the initial public release.'
+    - '2019: ShellSpec is introduced as a modern cross-platform shell testing framework.'
+    - >
+      Later development: Mocking, coverage, quick execution, randomization, and parallel
+      execution become core workflow features.
+  usage:
+    - >
+      Projects initialize a ShellSpec layout with shellspec --init, place specifications
+      under the project directory, and run them with shellspec. User options can live
+      under the XDG configuration directory or ~/.shellspec-options; committed project
+      defaults use .shellspec, local overrides use .shellspec-local, and
+      .shellspec-basedir can control the spec execution base directory.
+related-packages:
+  - id: brew:bats-core
+    reason: >
+      Choose bats-core for the widely used Bash-only testing model and TAP-oriented
+      ecosystem; choose ShellSpec when broad POSIX-shell coverage, function-level
+      testing, built-in mocking, or its BDD DSL matters.
+    rel: alternative
+    sources:
+      - https://shellspec.info/comparison.html
+      - https://github.com/bats-core/bats-core#readme
+  - id: brew:shunit2
+    reason: >
+      Choose shUnit2 when a smaller xUnit-style framework for Bourne-compatible shells
+      is preferred; ShellSpec provides a BDD DSL, scoped blocks, built-in mocks,
+      parameterized tests, and broader documented feature coverage.
+    rel: alternative
+    sources:
+      - https://shellspec.info/comparison.html
+      - https://github.com/kward/shunit2#readme
 category: developer-tools
 package-manager:
   apk: shellspec

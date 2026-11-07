@@ -6,30 +6,78 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Shell In A Box is a small web-terminal daemon associated with Markus Gutschke's
-    2008-2010 work on shellinaboxd. Its core trick is pragmatic: the daemon runs its own
-    web server, publishes one or more configured services, and renders them through a
-    VT100-style terminal implemented as an AJAX web application. The Debian man page
-    documents the default behavior as listening on port 4200 and, when no service is
-    selected, launching /bin/login and then the user's default shell.
-  - >
-    The project's changelog shows the transition from an older browser-terminal idea
-    into the package practitioners recognize. The first public release of the 2.0
-    rewrite, dated 2008-12-27, replaced the original Java applet with an AJAX interface.
-    Through 2009 and 2010 the project accumulated the unglamorous work that made it
-    packageable and deployable: Debian packaging preparation, SSL and PAM build options,
-    reverse-proxy fixes, unprivileged operation through ssh rather than login, OpenWRT
-    build fixes, Mac OS X portability work, and early WebSocket work.
-  - >
-    In practice, shellinabox occupies the same mental shelf as ttyd, Gate One, and other
-    browser-accessible terminal bridges, but with an older C-daemon and distro-package
-    flavor. Administrators use it to expose a login shell, SSH-backed service, or
-    specific command-line tool through a browser when installing a full remote-desktop
-    stack would be excessive. Its packaging in Homebrew and Linux distributions keeps it
-    easy to install, while its role as a web-facing shell endpoint makes TLS,
-    reverse-proxy, authentication, and network exposure choices part of any serious
-    deployment.
+  adoption-history:
+    - >
+      Shell In A Box accumulated the portability, PAM, SSL, proxy, and packaging work
+      needed for deployment as a small system daemon. source_facts.package-manager
+      records packages in Homebrew, Alpine, Debian, Fedora, MacPorts, and Ubuntu
+      ecosystems.
+    - >
+      When the original project was no longer maintained by its authorized author, the
+      current shellinabox organization created an 'official-ish' maintenance fork and
+      imported the earlier issue history.
+  package-nerd-significance:
+    - >
+      Shell In A Box is an early package-manager-era web terminal: a compact C daemon
+      that combines an HTTP server, terminal emulator, and configurable login or command
+      service. It predates the current xterm.js generation and remains interesting as a
+      self-contained bridge between Unix services and a browser.
+  project-history:
+    - >
+      The upstream changelog records the emergence of an AJAX browser-terminal
+      implementation in 2009, followed by work on Debian packaging, SSL and PAM builds,
+      reverse proxies, unprivileged SSH-backed operation, OpenWrt, macOS portability,
+      and WebSocket support.
+    - >
+      The maintained fork continues the original code because upstream maintenance had
+      stopped. Its stated aim is maintenance rather than a redesign, retaining the
+      daemon's model of exporting LOGIN, SSH, or arbitrary commands as
+      browser-accessible services.
+  related-projects:
+    - >
+      The project belongs to the same web-terminal family as ttyd, GoTTY, and Wetty, but
+      reflects an older integrated C-daemon and VT100/AJAX design.
+  sources:
+    - https://github.com/shellinabox/shellinabox#readme
+    - https://github.com/shellinabox/shellinabox/blob/master/CHANGELOG.md
+    - https://github.com/shellinabox/shellinabox/releases
+    - source_facts.package-manager
+  summary:
+    - >
+      Shell In A Box is a web server and terminal emulator that exposes login shells,
+      SSH connections, or arbitrary command-line programs through a JavaScript- and
+      CSS-capable browser without a browser plugin.
+  timeline:
+    - '2009: The changelog records the first AJAX-based Shell In A Box release.'
+    - >
+      2009–2010: Packaging, SSL, PAM, proxy, portability, and early WebSocket work
+      broaden deployment options.
+    - >
+      Maintenance era: A community fork is established after the original project
+      becomes unmaintained.
+    - >
+      2015: The maintained fork's 2.16 release includes SSL, proxy, color, embedding,
+      and Unix-socket improvements.
+  usage:
+    - >
+      Administrators run shellinaboxd with command-line options defining ports, TLS
+      certificates, and one or more LOGIN, SSH, or arbitrary-command services. The
+      daemon can sit behind a reverse proxy or bind locally, but exposing a login
+      service requires careful TLS, authentication, and network-access decisions.
+      Upstream documents command-line configuration rather than a persistent application
+      config or credentials file.
+related-packages:
+  - id: brew:ttyd
+    reason: >
+      Choose ttyd when you want a modern command-oriented web terminal with documented
+      basic authentication, TLS, file transfer, and tmux examples; Shell In A Box
+      instead centers on exporting LOGIN, SSH, or custom services through its integrated
+      daemon.
+    rel: alternative
+    sources:
+      - https://github.com/shellinabox/shellinabox#readme
+      - https://github.com/tsl0922/ttyd#readme
+      - https://github.com/tsl0922/ttyd/blob/main/man/ttyd.man.md
 tags:
   - cli
   - http
@@ -60,9 +108,10 @@ provenance:
       source_facts.homepage points to the official GitHub repository; the README is the
       best official documentation surface.
   history-sources:
-    - https://manpages.debian.org/testing/shellinabox/shellinaboxd.1.en.html
+    - https://github.com/shellinabox/shellinabox#readme
     - https://github.com/shellinabox/shellinabox/blob/master/CHANGELOG.md
-    - https://formulae.brew.sh/formula/shellinabox
+    - https://github.com/shellinabox/shellinabox/releases
+    - source_facts.package-manager
   repo-sources:
     - source_facts.repo already has a value, so repo is returned as null per instruction.
   tags-sources:
