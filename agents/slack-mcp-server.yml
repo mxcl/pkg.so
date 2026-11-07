@@ -7,26 +7,77 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Slack MCP Server by korotovsky is a third-party Go server that exposes Slack
-    workspace data and selected Slack actions through the Model Context Protocol. Its
-    rise belongs to the MCP ecosystem, where servers give AI clients a standard way to
-    connect to external tools, data sources, and workflows.
-  - >
-    The project is designed around Slack knowledge retrieval for assistants: it supports
-    stdio, SSE, and HTTP transports; OAuth, bot, user, and browser-session token modes;
-    public channels, private channels, DMs, group DMs, threads, unread messages, user
-    lookup, and channel directories. Its README emphasizes smart history fetch by date
-    or count, name-based channel and user lookup, local caching for users and channels,
-    and safety defaults that leave message posting and reactions disabled unless enabled
-    by environment variables.
-  - >
-    Packaging is aimed at both AI-client users and command-line operators. Homebrew
-    provides a `slack-mcp-server` formula, while the repository documents
-    environment-variable configuration, transport selection, cache files, and token
-    choices. Practitioners connect it to MCP-capable clients when they want Slack
-    search, thread reading, channel metadata, and workspace context available to an
-    assistant without writing a custom Slack integration.
+  adoption-history:
+    - >
+      The project is distributed as a standalone Go executable and through package
+      managers recorded in the supplied facts. Its support for stdio, SSE, and HTTP lets
+      it serve desktop MCP clients, remote deployments, and command-line integrations.
+  package-nerd-significance:
+    - >
+      Slack MCP Server packages a substantial Slack integration behind the standardized
+      MCP tool interface. It is notable for combining live workspace retrieval, search,
+      direct-message and thread support, multiple authentication modes, and opt-in write
+      operations in one deployable binary.
+  project-history:
+    - >
+      Slack MCP Server was developed by korotovsky as a third-party MCP integration for
+      Slack workspaces. The project emphasizes smart history retrieval by date or count,
+      human-readable channel and user lookup, and local caching.
+    - >
+      The server expanded beyond stdio to support SSE and HTTP transports, proxying,
+      enterprise workspaces, unread-message workflows, message search, and guarded write
+      tools. Its documentation keeps message posting disabled by default unless
+      explicitly enabled.
+  related-projects:
+    - Model Context Protocol defines the client-server tool interface exposed by the project.
+    - Slack APIs and browser-session interfaces provide workspace data and actions.
+    - MCP Inspector can test and debug the server independently of a production AI client.
+  sources:
+    - https://github.com/korotovsky/slack-mcp-server
+    - https://github.com/korotovsky/slack-mcp-server/blob/master/README.md
+    - >
+      https://github.com/korotovsky/slack-mcp-server/blob/master/docs/01-authentication-setup.md
+    - https://github.com/korotovsky/slack-mcp-server/releases
+    - source_facts.package-manager
+  summary:
+    - >
+      Slack MCP Server is a third-party Model Context Protocol server that exposes Slack
+      channels, messages, threads, users, search, and selected write actions to MCP
+      clients.
+  timeline:
+    - >
+      Early development: The project established stdio support and Slack history tools
+      for MCP clients.
+    - >
+      Later development: SSE and HTTP transports, OAuth and bot-token modes, enterprise
+      support, search, unread-message handling, and safety-gated write tools were
+      documented.
+  usage:
+    - >
+      Operators provide one supported token mode through environment variables: a user
+      OAuth token, bot token, or paired browser-session tokens. An MCP client launches
+      the executable over stdio or connects to an SSE or HTTP deployment. Read-oriented
+      tools cover channel history, threads, direct messages, users, and search; posting
+      and reactions remain disabled unless enabled explicitly.
+related-packages:
+  - id: brew:mcp-inspector
+    reason: >
+      Use MCP Inspector to connect to Slack MCP Server, enumerate its tools, test calls,
+      and debug transports before configuring the server in a production MCP client.
+    rel: adjacent_workflow
+    sources:
+      - https://modelcontextprotocol.io/docs/tools/inspector
+      - https://github.com/korotovsky/slack-mcp-server
+  - id: brew:slackdump
+    reason: >
+      Choose Slack Dumper when the goal is to archive or search exported Slack data and
+      expose that local archive over MCP; choose Slack MCP Server for live workspace
+      access and actions.
+    rel: alternative
+    sources:
+      - https://github.com/rusq/slackdump
+      - https://github.com/rusq/slackdump/blob/master/doc/README.md
+      - https://github.com/korotovsky/slack-mcp-server
 tags:
   - ai
   - cli
@@ -62,8 +113,11 @@ provenance:
       https://github.com/korotovsky/slack-mcp-server/tree/master/docs.
   history-sources:
     - https://github.com/korotovsky/slack-mcp-server
-    - https://formulae.brew.sh/formula/slack-mcp-server
-    - https://modelcontextprotocol.io/docs/getting-started/intro
+    - https://github.com/korotovsky/slack-mcp-server/blob/master/README.md
+    - >
+      https://github.com/korotovsky/slack-mcp-server/blob/master/docs/01-authentication-setup.md
+    - https://github.com/korotovsky/slack-mcp-server/releases
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo is already populated with
@@ -78,6 +132,6 @@ category-path:
   - mcp
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high
