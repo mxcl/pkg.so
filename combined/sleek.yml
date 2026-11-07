@@ -7,27 +7,85 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Sleek is a Rust-oriented SQL formatting command-line tool maintained in the
-    nrempel/sleek repository. Its own README keeps the scope narrow: format SQL files,
-    enforce a consistent style, and improve readability. Rather than building a
-    formatter engine from scratch, Sleek delegates the parsing and formatting work to
-    the Rust sqlformat crate, making the package a practical CLI wrapper around a
-    reusable formatting library.
-  - >
-    The project grew from a small command-line formatter into a tool with editor-facing
-    distribution. The README advertises a VS Code extension alongside the CLI, and the
-    release stream includes separate CLI and extension releases. The 0.4.0 release
-    modernized the Rust toolchain and dependencies, moved to Rust Edition 2024, and
-    changed some command-line behavior; the 0.5.0 release focused on fixing check-mode
-    behavior for multiple files and adding regression-oriented integration tests.
-  - >
-    Sleek's packaging surface matches the way SQL formatters are used in developer
-    workflows: Cargo for Rust users, prebuilt GitHub release artifacts, Homebrew on
-    macOS and Linuxbrew, Nix, Scoop, and Winget. Practitioners run it directly on
-    individual .sql files, glob whole query directories, use --check in CI, tune
-    indentation and keyword casing, or let an editor extension call the CLI while
-    editing database scripts.
+  adoption-history:
+    - >
+      The official README documents Cargo and prebuilt-binary installation, while
+      source_facts.package-manager records Homebrew, Nix, Scoop, and Winget packages.
+      This gives the small Rust formatter a cross-platform package-manager presence.
+    - >
+      The project later added a VS Code extension, extending the same formatting
+      workflow from shell scripts and CI into interactive editing.
+  package-nerd-significance:
+    - >
+      Sleek is representative of a useful package-manager niche: a small, single-purpose
+      binary that wraps a reusable formatting engine and is easy to place in editors,
+      shell pipelines, and CI. Its --check mode makes formatting enforceable without
+      rewriting files.
+  project-history:
+    - >
+      Sleek was created as a focused command-line formatter for making SQL style
+      consistent and readable. The implementation delegates its core parsing and
+      formatting work to the Rust sqlformat crate.
+    - >
+      The project expanded beyond its original CLI with glob processing, check-only
+      validation, configurable indentation and keyword casing, integration tests, and an
+      officially documented VS Code extension.
+  related-projects:
+    - sqlformat-rs
+    - Sleek SQL VS Code extension
+  sources:
+    - https://github.com/nrempel/sleek#readme
+    - https://github.com/shssoichiro/sqlformat-rs
+    - source_facts.package-manager
+  summary:
+    - >
+      Sleek is a Rust command-line SQL formatter designed for straightforward file,
+      glob, and standard-input workflows.
+  timeline:
+    - 'Initial project: Sleek provided a focused CLI over the sqlformat-rs formatting engine.'
+    - >
+      Later development: Glob processing, CI-oriented check mode, configurable style
+      options, and integration tests were added.
+    - >
+      Current project: The official repository also distributes a VS Code formatting
+      extension.
+  usage:
+    - >
+      Users pass one or more SQL files or glob patterns to sleek, or pipe SQL through
+      standard input. Options control indentation, keyword capitalization, spacing
+      between queries, and trailing newlines.
+    - >
+      The --check option reports whether input is already formatted without modifying
+      it, making Sleek suitable for CI and pre-commit validation. No configuration or
+      credentials file is documented; formatting choices are command-line options.
+related-packages:
+  - id: brew:sqlfluff
+    reason: >
+      Choose SQLFluff when you need configurable lint rules, auto-fixing, templating
+      support, and many SQL dialects; choose Sleek for a smaller formatting-only CLI
+      with a compact option set.
+    rel: alternative
+    sources:
+      - https://github.com/nrempel/sleek#readme
+      - https://docs.sqlfluff.com/en/stable/
+  - id: brew:sqruff
+    reason: >
+      Choose sqruff when you want a fast Rust tool that combines SQL linting and
+      formatting across multiple dialects; choose Sleek when formatting alone and simple
+      CLI controls are sufficient.
+    rel: alternative
+    sources:
+      - https://github.com/nrempel/sleek#readme
+      - https://github.com/quarylabs/sqruff#readme
+  - id: brew:pgformatter
+    reason: >
+      Choose pgFormatter for PostgreSQL and PL/pgSQL-specific formatting, persistent
+      configuration, CGI use, and a published pre-commit hook; choose Sleek for a
+      simpler cross-platform file formatter.
+    rel: alternative
+    sources:
+      - https://github.com/nrempel/sleek#readme
+      - https://github.com/darold/pgFormatter#readme
 category: developer-tools
 package-manager:
   brew: sleek

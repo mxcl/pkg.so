@@ -10,29 +10,66 @@ credentials-file-location:
     - .env.txt
     - secrets.txt
 history:
-  - >
-    Slackdump by rusq is a Go tool for saving or exporting Slack messages, threads,
-    files, users, channels, and emojis without requiring workspace-admin export
-    privileges. It emerged to cover a practical gap in Slack workspaces: individuals and
-    teams often need local archives, migration inputs, or searchable records even when
-    they cannot run an official full-workspace export.
-  - >
-    The project has grown from dumping conversations into a broader Slack archival
-    toolkit. Its README lists modes for listing users and channels, dumping messages and
-    threads, creating Slack-compatible exports, storing archives in SQLite or compressed
-    JSON, resuming interrupted archives, converting archive formats, downloading emojis,
-    viewing archives, searching Slack data, and running a local MCP server for AI-agent
-    access. The documentation distinguishes archive, export, and dump formats, with the
-    archive format acting as the internal structure that can be converted into other
-    outputs.
-  - >
-    Distribution spans GitHub releases, Homebrew, Nix packaging, and source builds with
-    Go. Practitioners use Slackdump for personal backups, free-workspace knowledge
-    preservation, Mattermost or Slack-compatible migrations, compliance-adjacent local
-    review where policy allows it, and agent workflows over previously archived Slack
-    data. The README also warns that automated access can trigger enterprise security
-    alerts and that users are responsible for following organizational policy and Slack
-    terms.
+  adoption-history:
+    - >
+      Official documentation provides Homebrew installation for macOS, while
+      source_facts.package-manager also records Nix packaging. This distribution makes
+      Slackdump available outside the Go build ecosystem without relying on a Slack
+      administrator to produce an export.
+  package-nerd-significance:
+    - >
+      Slackdump fills a gap between Slack's administrative export facilities and a
+      user's need for a local, inspectable archive. Its conversion, deduplication,
+      merge, resume, SQLite, JSON, HTML-viewing, and MCP features make it more than a
+      one-shot scraper and give package users a composable data-migration tool.
+  project-history:
+    - >
+      Slackdump began as a tool for archiving private and public Slack conversations
+      without administrator privileges. Its scope expanded to users, channels, files,
+      emojis, search results, and Slack-compatible exports.
+    - >
+      The project later introduced an internal archive format that reduces memory use
+      and can be converted into export or per-channel dump formats. Current official
+      documentation also describes archive cleanup, merging and deduplication, a
+      built-in viewer, HTML conversion, resumable incremental archives, and a read-only
+      MCP server.
+  related-projects:
+    - Slack
+    - Mattermost
+    - SlackLogViewer
+    - Slack Export Viewer
+    - Slackord2
+  sources:
+    - https://github.com/rusq/slackdump#readme
+    - https://github.com/rusq/slackdump/blob/master/doc/README.md
+    - https://github.com/rusq/slackdump/blob/master/doc/login-manual.md
+    - source_facts.package-manager
+  summary:
+    - >
+      Slackdump is a Go command-line archival and export toolkit for saving Slack
+      messages, threads, users, channels, files, and emojis locally without requiring
+      workspace-administrator export privileges.
+  timeline:
+    - 'Early project: Slackdump provided local conversation dumps and Slack-compatible exports.'
+    - >
+      Version 3 era: The archive format became the internal representation for
+      lower-memory collection and later conversion.
+    - >
+      Current project: Official documentation covers searchable local viewing, archive
+      maintenance, incremental resume, HTML conversion, and MCP access.
+  usage:
+    - >
+      Users archive complete workspaces or selected channels, resume interrupted or
+      incremental collections, generate Standard or Mattermost-compatible exports, dump
+      individual conversations to JSON, download custom emojis, and browse collected
+      data locally.
+    - >
+      Authentication normally uses the browser-based workspace workflow. The documented
+      manual fallback imports a Slack token and cookie from .env, .env.txt, or
+      secrets.txt placed alongside the executable; the guide recommends deleting that
+      temporary credential file after import. Enterprise use can trigger security
+      alerts, so users must follow organizational policies and Slack's terms.
+related-packages: []
 tags:
   - archive
   - cli
@@ -61,9 +98,10 @@ provenance:
       Official repository README links to the Slackdump User Guide under the repo doc
       directory.
   history-sources:
-    - https://github.com/rusq/slackdump
+    - https://github.com/rusq/slackdump#readme
     - https://github.com/rusq/slackdump/blob/master/doc/README.md
-    - https://formulae.brew.sh/formula/slackdump
+    - https://github.com/rusq/slackdump/blob/master/doc/login-manual.md
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo already contains https://github.com/rusq/slackdump, so repo is
