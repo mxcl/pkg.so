@@ -7,36 +7,72 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    The Sleuth Kit is Brian Carrier's open-source collection of command-line tools and a
-    C library for disk-image and file-system forensics. Its lineage goes back to The
-    Coroner's Toolkit by Dan Farmer and Wietse Venema; the project site explains that
-    The @stake Sleuth Kit, also called TASK, was based on TCT and TCTUTILs and added FAT
-    and NTFS support. Autopsy began in March 2001 as a graphical interface to TCT and
-    TCTUTILs, then tracked the advances in The Sleuth Kit.
-  - >
-    TSK's ecosystem role is foundational: it exposes volume, file-system, metadata,
-    timeline, hash, and recovery primitives that other forensics systems can call. The
-    project site describes it as both command-line tools and a library that powers
-    Autopsy and many open-source and commercial forensics tools. The bundled utilities,
-    such as fls, icat, ils, mmls, fsstat, sorter, mactime, tsk_recover, and tsk_loaddb,
-    let examiners script repeatable analysis of raw, EWF, AFF, and other evidence
-    images.
-  - >
-    The 3.x and 4.x history shows the project broadening from Unix-style forensic
-    commands into a platform layer for larger investigations. TSK 3.0.0 in 2008 renamed
-    the old d* tools to blk* names and expanded library APIs; the 2010 3.2.0 release
-    added tools such as tsk_recover, tsk_loaddb, tsk_gettimes, and tsk_comparedir. The
-    4.0 beta in 2012 added an analysis framework, C++ classes, Java bindings,
-    multithreaded support, and database schema work for end-to-end forensic systems.
-  - >
-    Practitioners use The Sleuth Kit in two overlapping ways. Incident responders and
-    forensic examiners run the CLI tools directly to enumerate partitions, inspect file
-    systems, recover files, build MAC-time timelines, search strings, and export
-    evidence. Tool builders embed libtsk or use its Java bindings as the evidence-access
-    layer underneath applications such as Autopsy, where GUI workflows, modules, keyword
-    search, hash filtering, web artifacts, and reporting sit on top of TSK's lower-level
-    parsing.
+  adoption-history:
+    - >
+      The Sleuth Kit became a foundational evidence-access layer for digital-forensics
+      software. Its official site says its command-line tools and library power Autopsy
+      and are incorporated into other open-source and commercial forensic products.
+  package-nerd-significance:
+    - >
+      TSK is notable to package users because one installation supplies a large
+      Unix-style toolbox—such as fls, icat, mmls, fsstat, mactime, tsk_recover, and
+      tsk_loaddb—plus a reusable library. It supports both shell-driven investigation
+      and higher-level forensic applications.
+  project-history:
+    - >
+      The Sleuth Kit descends from Dan Farmer and Wietse Venema's Coroner's Toolkit and
+      TCTUTILs. With assistance from @stake it was initially called The @stake Sleuth
+      Kit, or TASK, and extended that lineage with FAT and NTFS support. Brian Carrier
+      developed most of TSK's code.
+    - >
+      The 3.x series expanded and regularized the command-line and library interfaces.
+      The 4.0 generation added an analysis framework, C++ classes, Java bindings,
+      multithreading, and database infrastructure intended for complete forensic
+      systems.
+  related-projects:
+    - >
+      Autopsy is the project's official graphical digital-forensics platform and uses
+      The Sleuth Kit underneath.
+    - The Coroner's Toolkit and TCTUTILs are TSK's historical predecessors.
+  sources:
+    - https://www.sleuthkit.org/about.php
+    - https://www.sleuthkit.org/sleuthkit/docs.php
+    - https://www.sleuthkit.org/sleuthkit/history.php
+  summary:
+    - >
+      The Sleuth Kit is an open-source collection of command-line tools and libraries
+      for examining disk images and file systems during digital-forensics and
+      incident-response work.
+  timeline:
+    - >
+      Early lineage: The project grew from The Coroner's Toolkit and TCTUTILs through
+      The @stake Sleuth Kit.
+    - >
+      2008: TSK 3.0 introduced major library and tool changes, including the blk*
+      command names.
+    - >
+      2010: TSK 3.2 added recovery, SQLite export, timeline collection, and
+      directory-comparison tools.
+    - >
+      2012: TSK 4.0 added an analysis framework, C++ and Java APIs, multithreading, and
+      richer database support.
+  usage:
+    - >
+      Examiners use TSK commands to enumerate partitions, inspect file-system metadata,
+      recover files, extract content, calculate timelines, and load evidence metadata
+      into SQLite. Developers embed its libraries or Java bindings in larger forensic
+      systems. The tools do not require a documented persistent configuration or
+      credentials file.
+related-packages:
+  - id: brew:testdisk
+    reason: >
+      Choose TestDisk for interactive partition repair and focused file recovery; choose
+      The Sleuth Kit for scriptable, evidence-oriented file-system analysis and forensic
+      timelines.
+    rel: alternative
+    sources:
+      - https://www.sleuthkit.org/sleuthkit/desc.php
+      - https://www.cgsecurity.org/wiki/TestDisk
 category: security
 package-manager:
   apk: sleuthkit

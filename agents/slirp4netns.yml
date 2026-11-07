@@ -61,6 +61,32 @@ history:
       addresses and DNS inside the namespace. Container engines commonly invoke it
       indirectly. It has command-line and API-socket interfaces rather than a documented
       persistent configuration or credentials file.
+related-packages:
+  - id: brew:rootlesskit
+    reason: >
+      Use slirp4netns as RootlessKit's documented user-mode network driver when
+      constructing an unprivileged container or namespace environment.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/rootless-containers/rootlesskit#readme
+      - https://github.com/rootless-containers/slirp4netns#readme
+  - id: brew:podman
+    reason: >
+      Podman uses slirp4netns as a documented networking implementation for rootless
+      containers, providing the higher-level container workflow around this namespace
+      networking component.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/rootless-containers/slirp4netns#projects-using-slirp4netns
+      - https://docs.podman.io/en/latest/markdown/podman-network.1.html
+  - id: brew:nerdctl
+    reason: >
+      nerdctl's rootless containerd setup can use slirp4netns through RootlessKit,
+      pairing a Docker-compatible container CLI with unprivileged user-mode networking.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/containerd/nerdctl/blob/main/docs/rootless.md
+      - https://github.com/rootless-containers/slirp4netns#projects-using-slirp4netns
 tags:
   - cli
   - containers

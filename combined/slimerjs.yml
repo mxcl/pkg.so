@@ -7,28 +7,74 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    SlimerJS was created by Laurent Jouanneau at the end of 2012 after a discussion with
-    Nicolas Perriault, the author of CasperJS. Its design deliberately mirrored the
-    PhantomJS style of scripting, but used Mozilla Gecko instead of WebKit so developers
-    could exercise web applications against Firefox's rendering engine. The project fit
-    a specific gap in the pre-standard headless-browser era: PhantomJS had made
-    JavaScript-controlled browser automation familiar, while SlimerJS gave the same
-    class of workflows a Gecko-backed target.
-  - >
-    Practitioners used SlimerJS for functional tests, page automation, network
-    monitoring, screenshots, and scraping. CasperJS added experimental SlimerJS support
-    in its 1.1 beta line through an alternate engine flag, which made SlimerJS part of
-    the PhantomJS/CasperJS testing ecosystem rather than only a standalone browser
-    wrapper. Homebrew packaged it as the `slimerjs` formula, exposing the `slimerjs`
-    executable to macOS and Linux users.
-  - >
-    The tool's lifecycle was tied tightly to Firefox internals. The project site
-    documents the 1.0.0 release, compatibility with CasperJS 1.1, and a hard dependency
-    on Firefox 59 because SlimerJS development ceased in 2018. Its historical role is
-    therefore clearest as a Gecko counterpart to PhantomJS at a time when browser
-    automation was shifting from bespoke headless engines toward direct automation of
-    full browsers.
+  adoption-history:
+    - >
+      SlimerJS participated in the PhantomJS-era JavaScript automation ecosystem by
+      implementing a highly compatible API on Gecko. The official project site documents
+      compatibility with CasperJS 1.1, allowing CasperJS workflows to target Firefox's
+      engine instead of only WebKit.
+    - >
+      Adoption was constrained by its close coupling to Firefox internals. The final
+      supported browser is Firefox 59, and the project states that development ceased in
+      2018.
+  package-nerd-significance:
+    - >
+      SlimerJS is historically significant as the Gecko counterpart to PhantomJS: it
+      exposed scriptable browser automation before modern browsers offered today's
+      standardized headless and WebDriver tooling. Its frozen Firefox dependency also
+      illustrates the maintenance cost of packaging automation layers tied to browser
+      internals.
+  project-history:
+    - >
+      Laurent Jouanneau started SlimerJS at the end of 2012 after a discussion with
+      CasperJS author Nicolas Perriault. The goal was to give web developers a
+      PhantomJS-like scripting environment backed by Mozilla Gecko, enabling functional
+      testing against an engine other than WebKit.
+    - >
+      SlimerJS reached 1.0 on March 23, 2018, adding true headless operation with
+      supported Firefox releases and maintaining substantial PhantomJS 2.1 API
+      compatibility. Development was subsequently suspended.
+  related-projects:
+    - >
+      PhantomJS supplied the API model that SlimerJS emulated while using WebKit rather
+      than Gecko.
+    - >
+      CasperJS could use SlimerJS as an alternate browser engine for higher-level
+      navigation and testing workflows.
+    - Firefox supplied the Gecko engine and profile system on which SlimerJS depended.
+  sources:
+    - https://docs.slimerjs.org/current/
+    - https://docs.slimerjs.org/current/configuration.html
+    - https://docs.slimerjs.org/current/release-notes-1.0.html
+    - https://slimerjs.org/
+    - https://slimerjs.org/about.html
+  summary:
+    - >
+      SlimerJS is a discontinued JavaScript-scriptable Gecko browser for functional
+      testing, page automation, monitoring, screenshots, and scraping.
+  timeline:
+    - '2012: Laurent Jouanneau began SlimerJS near the end of the year.'
+    - >
+      2018-03-23: SlimerJS 1.0 was released with headless support and Firefox 53–59
+      compatibility.
+    - '2018: Active SlimerJS development ceased.'
+  usage:
+    - >
+      Scripts use the PhantomJS-style webpage API to open and manipulate pages, observe
+      network activity, capture screenshots, or run tests. A JSON configuration may be
+      supplied at any user-chosen path with `--config=/path/to/config.json`; the
+      official documentation defines no default config-file location. Proxy
+      authentication is an option rather than a documented credentials file.
+related-packages:
+  - id: brew:playwright-cli
+    reason: >
+      Choose Playwright CLI for maintained automation across current Chromium, Firefox,
+      and WebKit browsers; choose SlimerJS only for legacy PhantomJS-compatible Gecko
+      scripts tied to Firefox 59.
+    rel: alternative
+    sources:
+      - https://slimerjs.org/
+      - https://playwright.dev/agent-cli/introduction
 category: developer-tools
 package-manager:
   brew: slimerjs

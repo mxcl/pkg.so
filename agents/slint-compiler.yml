@@ -7,26 +7,74 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Slint began as SixtyFPS in spring 2020, with development described by the project as
-    starting in May 2020 to build a GUI framework for desktop and embedded devices. The
-    project renamed itself to Slint on February 10, 2022 after thirteen releases,
-    community growth, early customers, and a search for a name less tied to a literal
-    display refresh rate. The Slint name was framed around the goals behind the toolkit:
-    scalable, lightweight, intuitive, and native.
-  - >
-    The compiler is central to Slint's programming model. UI authors write declarative
-    `.slint` markup; the Slint compiler optimizes and translates that UI description to
-    native code, while application logic is connected through language APIs. This
-    separates interface structure from business logic while still producing native
-    application code for the languages Slint supports.
-  - >
-    Packaging `slint-compiler` as its own Homebrew formula makes the markup compiler
-    available as a standalone developer tool rather than only as an implementation
-    detail of a full SDK install. Practitioners use it in build systems for Rust and C++
-    applications, embedded UI projects, and editor/tooling pipelines where the `.slint`
-    language, live preview, generated code, and language bindings form the bridge
-    between UI design files and compiled applications.
+  adoption-history:
+    - >
+      Slint supports application logic written in Rust, C++, JavaScript, and Python,
+      with tooling for desktop, mobile, web, embedded Linux, and microcontrollers. Its
+      official CMake and Cargo integrations normally invoke compilation as part of a
+      larger application build.
+    - >
+      The standalone compiler is packaged separately so build systems and distribution
+      maintainers can translate `.slint` markup without treating the entire toolkit as
+      an opaque SDK installation.
+  package-nerd-significance:
+    - >
+      The package exposes the compiler at the boundary between a dedicated declarative
+      UI language and conventional native build systems. It is useful to
+      cross-compilers, SDK packagers, and developers who want explicit control over
+      generated sources or need a host compiler while targeting another architecture.
+  project-history:
+    - >
+      Olivier Goffart and Simon Hausmann began the project as SixtyFPS in spring 2020,
+      drawing on their experience in the Qt ecosystem. The project introduced a strongly
+      typed declarative markup language and native code generation for desktop and
+      embedded user interfaces.
+    - >
+      SixtyFPS 0.1 was announced in August 2021. The project was renamed Slint in
+      February 2022, and version 1.0 followed in April 2023 after approximately three
+      years of development.
+  related-projects:
+    - >
+      The Slint runtime and language bindings consume code generated from `.slint`
+      interface definitions.
+    - >
+      Cargo build scripts and Slint's CMake integration automate compiler invocation for
+      Rust and C++ applications.
+    - >
+      The Slint LSP, Viewer, live preview, and SlintPad share the language and compiler
+      infrastructure.
+  sources:
+    - https://docs.slint.dev/latest/docs/cpp/cmake/
+    - https://docs.slint.dev/latest/docs/slint/
+    - https://github.com/slint-ui/slint/blob/master/api/cpp/README.md
+    - https://slint.dev/blog/announcing-slint-1.0
+    - https://slint.dev/blog/sixtyfps-becomes-slint
+  summary:
+    - >
+      Slint Compiler translates declarative `.slint` user-interface definitions into
+      native-language code used by Slint applications.
+  timeline:
+    - '2020: Development began under the SixtyFPS name.'
+    - '2021-08-19: The project announced the SixtyFPS 0.1 series.'
+    - '2022-02-10: SixtyFPS was renamed Slint.'
+    - '2023-04-03: Slint 1.0 marked the toolkit as production-ready.'
+  usage:
+    - >
+      Developers write interface components in UTF-8 `.slint` files and compile them
+      directly or through Cargo and CMake integration. The compiler produces bindings
+      used by application business logic; Slint also offers runtime interpretation and
+      live-preview workflows. No persistent compiler configuration or credentials file
+      is documented.
+related-packages:
+  - id: brew:cmake
+    reason: >
+      Use CMake with Slint Compiler for C++ projects because Slint's official
+      integration automatically compiles `.slint` sources and links the generated code
+      into application targets.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.slint.dev/latest/docs/cpp/cmake/
+      - https://cmake.org/cmake/help/latest/
 tags:
   - cli
   - compiler
@@ -41,11 +89,11 @@ provenance:
   docs-sources:
     - Official Slint documentation guide and reference at docs.slint.dev.
   history-sources:
-    - https://slint.dev/blog/sixtyfps-becomes-slint
+    - https://docs.slint.dev/latest/docs/cpp/cmake/
+    - https://docs.slint.dev/latest/docs/slint/
+    - https://github.com/slint-ui/slint/blob/master/api/cpp/README.md
     - https://slint.dev/blog/announcing-slint-1.0
-    - https://github.com/slint-ui/slint
-    - https://slint.dev/
-    - https://formulae.brew.sh/formula/slint-compiler
+    - https://slint.dev/blog/sixtyfps-becomes-slint
   repo-sources:
     - >
       source_facts.repo already supplies https://github.com/slint-ui/slint; prompt
