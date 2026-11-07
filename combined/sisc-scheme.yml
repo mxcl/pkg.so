@@ -7,28 +7,78 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    SISC, the Second Interpreter of Scheme Code, is a JVM-hosted Scheme implementation
-    associated with Scott G. Miller and Matthias Radestock. Its project site positions
-    it as an extensible Java-based interpreter for Scheme, with emphasis on complete
-    R5RS support rather than a small teaching subset. The documentation page dates the
-    stable 1.16.6 release to 2007-02-27, while the site copyright range and
-    documentation credits place the public project in the 2001-2007 SourceForge-era
-    Scheme ecosystem.
-  - >
-    The package mattered because it tried to make a full Scheme system feel native on
-    the JVM: arbitrary-precision numbers, complex numbers, hygienic macros, proper tail
-    recursion, first-class continuations, SLIB, SRFIs, networking, exceptions, modules,
-    and a Java foreign-function interface. That made it useful for Scheme programmers
-    who wanted Java portability and Java-library access without giving up the stricter
-    parts of R5RS.
-  - >
-    Distribution followed the pattern of older language runtimes: upstream zip, tarball,
-    Debian package, source tarball, CVS, mailing lists, and IRC first; operating-system
-    packages later kept it installable. Debian packaged it as `sisc`, Homebrew packages
-    it as `sisc-scheme`, and the command exposed to practitioners is `sisc`, generally
-    used as a REPL/interpreter or as a JVM-integrated Scheme runtime for experiments,
-    scripts, and Java interop work.
+  adoption-history:
+    - >
+      SISC was distributed as full and lightweight archives and as a Debian package, and
+      the input records later packaging in Homebrew, Debian, MacPorts, and Ubuntu. Its
+      deployment model also allowed SISC to be embedded in Java applications instead of
+      being used only as a standalone REPL.
+    - >
+      The official site preserves mailing-list, IRC, wiki, API, and paper links
+      characteristic of early-2000s language communities. The dated stable release shown
+      there is 1.16.6 from 2007.
+  package-nerd-significance:
+    - >
+      SISC is a distinctive Scheme package because it combines close R5RS
+      conformance—including proper tail recursion and first-class continuations—with JVM
+      deployment and bidirectional Java interoperability.
+    - >
+      For language-runtime enthusiasts it is also an instructive contrast with JVM
+      Schemes that emphasize compilation: SISC uses a heap-based interpreter and
+      serializes its precompiled base language and libraries into a heap image.
+  project-history:
+    - >
+      Scott G. Miller created SISC as a complete, heap-based Scheme interpreter in Java.
+      A 2002 paper and its 2003 revision documented the interpreter's design, including
+      expression compilation, environments, continuations, proper tail recursion, and
+      Java-host implementation choices.
+    - >
+      Scott G. Miller and Matthias Radestock authored SISC for Seasoned Schemers, whose
+      documentation spans 2002–2007. The official site lists 1.16.6, released in
+      February 2007, as its stable release.
+  related-projects:
+    - >
+      Kawa is another JVM-hosted Scheme, but emphasizes compilation to Java bytecode,
+      making it the clearest cataloged alternative for users prioritizing JVM
+      integration.
+    - >
+      MIT/GNU Scheme, GNU Guile, and Scheme 48 are other packaged Scheme systems, but
+      they target different embedding and implementation models.
+  sources:
+    - https://sisc-scheme.org/manual/html/
+    - https://sisc-scheme.org/sisc.pdf
+    - https://www.sisc-scheme.org/documentation.php
+    - source_facts.package-manager
+  summary:
+    - >
+      SISC, the Second Interpreter of Scheme Code, is an R5RS-oriented Scheme
+      interpreter written in Java with first-class continuations, proper tail recursion,
+      libraries, and Java interoperability.
+  timeline:
+    - '2002: The SISC implementation paper and user documentation appeared.'
+    - "2003: A revised implementation paper described SISC's heap-based interpreter design."
+    - '2007: Stable release 1.16.6 and the mature manual were published.'
+  usage:
+    - >
+      Users can run SISC as an interactive Scheme environment, execute Scheme programs,
+      or embed it as a scripting and extension language inside Java applications. Scheme
+      can call Java classes and methods, while Java applications can create and invoke
+      SISC interpreters.
+    - >
+      Runtime parameters can be supplied through Scheme procedures, application
+      properties, Java system properties, or defaults. A caller-selected Java properties
+      file may be passed on the command line, but the official manual does not prescribe
+      a fixed configuration-file location.
+related-packages:
+  - id: brew:kawa
+    reason: >
+      Choose Kawa when you want a Scheme-family language compiled to Java bytecode;
+      choose SISC when its heap-based interpreter and R5RS-oriented runtime model better
+      fit the application.
+    rel: alternative
+    sources:
+      - https://sisc-scheme.org/sisc.pdf
+      - https://www.gnu.org/software/kawa/
 category: language-runtime
 package-manager:
   brew: sisc-scheme

@@ -5,45 +5,90 @@ repo: https://gitlab.com/free-astro/siril
 docs:
   - https://siril.readthedocs.io/en/stable
   - https://siril.org/docs
-config-file-location: null
+config-file-location:
+  linux: ~/.config/siril/configX.Y.ini
+  macos: ~/Library/Application Support/org.free-astro.Siril/siril/configX.Y.ini
+  windows: '%LOCALAPPDATA%\siril\configX.Y.ini'
 credentials-file-location: null
 history:
-  - >
-    Siril is an open-source astronomical image-processing application for the
-    pre-processing and post-processing of astrophotography data. Its name and original
-    positioning come from Iris for Linux, written as sirI-L: a free alternative for
-    converting, calibrating, registering, stacking, and enhancing astronomical images.
-  - >
-    The project grew from a Linux-focused Iris-like tool into a cross-platform
-    astrophotography workflow. The FreeAstro documentation records that Siril began to
-    work on Mac OS X and Windows in 2017, and the project's release archive shows the
-    path through 0.9.x, the 1.0.0 release in 2022, and later 1.2 and 1.4 series
-    releases. A 2024 Journal of Open Source Software paper by Cyril Richard, Vincent
-    Hourdin, Cecile Melis, and Adrian Knagg-Baugh placed Siril in the
-    scientific-software record as an advanced astronomical image-processing tool.
-  - >
-    Siril's ecosystem role is partly amateur astrophotography workstation and partly
-    scientific image-processing bridge. It handles DSLR RAW files, FITS images,
-    SER/video sequences, and camera data through libraw; aligns images, stacks captures
-    to improve signal-to-noise ratio, performs calibration with bias/dark/flat frames,
-    uses a high-precision 32-bit floating-point engine, and includes astrometry,
-    photometric color calibration, photometry, comet-processing filters, and enhancement
-    tools.
-  - >
-    Practitioners use Siril either manually through the GUI tabs or automatically
-    through scripts. The official workflow encourages directory conventions such as
-    lights, darks, flats, and biases, then uses scripts to convert, calibrate, register,
-    and stack before the user finishes the image with crop, gradient removal, color
-    calibration, deconvolution, histogram/asinh stretching, saturation, and export. The
-    script repository and siril-cli make it attractive for repeatable processing across
-    sessions rather than one-off interactive edits.
-  - >
-    Packaging reflects that broad audience: Siril is distributed as source, native
-    packages, AppImage, Flatpak, Windows builds, macOS builds for Intel and Apple
-    Silicon, and through package managers such as Homebrew and Linux distributions. That
-    makes it one of the few astronomy tools that spans hobbyist desktop use,
-    reproducible command-line processing, and citation-ready open-source scientific
-    software.
+  adoption-history:
+    - >
+      Siril developed a cross-platform distribution footprint spanning Linux
+      repositories, Flatpak, macOS, Windows, and several package managers. The official
+      project announced its move to GitLab in 2018, Flatpak availability and membership
+      in the PIXLS.US free-photography community in 2020, and a stable 1.0 release in
+      2022.
+    - >
+      The input records Siril packages for Homebrew, Alpine, Debian, Fedora/DNF, Nix,
+      Scoop, Ubuntu, Winget, and openSUSE. This breadth is especially useful for
+      astrophotographers who move processing workflows between observatory computers and
+      desktop workstations.
+  package-nerd-significance:
+    - >
+      Siril packages a specialized but complete astronomical workflow—calibration,
+      registration, stacking, enhancement, astrometry, and photometry—behind both a GUI
+      and scriptable command-line interfaces. It is notable as a free-software
+      alternative in a field with many platform-specific or proprietary applications.
+    - >
+      Its support for FITS, SER, camera RAW data, multicore processing, scripts, and
+      external Astrometry.net makes it useful both interactively and in reproducible
+      pipelines.
+  project-history:
+    - >
+      Siril grew within the Free-Astro community as astronomical image-processing
+      software, concentrating on calibration, registration, stacking, and enhancement of
+      deep-sky imagery. The project later added increasingly capable astrometry,
+      scientific analysis, scripting, and headless operation.
+    - >
+      Development moved to the Free-Astro GitLab group in 2018. The 1.0 series marked a
+      stable milestone in 2022, while the 1.2 series added features including local
+      Astrometry.net plate solving. The 1.4 development cycle began in 2023 and
+      culminated in a major stable release in December 2025 with expanded astrometry,
+      color management, drizzle, and Python scripting.
+  related-projects:
+    - >
+      Astrometry.net can serve as Siril's locally installed external plate solver
+      through its solve-field command.
+    - >
+      Sirilic is identified by the official documentation as a companion that prepares
+      acquisition files and generates Siril scripts, although no verified catalog
+      package was found for recommendation.
+  sources:
+    - https://siril.org/
+    - https://siril.org/download/
+    - https://siril.org/posts/
+    - https://siril.readthedocs.io/en/stable/astrometry/platesolving.html
+    - source_facts.package-manager
+  summary:
+    - >
+      Siril is free astronomical image-processing software offering graphical,
+      command-line, and scripted workflows for calibration, registration, stacking,
+      enhancement, astrometry, and scientific analysis.
+  timeline:
+    - '2018: Development moved to the Free-Astro GitLab group.'
+    - '2020: Siril joined PIXLS.US and became available through Flathub.'
+    - '2022: Siril 1.0.0 was released.'
+    - '2023: Siril 1.2.0 was released and development of the 1.4 cycle began.'
+    - '2025: Siril 1.4.0 completed its major two-year development cycle.'
+  usage:
+    - >
+      Astrophotographers use Siril to calibrate light frames with bias, dark, and flat
+      data; register and stack exposures; remove gradients; calibrate color; stretch
+      images; and export publication-ready results. Scripts automate common
+      preprocessing sequences, while siril-cli and command files support headless batch
+      processing.
+    - >
+      Scientific features include FITS-aware workflows, astrometric plate solving,
+      photometry, annotations, image statistics, and coordinate-aware operations.
+related-packages:
+  - id: brew:astrometry-net
+    reason: >
+      Install Astrometry.net when you want Siril to use the local solve-field program
+      for plate solving, including blind solutions from locally installed indexes.
+    rel: adjacent_workflow
+    sources:
+      - https://siril.readthedocs.io/en/stable/astrometry/platesolving.html
+      - https://astrometrynet.readthedocs.io/en/latest/
 category: science
 package-manager:
   apk: siril
