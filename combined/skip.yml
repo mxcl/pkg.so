@@ -10,26 +10,78 @@ config-file-location:
     - Skip.env
 credentials-file-location: null
 history:
-  - >
-    Skip is a Swift-to-Android application toolchain from skiptools. Its public `skip`
-    repository was created on February 24, 2023, and the project frames itself around a
-    specific mobile-development problem: iOS-first teams writing Swift and SwiftUI who
-    also need a native Android app.
-  - >
-    After more than a year of early access and beta testing, Skip 1.0 was announced on
-    August 16, 2024. The announcement described the Xcode plugin translating native
-    Swift and SwiftUI apps into Kotlin and Jetpack Compose for Android while preserving
-    a native iOS side. Later documentation distinguishes two modes: Skip Fuse, which
-    compiles Swift natively for Android with the Swift SDK for Android, and Skip Lite,
-    which transpiles Swift source to Kotlin for interoperability with the Android
-    ecosystem.
-  - >
-    Practitioners use Skip when shared Swift models, business logic, tests, and SwiftUI
-    screens are more valuable than maintaining separate iOS and Android codebases. The
-    package-management story reflects that it is a mobile build tool rather than a
-    library: the Homebrew formula installs the `skip` CLI and depends on Android/JVM
-    build pieces such as Gradle and OpenJDK, while the generated projects remain
-    standard Xcode and Gradle projects.
+  adoption-history:
+    - >
+      Skip moved from a technology preview into a production-oriented 1.0 release, with
+      official posts reporting hundreds of early testers and growing framework coverage.
+      Its pitch targeted iOS teams wanting to retain Swift, SwiftUI, Xcode, and native
+      platform controls while adding Android output.
+    - >
+      The project's adoption posture changed materially in January 2026 when licensing
+      requirements were removed and the critical skipstone engine was published as open
+      source. Skip also helped form the Swift Android working group and added a
+      native-compilation path alongside its original Swift-to-Kotlin transpilation
+      model.
+  package-nerd-significance:
+    - >
+      Skip sits at an unusual package boundary: SwiftPM plugins and `Package.swift`
+      dependencies drive a workflow that also generates or configures Gradle, Kotlin,
+      Android resources, and Jetpack Compose code. It is therefore relevant to package
+      practitioners interested in how one project graph spans two language and
+      mobile-platform ecosystems.
+    - >
+      Its Lite and Fuse modes also document an architectural transition from
+      transpilation toward native Swift on Android while retaining the same
+      project-level configuration conventions.
+  project-history:
+    - >
+      Skip launched publicly as a technology preview in October 2023, promising
+      dual-platform application development in Swift. The original architecture
+      transpiled Swift to Kotlin and mapped SwiftUI onto Jetpack Compose.
+    - >
+      Skip 1.0 shipped in August 2024. During 2025 the project added Skip Fuse around
+      the emerging official Swift SDK for Android, enabling native Swift compilation and
+      bridging to Compose as an alternative to transpilation.
+    - >
+      In January 2026 Skip 1.7 removed subscription and license-key requirements and
+      open-sourced skipstone, the engine responsible for project creation, SwiftPM and
+      Xcode integration, Android transformation, resource processing, JNI bridging,
+      transpilation, packaging, and export.
+  related-projects:
+    - >
+      Swift, SwiftUI, Swift Package Manager, Xcode, Kotlin, Gradle, Jetpack Compose, and
+      the Swift SDK for Android form the core toolchain around Skip.
+    - >
+      Skip Lite transpiles supported Swift into Kotlin, while Skip Fuse compiles Swift
+      natively for Android and bridges it to Compose-based UI frameworks.
+  sources:
+    - https://skip.dev/blog/
+    - https://skip.dev/blog/tags/announcement/
+    - https://skip.dev/blog/tags/open-source/
+    - https://skip.dev/docs
+    - https://skip.dev/docs/modes/
+  summary:
+    - >
+      Skip is a cross-platform mobile-development toolchain for building iOS and Android
+      applications from a shared Swift and SwiftUI codebase. It supports a transpiled
+      Lite mode and a native-Swift Fuse mode.
+  timeline:
+    - 'October 2023: Skip technology preview launches.'
+    - 'August 2024: Skip 1.0 reaches general production use.'
+    - '2025: Skip adds Fuse support around the Swift SDK for Android.'
+    - 'January 2026: Skip 1.7 removes license requirements and open-sources skipstone.'
+  usage:
+    - >
+      Developers install the `skip` CLI, run `skip create`, and work in a SwiftPM-based
+      project containing `Package.swift`, a root `Skip.env`, and a
+      `Sources/<Module>/Skip/skip.yml` for each Skip module. The generated workspace
+      builds the iOS side with Xcode and the Android side with Gradle tooling.
+    - >
+      `Skip.env` holds shared application metadata such as product name, bundle
+      identifiers, and marketing version. Each module's `skip.yml` selects native or
+      transpiled mode and configures bridging, resources, package names, and Android
+      build additions.
+related-packages: []
 category: developer-tools
 package-manager:
   brew: skip

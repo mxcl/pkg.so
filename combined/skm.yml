@@ -9,24 +9,90 @@ config-file-location:
 credentials-file-location:
   unix: ~/.skm
 history:
-  - >
-    SKM is Timothy Ye's SSH key manager, with a public GitHub repository created on
-    October 11, 2017. It packages a common workstation habit--keeping multiple SSH
-    identities for work, personal, servers, and Git hosting--behind aliases and a single
-    `skm` command.
-  - >
-    The tool stores keys under `$HOME/.skm`, moves an existing default key there during
-    initialization, and lets users create, list, choose, rename, delete, import, export,
-    back up, restore, fingerprint, and inspect key pairs. Later documentation also
-    presents security-adjacent workflow commands such as `doctor`, `audit`, passphrase
-    rotation, recoverable trash, hardware-backed key types, GitHub/GitLab/Bitbucket
-    public-key publishing, and restic-backed encrypted backups.
-  - >
-    Practitioners use SKM as a lightweight wrapper around OpenSSH tools when their
-    problem is operational hygiene rather than enterprise secrets management. Its
-    packaging path reflects that CLI audience: it can be built with Go, downloaded from
-    GitHub releases, or installed from Homebrew, where the project notes a move from a
-    personal tap into homebrew-core starting with v0.8.9.
+  adoption-history:
+    - >
+      SKM's adoption path centered on a single cross-platform CLI that gives multiple
+      SSH key pairs memorable aliases and makes one pair the active default. The project
+      documents installation through Go and binary releases, and notes that it entered
+      homebrew-core starting with version 0.8.9 for both macOS and Linux.
+    - >
+      Later functionality expanded beyond selecting keys into import and export,
+      passphrase maintenance, environment diagnostics, key-strength auditing,
+      recoverable deletion, provider publishing, and encrypted restic-backed backup
+      workflows.
+  package-nerd-significance:
+    - >
+      SKM packages a traditionally hand-managed dotfile workflow into a dedicated
+      command interface. For package users, its interesting boundary is between a
+      private key store, the conventional `~/.ssh` layout, `ssh-agent`, remote
+      `authorized_keys`, source-hosting provider APIs, encrypted archives, and optional
+      restic repositories.
+    - >
+      It is also a reminder that backup packages can handle unusually sensitive
+      payloads: SKM's documentation explicitly distinguishes unencrypted key archives
+      from encrypted OpenSSL envelopes and restic's client-side encrypted repositories.
+  project-history:
+    - >
+      Timothy Ye developed SKM as a manager for users who maintain multiple SSH key
+      pairs. Its core model stores keys beneath `~/.skm` by alias and switches a
+      selected pair into the conventional SSH location.
+    - >
+      The project evolved from basic create, list, use, delete, display, copy, backup,
+      and restore operations into a broader key lifecycle tool. The 0.9 release line
+      added features including recoverable trash, auditing, modern key defaults,
+      encrypted exports and backups, and restic-backed storage.
+  related-projects:
+    - >
+      OpenSSH supplies the key formats, `ssh-agent`, `ssh-add`, and remote-copy
+      workflows that SKM coordinates.
+    - GitHub, GitLab, and Bitbucket are supported targets for publishing public keys.
+    - >
+      OpenSSL protects encrypted SKM archive bundles, while restic supplies optional
+      encrypted and deduplicated snapshot storage.
+  sources:
+    - https://github.com/TimothyYe/skm#readme
+    - https://github.com/TimothyYe/skm/releases
+    - https://timothyye.github.io/skm/
+  summary:
+    - >
+      SKM is a command-line manager for multiple SSH key pairs. It organizes keys by
+      alias, changes the active default, integrates with ssh-agent and remote hosts, and
+      provides import, export, publishing, auditing, trash, and backup operations.
+  timeline:
+    - 'Version 0.8.9: SKM enters homebrew-core for macOS and Linux.'
+    - 'Version 0.9.0: The project begins a broader key-lifecycle release line.'
+    - >
+      May 2026: Versions 0.9.1 and 0.9.2 add recoverable deletion, encrypted backups,
+      restic setup, and modern key defaults.
+  usage:
+    - >
+      Users initialize the store, create or import aliased key pairs, list them, and run
+      `skm use <alias>` to select a default. Other commands copy a public key to a
+      remote host, publish it to a supported source-hosting account, add it to
+      ssh-agent, inspect fingerprints, rotate passphrases, or audit the store.
+    - >
+      The default credential store is `$HOME/.skm`, customizable with `SKM_STORE_PATH`
+      or `--store-path`. Backup archives contain private keys and should be encrypted
+      before leaving the machine; the optional restic workflow supports local,
+      S3-compatible, SFTP, B2, and other restic backends.
+related-packages:
+  - id: brew:openssh
+    reason: >
+      OpenSSH supplies the SSH key formats, agent, and remote-copy utilities that SKM
+      creates, selects, caches, and deploys.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/TimothyYe/skm#readme
+      - https://www.openssh.com/manual.html
+  - id: brew:restic
+    reason: >
+      Install restic when using SKM's optional encrypted, deduplicated snapshot backups
+      to local, S3-compatible, SFTP, B2, or other supported repositories.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/TimothyYe/skm#readme
+      - https://restic.net/
+      - https://restic.readthedocs.io/
 category: security
 package-manager:
   brew: skm
