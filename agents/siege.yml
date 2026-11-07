@@ -12,31 +12,91 @@ credentials-file-location:
   unix:
     - ~/.siege/cookies.txt
 history:
-  - >
-    Siege is Jeffrey Fulmer's GPL HTTP load tester and benchmarking utility. Fulmer's
-    project history traces it to a J2EE stability investigation where Lincoln Stein's
-    `torture.pl` could not generate enough simulated users from a Linux workstation;
-    Fulmer adapted C HTTP-request code over a weekend, then changed the model from
-    pounding one URL to reading many URLs into memory and selecting them randomly so lab
-    tests resembled acceptance testers roaming a site. After the tool helped demonstrate
-    a server-side vendor problem, he added GNU Autotools support and released it as
-    Siege.
-  - >
-    The tool's lasting niche is pragmatic web load testing from a terminal. It can
-    stress a single URL, replay a URL list sequentially for regression testing,
-    randomize URLs for internet simulation, or run brute-force command-line benchmarks;
-    it reports transactions, availability, elapsed time, data transferred, response
-    time, transaction rate, throughput, concurrency, and failures. The manual also
-    documents `.siege` configuration, URL files, GET and POST directives, logging for
-    spreadsheet import, and marks for separating runs.
-  - >
-    Siege is packaged broadly because it is small, POSIX-oriented C software with a
-    stable command-line surface. The upstream site describes GNU/Linux origins and ports
-    to AIX, BSD, HP-UX, Solaris, and Cygwin, while package indexes carry it for Homebrew
-    and major Linux distributions. Developers and operations teams use it for quick
-    endpoint smoke tests under concurrency, repeatable release comparisons from a URL
-    file, and rough capacity checks before reaching for heavier distributed load-testing
-    systems.
+  adoption-history:
+    - >
+      Siege became a standard package-manager utility across major Unix-like systems.
+      The supplied catalog metadata records packages in Homebrew, Debian, Fedora/DNF,
+      MacPorts, Nix, Arch Linux, Ubuntu, and openSUSE/Zypper.
+  package-nerd-significance:
+    - >
+      Siege is a long-lived member of the classic Unix web-testing toolbox: a native
+      executable, GNU-style build, editable resource file, URL-list input, and
+      machine-readable transaction logs. Unlike a single-endpoint microbenchmark, its
+      regression and internet modes can exercise a collection of application paths
+      sequentially or randomly.
+  project-history:
+    - >
+      Jeffrey Fulmer created Siege while working as a webmaster at Armstrong World
+      Industries. He needed a leaner alternative to Lincoln Stein's Perl `torture.pl`
+      and then extended the design to traverse many application URLs, reproducing a
+      failure that single-URL load tests had missed.
+    - >
+      Fulmer added GNU Autotools support, named the program Siege, and published it
+      under the GPL. Its reporting intentionally resembled `torture.pl`, while later
+      releases added configuration files, cookies, transaction logging, and multiple
+      modes of operation.
+  related-projects:
+    - >
+      Lincoln Stein's `torture.pl` directly influenced Siege's original purpose and
+      report format.
+    - >
+      The bundled `siege.config` utility creates a per-user configuration directory and
+      templates.
+  sources:
+    - https://github.com/JoeDog/siege
+    - https://www.joedog.org/siege/faq
+    - https://www.joedog.org/siege/history
+    - https://www.joedog.org/siege/manual/
+    - source_facts.package-manager
+  summary:
+    - >
+      Siege is an HTTP/HTTPS regression-testing and benchmarking utility that generates
+      concurrent simulated users against one URL or a list of application URLs and
+      reports throughput, latency, concurrency, availability, and transaction results.
+  timeline:
+    - >
+      Project origin: Jeffrey Fulmer wrote a C load generator after Perl overhead
+      limited `torture.pl` tests.
+    - 'Public release: GNU Autotools support was added and Siege was published under the GPL.'
+    - '2.00 era: Per-user configuration and persistent cookie support were introduced.'
+  usage:
+    - >
+      Users can run a brute-force test against one URL, process a URL file sequentially
+      for regression testing, or choose URLs randomly in internet-simulation mode.
+      Concurrency, repetitions, duration, delays, authentication, cookies, logging, HTTP
+      methods, and request bodies are configurable.
+    - >
+      The current manual identifies `$HOME/.siege/siege.conf` as the default
+      configuration. The FAQ also documents `$HOME/.siegerc` as a fallback and
+      `${SIEGERC}` or `-R` for selecting another resource file. Persistent per-thread
+      cookies are stored in `$HOME/.siege/cookies.txt`.
+related-packages:
+  - id: brew:wrk
+    reason: >
+      Choose wrk when maximum single-machine HTTP benchmark throughput and LuaJIT-based
+      request scripting matter more than Siege's URL-list regression and
+      internet-simulation modes.
+    rel: alternative
+    sources:
+      - https://www.joedog.org/siege/manual/
+      - https://github.com/wg/wrk
+  - id: brew:vegeta
+    reason: >
+      Choose Vegeta when you need constant-rate HTTP attacks, pipeline-friendly target
+      input, reusable Go library APIs, or separate attack and reporting stages.
+    rel: alternative
+    sources:
+      - https://www.joedog.org/siege/manual/
+      - https://github.com/tsenart/vegeta
+  - id: brew:hey
+    reason: >
+      Choose hey for a smaller one-command load generator with request-count or duration
+      controls and explicit HTTP/2 support, while Siege is better suited to multi-URL
+      regression scenarios.
+    rel: alternative
+    sources:
+      - https://www.joedog.org/siege/manual/
+      - https://github.com/rakyll/hey
 tags:
   - benchmarking
   - cli
@@ -63,12 +123,11 @@ provenance:
       source_facts.homepage is the official project page and best available
       documentation surface in the provided input
   history-sources:
-    - https://www.joedog.org/siege
-    - https://www.joedog.org/siege/history
-    - https://www.joedog.org/siege/manual
     - https://github.com/JoeDog/siege
-    - https://api.github.com/repos/JoeDog/siege
-    - https://formulae.brew.sh/formula/siege
+    - https://www.joedog.org/siege/faq
+    - https://www.joedog.org/siege/history
+    - https://www.joedog.org/siege/manual/
+    - source_facts.package-manager
   repo-sources:
     - Official JoeDog Siege pages link to JoeDog/siege on GitHub.
   tags-sources:

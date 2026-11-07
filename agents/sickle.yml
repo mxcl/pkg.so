@@ -3,8 +3,13 @@ display-name: sickle
 repo: null
 docs:
   - https://github.com/najoshi/sickle#readme
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  unix:
+    - sidekick.yml
+credentials-file-location:
+  unix:
+    - .env
+    - encrypted.env
 history:
   adoption-history:
     - >
@@ -45,6 +50,26 @@ history:
       specify FASTQ inputs, quality encoding, output files, and optional quality or
       length thresholds; paired-end mode can preserve pairs, emit orphaned reads
       separately, or produce interleaved output.
+related-packages:
+  - id: brew:fastp
+    reason: >
+      Choose fastp when you want sliding-window quality trimming together with adapter
+      detection, filtering, paired-read correction, and HTML/JSON quality-control
+      reports in one FASTQ preprocessor.
+    rel: alternative
+    sources:
+      - https://github.com/najoshi/sickle
+      - https://github.com/OpenGene/fastp
+  - id: brew:cutadapt
+    reason: >
+      Choose Cutadapt when adapter removal is the primary requirement and you also want
+      its independently configurable BWA-style quality trimming for single-end or
+      paired-end reads.
+    rel: alternative
+    sources:
+      - https://github.com/najoshi/sickle
+      - https://cutadapt.readthedocs.io/en/stable/guide.html
+      - https://cutadapt.readthedocs.io/en/stable/algorithms.html
 tags:
   - bioinformatics
   - cli
