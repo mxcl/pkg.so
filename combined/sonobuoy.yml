@@ -6,7 +6,10 @@ docs:
   - https://sonobuoy.io/docs/v0.57.5
   - https://github.com/vmware-tanzu/sonobuoy#readme
 config-file-location: null
-credentials-file-location: null
+credentials-file-location:
+  unix:
+    - ${KUBECONFIG}
+    - ~/.kube/config
 history:
   adoption-history:
     - >
@@ -71,6 +74,23 @@ history:
       The tool expects an administrator's Kubernetes context through `kubeconfig` and
       `KUBECONFIG`, but it does not define a standalone Sonobuoy credentials file. Its
       configuration is mostly command-line and Kubernetes-resource driven.
+related-packages:
+  - id: brew:kubernetes-cli
+    reason: >
+      kubectl shares the kubeconfig context Sonobuoy uses and complements its packaged
+      diagnostic runs with direct Kubernetes resource inspection and administration.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/vmware-tanzu/sonobuoy#readme
+      - https://kubernetes.io/docs/reference/kubectl/
+  - id: brew:kind
+    reason: >
+      The Sonobuoy project recommends kind for creating a local Kubernetes cluster,
+      giving users a disposable target for conformance and diagnostic runs.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/vmware-tanzu/sonobuoy#readme
+      - https://kind.sigs.k8s.io/
 category: cloud-infrastructure
 package-manager:
   brew: sonobuoy
