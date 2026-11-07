@@ -8,25 +8,84 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Sherlock is a Python OSINT command-line tool created by Siddharth Dushantha and
-    maintained by the Sherlock Project to check whether a username appears across
-    hundreds of social networks and web services. The project grew into a recognizable
-    practitioner tool because it turns a common reconnaissance task into repeatable HTTP
-    checks with machine-readable output options.
-  - >
-    The upstream documentation presents the practical workflow as passing one or more
-    usernames to the sherlock command, optionally narrowing by site, using proxies or
-    Tor-style network routing where supported by a release, and saving found accounts as
-    text, CSV, XLSX, or JSON-oriented results. That has made it useful for security
-    researchers, journalists, investigators, and people auditing username reuse, with
-    the usual OSINT caveat that matches still need human verification.
-  - >
-    Distribution reflects that broad audience: the project documents pipx or pip
-    installation from PyPI, Docker images, Fedora packages, Homebrew, Debian-family and
-    security-distribution packages, and source installs for contributors. Homebrew
-    packages the executable for macOS and Linux, while the Sherlock docs distinguish
-    official packages from community-maintained packages.
+  adoption-history:
+    - >
+      Sherlock developed into a widely packaged OSINT command-line utility. The official
+      project documents supported installation through PyPI-compatible tools, Docker,
+      and Fedora, alongside community-maintained packages for Homebrew, Debian, Ubuntu,
+      Kali, BlackArch, and other environments.
+    - >
+      The project's large contributor-maintained site manifest is central to adoption:
+      service behavior changes continuously, so Sherlock uses automated checks and
+      community updates to reduce false positives and keep username-detection rules
+      useful.
+  package-nerd-significance:
+    - >
+      Sherlock helped make username enumeration a one-command, reproducible OSINT
+      workflow rather than a collection of manual web searches. For package users, its
+      value lies in the combination of a Python CLI, structured output options, and a
+      maintained data manifest covering hundreds of services.
+    - >
+      It is also a useful packaging case study because network-dependent OSINT software
+      needs offline test modes, separately maintained service data, and frequent rule
+      maintenance even when the core command-line interface changes slowly.
+  project-history:
+    - >
+      Sherlock began as an open-source tool for finding accounts that share a username
+      across social networks and other public sites. It grew into the community-run
+      Sherlock Project, with a dedicated documentation site and a large contributor base
+      maintaining site definitions and detection behavior.
+    - >
+      The 0.15 release line formalized Sherlock as a conventional Python package,
+      introduced official PyPI and Docker distribution, added offline testing for
+      downstream packagers, and moved user documentation to the Sherlock Project site.
+      Later releases expanded distribution and automated filtering of
+      false-positive-prone sites.
+  related-projects:
+    - >
+      Sherlock's closest catalog peer is Maigret, which performs similar
+      username-centered OSINT while emphasizing richer site metadata and report
+      generation. Both tools produce investigative leads, not proof that accounts belong
+      to the same person.
+  sources:
+    - https://github.com/sherlock-project/sherlock#readme
+    - https://github.com/sherlock-project/sherlock/releases
+    - https://sherlockproject.xyz/installation
+    - https://sherlockproject.xyz/usage
+  summary:
+    - >
+      Sherlock is a Python command-line OSINT tool that checks a username across
+      hundreds of public services and reports likely matching accounts.
+  timeline:
+    - >
+      Early project: Sherlock established username-presence checks driven by a
+      community-maintained site manifest.
+    - >
+      Project expansion: A contributor community and dedicated Sherlock Project
+      documentation site formed around the tool.
+    - >
+      Release 0.15: Sherlock adopted formal Python packaging, official PyPI and Docker
+      distribution, and packager-oriented offline tests.
+    - >
+      Release 0.16: Automated filtering was added for sites prone to false-positive
+      results, and community Debian and Ubuntu packages were documented.
+  usage:
+    - >
+      Run `sherlock USERNAME` for one username or pass several usernames in one
+      invocation. Users can restrict checks to named sites, select text, CSV, XLSX, or
+      JSON-oriented workflows, set proxies and timeouts, browse results, and use a local
+      manifest. Results require manual validation and lawful use because a matching
+      username is not identity proof.
+related-packages:
+  - id: brew:maigret
+    reason: >
+      Choose Maigret when you need richer per-site metadata, recursive searches, and
+      multi-format dossier reports; choose Sherlock for its focused username-presence
+      workflow and extensively maintained service manifest.
+    rel: alternative
+    sources:
+      - https://github.com/soxoj/maigret#readme
+      - https://sherlockproject.xyz/usage
 tags:
   - cli
   - osint
@@ -56,11 +115,10 @@ provenance:
       Official README links to official Installation and Usage pages on
       sherlockproject.xyz; README is also an official documentation fallback.
   history-sources:
-    - https://github.com/sherlock-project/sherlock
-    - https://sherlockproject.xyz/
+    - https://github.com/sherlock-project/sherlock#readme
+    - https://github.com/sherlock-project/sherlock/releases
     - https://sherlockproject.xyz/installation
     - https://sherlockproject.xyz/usage
-    - https://formulae.brew.sh/formula/sherlock
   repo-sources:
     - >
       Official GitHub organization repository sherlock-project/sherlock is linked from

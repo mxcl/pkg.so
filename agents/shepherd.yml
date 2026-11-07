@@ -11,33 +11,90 @@ config-file-location:
     - ~/.config/shepherd/init.scm
 credentials-file-location: null
 history:
-  - >
-    GNU Shepherd began as GNU dmd, an early GNU service manager created to move beyond
-    the traditional System V init model. The project history names Wolfgang Jaehrling as
-    the initial developer, with input from other GNU hackers, and records a first
-    release in 2003. Its early development was closely tied to GNU Hurd, while retaining
-    support for GNU/Linux.
-  - >
-    After a long freeze, dmd was revived in 2013 and made its first positively numbered
-    release in December 2013. It became the init system for Guix System, then changed
-    names in January 2016 from GNU dmd to GNU Shepherd to avoid collision with another
-    project. The 1.0.0 release on December 9, 2024 marked the project leaving
-    zero-version territory after twenty-one years of development.
-  - >
-    Shepherd's ecosystem role is strongest in the Guix and Guile world. It is a Guile
-    Scheme service manager that can run as PID 1 and can also manage per-user daemons.
-    The official site documents inetd-style services, systemd-style socket activation,
-    timers, log rotation, syslog, and extension through Scheme; it also states that
-    Shepherd is developed jointly with Guix, runs as PID 1 on Guix System, and manages
-    user services for Guix Home.
-  - >
-    Practitioners interact with Shepherd through the herd command for service status and
-    actions, while administrators and distribution developers define services in Scheme
-    configuration files. That makes it unlike shell-script-only init systems and unlike
-    declarative-but-non-programmable unit formats: service definitions are ordinary
-    Guile data and code. Homebrew packaging makes the daemon and herd client available
-    outside Guix-oriented systems for experimentation, development, and user-service
-    management.
+  adoption-history:
+    - >
+      Shepherd is developed in connection with GNU Guix and serves as the init and
+      service manager of the GNU operating system. It can also run on other
+      distributions and supports unprivileged per-user daemon management, so its use is
+      not limited to PID 1 or system-wide services.
+  package-nerd-significance:
+    - >
+      GNU Shepherd is distinctive among service managers because Guile Scheme is both
+      its implementation and configuration language. Package and init-system enthusiasts
+      value its dependency-aware service graph, runtime `herd` control interface,
+      extensibility, socket activation, and ability to manage user services without a
+      separate design.
+  project-history:
+    - >
+      The project began in 2002 under the name GNU dmd, short for Daemon Managing
+      Daemons. Its original design used Guile and GOOPS to describe dependency-aware
+      services. Renamed GNU Shepherd, it became closely associated with GNU Guix while
+      remaining usable independently on Unix-like systems.
+    - >
+      Development toward 1.0 modernized the service interface and operational behavior.
+      The 0.10 series introduced a functional service interface and improved
+      introspection and configuration-error handling; the project reached its 1.0
+      release line in 2024.
+  related-projects:
+    - >
+      GNU Guix is Shepherd's principal adoption context and uses Shepherd service
+      definitions as part of system configuration. Guile supplies both the
+      implementation platform and the language used for Shepherd configuration and
+      extension.
+  sources:
+    - https://lists.gnu.org/archive/html/info-gnu/2023-05/msg00005.html
+    - https://www.gnu.org/software/shepherd/
+    - https://www.gnu.org/software/shepherd/manual/shepherd.html
+    - https://www.gnu.org/software/shepherd/manual/shepherd.pdf
+  summary:
+    - >
+      GNU Shepherd is a Guile-based service manager that supervises daemons, resolves
+      service dependencies, and can operate either as an init system or as an
+      unprivileged user's daemon manager.
+  timeline:
+    - '2002: The project was created as GNU dmd.'
+    - >
+      Later development: GNU dmd was renamed GNU Shepherd and became the service manager
+      used with GNU Guix.
+    - >
+      2023: The 0.10 series replaced the original GOOPS-oriented service interface with
+      a modern functional interface.
+    - '2024: GNU Shepherd reached the 1.0 release line.'
+  usage:
+    - >
+      Administrators define services and dependencies in a Guile configuration file,
+      start `shepherd`, and use `herd` to start, stop, restart, inspect, enable,
+      disable, or graph services. Root operation defaults to `/etc/shepherd.scm`; user
+      operation follows the XDG configuration path. The `--config` option can select
+      another file.
+related-packages:
+  - id: brew:systemd
+    reason: >
+      Choose systemd for the broadly adopted Linux service and system-management suite;
+      choose GNU Shepherd when Guile-defined, extensible service graphs or GNU Guix
+      integration are central.
+    rel: alternative
+    sources:
+      - https://systemd.io/
+      - https://www.gnu.org/software/shepherd/manual/shepherd.html
+  - id: brew:s6
+    reason: >
+      Choose s6 for a small, composable supervision toolkit modeled around Unix
+      utilities; choose GNU Shepherd for a programmable Guile service manager with
+      dependency-aware `herd` operations.
+    rel: alternative
+    sources:
+      - https://skarnet.org/software/s6/overview.html
+      - https://www.gnu.org/software/shepherd/manual/shepherd.html
+  - id: brew:runit
+    reason: >
+      Choose runit for a minimal three-stage init scheme and directory-based service
+      supervision; choose GNU Shepherd for Scheme configuration, explicit dependency
+      graphs, and runtime service extension.
+    rel: alternative
+    sources:
+      - https://smarden.org/runit/
+      - https://www.gnu.org/software/shepherd/manual/shepherd.html
 tags:
   - cli
   - daemon
@@ -69,10 +126,10 @@ provenance:
       Official GNU Shepherd manual is dedicated documentation; official GNU Shepherd
       homepage provides overview and project context.
   history-sources:
-    - https://shepherding.services/
-    - https://shepherding.services/news/
-    - https://shepherding.services/news/2024/12/the-shepherd-1.0.0-released/
-    - https://formulae.brew.sh/formula/shepherd
+    - https://lists.gnu.org/archive/html/info-gnu/2023-05/msg00005.html
+    - https://www.gnu.org/software/shepherd/
+    - https://www.gnu.org/software/shepherd/manual/shepherd.html
+    - https://www.gnu.org/software/shepherd/manual/shepherd.pdf
   repo-sources:
     - >
       Official GNU Shepherd Savannah Git repositories page lists the project Git

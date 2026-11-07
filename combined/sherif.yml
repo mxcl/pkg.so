@@ -8,19 +8,58 @@ config-file-location:
   unix: <project-root>/package.json
 credentials-file-location: null
 history:
-  - >
-    Sherif is a small, opinionated linter for TypeScript and JavaScript monorepos,
-    created around the problem of keeping workspace metadata consistent without adding
-    another configurable lint layer. Its upstream README frames it as a zero-config tool
-    that runs at the monorepo root, supports PNPM, Bun, npm, and Yarn, and does not
-    require node_modules to be installed because the implementation is written in Rust.
-  - >
-    Its role is narrower than ESLint or a build-system linter: practitioners use it to
-    catch monorepo hygiene errors such as drift between package manifests, missing
-    dependency declarations, or conventions that should hold across packages. The common
-    adoption pattern is a one-shot package-manager invocation during local cleanup
-    followed by a pinned CI invocation or the setup-sherif GitHub Action to prevent
-    regressions.
+  adoption-history:
+    - >
+      Sherif is published for direct use through pnpm, Bun, npm, and Yarn and is also
+      distributed as native release artifacts and a Homebrew formula. Its official
+      GitHub Action gives teams a supported route for enforcing the same checks in
+      pull-request workflows.
+  package-nerd-significance:
+    - >
+      Sherif packages recurring JavaScript and TypeScript monorepo hygiene checks into a
+      fast Rust executable that does not require `node_modules` to inspect a workspace.
+      It is especially relevant to package maintainers because its rules target
+      dependency-version drift, malformed workspace declarations, root-package
+      conventions, and inconsistent package manifests.
+  project-history:
+    - >
+      Tom Lienard created Sherif as an opinionated, initially zero-configuration linter
+      for JavaScript and TypeScript monorepos. The README credits dedubcheck as its
+      inspiration and Manypkg as the source of some rule ideas.
+    - >
+      The project expanded from reporting manifest problems to autofixing many issues,
+      updating lockfiles through the selected package manager, running as a GitHub
+      Action, and accepting persistent options from the root `package.json`.
+  related-projects:
+    - >
+      Sherif works across pnpm, Bun, npm, and Yarn workspaces. Its own credits identify
+      dedubcheck and Manypkg as design predecessors, while its autofix workflow
+      delegates lockfile updates to the monorepo's package manager.
+  sources:
+    - https://github.com/QuiiBz/sherif#readme
+    - https://github.com/QuiiBz/sherif/releases
+  summary:
+    - >
+      Sherif is a Rust-based linter for JavaScript and TypeScript monorepos that checks
+      package manifests and workspace consistency across pnpm, Bun, npm, and Yarn
+      projects.
+  timeline:
+    - 'Initial project: Sherif began as an opinionated, zero-configuration monorepo linter.'
+    - >
+      Later development: Autofix support and package-manager-driven lockfile updates
+      were added.
+    - 'GitHub Action era: The project added an official action for pull-request and CI checks.'
+    - >
+      Release 1.10: Sherif added configuration through a `sherif` object in the root
+      `package.json`.
+  usage:
+    - >
+      Run `sherif` at the monorepo root to report issues and return a failing status for
+      errors. Use `--fix` to repair supported findings and refresh the lockfile, or
+      `--no-install` to suppress the package-manager install step. Teams can place
+      camel-case options under the root `package.json` `sherif` field and run the
+      official action in CI.
+related-packages: []
 category: developer-tools
 package-manager:
   brew: sherif
