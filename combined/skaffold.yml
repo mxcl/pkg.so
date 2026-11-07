@@ -10,28 +10,101 @@ config-file-location:
     - ~/.skaffold/config
 credentials-file-location: null
 history:
-  - >
-    Skaffold grew out of Google's Kubernetes developer-tooling work as a command-line
-    workflow for the part of Kubernetes development that otherwise becomes a pile of
-    shell scripts: build an image, tag it, push it, deploy manifests, watch logs, and
-    repeat. Google announced Skaffold's general availability in November 2019 after
-    roughly two years of public project growth, describing more than 5,000 commits,
-    nearly 150 contributors, and 40 releases behind the 1.0 milestone.
-  - >
-    Its ecosystem role is the Kubernetes inner-loop tool that stays outside the cluster.
-    Skaffold reads a skaffold.yaml, watches source files, rebuilds and redeploys only
-    the affected artifacts, forwards ports, tails logs, and supports profiles for
-    environment differences. It also became useful outside local development because the
-    same build, tag, render, test, and deploy phases can be reused in CI/CD pipelines or
-    GitOps-style manifest generation.
-  - >
-    Practitioners adopt Skaffold when they want a repeatable local-to-cluster workflow
-    without committing to a full platform. The project integrates with common builders
-    and deployers such as Docker, Jib, Bazel, Buildpacks, ko, kubectl, Helm, Kustomize,
-    and Google Cloud Run. Distribution follows the shape of a developer CLI: upstream
-    binaries, a container image, a Google Cloud SDK component, Homebrew and MacPorts on
-    macOS, Scoop and Chocolatey on Windows, and additional Linux package-manager
-    entries.
+  adoption-history:
+    - >
+      Skaffold followed Kubernetes into local development and CI/CD environments by
+      offering one workflow that can use several builders, registries, manifest
+      renderers, and deployers. Google Cloud documented it as the engine behind core
+      Cloud Code features and as an integration used by Jenkins X.
+    - >
+      The CLI is distributed across Homebrew and multiple other desktop and Unix package
+      managers, reflecting its role as a developer-workstation and CI tool rather than a
+      cluster-side service.
+  package-nerd-significance:
+    - >
+      Skaffold is significant to package-oriented infrastructure users because it
+      coordinates other tools rather than replacing them. A version-controlled
+      `skaffold.yaml` can join source watching, image construction, tagging, testing,
+      manifest rendering, deployment, log streaming, debugging, and cleanup into a
+      reproducible inner loop.
+    - >
+      Its pluggable support for Docker, Jib, Bazel, Buildpacks, ko, kubectl, Helm,
+      Kustomize, and cloud builders makes it a useful study in packaging an
+      orchestration layer whose practical behavior depends on a larger local toolchain.
+  project-history:
+    - >
+      Google began developing Skaffold after observing in 2017 that Kubernetes
+      developers repeatedly rebuilt images, edited manifests, and redeployed after each
+      source change. Google announced the open-source command-line tool publicly in
+      March 2018.
+    - >
+      Skaffold reached general availability in November 2019 and became an underlying
+      component of Google Cloud's Cloud Code developer experience. A second major
+      generation broadened its remit from the Kubernetes development loop toward
+      continuous development and delivery for containerized applications.
+    - >
+      The official documentation currently announces that Skaffold will leave gcloud CLI
+      releases after January 15, 2027 and that its GitHub repository is scheduled for
+      archival on January 29, 2027, while existing releases will remain available.
+  related-projects:
+    - kubectl is a native Skaffold deployer used for applying rendered Kubernetes manifests.
+    - >
+      Helm is both a supported renderer and deployer; Skaffold injects built image
+      references and manages iterative deployment around Helm releases.
+    - >
+      Cloud Code uses Skaffold as an underlying workflow engine for IDE-based Kubernetes
+      development.
+  sources:
+    - >
+      https://cloud.google.com/blog/products/application-development/kubernetes-development-simplified-skaffold-is-now-ga
+    - >
+      https://cloud.google.com/blog/products/gcp/introducing-skaffold-easy-and-repeatable-kubernetes-development
+    - https://skaffold.dev/docs/
+    - source_facts.package-manager
+  summary:
+    - >
+      Skaffold is a command-line orchestrator for continuously building, testing,
+      rendering, deploying, debugging, and monitoring containerized applications during
+      development and CI/CD.
+  timeline:
+    - '2017: Google began work on automating the Kubernetes edit-build-deploy loop.'
+    - '2018: Skaffold was publicly introduced as an open-source Kubernetes development tool.'
+    - '2019: Skaffold reached general availability.'
+    - '2022: Skaffold V2 became generally available.'
+    - >
+      2027: Removal from gcloud and archival of the upstream repository are officially
+      scheduled.
+  usage:
+    - >
+      Projects normally keep a `skaffold.yaml` at their root and run `skaffold dev` for
+      a continuous local loop or `skaffold run` for a one-shot pipeline. Individual
+      build, test, render, and deploy commands can also serve as CI/CD building blocks.
+    - >
+      The per-user global file at `~/.skaffold/config` stores settings such as the
+      default image repository, local-cluster behavior, insecure registries, update
+      checks, and context-specific overrides.
+    - >
+      Skaffold delegates work to configured builders and deployers, so tools such as
+      Docker, kubectl, Helm, cloud credentials, registry credentials, and Kubernetes
+      kubeconfig may be required by a selected pipeline even though they are not
+      Skaffold credential files.
+related-packages:
+  - id: brew:kubernetes-cli
+    reason: >
+      Install kubectl when using Skaffold's kubectl deployer, which applies rendered
+      Kubernetes manifests as part of the development pipeline.
+    rel: adjacent_workflow
+    sources:
+      - https://skaffold.dev/docs/deployers/kubectl/
+      - https://kubernetes.io/docs/reference/kubectl/
+  - id: brew:helm
+    reason: >
+      Install Helm for Skaffold projects that render or deploy charts; Skaffold invokes
+      the Helm binary and injects the image references built during the current run.
+    rel: adjacent_workflow
+    sources:
+      - https://skaffold.dev/docs/deployers/helm/
+      - https://helm.sh/docs/
 category: cloud-infrastructure
 package-manager:
   brew: skaffold

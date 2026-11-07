@@ -6,26 +6,58 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    6tunnel, packaged by Homebrew as `sixtunnel`, is a compact TCP proxy for crossing
-    the IPv4/IPv6 boundary when an application only understands one address family. Its
-    man page names Wojtek Kaniewski, Dariusz Jackowski, Ramunas Lukosevicus, and Roland
-    Stigge among the authors, and the project README notes GPL-2.0-only licensing from
-    version 0.11 onward.
-  - >
-    The core use case is deliberately old-school networking glue: bind a local IPv4 or
-    IPv6 socket, forward traffic to a remote host in the other family, and let an
-    otherwise incompatible client talk through localhost. The canonical example is IRC,
-    but the tool is not IRC-specific; it handles IPv4-to-IPv6, IPv6-to-IPv4, and
-    same-family TCP forwarding when address selection flags such as `-4`, `-6`, or `-1`
-    fit the job.
-  - >
-    Its adoption history shows up in broad distribution rather than a large application
-    ecosystem. Debian describes it as a TCP proxy for non-IPv6 applications, Arch
-    packages it as a small tunneling tool, and Homebrew, MacPorts, Nix, apk, pacman,
-    dnf, Ubuntu, and openSUSE packaging keep the `6tunnel` executable available for
-    administrators who need a minimal compatibility shim instead of a larger proxy
-    stack.
+  adoption-history:
+    - >
+      6tunnel has been carried by numerous Unix-oriented package collections. The
+      supplied package facts identify packages in Homebrew, Alpine, Debian, Fedora,
+      MacPorts, Nix, Arch, Ubuntu, and openSUSE.
+  package-nerd-significance:
+    - >
+      6tunnel is a classic single-purpose Unix networking package: a small command-line
+      compatibility bridge that lets an application constrained to one IP family reach a
+      service using the other. Its long-lived packaging illustrates how narrowly focused
+      utilities remain useful during slow infrastructure transitions.
+  project-history:
+    - >
+      6tunnel began in January 2000 and was almost completely rewritten the following
+      month when IPv4 listening and a manual page were introduced. Later releases added
+      mapping, connection limits, privilege handling, portability fixes, Autoconf
+      support, and clearer IPv4/IPv6 selection.
+    - >
+      Development has been intermittent but durable. The upstream changelog records
+      renewed releases in 2016, 2019, and 2025, including an explicit GPL-2.0 license,
+      resolver corrections, test support, modern compiler compatibility, and Python 3
+      test tooling.
+  related-projects:
+    - >
+      6tunnel occupies the lightweight TCP forwarding niche alongside general relay
+      tools such as socat and security-oriented wrappers such as stunnel, but its
+      defining purpose is translation between IPv4-only and IPv6-only endpoints.
+  sources:
+    - https://github.com/wojtekka/6tunnel#readme
+    - https://raw.githubusercontent.com/wojtekka/6tunnel/master/ChangeLog
+    - source_facts.package-manager
+  summary:
+    - >
+      6tunnel is a command-line TCP proxy that exposes an IPv4 or IPv6 listening socket
+      and forwards traffic to a host reached through the other IP family.
+  timeline:
+    - >
+      2000: Initial public release and subsequent rewrite with IPv4 listening and a
+      manual page.
+    - '2003: Autoconf support and buffering fixes arrived in version 0.10.'
+    - '2016: Development resumed with licensing and address-selection corrections.'
+    - '2025: Version 0.14 modernized tests and compiler compatibility.'
+  usage:
+    - >
+      Administrators bind 6tunnel to a local address and port, supply a remote host and
+      port, and point the otherwise incompatible application at the local listener. The
+      upstream example uses an IPv4-only IRC client to reach an IPv6 IRC server.
+    - >
+      The tool is a transport relay rather than a VPN or application-layer proxy. It
+      forwards TCP data and can detach, limit connections, change user or group, and
+      select the local or remote address family.
+related-packages: []
 tags:
   - cli
   - ipv4
@@ -53,12 +85,9 @@ provenance:
   docs-sources:
     - Official GitHub README provides usage examples and behavior for IPv4/IPv6 tunneling.
   history-sources:
-    - https://github.com/wojtekka/6tunnel
-    - https://raw.githubusercontent.com/wojtekka/6tunnel/master/README.md
-    - https://github.com/wojtekka/6tunnel/blob/master/6tunnel.1
-    - https://man.archlinux.org/man/6tunnel.1.en
-    - https://packages.debian.org/unstable/net/6tunnel
-    - https://formulae.brew.sh/formula/sixtunnel
+    - https://github.com/wojtekka/6tunnel#readme
+    - https://raw.githubusercontent.com/wojtekka/6tunnel/master/ChangeLog
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo already contains https://github.com/wojtekka/6tunnel, so repo

@@ -8,27 +8,60 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Swiss Java Knife, or SJK, is the command-line face of aragozin/jvm-tools, a JVM
-    diagnostics, troubleshooting, monitoring, and profiling toolkit. The upstream README
-    describes it as a layer over standard JVM diagnostic interfaces such as JMX, JVM
-    attach, and perf counters, with extra workflows for common production-debugging
-    cases.
-  - >
-    The tool's packaging story mirrors how Java operators actually carry diagnostics
-    around: a shaded `sjk-plus` jar is published through Maven Central under
-    `org.gridkit.jvmtool`, Homebrew wraps it as `sjk`, and the upstream README documents
-    `java -jar sjk.jar` as the direct launch path. Its commands cover live thread
-    monitoring, enhanced `jps`, class histograms, JMX/MBean reads and writes,
-    garbage-collection reporting, stack capture, stack-sample analysis, and flame graph
-    generation.
-  - >
-    SJK also escaped the standalone-tool niche through database operations. DataStax
-    Enterprise documented `nodetool sjk` as a way to run SJK commands against
-    Cassandra/DSE nodes through MBeans, including `mxdump`, `gc`, `hh`, `mx`, `jps`,
-    `stcap`, `ssa`, and `ttop`. That made the tool part of the JVM ops vocabulary: less
-    a replacement for JDK tools than a scriptable bundle for cases where `jstack`,
-    `jmap`, JMX clients, and profilers would otherwise be stitched together manually.
+  adoption-history:
+    - >
+      SJK is distributed as a self-contained Java command-line artifact and through
+      Homebrew. Its ability to attach by process ID or connect over JMX makes it useful
+      both on developer workstations and in remote JVM troubleshooting workflows.
+  package-nerd-significance:
+    - >
+      Swiss Java Knife condenses several JVM-observability jobs into one executable
+      package: live thread monitoring, class histograms, JMX access, stack sampling,
+      dump analysis, flame graphs, Java Flight Recorder processing, and JSON or CSV
+      export. This makes it appealing when installing a full graphical profiler is
+      impractical.
+  project-history:
+    - >
+      Alexey Ragozin developed SJK as a collection of JVM troubleshooting, monitoring,
+      and profiling tools built on standard interfaces including JMX, the JVM attach
+      mechanism, and performance counters. The codebase also exposes reusable libraries
+      for application-specific diagnostics.
+    - >
+      The recorded release history shows steady expansion from heap and stack analysis
+      in 2015 through SVG flame graphs, JFR and VisualVM snapshot processing, Java 9–11
+      compatibility, JMX-over-TLS support, remote jcmd operations, Linux perf imports,
+      and structured JSON output.
+  related-projects:
+    - >
+      The official documentation positions several SJK commands as enhanced command-line
+      counterparts to JDK tools such as jps, jmap, jstack, and jcmd, while also
+      accepting data from Java Flight Recorder and VisualVM.
+  sources:
+    - https://github.com/aragozin/jvm-tools#readme
+    - https://raw.githubusercontent.com/aragozin/jvm-tools/master/CHANGES.md
+    - source_facts.package-manager
+  summary:
+    - >
+      Swiss Java Knife, commonly abbreviated SJK, is a command-line suite for
+      inspecting, monitoring, troubleshooting, and profiling running Java virtual
+      machines and saved diagnostic data.
+  timeline:
+    - '2015: The recorded release history documents heap and stack-analysis improvements.'
+    - '2016: SJK added SVG flame-graph generation and reusable CLI modules.'
+    - '2018: HTML flame graphs, Java 9–10 support, and JMX over TLS were added.'
+    - '2019: SJK added Java Flight Recorder processing.'
+    - '2021: A jcmd operation over JMX was introduced.'
+    - '2024: Structured MBean export and additional connection fixes appeared.'
+  usage:
+    - >
+      Operators run `java -jar sjk.jar` with commands such as `ttop` for live thread
+      activity, `hh` for class histograms, `mx` for MBean operations, and `stcap`,
+      `ssa`, or `flame` for sampling and report generation.
+    - >
+      SJK can attach to a local JVM by PID or use JMX for remote access. Some operations
+      require the permissions and JVM capabilities needed for attach, performance
+      counters, or management interfaces.
+related-packages: []
 category: developer-tools
 package-manager:
   brew: sjk
