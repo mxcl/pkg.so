@@ -7,25 +7,58 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    SGN is Ege Balci's Go reimplementation of the Shikata ga nai shellcode encoder
-    lineage. The upstream README positions it as a polymorphic binary encoder for
-    offensive-security payloads, using an additive-feedback style loop and Keystone for
-    decoder-stub generation, with additions such as x64 support, a smaller decoder stub,
-    pseudo-random stub encoding, decoder obfuscation, and optional register
-    preservation.
-  - >
-    Its ecosystem role comes from Shikata ga nai's place in Metasploit culture. Mandiant
-    described SGN as Metasploit's most popular encoder and explained why defenders study
-    it: polymorphic XOR additive feedback can make each encoded shellcode instance look
-    different, pushing detection away from plain static signatures and toward behavioral
-    analysis, unpacking, sandboxing, and higher-fidelity rules.
-  - >
-    The Homebrew formula packages this narrower Go tool as `sgn`, depends on Keystone,
-    and describes it as Shikata ga nai ported into Go with improvements. Practitioners
-    use it in controlled red-team and malware-analysis labs to understand
-    payload-encoding behavior, produce test cases for detection engineering, and compare
-    modern encoder output against the older Metasploit implementation.
+  adoption-history:
+    - >
+      SGN is available as a Homebrew formula and through the Rust package ecosystem. The
+      official repository also publishes precompiled binaries, making it usable in
+      command-line offensive-security workflows without embedding its library.
+  package-nerd-significance:
+    - >
+      SGN preserves and extends the Shikata ga nai encoder lineage outside the original
+      Metasploit module. Package specialists may care about its transition from Go with
+      a native Keystone dependency to Rust with iced-x86, which simplifies compilation
+      and removes that external assembler dependency.
+  project-history:
+    - >
+      Ege Balcı created SGN as a reimplementation of the original Shikata ga nai
+      polymorphic encoder, adding 64-bit support, a smaller decoder, decoder-stub
+      encryption, randomized garbage instructions, bad-character avoidance, and optional
+      register preservation.
+    - >
+      The project was initially implemented in Go. Its official README now documents a
+      Rust port that retains the design while replacing the Keystone text assembler with
+      the pure-Rust iced-x86 assembler.
+  related-projects:
+    - >
+      SGN directly identifies Metasploit's x86/shikata_ga_nai encoder as its
+      predecessor. The legacy Go implementation remains available on the project's
+      sgn-go branch.
+  sources:
+    - https://github.com/EgeBalci/sgn
+    - https://github.com/EgeBalci/sgn/releases
+    - https://github.com/EgeBalci/sgn/wiki/Usage
+  summary:
+    - >
+      SGN is Ege Balcı's polymorphic binary encoder for authorized offensive-security
+      work. It transforms 32-bit or 64-bit payloads using an additive-feedback cipher,
+      randomized decoder construction, optional repeated encoding, bad-character
+      filtering, and register-safe modes.
+  timeline:
+    - '2020: The official wiki documented the 2.0-series command-line interface.'
+    - '2026: The official release history lists v2.0.2.'
+    - '2026: The project documented its move from Go and Keystone to Rust and iced-x86.'
+  usage:
+    - >
+      Users pass a binary payload to `sgn`, select a 32-bit or 64-bit architecture, and
+      optionally request repeated encoding, ASCII-only output, bad-character avoidance,
+      a plain decoder, or preservation of register values. The Rust crate can also be
+      used as a library.
+    - >
+      Because SGN produces self-decoding binary payloads intended to frustrate static
+      detection, it belongs in authorized security testing and research environments. It
+      uses command-line arguments rather than a persistent configuration or credentials
+      file.
+related-packages: []
 category: security
 package-manager:
   brew: sgn
