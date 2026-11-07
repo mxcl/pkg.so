@@ -6,7 +6,14 @@ docs:
   - https://getsops.io/docs
 config-file-location:
   unix: .sops.yaml
-credentials-file-location: null
+credentials-file-location:
+  linux:
+    - $XDG_CONFIG_HOME/sops/age/keys.txt
+    - ~/.config/sops/age/keys.txt
+  macos:
+    - $XDG_CONFIG_HOME/sops/age/keys.txt
+    - ~/Library/Application Support/sops/age/keys.txt
+  windows: '%AppData%\sops\age\keys.txt'
 history:
   adoption-history:
     - >
@@ -74,6 +81,15 @@ history:
       Projects commonly keep `.sops.yaml` at a repository root to define
       `creation_rules` for new files. The official docs say SOPS recursively looks for
       `.sops.yaml` and that other names require an explicit `--config` option.
+related-packages:
+  - id: brew:age
+    reason: >
+      Use age with SOPS for the officially recommended offline identity workflow when
+      simple local key files are preferable to PGP or a cloud KMS.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/getsops/docs/blob/main/content/en/docs/usage/identities/age/_index.md
+      - https://github.com/FiloSottile/age#readme
 category: security
 package-manager:
   apk: sops
