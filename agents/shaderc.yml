@@ -6,31 +6,71 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Shaderc is Google's collection of tools, libraries, and tests for Vulkan-era shader
-    compilation. Its main executable, `glslc`, wraps Khronos glslang and SPIRV-Tools to
-    compile GLSL, and historically HLSL, into SPIR-V while exposing a GCC- and
-    Clang-like command-line interface that build systems can drive predictably.
-  - >
-    The project sits in the graphics toolchain layer between shader source and Vulkan
-    runtime consumption. Game engines, rendering frameworks, CI builds, and asset
-    pipelines use `glslc` to turn shader files into SPIR-V modules ahead of time, while
-    `libshaderc` gives applications and tools an API for compiling shader strings or
-    files into SPIR-V during build steps or controlled runtime workflows.
-  - >
-    Shaderc's ecosystem role was strengthened by Android packaging: the upstream README
-    notes that Shaderc has shipped in the Android NDK since r12b, with Android's copy
-    downstream from the GitHub sources. The repository also maintains a known-good
-    dependency branch for matching tested revisions of glslang, SPIRV-Tools, and related
-    pieces, which matters because shader compilers are usually consumed as a coordinated
-    stack rather than a single standalone binary.
-  - >
-    Distribution packages expose Shaderc under both library and executable names.
-    Homebrew ships `shaderc` and the `glslc` executable, while Debian and Ubuntu package
-    the command as `glslc`; other systems ship the broader Shaderc package or shared
-    library. That packaging pattern matches practitioner usage: workstation users
-    install the compiler, build farms pin a version, and graphics projects rely on the
-    library only when they need programmable compilation inside their own tooling.
+  adoption-history:
+    - >
+      The official README states that Shaderc has shipped in the Android NDK since NDK
+      r12b. Its stable command-line and library interfaces also support integration into
+      build systems on multiple operating systems.
+  package-nerd-significance:
+    - >
+      Shaderc packages a familiar compiler-driver experience around the Khronos shader
+      toolchain: `glslc` intentionally uses GCC- and Clang-like arguments, while
+      libshaderc exposes the same compilation functionality to applications. Its
+      known-good dependency mechanism is important to packagers because glslang,
+      SPIRV-Tools, and SPIR-V headers must be kept in compatible combinations.
+  project-history:
+    - >
+      Shaderc was developed in Google's GitHub organization as a collection of
+      shader-compilation tools, libraries, and tests. The project combines the `glslc`
+      command with libshaderc and builds on glslang and SPIRV-Tools while maintaining a
+      stable client-facing interface.
+  related-projects:
+    - >
+      glslang supplies Shaderc's GLSL reference-compiler functionality, while
+      SPIRV-Tools supplies assembly, disassembly, validation, optimization, and
+      transformation capabilities for SPIR-V modules.
+  sources:
+    - https://github.com/KhronosGroup/SPIRV-Tools
+    - https://github.com/KhronosGroup/glslang
+    - https://github.com/google/shaderc
+    - https://github.com/google/shaderc/blob/main/README.md
+    - https://github.com/google/shaderc/blob/main/glslc/README.asciidoc
+  summary:
+    - >
+      Shaderc provides `glslc`, a Clang-like command-line compiler from GLSL to SPIR-V,
+      and libshaderc, a library interface exposing the same shader-compilation
+      functionality.
+  timeline:
+    - 'Android NDK r12b era: Shaderc began shipping as part of the Android NDK.'
+    - >
+      Long-term maintenance: The project established backward-compatible command-line
+      and library interfaces.
+    - '2026: Shaderc followed glslang in deprecating HLSL compilation support.'
+  usage:
+    - >
+      Developers invoke `glslc` in build systems to preprocess or compile shader source
+      into SPIR-V, selecting shader stages, target environments, optimization, include
+      directories, and macros through command-line options. Applications can embed
+      equivalent compilation through libshaderc. No default persistent runtime
+      configuration or credential file is documented.
+related-packages:
+  - id: brew:glslang
+    reason: >
+      Choose glslang when you need Khronos's reference GLSL/ESSL front end, AST access,
+      reflection, or its standalone validator; choose Shaderc for a Clang-like
+      build-system interface and libshaderc API layered over glslang.
+    rel: alternative
+    sources:
+      - https://github.com/google/shaderc/blob/main/README.md
+      - https://github.com/KhronosGroup/glslang
+  - id: brew:spirv-tools
+    reason: >
+      Use SPIRV-Tools after `glslc` when generated SPIR-V modules need standalone
+      validation, disassembly, optimization, linking, reduction, or binary inspection.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/google/shaderc/blob/main/README.md
+      - https://github.com/KhronosGroup/SPIRV-Tools/blob/main/README.md
 tags:
   - cli
   - graphics
@@ -59,9 +99,11 @@ provenance:
       Official GitHub README documents glslc, libshaderc, build instructions, downloads,
       and project usage.
   history-sources:
+    - https://github.com/KhronosGroup/SPIRV-Tools
+    - https://github.com/KhronosGroup/glslang
     - https://github.com/google/shaderc
-    - https://raw.githubusercontent.com/google/shaderc/main/README.md
-    - https://formulae.brew.sh/formula/shaderc
+    - https://github.com/google/shaderc/blob/main/README.md
+    - https://github.com/google/shaderc/blob/main/glslc/README.asciidoc
   repo-sources:
     - >
       source_facts.repo is already set to https://github.com/google/shaderc, so repo is
@@ -77,6 +119,6 @@ category-path:
   - shader-compilation
 display-name-confidence: high
 docs-confidence: high
-history-confidence: high
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high
