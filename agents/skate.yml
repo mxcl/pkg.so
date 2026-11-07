@@ -6,25 +6,58 @@ docs:
 config-file-location: null
 credentials-file-location: null
 history:
-  - >
-    Skate is a Charmbracelet command-line key-value store, built in the same
-    terminal-product idiom as the rest of the Charm ecosystem. Its core model is
-    deliberately small: set a key, get a key, list stored entries, use separate
-    databases with an @db suffix, and pass data through standard input and output so
-    shell scripts can treat the store as a tiny personal persistence layer.
-  - >
-    The project had an important distribution and architecture turn at v1.0.0 on 23
-    August 2024. Earlier Skate releases synchronized through Charm Cloud; v1.0.0 made
-    Skate local-only and shipped a migration path from v0.2.2, matching the announced
-    Charm Cloud sunset on 29 November 2024. That change repositioned Skate from a synced
-    personal cloud store into a local CLI utility with packaging and artifact
-    verification as the main operational concerns.
-  - >
-    Practitioners use Skate for low-friction local state: tokens kept out of scripts,
-    bookmarks, small notes, generated values, and binary blobs redirected through pipes.
-    Installation is offered through Charm's package repositories and release artifacts,
-    with Homebrew, Arch, Nix, Debian/Ubuntu, Fedora/RHEL, Go install, and platform
-    binaries documented by the project.
+  adoption-history:
+    - >
+      Skate is distributed through Homebrew and several other system package managers,
+      while the official project also provides binaries for Linux, macOS, and Windows.
+  package-nerd-significance:
+    - >
+      Skate is a compact example of a command-line data utility built for shell
+      composition: it accepts text or binary values through ordinary arguments and
+      streams, supports multiple logical databases, and produces output suitable for
+      pipelines.
+    - >
+      Its transition from a cloud-synchronized client to a local-only store illustrates
+      an important packaging concern: a major release can preserve the command-line
+      interface while substantially changing data ownership and migration requirements.
+  project-history:
+    - >
+      Charm developed Skate as a personal key-value store capable of saving arbitrary
+      text and binary data. Early versions kept a local BadgerDB copy synchronized
+      through Charm Cloud.
+    - >
+      The v1.0.0 release removed Charm Cloud synchronization and made Skate local-only.
+      The accompanying release notes documented how users could migrate data from the
+      earlier cloud-aware release before Charm Cloud shut down.
+  related-projects:
+    - >
+      Charm Cloud supplied synchronization for early Skate releases but was removed from
+      Skate in v1.0.0.
+    - BadgerDB provides Skate's embedded local key-value storage.
+  sources:
+    - https://github.com/charm-and-friends/charm#sunsetting-charm-cloud
+    - https://github.com/charmbracelet/skate#readme
+    - https://github.com/charmbracelet/skate/releases
+  summary:
+    - >
+      Skate is Charm's command-line personal key-value store for locally saving and
+      retrieving text or binary values, with optional separation into named databases.
+  timeline:
+    - '2021: Charm published Skate packages from the official project repository.'
+    - >
+      2024: Skate v1.0.0 changed the application to local-only operation and supplied a
+      migration procedure.
+    - '2024-11-29: Charm Cloud, used by earlier Skate releases for synchronization, shut down.'
+  usage:
+    - >
+      Users store, retrieve, delete, and list values with commands such as `skate set`,
+      `skate get`, and `skate list`. Values can be piped through standard input and
+      output, which also permits binary data.
+    - >
+      An `@database` suffix separates entries into logical databases. The official
+      examples include script variables, bookmarks, tokens, and passwords, but current
+      official material does not claim that the local database encrypts secrets.
+related-packages: []
 tags:
   - cli
   - go
@@ -52,10 +85,9 @@ provenance:
       Official GitHub README contains installation, command examples, database usage,
       and feature documentation.
   history-sources:
-    - https://github.com/charmbracelet/skate
+    - https://github.com/charm-and-friends/charm#sunsetting-charm-cloud
+    - https://github.com/charmbracelet/skate#readme
     - https://github.com/charmbracelet/skate/releases
-    - https://charm.land/
-    - https://formulae.brew.sh/formula/skate
   repo-sources:
     - >
       source_facts.repo already contains https://github.com/charmbracelet/skate, so repo

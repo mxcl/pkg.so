@@ -11,28 +11,100 @@ credentials-file-location:
   unix:
     - ~/.my.cnf
 history:
-  - >
-    Skeema was created by Evan Elias after years of MySQL infrastructure work, including
-    Tumblr's growth period and Facebook database automation. The project's own history
-    frames it as a response to a gap in the MySQL and MariaDB world: large companies had
-    internal declarative schema systems tied to version control, but there was not a
-    general-purpose open source tool that brought that workflow to ordinary MySQL
-    fleets.
-  - >
-    The 2017 public pitch for Skeema centered on schema management as code. Instead of
-    hand-maintained migration files, Skeema exports CREATE statements to a filesystem
-    layout, compares that layout to live databases, and generates DDL to bring
-    environments back into sync. Its command set reflects that loop: init and pull for
-    capturing schemas, diff for inspection, push for applying changes, format for
-    normalizing files, and lint for policy checks.
-  - >
-    In practice, Skeema occupies the space between application migration frameworks and
-    DBA-only operational tooling. Teams use it for pull-request review of schema
-    changes, multi-environment schema drift control, sharded deployments,
-    service-discovery-driven host lookup, and integration with online schema change
-    tools such as pt-online-schema-change and gh-ost. The Community CLI is an open
-    source native binary for Linux and macOS, while the paid edition adds more object
-    types, Windows builds, package repositories, and cloud linting.
+  adoption-history:
+    - >
+      The official project reports adoption by hundreds of companies, including GitHub,
+      Etsy, Cash App, Pinterest, and Wix. It positions the CLI as production tooling for
+      thousands of schema-management operations each day.
+    - >
+      Skeema's self-contained Go binary and package-manager availability make it
+      suitable for developer workstations and CI pipelines without requiring a language
+      runtime or database migration framework.
+  package-nerd-significance:
+    - >
+      Skeema is notable for treating a live MySQL or MariaDB schema as declarative,
+      version-controlled source: ordinary `CREATE` statements represent desired state,
+      and the tool calculates the DDL needed to reconcile the database.
+    - >
+      Its directory-sensitive `.skeema` files are both configuration and repository
+      metadata. They allow one schema repository to model multiple hosts, schemas, and
+      environments while keeping credentials outside version control.
+  project-history:
+    - >
+      Evan Elias created Skeema after working with declarative MySQL automation at
+      Facebook and earlier database infrastructure at Tumblr. The CLI was initially
+      released in 2016 to make that model available as general-purpose tooling for MySQL
+      and MariaDB.
+    - >
+      The project developed a workflow around pulling schema definitions into SQL files,
+      reviewing declarative changes in version control, linting them, and pushing
+      calculated DDL. Community and commercial editions subsequently broadened supported
+      database objects and automation features.
+  related-projects:
+    - >
+      MySQL, Percona Server, MariaDB, and Amazon Aurora are the principal database
+      families in Skeema's documented ecosystem.
+    - >
+      Skeema can invoke external online-schema-change tools such as
+      `pt-online-schema-change` through its alter-wrapper configuration.
+  sources:
+    - https://www.skeema.io/
+    - https://www.skeema.io/about/
+    - https://www.skeema.io/docs/
+    - https://www.skeema.io/docs/config/
+    - https://www.skeema.io/docs/faq/
+  summary:
+    - >
+      Skeema is a declarative, pure-SQL schema-management CLI for MySQL and MariaDB. It
+      stores desired table definitions in version control and generates the DDL required
+      to reconcile databases with those definitions.
+  timeline:
+    - "2016: Skeema's command-line tool was initially released."
+    - >
+      2020s: The CLI was adopted by hundreds of companies and incorporated into
+      development and deployment pipelines.
+    - >
+      2025–2026: The project began documenting compatibility changes planned for Skeema
+      v2 after a long backward-compatible v1 series.
+  usage:
+    - >
+      A common workflow begins with `skeema init` or `skeema pull`, which writes
+      database definitions as SQL files and host/schema options into `.skeema` files.
+      Users review changes with `skeema diff`, enforce rules with `skeema lint`, and
+      apply them explicitly with `skeema push`.
+    - >
+      Per-directory `.skeema` files are designed to be committed with schema
+      definitions. The official FAQ recommends keeping passwords out of those files by
+      prompting, using environment variables, or placing credentials in an external file
+      such as `~/.my.cnf`.
+related-packages:
+  - id: brew:atlas
+    reason: >
+      Choose Atlas for a multi-database declarative workflow with HCL or SQL schemas and
+      migration planning; choose Skeema for a MySQL/MariaDB-focused workflow centered on
+      native CREATE statements and directory-scoped configuration.
+    rel: alternative
+    sources:
+      - https://atlasgo.io/declarative/apply
+      - https://www.skeema.io/docs/
+  - id: brew:liquibase
+    reason: >
+      Choose Liquibase when you need ordered SQL, XML, YAML, or JSON changesets and
+      explicit rollback metadata across many database engines; choose Skeema when the
+      desired MySQL or MariaDB schema itself should drive generated DDL.
+    rel: alternative
+    sources:
+      - https://docs.liquibase.com/
+      - https://www.skeema.io/
+  - id: brew:flyway
+    reason: >
+      Choose Flyway for an ordered migration-file and schema-history workflow across
+      many databases; choose Skeema when you prefer declarative MySQL/MariaDB
+      definitions instead of hand-authored migration sequences.
+    rel: alternative
+    sources:
+      - https://documentation.red-gate.com/flyway/getting-started-with-flyway
+      - https://www.skeema.io/
 tags:
   - cli
   - mariadb
@@ -60,12 +132,11 @@ provenance:
       Official skeema.io documentation page lists installation, getting started, command
       reference, option reference, workflow, automation, recipes, and FAQ.
   history-sources:
+    - https://www.skeema.io/
     - https://www.skeema.io/about/
-    - https://opensource.com/article/17/4/skeema
-    - https://github.com/skeema/skeema
-    - https://www.skeema.io/docs/commands/
-    - https://www.skeema.io/docs/install/
-    - https://formulae.brew.sh/formula/skeema
+    - https://www.skeema.io/docs/
+    - https://www.skeema.io/docs/config/
+    - https://www.skeema.io/docs/faq/
   repo-sources:
     - >
       source_facts.repo already contains https://github.com/skeema/skeema, so repo was
