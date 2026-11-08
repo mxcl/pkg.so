@@ -68,6 +68,33 @@ history:
       files and `talhelper gensecret` to generate Talos secrets. The common workflow is
       to keep Talos environment and secret inputs in a repository, often encrypted with
       SOPS, and regenerate rendered configuration as part of a GitOps process.
+related-packages:
+  - id: brew:talosctl
+    reason: >
+      Talhelper generates Talos machine configuration and `talosctl` command lines,
+      while the official Talos client performs operations such as applying that
+      configuration to cluster nodes.
+    rel: adjacent_workflow
+    sources:
+      - https://budimanjojo.github.io/talhelper/latest/
+      - https://www.talos.dev/latest/introduction/getting-started/
+  - id: brew:sops
+    reason: >
+      Use SOPS to encrypt Talhelper's secret and environment YAML files; Talhelper
+      documents native decryption of `.sops.yaml` inputs during configuration
+      generation.
+    rel: adjacent_workflow
+    sources:
+      - https://budimanjojo.github.io/talhelper/latest/guides/
+      - https://getsops.io/docs/
+  - id: brew:age
+    reason: >
+      Use age as the key backend for the documented SOPS workflow; Talhelper's guide
+      instructs users to create an age key and configure its recipient in `.sops.yaml`.
+    rel: adjacent_workflow
+    sources:
+      - https://budimanjojo.github.io/talhelper/latest/guides/
+      - https://github.com/FiloSottile/age
 category: cloud-infrastructure
 package-manager:
   brew: talhelper
