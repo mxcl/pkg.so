@@ -60,6 +60,25 @@ history:
       client. Operators use those pieces to run PostgreSQL instances, monitor cluster
       state, calculate the desired cluster view, and route client connections to the
       current master.
+related-packages:
+  - id: brew:etcd
+    reason: >
+      etcd is a documented stolon cluster-store backend used for persistent cluster
+      state and leader election; upstream recommends deploying the store as a highly
+      available quorum.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/sorintlab/stolon/blob/master/doc/architecture.md
+      - https://etcd.io/docs/
+  - id: cask:consul
+    reason: >
+      Consul is the other explicitly documented external key-value-store backend for
+      stolon cluster state and leader election when operators do not use etcd or the
+      Kubernetes API.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/sorintlab/stolon/blob/master/doc/architecture.md
+      - https://developer.hashicorp.com/consul/docs
 category: data
 package-manager:
   brew: stolon
