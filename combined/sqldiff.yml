@@ -50,6 +50,24 @@ history:
       The basic invocation is sqldiff database1.sqlite database2.sqlite. Options can
       emit summaries, limit comparison to schema or a table, wrap output in a
       transaction, or produce a binary changeset for SQLite's session extension.
+related-packages:
+  - id: brew:dbhash
+    reason: >
+      Run dbhash first for a fast logical-equivalence check, then use sqldiff when
+      non-equivalent SQLite databases require detailed schema or row differences and
+      transformation SQL.
+    rel: adjacent_workflow
+    sources:
+      - https://www.sqlite.org/dbhash.html
+      - https://www.sqlite.org/sqldiff.html
+  - id: brew:sqlite
+    reason: >
+      Use the SQLite CLI to inspect the compared databases or execute the SQL
+      transformation emitted by sqldiff.
+    rel: adjacent_workflow
+    sources:
+      - https://www.sqlite.org/sqldiff.html
+      - https://www.sqlite.org/cli.html
 category: developer-tools
 package-manager:
   brew: sqldiff
