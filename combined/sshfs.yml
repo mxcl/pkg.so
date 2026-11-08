@@ -4,7 +4,8 @@ homepage: https://github.com/libfuse/sshfs
 repo: https://github.com/libfuse/sshfs
 docs:
   - https://github.com/libfuse/sshfs#readme
-config-file-location: null
+config-file-location:
+  unix: /etc/fstab
 credentials-file-location: null
 history:
   adoption-history:
@@ -56,6 +57,26 @@ history:
       by `fusermount -u mountpoint` on Linux or `umount mountpoint` on BSD and macOS.
       The README emphasizes that most SSH servers already provide SFTP, so the remote
       side usually needs no extra package.
+related-packages:
+  - id: brew:openssh
+    reason: >
+      SSHFS uses an SSH server's SFTP subsystem and accepts standard SSH client options,
+      so OpenSSH provides the server, key, agent, and connection plumbing behind a
+      typical mount.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/libfuse/sshfs/blob/master/sshfs.rst
+      - https://www.openssh.com/manual.html
+  - id: brew:rclone
+    reason: >
+      rclone is an alternative when users need mounting plus synchronization across SFTP
+      and many other storage backends, whereas SSHFS focuses on direct filesystem access
+      through an existing SFTP server.
+    rel: alternative
+    sources:
+      - https://github.com/libfuse/sshfs
+      - https://rclone.org/sftp/
+      - https://rclone.org/commands/rclone_mount/
 category: system
 package-manager:
   apk: sshfs
