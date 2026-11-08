@@ -102,6 +102,25 @@ history:
       compiled with libconfig, systemd socket activation, POSIX capabilities, libwrap,
       transparent proxying support, and different event models. Those knobs determine
       whether a distro package feels like a drop-in service or just a source build.
+related-packages:
+  - id: brew:stunnel
+    reason: >
+      Use stunnel to encapsulate or terminate TLS before sslh when clients must appear
+      to a filtering proxy as genuine TLS; sslh's official configuration guide documents
+      this exact pipeline.
+    rel: adjacent_workflow
+    sources:
+      - https://www.rutschle.net/tech/sslh/doc/config
+      - https://www.stunnel.org/docs.html
+  - id: brew:nginx
+    reason: >
+      Run nginx as sslh's HTTPS backend while sslh shares port 443 with SSH or VPN
+      traffic; upstream includes a Compose example routing TLS traffic directly to
+      nginx.
+    rel: adjacent_workflow
+    sources:
+      - https://www.rutschle.net/tech/sslh/README.html
+      - https://nginx.org/en/docs/
 category: networking
 package-manager:
   apk: sslh
