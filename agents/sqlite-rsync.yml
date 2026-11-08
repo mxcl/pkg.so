@@ -49,6 +49,24 @@ history:
       The basic command shape is `sqlite3_rsync ORIGIN REPLICA`. One side can use
       `USER@HOST:PATH`, SSH is used for communication, and the tool can copy from a live
       origin database while producing a consistent snapshot.
+related-packages:
+  - id: brew:rsync
+    reason: >
+      Choose ordinary rsync for general files or a quiescent SQLite database, but use
+      sqlite3_rsync when the database may be modified during copying because generic
+      rsync does not preserve transaction consistency.
+    rel: alternative
+    sources:
+      - https://www.sqlite.org/rsync.html
+      - https://rsync.samba.org/documentation.html
+  - id: brew:sqlite
+    reason: >
+      Use the SQLite package to create, query, inspect, and validate the origin and
+      replica databases handled by sqlite3_rsync.
+    rel: adjacent_workflow
+    sources:
+      - https://www.sqlite.org/rsync.html
+      - https://www.sqlite.org/cli.html
 tags:
   - cli
   - database
