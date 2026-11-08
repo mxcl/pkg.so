@@ -65,6 +65,23 @@ history:
       control it with swtpm_ioctl, prepare state with swtpm_setup, and use supporting
       tools such as swtpm_cert and swtpm_localca for certificate-related TPM setup. The
       README directs users to per-tool READMEs and the wiki for operational details.
+related-packages:
+  - id: brew:qemu
+    reason: >
+      QEMU supplies the guest-visible TPM emulator device and communicates with a
+      separately started swtpm process over its command and control channels.
+    rel: adjacent_workflow
+    sources:
+      - https://www.qemu.org/docs/master/specs/tpm.html
+      - https://github.com/stefanberger/swtpm
+  - id: brew:libvirt
+    reason: >
+      Libvirt can automatically launch and manage a private swtpm TPM emulator for each
+      QEMU guest configured with an emulator backend.
+    rel: adjacent_workflow
+    sources:
+      - https://libvirt.org/formatdomain.html
+      - https://github.com/stefanberger/swtpm
 tags:
   - cli
   - emulator

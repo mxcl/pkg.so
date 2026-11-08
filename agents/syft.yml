@@ -11,7 +11,10 @@ config-file-location:
     - ./.syft/config.yaml
     - ~/.syft.yaml
     - $XDG_CONFIG_HOME/syft/config.yaml
-credentials-file-location: null
+credentials-file-location:
+  unix:
+    - ~/.docker/config.json
+    - $DOCKER_CONFIG/config.json
 history:
   adoption-history:
     - >
@@ -66,6 +69,24 @@ history:
       attestations, or policy workflows. The wiki covers configuration, supported
       sources, output formats, private registry authentication, templates, multiple
       outputs, and attestation.
+related-packages:
+  - id: brew:grype
+    reason: >
+      Grype consumes the package inventory or SBOM produced by Syft and matches its
+      components against known-vulnerability data.
+    rel: adjacent_workflow
+    sources:
+      - https://oss.anchore.com/docs/projects/
+      - https://oss.anchore.com/docs/guides/sbom/getting-started/
+  - id: brew:cosign
+    reason: >
+      Cosign can sign or attest the SPDX and CycloneDX SBOM artifacts produced by Syft
+      for publication and later verification.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.sigstore.dev/cosign/signing/other_types/
+      - https://docs.sigstore.dev/cosign/system_config/specifications/
+      - https://oss.anchore.com/docs/installation/verification/
 tags:
   - cli
   - containers
