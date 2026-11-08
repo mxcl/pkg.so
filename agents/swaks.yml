@@ -9,7 +9,9 @@ config-file-location:
     - $SWAKS_HOME/.swaksrc
     - ~/.swaksrc
     - $LOGDIR/.swaksrc
-credentials-file-location: null
+credentials-file-location:
+  unix:
+    - ~/.netrc
 history:
   adoption-history:
     - >
@@ -61,6 +63,17 @@ history:
       checks, use LMTP over a Unix socket, or script recipient verification loops.
       Options can come from a config file, environment variables, or command-line flags,
       with later sources overriding earlier ones.
+related-packages:
+  - id: brew:mailpit
+    reason: >
+      Run Mailpit as a disposable SMTP server and point Swaks at it to exercise SMTP,
+      authentication, STARTTLS, and deliberate error-handling scenarios while inspecting
+      captured messages in Mailpit.
+    rel: adjacent_workflow
+    sources:
+      - https://www.jetmore.org/john/code/swaks/latest/doc/ref.txt
+      - https://mailpit.axllent.org/docs/
+      - https://mailpit.axllent.org/docs/configuration/smtp/
 tags:
   - cli
   - email
