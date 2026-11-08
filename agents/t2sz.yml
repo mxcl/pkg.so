@@ -46,6 +46,23 @@ history:
       accepts stdin and stdout, exposes compression-level and block-size controls, and
       produces output readable by ordinary Zstandard tools. Seeking benefits require
       companion readers such as libzstd-seek, indexed_zstd, or ratarmount.
+related-packages:
+  - id: brew:zstd
+    reason: >
+      zstd is the core companion for ordinary compression and decompression of t2sz
+      output; choose it directly when tar-member-aware frame placement is unnecessary.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/martinellimarco/t2sz#readme
+      - https://facebook.github.io/zstd/
+  - id: brew:ratarmount
+    reason: >
+      ratarmount can mount and randomly access multi-frame Zstandard archives produced
+      by t2sz, avoiding full extraction for large tar collections.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/martinellimarco/t2sz#readme
+      - https://github.com/mxmlnkn/ratarmount#readme
 tags:
   - archives
   - cli
