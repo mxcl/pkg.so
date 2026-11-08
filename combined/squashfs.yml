@@ -54,6 +54,34 @@ history:
       or listing them, with newer sqfstar and sqfscat commands supporting tar-style and
       cat-style workflows. Recent releases emphasize reproducible images, parallel
       reading, streaming output, and richer help/man-page coverage.
+related-packages:
+  - id: brew:squashfuse
+    reason: >
+      Use squashfuse after creating a SquashFS image with `mksquashfs` when it should be
+      mounted through FUSE without relying on the Linux kernel SquashFS mount path.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/plougher/squashfs-tools#readme
+      - https://github.com/vasi/squashfuse#readme
+  - id: brew:erofs-utils
+    reason: >
+      Choose erofs-utils for EROFS images when runtime performance, smaller access
+      granularity, direct I/O, or per-file compression choices outweigh SquashFS's
+      mature ecosystem and space-oriented defaults.
+    rel: alternative
+    sources:
+      - https://erofs.docs.kernel.org/en/latest/features.html
+      - https://erofs.docs.kernel.org/en/latest/faq.html
+      - https://github.com/plougher/squashfs-tools#readme
+  - id: brew:dwarfs
+    reason: >
+      Choose DwarFS for highly redundant datasets where its cross-file similarity and
+      deduplication can improve compression; choose SquashFS for the established Linux
+      kernel format and tooling ecosystem.
+    rel: alternative
+    sources:
+      - https://github.com/mhx/dwarfs#comparison-with-squashfs
+      - https://github.com/plougher/squashfs-tools#readme
 category: system
 package-manager:
   brew: squashfs
