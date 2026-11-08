@@ -2,10 +2,93 @@ id: brew:krunkit
 display-name: krunkit
 homepage: https://github.com/libkrun/krunkit
 repo: https://github.com/libkrun/krunkit
+docs:
+  - https://github.com/libkrun/krunkit/blob/main/docs/usage.md
+  - https://github.com/libkrun/krunkit/tree/main/docs
+config-file-location: null
+credentials-file-location: null
+history:
+  adoption-history:
+    - >
+      krunkit moved from the older slp/krunkit Homebrew tap into the libkrun project’s
+      distribution workflow and is now available as a regular Homebrew formula. Its
+      clearest adoption niche is as a low-level macOS virtualization component used
+      beneath container and Kubernetes workflows.
+    - >
+      minikube added a krunkit driver in 2025 for GPU-accelerated Kubernetes workloads
+      on macOS, illustrating how krunkit is commonly consumed: as a VM backend selected
+      by a higher-level developer tool rather than as an interactive desktop hypervisor.
+  package-nerd-significance:
+    - >
+      krunkit gives package-managed macOS tooling a compact command-line interface to
+      libkrun. It is especially relevant on Apple Silicon, where local container and
+      Kubernetes applications need native virtualization backends, device configuration,
+      virtio-fs sharing, and reproducible VM startup without bundling a full desktop VM
+      manager.
+  project-history:
+    - >
+      The libkrun project created krunkit as a command-line launcher for configurable
+      virtual machines using the libkrun virtual-machine monitor. The tool targets macOS
+      hosts and exposes VM CPU, memory, disks, networking, filesystems, devices,
+      logging, and control endpoints through command-line arguments.
+    - >
+      The project’s installation history includes an older external Homebrew tap that
+      the official README now marks deprecated. Packaging subsequently moved into the
+      libkrun organization and Homebrew’s main catalog, making the CLI easier to consume
+      as shared infrastructure.
+  related-projects:
+    - libkrun is the virtual-machine monitor and library on which krunkit is built.
+    - minikube documents a krunkit driver for macOS Kubernetes and GPU workflows.
+    - >
+      vfkit occupies a similar CLI niche but wraps Apple’s Virtualization framework
+      rather than libkrun.
+  sources:
+    - https://github.com/kubernetes/minikube/blob/master/CHANGELOG.md
+    - https://github.com/libkrun/krunkit
+    - https://github.com/libkrun/krunkit/blob/main/docs/usage.md
+    - source_facts.package-manager
+  summary:
+    - >
+      krunkit is a macOS command-line launcher for configurable virtual machines backed
+      by libkrun. Package users generally encounter it as infrastructure for local
+      container, Kubernetes, and Linux-VM workflows.
+  timeline:
+    - '2025: minikube added a krunkit driver for macOS Kubernetes and GPU workflows.'
+    - >
+      2026: krunkit was available through Homebrew as a standalone formula, superseding
+      its older tap-based installation path.
+  usage:
+    - >
+      Users specify required CPU and memory allocations and normally attach a root disk,
+      then add networking, virtio-fs shares, graphics, or other devices as needed. The
+      CLI can also write a PID file, send logs to a chosen file, and expose an optional
+      TCP or Unix-socket REST service.
+    - >
+      krunkit is most often invoked by automation or a higher-level VM manager, but its
+      documented CLI remains useful for testing libkrun configurations directly. It has
+      no documented persistent configuration or credentials file; VM configuration is
+      supplied through arguments.
+related-packages:
+  - id: brew:vfkit
+    reason: >
+      Choose vfkit for a similarly scriptable macOS VM launcher built directly on
+      Apple’s Virtualization framework; choose krunkit when the workflow specifically
+      needs libkrun’s device model and integrations.
+    rel: alternative
+    sources:
+      - https://github.com/libkrun/krunkit/blob/main/docs/usage.md
+      - https://github.com/crc-org/vfkit#readme
+category: cloud-infrastructure
 package-manager:
   brew: krunkit
 package-manager-url: https://formulae.brew.sh/formula/krunkit
 license: Apache-2.0
+tags:
+  - cli
+  - libkrun
+  - macos
+  - virtual-machine
+  - virtualization
 description: CLI tool to start VMs with libkrun
 executables:
   - krunkit
