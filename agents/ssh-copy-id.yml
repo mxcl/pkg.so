@@ -64,6 +64,24 @@ history:
       script selects public keys from ssh-agent or from ${HOME}/.ssh/id*.pub, checks
       which keys are not already accepted, and appends the selected public keys to the
       remote .ssh/authorized_keys path unless a different target path is requested.
+related-packages:
+  - id: brew:openssh
+    reason: >
+      OpenSSH provides the `ssh`, `sftp`, `ssh-agent`, and key-based login workflow that
+      ssh-copy-id directly invokes and configures.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/openssh/openssh-portable/blob/master/contrib/ssh-copy-id.1
+      - https://github.com/openssh/openssh-portable
+  - id: brew:dropbear
+    reason: >
+      ssh-copy-id can provision keys for Dropbear-backed OpenWrt accounts through its
+      documented `/etc/dropbear/authorized_keys` special case, making Dropbear a
+      practical lightweight server counterpart.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/openssh/openssh-portable/blob/master/contrib/ssh-copy-id
+      - https://matt.ucc.asn.au/dropbear/dropbear.html
 tags:
   - authorized-keys
   - cli
