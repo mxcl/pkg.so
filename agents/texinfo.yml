@@ -4,7 +4,13 @@ repo: https://git.savannah.gnu.org/cgit/texinfo.git
 docs:
   - https://www.gnu.org/software/texinfo/manual/texinfo/texinfo.html
   - https://www.gnu.org/software/texinfo
-config-file-location: null
+config-file-location:
+  unix:
+    - ./texi2any-config.pm
+    - ./.texi2any/texi2any-config.pm
+    - $XDG_CONFIG_HOME/texi2any/texi2any-config.pm
+    - ~/.config/texi2any/texi2any-config.pm
+    - $sysconfdir/xdg/texi2any/texi2any-config.pm
 credentials-file-location: null
 history:
   adoption-history:
@@ -69,6 +75,24 @@ history:
       DVI, PDF, and related output. Its executables include makeinfo and texi2any for
       conversion, info for reading Info manuals, install-info for registering manuals,
       and texi2dvi/texi2pdf-style tools for TeX-backed print output.
+related-packages:
+  - id: brew:texi2html
+    reason: >
+      Texi2HTML is a legacy alternative for old builds that depend on its specific
+      customization behavior, while maintained projects should ordinarily use Texinfo's
+      tree-based texi2any implementation.
+    rel: alternative
+    sources:
+      - https://www.nongnu.org/texi2html/
+      - https://www.gnu.org/software/texinfo/manual/texinfo/html_node/texi2html.html
+  - id: brew:texi2mdoc
+    reason: >
+      texi2mdoc converts Texinfo source into BSD mdoc input when a package needs native
+      semantic manual pages instead of Info or Texinfo's other standard outputs.
+    rel: adjacent_workflow
+    sources:
+      - https://mandoc.bsd.lv/texi2mdoc/
+      - https://www.gnu.org/software/texinfo/
 tags:
   - cli
   - documentation
