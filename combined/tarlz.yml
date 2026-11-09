@@ -1,7 +1,7 @@
 id: brew:tarlz
 display-name: Tarlz
 homepage: https://www.nongnu.org/lzip/tarlz.html
-repo: null
+repo: http://cvs.savannah.nongnu.org/viewvc/tarlz?root=lzip
 docs:
   - https://www.nongnu.org/lzip/manual/tarlz_manual.html
   - https://www.nongnu.org/lzip/tarlz.html
@@ -58,6 +58,34 @@ history:
       appendable and recoverable archive layouts. Official docs emphasize parallel
       decompression, appending and deleting members, safer recovery from corruption, and
       POSIX-style backup behavior.
+related-packages:
+  - id: brew:gnu-tar
+    reason: >
+      Choose GNU tar when broad tar-format interoperability and its extensive archive
+      features matter more than Tarlz's integrated lzip-member alignment and parallel
+      `.tar.lz` workflow.
+    rel: alternative
+    sources:
+      - https://www.gnu.org/software/tar/manual/html_node/What-tar-Does.html
+      - https://www.nongnu.org/lzip/lzip_talk_ghm_2019.pdf
+  - id: brew:plzip
+    reason: >
+      Choose a conventional `tar` plus Plzip pipeline for general parallel lzip
+      compression; choose Tarlz when preserving alignment between tar members and lzip
+      members is important for archive manipulation and recovery.
+    rel: alternative
+    sources:
+      - https://www.nongnu.org/lzip/plzip.html
+      - https://www.nongnu.org/lzip/tarlz.html
+  - id: brew:lzip
+    reason: >
+      Lzip is the reference compressor for the file format used by Tarlz and can
+      decompress or inspect lzip-format data in workflows that do not require Tarlz's
+      archive-aware operations.
+    rel: adjacent_workflow
+    sources:
+      - https://www.nongnu.org/lzip/
+      - https://www.nongnu.org/lzip/tarlz.html
 category: system
 package-manager:
   brew: tarlz
