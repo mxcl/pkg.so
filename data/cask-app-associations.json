@@ -254,6 +254,15 @@
         "https://github.com/BlitterStudio/amiberry/issues/1106"
       ]
     },
+    "amical": {
+      "bundle_identifier": "ai.amical.desktop",
+      "confidence": "high",
+      "evidence_hash": "19f4eae7cf3b939cbd26646aeacd659d140ac0014193dd4573e6f20c89036b02",
+      "reason": "The official Electron Forge configuration sets Amical's appBundleId directly to ai.amical.desktop.",
+      "sources": [
+        "https://github.com/amicalhq/amical/blob/main/apps/desktop/forge.config.ts"
+      ]
+    },
     "ammonite": {
       "bundle_identifier": "com.soma-zone.Ammonite",
       "confidence": "medium",
@@ -1159,10 +1168,10 @@
     "butterkit": {
       "bundle_identifier": "app.butterkit.direct",
       "confidence": "high",
-      "evidence_hash": "46a38e99b16e590169d084d3645f48ee782acb02b811f13214fc3d3c21c795d4",
-      "reason": "Homebrew\u2019s cask associates the direct-download app with app-specific Containers, Caches, Application Scripts, and recent-document data under app.butterkit.direct; group.app.butterkit is explicitly a group-container identifier.",
+      "evidence_hash": "b3e11ea9d687823204b8f1cd9383f34cb60c1246220f6b47bdd27861c9ec70a9",
+      "reason": "Homebrew installs the vendor's Direct app and records app.butterkit.direct as its sandbox container; group.app.butterkit is explicitly the shared group container, not the app identifier.",
       "sources": [
-        "https://butterkit.app/docs/licensing/activation/how-to-activate/",
+        "https://butterkit.app/download/",
         "https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/b/butterkit.rb"
       ]
     },
@@ -3578,11 +3587,11 @@
     "ganttproject": {
       "bundle_identifier": "com.bardsoftware.ganttproject",
       "confidence": "high",
-      "evidence_hash": "15c3f167729b110028a57a692cf7f262282408642e4b7b11de94f094e4b9a901",
-      "reason": "A macOS crash report in GanttProject's official repository directly identifies the GanttProject.app process as com.bardsoftware.ganttproject.",
+      "evidence_hash": "19ae145a034c2ff21e5af89e8804336dd22dadb6bac73cf7bad139b21d378ffb",
+      "reason": "The official macOS packaging script explicitly passes this value to jpackage as the package identifier for GanttProject.app.",
       "sources": [
         "https://formulae.brew.sh/cask/ganttproject",
-        "https://github.com/bardsoftware/ganttproject/issues/2060"
+        "https://github.com/bardsoftware/ganttproject/blob/master/build-bin/package-mac.sh"
       ]
     },
     "geany": {
@@ -4010,10 +4019,11 @@
     "gyroflow": {
       "bundle_identifier": "xyz.gyroflow",
       "confidence": "high",
-      "evidence_hash": "bef7a80f5d76811779d092319e56affe8eb11dcf1639f028c08fe6690595395c",
-      "reason": "Gyroflow\u2019s official release workflow requests the macOS App Store provisioning profile with bundle-id xyz.gyroflow for Gyroflow.app.",
+      "evidence_hash": "ed5f42fe683b57d5c761e0ebbe44e9ffee14372b613fc3bb789c87d2c4854d24",
+      "reason": "The official Gyroflow.app Info.plist directly declares this CFBundleIdentifier.",
       "sources": [
-        "https://github.com/gyroflow/gyroflow/blob/master/.github/workflows/release.yml"
+        "https://formulae.brew.sh/cask/gyroflow",
+        "https://github.com/gyroflow/gyroflow/blob/master/_deployment/mac/Gyroflow.app/Contents/Info.plist"
       ]
     },
     "gzdoom": {
@@ -4077,11 +4087,12 @@
     "hdfview": {
       "bundle_identifier": "hdf.view",
       "confidence": "medium",
-      "evidence_hash": "34585f1a83d69d815cd60af1a13f1e92d211a59dfc9b8e55641e55f7d3ca75b3",
-      "reason": "Homebrew associates HDFView.app with hdf.view.savedState, strongly indicating the main app identifier, but the upstream source does not directly publish the generated macOS Info.plist.",
+      "evidence_hash": "dab0498cba58baba6f8c7b681241a868655a579578aa3a6ed4ada15f98a7e31e",
+      "reason": "Official cask metadata associates HDFView.app with the hdf.view saved-state and preference domains; the alternative preference domain appears to be legacy metadata.",
       "sources": [
-        "https://formulae.brew.sh/api/cask/hdfview.json",
-        "https://github.com/HDFGroup/hdfview"
+        "https://github.com/HDFGroup/hdfview",
+        "https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/h/hdfview.rb",
+        "https://support.hdfgroup.org/ftp/HDF5/releases/HDF-JAVA/hdfview-3.1/docs/javadocs/hdfview_java_doc/hdf/view/HDFView.html"
       ]
     },
     "heaven": {
@@ -4163,6 +4174,16 @@
       "sources": [
         "https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/h/home-assistant.rb",
         "https://github.com/home-assistant/iOS/issues/2563"
+      ]
+    },
+    "hotovo-aider-desk": {
+      "bundle_identifier": "eu.magiksoft.aiderdesk",
+      "confidence": "medium",
+      "evidence_hash": "6733cee4abf5289728d15e6e283c5d9c05296cb440aee1c4991e01b13f86df88",
+      "reason": "The current official release follows the project's migration from Hotovo to Magiksoft; Homebrew retains both the former com.hotovo identifier and the new eu.magiksoft identifier for cleanup. The new identifier is therefore the best-supported current primary app ID, though the release notes do not state it directly.",
+      "sources": [
+        "https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/h/hotovo-aider-desk.rb",
+        "https://github.com/magiksoft/aider-desk/releases"
       ]
     },
     "houdahspot": {
@@ -4383,6 +4404,15 @@
       "sources": [
         "https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/i/ipremoteutility.rb",
         "https://www.flandersscientific.com/ip-remote/"
+      ]
+    },
+    "iptvnator": {
+      "bundle_identifier": "com.fourgray.iptvnator",
+      "confidence": "high",
+      "evidence_hash": "05d0f44d2b02d5a064fb195931c6c68d526516a0388a07076f8d8f02410b7ec4",
+      "reason": "The official IPTVnator electron-builder manifest directly sets appId to com.fourgray.iptvnator.",
+      "sources": [
+        "https://github.com/4gray/iptvnator/blob/master/electron-builder.json"
       ]
     },
     "ipvanish-vpn": {
@@ -6652,6 +6682,15 @@
         "https://nightshade.cs.uchicago.edu/downloads.html"
       ]
     },
+    "nimbalyst": {
+      "bundle_identifier": "com.nimbalyst.electron",
+      "confidence": "high",
+      "evidence_hash": "c4d561493054f6e73057aebe8bc6564ecee908c10c4a8dacd8edea44a07413f4",
+      "reason": "The official desktop package manifest directly sets appId to com.nimbalyst.electron; com.stravu.crystal is absent from the current manifest and is legacy cleanup metadata.",
+      "sources": [
+        "https://github.com/nimbalyst/nimbalyst/blob/main/packages/electron/package.json"
+      ]
+    },
     "nimble-commander": {
       "bundle_identifier": "info.filesmanager.Files",
       "confidence": "high",
@@ -7040,10 +7079,11 @@
     "opencomic": {
       "bundle_identifier": "org.opencomic.app",
       "confidence": "high",
-      "evidence_hash": "8bc20c70f389267b7f3f7111a30f0113d3b4258579438347f254930e68aaa353",
-      "reason": "The official Electron build configuration sets this appId for the OpenComic product, including its macOS targets.",
+      "evidence_hash": "d7605477bc21eab2ce3ec32214a70e03d1ebb8c0da6c3b5d10de761b1ac9c7b5",
+      "reason": "Homebrew installs OpenComic.app, and the vendor's official Electron build manifest directly sets appId to org.opencomic.app.",
       "sources": [
-        "https://github.com/ollm/OpenComic/blob/master/package.json"
+        "https://formulae.brew.sh/cask/opencomic",
+        "https://raw.githubusercontent.com/ollm/OpenComic/master/package.json"
       ]
     },
     "openhv": {
@@ -7524,6 +7564,16 @@
         "https://pdfpals.com/"
       ]
     },
+    "pdf-reader-pro": {
+      "bundle_identifier": "com.brother.pdfreaderprofree.mac",
+      "confidence": "medium",
+      "evidence_hash": "8d11d6f3e3b01ed94d2364f2b57c1a4180f23a10774e306b5c71dd646d449586",
+      "reason": "Official cask metadata associates this identifier with PDF Reader Pro\u2019s preferences, caches, support data, and recent documents; the other candidate is explicitly the DMG helper.",
+      "sources": [
+        "https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/p/pdf-reader-pro.rb",
+        "https://www.pdfreaderpro.com/"
+      ]
+    },
     "pdf-squeezer": {
       "bundle_identifier": "com.witt-software.PDF-Squeezer",
       "confidence": "high",
@@ -7893,11 +7943,11 @@
     "praat": {
       "bundle_identifier": "org.praat.Praat",
       "confidence": "medium",
-      "evidence_hash": "bed964674ad53697221c21a0143b70f1b99ab832f16ba7262cefd0a7ba1bdd94",
-      "reason": "Homebrew installs Praat.app and identifies its macOS saved-state directory as org.praat.Praat.savedState, a bundle-identifier-derived location.",
+      "evidence_hash": "fd6adfff6f0d2d581c224537d0e162deaded7d0657a8d8e8f5278a76c6e61558",
+      "reason": "Homebrew installs Praat.app and associates it with the bundle-derived saved-state path org.praat.Praat.savedState; the official repository also uses org.praat.Praat as Praat's application ID, but no direct macOS bundle manifest was found.",
       "sources": [
-        "https://formulae.brew.sh/cask/praat",
-        "https://praat.org/"
+        "https://formulae.brew.sh/api/cask/praat.json",
+        "https://github.com/praat/praat.github.io/blob/master/org.praat.Praat.metainfo.xml"
       ]
     },
     "preferencecleaner": {
@@ -11305,6 +11355,16 @@
       "sources": [
         "https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/x/xmlmind-editor.rb",
         "https://www.xmlmind.com/xmleditor/_distrib/doc/help/installing_xxe.html"
+      ]
+    },
+    "xnapper": {
+      "bundle_identifier": "com.devuap.beautyshotapp",
+      "confidence": "medium",
+      "evidence_hash": "2741375582c3a5436848e30b01bc443f13cc8c4dcf0638ee5d82aaed1e59f3cc",
+      "reason": "Official cask metadata associates this identifier with Xnapper\u2019s primary preferences and recent documents; the longer candidate is explicitly its Mac share extension.",
+      "sources": [
+        "https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/x/xnapper.rb",
+        "https://xnapper.com/"
       ]
     },
     "yandex-disk": {
