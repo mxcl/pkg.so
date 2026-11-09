@@ -52,6 +52,24 @@ history:
       flows across output files. The README documents deterministic splitting,
       prefix-based IPv4 and IPv6 classification, and a validation script to check that
       splitting did not lose data.
+related-packages:
+  - id: brew:wireshark
+    reason: >
+      Choose Wireshark's editcap when splitting by packet count or time interval is
+      sufficient; tcpsplit instead preserves complete TCP connections across output
+      files.
+    rel: alternative
+    sources:
+      - https://www.icir.org/mallman/software/tcpsplit/
+      - https://www.wireshark.org/docs/man-pages/editcap.html
+  - id: brew:tcpdump
+    reason: >
+      tcpdump creates libpcap capture files that can be passed to tcpsplit for
+      flow-preserving subdivision before deeper analysis.
+    rel: adjacent_workflow
+    sources:
+      - https://www.icir.org/mallman/software/tcpsplit/
+      - https://www.tcpdump.org/manpages/tcpdump.1.html
 tags:
   - cli
   - flow-analysis
@@ -84,9 +102,9 @@ provenance:
     - input source_facts.package-manager
   repo-sources:
     - >
-      [Author's official distribution
-      page](https://www.icir.org/mallman/software/tcpsplit/) provides a source archive
-      but no verified HTTP(S) source-control project URL.
+      https://www.icir.org/mallman/software/tcpsplit/ — the official upstream publishes
+      a source archive but identifies no official HTTP(S) source-control repository.
+    - source_facts.repo is empty.
   tags-sources:
     - current_curation.tags
     - https://www.icir.org/mallman/software/tcpsplit/
@@ -96,5 +114,5 @@ category-path:
 display-name-confidence: high
 docs-confidence: high
 history-confidence: medium
-repo-confidence: medium
+repo-confidence: high
 tags-confidence: high
