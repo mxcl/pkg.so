@@ -5,7 +5,59 @@ docs:
   - https://github.com/microsoft/tgrep#readme
 config-file-location: null
 credentials-file-location: null
-history: null
+history:
+  adoption-history:
+    - >
+      The official README states that tgrep is integrated into GitHub Copilot CLI to
+      accelerate searches across large repositories. The supplied metadata records
+      Homebrew packaging.
+  package-nerd-significance:
+    - >
+      tgrep revisits the grep-replacement niche with a persistent trigram index and
+      optional client/server architecture. It is notable for preserving much of
+      ripgrep's command and output behavior while trading index storage and freshness
+      management for faster repeated searches in large codebases.
+  project-history:
+    - >
+      Microsoft's tgrep is a Rust code-search tool built around trigram indexes. It can
+      search through a foreground server, an on-disk index, or a direct filesystem scan
+      when no suitable index is available.
+    - >
+      The project documents compatibility-oriented behavior including ripgrep-shaped
+      JSON, familiar grep flags, ignore-file handling, file types, multiline matching,
+      and explicit fallbacks when an index cannot satisfy a query safely.
+  related-projects:
+    - >
+      The official README repeatedly defines tgrep behavior relative to ripgrep and
+      accepts some ripgrep flags specifically so existing command lines continue to
+      work.
+  sources:
+    - 'Official README: https://github.com/microsoft/tgrep#readme'
+    - 'Official benchmarks: https://github.com/microsoft/tgrep/blob/main/BENCHMARKS.md'
+    - source_facts.package-manager
+  summary:
+    - >
+      tgrep is a trigram-indexed local regex-search tool with client/server and
+      on-disk-index modes for repeated searches across large codebases.
+  timeline:
+    - >
+      By 2026: The official README documents GitHub Copilot CLI integration, local
+      indexing, server-backed search, and ripgrep-compatible output modes.
+  usage:
+    - >
+      Users run `tgrep serve` for a continuously refreshed repository index or `tgrep
+      index` for an on-disk snapshot, then issue grep-like searches. The generated
+      `.tgrep/` index is build output rather than a configuration file and should
+      normally be ignored by version control.
+related-packages:
+  - id: brew:ripgrep
+    reason: >
+      Choose ripgrep for mature index-free recursive search; choose tgrep when repeated
+      large-repository searches justify a trigram index and optional search server.
+    rel: alternative
+    sources:
+      - https://github.com/microsoft/tgrep#readme
+      - https://github.com/BurntSushi/ripgrep#readme
 tags:
   - cli
   - code-search
@@ -25,9 +77,9 @@ provenance:
   docs-sources:
     - The official repository README is the project's primary documentation surface.
   history-sources:
-    - >
-      The official repository documents design and usage, but reliable source-backed
-      origin and adoption history remains too thin.
+    - 'Official README: https://github.com/microsoft/tgrep#readme'
+    - 'Official benchmarks: https://github.com/microsoft/tgrep/blob/main/BENCHMARKS.md'
+    - source_facts.package-manager
   repo-sources:
     - >
       source_facts.repo already contains https://github.com/microsoft/tgrep; per
@@ -41,6 +93,6 @@ category-path:
   - search
 display-name-confidence: high
 docs-confidence: high
-history-confidence: low
+history-confidence: medium
 repo-confidence: high
 tags-confidence: high
