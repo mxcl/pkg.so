@@ -3,7 +3,14 @@ display-name: Tidy Viewer
 repo: null
 docs:
   - https://github.com/alexhallam/tv#readme
-config-file-location: null
+config-file-location:
+  linux:
+    - $XDG_CONFIG_HOME/tv.toml
+    - ~/.config/tv.toml
+  macos:
+    - ~/Library/Application Support/tv.toml
+  windows:
+    - '{FOLDERID_RoamingAppData}\tv.toml'
 credentials-file-location: null
 history:
   adoption-history:
@@ -73,6 +80,39 @@ history:
       For package-manager users, its appeal is that it turns common shell workflows
       around CSV or Parquet files into a readable table without starting Python, R, a
       database shell, or a spreadsheet application.
+related-packages:
+  - id: brew:qsv
+    reason: >
+      Use qsv to filter, transform, index, or analyze CSV data, then pipe the resulting
+      rows into Tidy Viewer for formatted terminal presentation.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/alexhallam/tv#readme
+      - https://qsv.dathere.com/
+  - id: brew:miller
+    reason: >
+      Miller performs streaming transformations and aggregations on CSV, TSV, JSON, and
+      related records whose tabular output can then be inspected with Tidy Viewer.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/alexhallam/tv#readme
+      - https://miller.readthedocs.io/
+  - id: brew:duckdb
+    reason: >
+      Tidy Viewer's official README demonstrates piping DuckDB CSV query results into
+      `tv`, combining local SQL analysis with readable terminal output.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/alexhallam/tv#readme
+      - https://duckdb.org/docs/stable/clients/cli/overview
+  - id: brew:sqlite
+    reason: >
+      Tidy Viewer's official README demonstrates sending `sqlite3 -csv -header` query
+      output into `tv` for formatted display.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/alexhallam/tv#readme
+      - https://sqlite.org/cli.html
 tags:
   - cli
   - csv
