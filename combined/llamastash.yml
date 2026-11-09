@@ -1,11 +1,146 @@
 id: brew:llamastash
-display-name: llamastash
+display-name: LlamaStash
 homepage: https://github.com/llamastash/llamastash
 repo: https://github.com/llamastash/llamastash
+docs:
+  - https://github.com/llamastash/llamastash/blob/main/docs/usage.md
+  - https://github.com/llamastash/llamastash#readme
+  - https://github.com/llamastash/llamastash/blob/main/INSTALL.md
+  - https://github.com/llamastash/llamastash/blob/main/RECIPES.md
+  - https://llamastash.dev
+config-file-location:
+  linux:
+    - $XDG_CONFIG_HOME/llamastash/config.yaml
+    - ~/.config/llamastash/config.yaml
+  macos: ~/Library/Application Support/llamastash/config.yaml
+  windows: '%APPDATA%\llamastash\config\config.yaml'
+credentials-file-location:
+  unix: ~/.cache/huggingface/token
+history:
+  adoption-history:
+    - >
+      LlamaStash documents Homebrew, Cargo, AUR, Scoop, prebuilt installer, and source
+      installation channels. Its integration commands target coding-agent and editor
+      workflows including Codex, Claude Code, OpenCode, Aider, Continue, Zed, and pi,
+      while its OpenAI-, Anthropic-, and optional Ollama-compatible endpoints support
+      existing clients.
+    - >
+      The project is explicitly described as beta software, with Linux and AMD hardware
+      receiving the strongest testing. Its documentation publishes repeatable benchmark
+      procedures and comparisons with raw llama-server, Ollama, and LM Studio.
+  package-nerd-significance:
+    - >
+      LlamaStash is notable for treating local-model execution as inspectable
+      infrastructure: engines remain replaceable, models remain in their existing
+      caches, and clients see stable APIs while backend processes can start and stop on
+      demand. The single binary spans interactive TUI use, shell scripting, daemon
+      supervision, proxying, model acquisition, structured JSON output, and agent
+      integrations.
+  project-history:
+    - >
+      LlamaStash originated as a Rust terminal-native orchestrator for local
+      language-model engines and model files. It was designed to avoid binding users to
+      one bundled runtime by supervising upstream engines such as llama.cpp, vLLM,
+      SGLang, and user-declared OpenAI-compatible servers behind a common interface.
+    - >
+      The project expanded into a TUI, CLI, daemon, model recommender, download
+      workflow, and multi-protocol proxy. It added stable JSON contracts and documented
+      exit codes for automation, alongside per-run integrations that can direct coding
+      tools to a selected local model without rewriting their permanent configuration.
+  related-projects:
+    - >
+      llama.cpp is a directly supported execution backend, while Ollama and LM Studio
+      are both detected as sources of existing cached models and serve as explicit
+      comparison points. LlamaStash can launch Aider and OpenCode sessions against a
+      chosen local model through its proxy.
+  sources:
+    - https://github.com/llamastash/llamastash
+    - https://github.com/llamastash/llamastash#readme
+    - https://github.com/llamastash/llamastash/blob/main/docs/benchmarks.md
+    - https://github.com/llamastash/llamastash/blob/main/docs/usage.md
+    - https://llamastash.dev
+  summary:
+    - >
+      LlamaStash is a terminal UI, CLI, daemon, and local-model proxy in one Rust
+      binary. It discovers models, supervises multiple inference engines, and exposes
+      stable OpenAI-, Anthropic-, and optionally Ollama-compatible endpoints for
+      interactive clients, scripts, and coding agents.
+  timeline:
+    - >
+      2026: LlamaStash documented installation through Homebrew, Cargo, AUR, Scoop, and
+      platform installers.
+    - >
+      2026: The project supported llama.cpp, vLLM, SGLang, and configurable
+      OpenAI-compatible engines behind one proxy.
+    - >
+      2026: Agent-session and integration commands covered Codex, Claude Code, OpenCode,
+      Aider, Continue, Zed, and pi workflows.
+  usage:
+    - >
+      Run `llamastash init` to detect hardware, install a suitable engine, obtain a
+      starter model, write configuration, and perform a smoke test. Thereafter, the TUI
+      discovers existing caches, while commands such as `list`, `start`, `stop`, `pull`,
+      `recommend`, `integrations`, and `session` support scripted or agent-driven
+      operation.
+related-packages:
+  - id: brew:ollama
+    reason: >
+      Choose Ollama for a simpler, widely supported local-model runner with its own
+      model packaging; choose LlamaStash when you want to retain multiple engines and
+      existing model caches behind one transparent proxy.
+    rel: alternative
+    sources:
+      - https://github.com/llamastash/llamastash#why
+      - https://github.com/llamastash/llamastash#drop-in-openai--ollama-proxy
+      - https://github.com/ollama/ollama#readme
+  - id: cask:lm-studio
+    reason: >
+      Choose LM Studio for a polished desktop GUI and bundled runtimes; choose
+      LlamaStash for terminal-native orchestration, interchangeable engines, structured
+      automation, and agent-session integrations.
+    rel: alternative
+    sources:
+      - https://github.com/llamastash/llamastash#why
+      - https://github.com/llamastash/llamastash#benchmarks
+      - https://lmstudio.ai/docs
+  - id: brew:llama.cpp
+    reason: >
+      Use llama.cpp directly when you want precise control of a single GGUF runtime, or
+      let LlamaStash supervise its unmodified `llama-server` binaries and expose them
+      through stable proxy and daemon interfaces.
+    rel: alternative
+    sources:
+      - https://github.com/llamastash/llamastash#readme
+      - https://github.com/ggml-org/llama.cpp
+  - id: brew:aider
+    reason: >
+      Use `llamastash session aider` to launch Aider against one selected local model
+      for that run while avoiding permanent changes to Aider's configuration.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/llamastash/llamastash#first-class-cli-for-agents-and-scripts
+      - https://aider.chat/docs/config/llms.html
+  - id: brew:opencode
+    reason: >
+      Use LlamaStash's integrations or session command to route OpenCode through its
+      OpenAI-compatible proxy and select among locally supervised models.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/llamastash/llamastash#first-class-cli-for-agents-and-scripts
+      - https://opencode.ai/docs/providers/
+category: ai
 package-manager:
   brew: llamastash
 package-manager-url: https://formulae.brew.sh/formula/llamastash
 license: MIT
+tags:
+  - cli
+  - inference-server
+  - local-llm
+  - model-orchestration
+  - openai-compatible
+  - proxy
+  - terminal-ui
 description: Terminal-native local LLM orchestrator and proxy
 executables:
   - llamastash

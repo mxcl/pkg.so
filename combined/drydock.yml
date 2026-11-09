@@ -2,10 +2,95 @@ id: brew:drydock
 display-name: drydock
 homepage: https://github.com/yetidevworks/drydock
 repo: https://github.com/yetidevworks/drydock
+docs:
+  - https://github.com/yetidevworks/drydock#readme
+  - https://yetidevworks.com/drydock
+config-file-location:
+  linux: ~/.config/drydock/config.toml
+  macos: ~/Library/Application Support/drydock/config.toml
+credentials-file-location: null
+history:
+  adoption-history:
+    - >
+      The official installation instructions support Homebrew, Cargo, and source
+      installation on macOS and Linux. Its documentation also describes direct use with
+      ghq-style repository trees and JSON output for scripts and status-line
+      integrations.
+  package-nerd-significance:
+    - >
+      drydock addresses a problem that becomes pronounced for developers maintaining
+      many local checkouts: finding forgotten uncommitted, unpushed, conflicted, or
+      unreleased work without visiting every repository. Its combination of a live TUI,
+      cache-backed noninteractive commands, release-state tracking, and machine-readable
+      output makes it useful both interactively and in shell automation.
+  project-history:
+    - >
+      drydock was developed by Yeti Dev Works as a Rust terminal dashboard for
+      monitoring a fleet of local Git repositories. Its nautical name refers to
+      repositories that still have work awaiting completion before they can be
+      considered released.
+    - >
+      The project expanded beyond working-tree status to track every local branch,
+      upstream divergence, tags, commits since the most recent reachable release,
+      repository holds, remote visibility, and recent history. Configuration and holds
+      are stored separately from its disposable cache.
+  related-projects:
+    - >
+      The official documentation explicitly accommodates ghq's host/owner/repository
+      checkout layout. It can also invoke editors, terminals, file managers, and
+      graphical Git clients through configurable command templates, while optional
+      GitHub visibility checks use the gh command.
+  sources:
+    - https://github.com/yetidevworks/drydock
+    - https://github.com/yetidevworks/drydock#readme
+    - https://yetidevworks.com/drydock
+  summary:
+    - >
+      drydock is a terminal dashboard and command-line utility that surveys many local
+      Git repositories at once, highlighting uncommitted changes, unpushed or incoming
+      commits, conflicts, unfinished operations, and work that has advanced beyond the
+      latest release tag.
+  timeline:
+    - '2026: drydock was available through Homebrew and Cargo with macOS and Linux support.'
+    - >
+      2026: The documented feature set included live filesystem watching, repository
+      holds, remote fetching, release-state tracking, history and diff views, and JSON
+      output.
+  usage:
+    - >
+      Users configure one or more roots—`~/Projects` by default—and run `drydock` for
+      the live dashboard. Noninteractive commands such as `drydock list`, `drydock
+      status`, `drydock releasable`, and `drydock scan` support filters and JSON output;
+      remote checks are opt-in so ordinary local scans do not require network access.
+related-packages:
+  - id: brew:ghq
+    reason: >
+      Use ghq to maintain a predictable host/owner/repository checkout tree, then point
+      drydock at the ghq root to monitor those repositories as owner-based groups.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/yetidevworks/drydock#readme
+      - https://github.com/x-motemen/ghq#readme
+  - id: brew:gh
+    reason: >
+      Install GitHub CLI when enabling drydock's optional repository-visibility checks,
+      which its configuration documentation says require `gh`.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/yetidevworks/drydock#readme
+      - https://cli.github.com/manual/gh
+category: developer-tools
 package-manager:
   brew: drydock
 package-manager-url: https://formulae.brew.sh/formula/drydock
 license: MIT
+tags:
+  - cli
+  - git
+  - release-management
+  - repository-dashboard
+  - tui
+  - working-tree
 description: Dashboard for a fleet of Git repositories
 executables:
   - drydock
