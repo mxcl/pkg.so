@@ -3,8 +3,15 @@ display-name: Apache TomEE Plus
 repo: https://github.com/apache/tomee
 docs:
   - https://tomee.apache.org/latest/docs/documentation.html
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  unix:
+    - $CATALINA_BASE/conf/server.xml
+    - $CATALINA_BASE/conf/tomee.xml
+    - $CATALINA_BASE/conf/system.properties
+    - $CATALINA_BASE/conf/catalina.properties
+credentials-file-location:
+  unix:
+    - $CATALINA_BASE/conf/tomcat-users.xml
 history:
   adoption-history:
     - >
@@ -64,6 +71,33 @@ history:
       JAX-RS plus additional enterprise services such as JMS, JAX-WS, EJB Full, or
       connector support. It is used like a Tomcat distribution, with TomEE-provided
       startup wrappers and the familiar catalina-based tooling.
+related-packages:
+  - id: brew:tomee-plume
+    reason: >
+      TomEE Plume is the broader alternative when Plus's enterprise services are needed
+      together with Mojarra and an EclipseLink persistence option.
+    rel: alternative
+    sources:
+      - https://tomee.apache.org/comparison.html
+      - https://tomee.apache.org/tomee-1.7.0.html
+  - id: brew:tomee-webprofile
+    reason: >
+      TomEE WebProfile is the smaller alternative when an application needs the Jakarta
+      EE web stack but not Plus's messaging, connector, batch, concurrency, or SOAP
+      features.
+    rel: alternative
+    sources:
+      - https://tomee.apache.org/
+      - https://tomee.apache.org/comparison.html
+  - id: brew:glassfish
+    reason: >
+      Eclipse GlassFish is an alternative compatible implementation of the full Jakarta
+      EE platform, with a different administration and runtime model from TomEE's
+      Tomcat-derived design.
+    rel: alternative
+    sources:
+      - https://glassfish.org/documentation.html
+      - https://glassfish.org/download
 tags:
   - application-server
   - cli

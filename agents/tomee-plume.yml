@@ -4,8 +4,15 @@ repo: https://github.com/apache/tomee
 docs:
   - https://tomee.apache.org/documentation.html
   - https://tomee.apache.org/
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  unix:
+    - $CATALINA_BASE/conf/server.xml
+    - $CATALINA_BASE/conf/tomee.xml
+    - $CATALINA_BASE/conf/system.properties
+    - $CATALINA_BASE/conf/catalina.properties
+credentials-file-location:
+  unix:
+    - $CATALINA_BASE/conf/tomcat-users.xml
 history:
   adoption-history:
     - >
@@ -66,6 +73,33 @@ history:
       Package users choose Plume when they want a Tomcat-like layout and scripts but
       expect more of the full application-server stack out of the box, especially the
       Plus profile plus Mojarra and EclipseLink support.
+related-packages:
+  - id: brew:tomee-plus
+    reason: >
+      TomEE Plus is the leaner alternative when the same broad Jakarta EE services are
+      needed but MyFaces and OpenJPA are sufficient and Plume's Mojarra and EclipseLink
+      choices are unnecessary.
+    rel: alternative
+    sources:
+      - https://tomee.apache.org/comparison.html
+  - id: brew:tomee-webprofile
+    reason: >
+      TomEE WebProfile is the smaller alternative for applications needing CDI, JPA,
+      JTA, JSF, and EJB Lite but not the messaging, connectors, or SOAP services
+      included by Plume.
+    rel: alternative
+    sources:
+      - https://tomee.apache.org/
+      - https://tomee.apache.org/comparison.html
+  - id: brew:glassfish
+    reason: >
+      Eclipse GlassFish is an alternative full Jakarta EE application server and
+      compatible implementation, rather than a Tomcat-derived distribution with
+      selectable flavors.
+    rel: alternative
+    sources:
+      - https://glassfish.org/documentation.html
+      - https://glassfish.org/download
 tags:
   - application-server
   - cli

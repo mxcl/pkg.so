@@ -9,7 +9,8 @@ config-file-location:
   unix:
     - $CATALINA_BASE/conf/server.xml
     - $CATALINA_BASE/conf/catalina.properties
-credentials-file-location: null
+credentials-file-location:
+  unix: $CATALINA_BASE/conf/tomcat-users.xml
 history:
   adoption-history:
     - >
@@ -72,6 +73,23 @@ history:
       local or service-managed servlet container. The important files for package nerds
       are under $CATALINA_BASE, especially conf/server.xml for server configuration and
       catalina.properties for runtime properties.
+related-packages:
+  - id: brew:tomcat@10
+    reason: >
+      Tomcat 10 is the next major alternative for applications migrating from Java EE 8
+      to Jakarta EE, but it requires the documented `javax.*` to `jakarta.*` transition.
+    rel: alternative
+    sources:
+      - https://tomcat.apache.org/migration-10.html
+      - https://tomcat.apache.org/whichversion.html
+  - id: brew:jetty
+    reason: >
+      Jetty is an alternative Servlet container whose current server can deploy Java EE
+      8 applications alongside newer Jakarta EE environments.
+    rel: alternative
+    sources:
+      - https://jetty.org/docs/jetty/12.1/index.html
+      - https://jetty.org/docs/jetty/12/operations-guide/deploy/index.html
 category: developer-tools
 package-manager:
   apk: tomcat9
