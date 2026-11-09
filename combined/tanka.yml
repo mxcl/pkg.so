@@ -62,6 +62,41 @@ history:
       files. The tutorial frames the workflow as replacing direct `kubectl` YAML
       deployment with Jsonnet-based parameterization, abstraction, environment
       separation, and reusable libraries.
+related-packages:
+  - id: brew:kubecfg
+    reason: >
+      Choose kubecfg for a thinner Jsonnet-to-Kubernetes wrapper; choose Tanka when
+      ksonnet-style environments plus integrated show, diff, and apply workflows are
+      useful.
+    rel: alternative
+    sources:
+      - https://tanka.dev/faq/
+      - https://github.com/kubecfg/kubecfg#readme
+  - id: brew:jsonnet-bundler
+    reason: >
+      Use Jsonnet Bundler to install and vendor the Jsonnet libraries consumed by Tanka;
+      Tanka's installation guide recommends it and uses it by default.
+    rel: adjacent_workflow
+    sources:
+      - https://tanka.dev/install/
+      - https://github.com/jsonnet-bundler/jsonnet-bundler#readme
+  - id: brew:kubernetes-cli
+    reason: >
+      Install kubectl alongside Tanka because Tanka invokes it to communicate with
+      Kubernetes clusters and apply or diff rendered resources.
+    rel: adjacent_workflow
+    sources:
+      - https://tanka.dev/install/
+      - https://kubernetes.io/docs/reference/kubectl/
+  - id: brew:helm
+    reason: >
+      Install Helm when Tanka projects consume vendored Helm charts, because Tanka's
+      Helm support invokes the `helm template` CLI and exposes its path through
+      configuration.
+    rel: adjacent_workflow
+    sources:
+      - https://tanka.dev/helm/
+      - https://helm.sh/docs/intro/introduction/
 category: cloud-infrastructure
 package-manager:
   apk: tanka
