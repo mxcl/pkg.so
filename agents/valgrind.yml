@@ -4,7 +4,10 @@ repo: https://sourceware.org/git/valgrind.git
 docs:
   - https://valgrind.org/docs/download_docs.html
   - https://valgrind.org/docs/manual/index.html
-config-file-location: null
+config-file-location:
+  unix:
+    - ~/.valgrindrc
+    - ./.valgrindrc
 credentials-file-location: null
 history:
   adoption-history:
@@ -59,6 +62,15 @@ history:
       debug symbols, run a program under `valgrind` or a selected `--tool`, inspect
       source-mapped diagnostics, and, for CI or release checks, fail builds on leaks,
       invalid accesses, or concurrency issues.
+related-packages:
+  - id: brew:gdb
+    reason: >
+      GDB connects to Valgrind's built-in gdbserver through `vgdb`, enabling breakpoints
+      and interactive inspection alongside Memcheck and Massif monitor operations.
+    rel: adjacent_workflow
+    sources:
+      - https://valgrind.org/docs/manual/manual-core-adv.html
+      - https://sourceware.org/gdb/current/onlinedocs/gdb
 tags:
   - c
   - c-plus-plus
