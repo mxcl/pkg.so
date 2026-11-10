@@ -3,8 +3,15 @@ display-name: Apache TomEE WebProfile
 repo: https://github.com/apache/tomee
 docs:
   - https://tomee.apache.org/latest/docs/documentation.html
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  unix:
+    - $CATALINA_BASE/conf/server.xml
+    - $CATALINA_BASE/conf/tomee.xml
+    - $CATALINA_BASE/conf/system.properties
+    - $CATALINA_BASE/conf/catalina.properties
+credentials-file-location:
+  unix:
+    - $CATALINA_BASE/conf/tomcat-users.xml
 history:
   adoption-history:
     - >
@@ -63,6 +70,31 @@ history:
       development and CI setups where scripts such as startup, shutdown, and tomee
       wrappers are easier to automate than a full external application-server
       installation.
+related-packages:
+  - id: brew:tomee-plus
+    reason: >
+      Choose TomEE Plus when the application needs the WebProfile stack plus broader
+      enterprise APIs such as JMS, JAX-WS, connectors, and full EJB support.
+    rel: alternative
+    sources:
+      - https://tomee.apache.org/
+      - https://tomee.apache.org/comparison.html
+  - id: brew:tomee-plume
+    reason: >
+      Choose TomEE Plume when you want the broader Plus distribution together with the
+      Mojarra JSF and EclipseLink JPA implementations.
+    rel: alternative
+    sources:
+      - https://tomee.apache.org/tomee-1.7.4.html
+      - https://tomee.apache.org/tomee-1.7.0.html
+  - id: brew:tomcat
+    reason: >
+      Choose plain Apache Tomcat when a servlet container is sufficient and the
+      application does not require TomEE's Jakarta EE Web Profile services.
+    rel: alternative
+    sources:
+      - https://tomee.apache.org/
+      - https://tomcat.apache.org/
 tags:
   - application-server
   - cli
