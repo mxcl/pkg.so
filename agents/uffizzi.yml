@@ -4,7 +4,9 @@ repo: null
 docs:
   - https://docs.uffizzi.com/
   - https://github.com/UffizziCloud/uffizzi_cli#readme
-config-file-location: null
+config-file-location:
+  unix:
+    - ~/.config/uffizzi/config_default.json
 credentials-file-location: null
 history:
   adoption-history:
@@ -66,6 +68,32 @@ history:
       or compose-based ephemeral environments. The docs also show GitHub workflow
       examples that install the CLI, log in, and update kubeconfig for pull-request
       environments.
+related-packages:
+  - id: brew:skaffold
+    reason: >
+      Use Skaffold with Uffizzi dev clusters because `uffizzi dev` provisions the
+      cluster and wraps `skaffold dev` to build, synchronize, and deploy the
+      application.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.uffizzi.com/dev-environments/skaffold
+      - https://skaffold.dev/docs/
+  - id: brew:kubernetes-cli
+    reason: >
+      Use kubectl after Uffizzi creates a cluster and updates kubeconfig when you need
+      direct inspection or management of the cluster's Kubernetes resources.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.uffizzi.com/usage/cli
+      - https://kubernetes.io/docs/reference/kubectl/
+  - id: brew:helm
+    reason: >
+      Use Helm when an Uffizzi Skaffold workflow deploys the application from a Helm
+      chart, as demonstrated by Uffizzi's official dev-cluster configuration example.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.uffizzi.com/dev-environments/skaffold
+      - https://helm.sh/docs/
 tags:
   - cli
   - dev-environments
