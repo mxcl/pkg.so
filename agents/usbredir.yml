@@ -76,6 +76,39 @@ history:
       configure QEMU `usb-redir` devices and SPICE channels, and select devices from
       remote-viewer once the SPICE connection is established. Filtering rules can block
       or auto-connect devices by USB class, vendor, product, and version.
+related-packages:
+  - id: brew:qemu
+    reason: >
+      QEMU implements usbredir's guest side and requires the usbredir parser library at
+      build time to expose redirected USB devices to virtual machines.
+    rel: adjacent_workflow
+    sources:
+      - https://www.spice-space.org/usbredir.html
+      - https://www.qemu.org/docs/master/system/devices/usb.html
+  - id: brew:virt-manager
+    reason: >
+      virt-manager provides the graphical workflow documented by SPICE for adding USB
+      Redirection devices and choosing the guest USB-controller model.
+    rel: adjacent_workflow
+    sources:
+      - https://www.spice-space.org/usbredir.html
+      - https://virt-manager.org/
+  - id: brew:libvirt
+    reason: >
+      libvirt domain XML configures the USB controllers, SPICE redirection channels, and
+      device filters consumed by the usbredir/QEMU workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://www.spice-space.org/usbredir.html
+      - https://libvirt.org/formatdomain.html
+  - id: brew:spice-gtk
+    reason: >
+      spice-gtk supplies SPICE client components used by remote-viewer, whose
+      device-selection interface initiates usbredir forwarding from the client.
+    rel: adjacent_workflow
+    sources:
+      - https://www.spice-space.org/usbredir.html
+      - https://www.spice-space.org/download.html
 tags:
   - cli
   - network-protocol
