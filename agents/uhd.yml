@@ -5,7 +5,17 @@ docs:
   - https://files.ettus.com/manual
   - https://github.com/EttusResearch/uhd#readme
   - https://kb.ettus.com/UHD
-config-file-location: null
+config-file-location:
+  unix:
+    - /etc/uhd/uhd.conf
+    - $XDG_CONFIG_HOME/uhd.conf
+    - $UHD_CONFIG_FILE
+    - /etc/uhd/mpm.conf
+  windows:
+    - '%programdata%/uhd/uhd.conf'
+    - '%localappdata%/uhd.conf'
+    - '%appdata%/uhd.conf'
+    - '%UHD_CONFIG_FILE%'
 credentials-file-location: null
 history:
   adoption-history:
@@ -85,6 +95,15 @@ history:
       and device-family-specific configuration. In practice, UHD is both a user-facing
       diagnostic toolkit and the library dependency that unlocks USRP support for SDR
       applications.
+related-packages:
+  - id: brew:gnuradio
+    reason: >
+      GNU Radio's gr-uhd integration uses UHD to discover, configure, transmit through,
+      and receive from USRP hardware in signal-processing flowgraphs.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/EttusResearch/uhd#readme
+      - https://wiki.gnuradio.org/index.php/USRP_Source
 tags:
   - cli
   - driver
