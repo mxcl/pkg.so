@@ -4,7 +4,17 @@ homepage: https://topiary.tweag.io/
 repo: https://github.com/topiary/topiary
 docs:
   - https://topiary.tweag.io/book
-config-file-location: null
+config-file-location:
+  linux:
+    - ${XDG_CONFIG_HOME:-~/.config}/topiary/languages.ncl
+    - .topiary/languages.ncl
+  macos:
+    - ~/Library/Application Support/Topiary/languages.ncl
+    - ~/.config/topiary/languages.ncl
+    - .topiary/languages.ncl
+  windows:
+    - '%APPDATA%\Topiary\config\languages.ncl'
+    - .topiary\languages.ncl
 credentials-file-location: null
 history:
   adoption-history:
@@ -73,6 +83,17 @@ history:
       formatting behavior. Formatter authors provide Tree-sitter grammars and query
       files; users can run the CLI to format supported languages, prefetch grammars,
       check formatting in CI, and inspect coverage of formatting queries.
+related-packages:
+  - id: brew:tree-sitter-cli
+    reason: >
+      Tree-sitter CLI is the practical companion for creating, generating, building, and
+      testing the grammars that Topiary consumes when authors add formatting support for
+      a language.
+    rel: adjacent_workflow
+    sources:
+      - https://topiary.tweag.io/book/getting-started/on-tree-sitter.html
+      - https://topiary.tweag.io/book/guides/adding-a-new-language.html
+      - https://tree-sitter.github.io/tree-sitter/cli/
 category: developer-tools
 package-manager:
   brew: topiary
