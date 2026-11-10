@@ -111,18 +111,18 @@
     {
       "id": "new-packages",
       "packageIDs": [
-        "brew:sqlmux",
-        "brew:cask:oleafly",
+        "brew:cask:tendedero",
         "brew:drydock",
+        "brew:cask:obelisk",
+        "brew:cask:freellmapi",
+        "brew:sqlmux",
+        "brew:abtop",
+        "brew:cask:oleafly",
         "brew:emeraldian",
         "brew:knife",
         "brew:upmd",
         "brew:cask:codeburn-app",
-        "brew:cask:tinycast@beta",
-        "brew:cask:texpile",
-        "brew:cask:freellmapi",
-        "brew:cask:wallpapermachine",
-        "brew:designcraft-cli"
+        "brew:cask:tinycast@beta"
       ],
       "title": "New Packages",
       "type": "newPackages"
@@ -130,18 +130,18 @@
     {
       "id": "recently-updated",
       "packageIDs": [
-        "brew:sqlmux",
-        "brew:cask:oleafly",
+        "brew:cask:tendedero",
         "brew:drydock",
+        "brew:cask:obelisk",
+        "brew:cask:freellmapi",
+        "brew:sqlmux",
+        "brew:abtop",
+        "brew:cask:oleafly",
         "brew:emeraldian",
         "brew:knife",
         "brew:upmd",
         "brew:cask:codeburn-app",
-        "brew:cask:tinycast@beta",
-        "brew:cask:backdrop",
-        "brew:cask:texpile",
-        "brew:cask:freellmapi",
-        "brew:cask:wallpapermachine"
+        "brew:cask:tinycast@beta"
       ],
       "title": "Recently Updated",
       "type": "recentlyUpdated"
@@ -845,8 +845,92 @@
       "type": "editorial"
     }
   ],
-  "generatedAt": "2026-11-09T12:18:28Z",
+  "generatedAt": "2026-11-10T07:07:52Z",
   "packages": {
+    "brew:abtop": {
+      "agentSummary": "abtop monitors Claude Code, Codex CLI, and OpenCode sessions in one terminal, surfacing tokens, context, status, processes, ports, rate limits, and scriptable snapshots.",
+      "assessment": {
+        "alternatives": [
+          "Each agent's own status and usage interface",
+          "General process, port, and system monitors"
+        ],
+        "audiences": [
+          "Developers running several coding-agent sessions",
+          "Teams diagnosing local agent resource and port usage"
+        ],
+        "caveats": [
+          "Feature coverage differs among Claude Code, Codex CLI, and OpenCode",
+          "Killing sessions or orphan ports is consequential despite the monitor's read-only collection design",
+          "Discovery depends on local process and file formats that upstream agents may change"
+        ],
+        "complements": [
+          "tmux, cmux, or iTerm2 for jumping to sessions",
+          "Local scripts consuming JSON snapshots"
+        ],
+        "prerequisites": [
+          "At least one supported agent CLI",
+          "sqlite3 in PATH for OpenCode monitoring",
+          "A terminal of at least 80 by 24 cells"
+        ],
+        "useCases": [
+          "Monitor session status and context consumption",
+          "Find child processes and orphaned listening ports",
+          "Export a one-shot JSON snapshot for local automation"
+        ]
+      },
+      "category": "developer-tools",
+      "discovery": {
+        "admittedAt": "2026-10-17",
+        "analytics": {
+          "30": {
+            "count": 6,
+            "endDate": "2026-11-09",
+            "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+            "startDate": "2026-10-10"
+          },
+          "365": {
+            "count": 34,
+            "endDate": "2026-11-09",
+            "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
+            "startDate": "2025-11-09"
+          },
+          "90": {
+            "count": 6,
+            "endDate": "2026-11-09",
+            "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
+            "startDate": "2026-08-11"
+          }
+        },
+        "firstObservedAt": "2026-10-17",
+        "lastVerifiedAt": null,
+        "recentlyDiscovered": false,
+        "status": "official",
+        "trend": null
+      },
+      "displayName": "abtop",
+      "docs": "https://github.com/graykode/abtop#readme",
+      "homepage": "https://github.com/graykode/abtop",
+      "id": "brew:abtop",
+      "installURL": "pkgmgrmgr://install?package=brew%3Aabtop",
+      "lastUpdatedAt": "2026-11-09T12:56:46Z",
+      "manager": "homebrew",
+      "repository": "https://github.com/graykode/abtop",
+      "researchedAt": "2026-11-10T07:07:52Z",
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "abtop upstream repository and supported-agent matrix",
+          "url": "https://github.com/graykode/abtop"
+        },
+        {
+          "kind": "primary",
+          "title": "abtop v0.1.0 initial release",
+          "url": "https://github.com/graykode/abtop/releases/tag/v0.1.0"
+        }
+      ],
+      "upstreamSummary": "Terminal monitor for AI coding agent sessions",
+      "version": "0.5.5"
+    },
     "brew:buildkite": {
       "agentSummary": "Buildkite's official CLI manages pipelines, builds, jobs, agents, and authentication from scripts or terminals, complementing the hosted platform while requiring account access and careful token handling.",
       "assessment": {
@@ -1171,35 +1255,33 @@
       "version": "0.9.27"
     },
     "brew:cask:freellmapi": {
-      "agentSummary": "FreeLLMAPI presents many free-tier and custom model providers behind OpenAI-compatible endpoints, adding catalog updates, routing, failover, and locally stored encrypted credentials.",
+      "agentSummary": "FreeLLMAPI routes one OpenAI-compatible endpoint across multiple model providers, with encrypted keys, fallback policies, local administration, analytics, caching, and desktop or container deployment.",
       "assessment": {
         "alternatives": [
-          "LiteLLM Proxy",
-          "OpenRouter",
-          "Direct provider SDK configuration"
+          "Direct provider SDK integrations",
+          "Other self-hosted or managed LLM gateways"
         ],
         "audiences": [
-          "Developers experimenting across multiple model providers",
-          "Users needing one local OpenAI-compatible endpoint"
+          "Developers testing applications across multiple model providers",
+          "Self-hosters wanting one local model-routing endpoint"
         ],
         "caveats": [
-          "Free tiers and model catalogs can change without notice",
-          "Requests still leave the machine for remote providers",
-          "Automatic routing can make reproducibility and latency less predictable",
-          "Upstream describes the service as intended for personal experimentation"
+          "The gateway stores sensitive provider credentials and must be secured accordingly",
+          "Provider availability, terms, and free tiers can change independently",
+          "The documented single-user trusted-network design is not a multi-tenant security boundary"
         ],
         "complements": [
-          "OpenAI-compatible SDKs and clients",
-          "Local secret-management and network monitoring"
+          "OpenAI-compatible SDKs and applications",
+          "Docker Compose or a service supervisor for self-hosting"
         ],
         "prerequisites": [
-          "Accounts or API keys for selected providers",
-          "Review of each provider's current terms and quotas"
+          "Provider credentials for routes that require them",
+          "A supported desktop system or Docker and Node deployment environment"
         ],
         "useCases": [
-          "Route compatible requests across available providers",
-          "Fail over when a provider or model is unavailable",
-          "Connect OpenAI-compatible clients to heterogeneous backends"
+          "Route OpenAI-compatible requests through a provider fallback chain",
+          "Manage provider keys and inspect request analytics",
+          "Expose a consistent endpoint to local clients and coding agents"
         ]
       },
       "category": "ai",
@@ -1207,22 +1289,22 @@
         "admittedAt": "2026-11-02",
         "analytics": {
           "30": {
-            "count": 13,
-            "endDate": "2026-11-08",
+            "count": 15,
+            "endDate": "2026-11-09",
             "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
-            "startDate": "2026-10-09"
+            "startDate": "2026-10-10"
           },
           "365": {
-            "count": 13,
-            "endDate": "2026-11-08",
+            "count": 15,
+            "endDate": "2026-11-09",
             "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
-            "startDate": "2025-11-08"
+            "startDate": "2025-11-09"
           },
           "90": {
-            "count": 13,
-            "endDate": "2026-11-08",
+            "count": 15,
+            "endDate": "2026-11-09",
             "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
-            "startDate": "2026-08-10"
+            "startDate": "2026-08-11"
           }
         },
         "firstObservedAt": "2026-11-02",
@@ -1236,24 +1318,24 @@
       "homepage": "https://freellmapi.co/",
       "id": "brew:cask:freellmapi",
       "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Afreellmapi",
-      "lastUpdatedAt": "2026-11-07T09:54:43Z",
+      "lastUpdatedAt": "2026-11-09T22:20:33Z",
       "manager": "homebrew",
       "repository": "https://github.com/tashfeenahmed/freellmapi",
-      "researchedAt": "2026-11-08T08:15:34Z",
+      "researchedAt": "2026-11-10T07:07:52Z",
       "sources": [
         {
           "kind": "primary",
-          "title": "FreeLLMAPI repository and routing guide",
+          "title": "FreeLLMAPI upstream repository and documentation",
           "url": "https://github.com/tashfeenahmed/freellmapi"
         },
         {
           "kind": "primary",
-          "title": "FreeLLMAPI supported platforms",
-          "url": "https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/providers/01-supported-platforms.md"
+          "title": "FreeLLMAPI v0.3.0 earliest public release",
+          "url": "https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.3.0"
         }
       ],
       "upstreamSummary": "Local OpenAI-compatible LLM router",
-      "version": "0.16.21"
+      "version": "0.16.22"
     },
     "brew:cask:ghostex": {
       "agentSummary": "Ghostex combines persistent multi-agent sessions with chat, diff review, worktrees, browser previews, and mobile access, creating a broader workspace than a conventional terminal emulator.",
@@ -1950,6 +2032,101 @@
       "upstreamSummary": "Menubar dashboard for local AI token usage",
       "version": "2.11.0"
     },
+    "brew:cask:obelisk": {
+      "agentSummary": "Obelisk unifies Steam, Epic Games, and GOG libraries on Apple-silicon Macs, downloading native or Windows games and managing its bundled compatibility runtime automatically.",
+      "assessment": {
+        "alternatives": [
+          "Each store's native launcher",
+          "Manual Wine or CrossOver configurations for Windows games"
+        ],
+        "audiences": [
+          "Apple-silicon Mac gamers",
+          "Players with libraries spread across Steam, Epic Games, and GOG"
+        ],
+        "caveats": [
+          "Intel Macs and older macOS releases are unsupported",
+          "Windows-game compatibility varies and anti-cheat support depends on publishers",
+          "Connecting store accounts expands the credentials and services users must trust"
+        ],
+        "complements": [
+          "Steam, Epic Games, and GOG accounts",
+          "Game-specific compatibility reports and cloud saves"
+        ],
+        "prerequisites": [
+          "An Apple-silicon Mac",
+          "macOS Tahoe 26.4 or later",
+          "Accounts for the game stores being connected"
+        ],
+        "useCases": [
+          "Browse several game stores in one library",
+          "Download and launch supported native and Windows games",
+          "Keep the bundled Windows compatibility runtime updated"
+        ]
+      },
+      "category": "games",
+      "discovery": {
+        "admittedAt": "2026-11-07",
+        "analytics": {
+          "30": {
+            "count": 56,
+            "endDate": "2026-11-09",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+            "startDate": "2026-10-10"
+          },
+          "365": {
+            "count": 56,
+            "endDate": "2026-11-09",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
+            "startDate": "2025-11-09"
+          },
+          "90": {
+            "count": 56,
+            "endDate": "2026-11-09",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
+            "startDate": "2026-08-11"
+          }
+        },
+        "firstObservedAt": "2026-11-07",
+        "lastVerifiedAt": null,
+        "recentlyDiscovered": true,
+        "status": "official",
+        "trend": {
+          "endDate": "2026-11-09",
+          "growthPercent": null,
+          "installs30d": 56,
+          "previousMonthlyRate": 0.0,
+          "score": 11.00707,
+          "sources": [
+            "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+            "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
+          ],
+          "startDate": "2026-08-11"
+        }
+      },
+      "displayName": "Obelisk",
+      "docs": "https://github.com/Zagrios/Obelisk#readme",
+      "homepage": "https://getobelisk.app/",
+      "id": "brew:cask:obelisk",
+      "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Aobelisk",
+      "lastUpdatedAt": "2026-11-09T22:53:36Z",
+      "manager": "homebrew",
+      "repository": "https://github.com/Zagrios/Obelisk",
+      "researchedAt": "2026-11-10T07:07:52Z",
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "Obelisk upstream repository and compatibility documentation",
+          "url": "https://github.com/Zagrios/Obelisk"
+        },
+        {
+          "kind": "primary",
+          "title": "Obelisk v0.1.0 first release",
+          "url": "https://github.com/Zagrios/Obelisk/releases/tag/v0.1.0"
+        }
+      ],
+      "upstreamSummary": "Game launcher for Steam, Epic Games and GOG libraries",
+      "version": "0.6.1"
+    },
     "brew:cask:oleafly": {
       "agentSummary": "Oleafly is an open-source research-writing editor for LaTeX, Typst, and Markdown, combining desktop authoring, live collaboration, previews, and optional AI-assisted workflows.",
       "assessment": {
@@ -2464,101 +2641,99 @@
       "upstreamSummary": "Menu bar and Dock monitor for Wi-Fi, battery, and volume",
       "version": "1.9.2"
     },
-    "brew:cask:texpile": {
-      "agentSummary": "Texpile is an offline desktop editor for LaTeX, Typst, and Markdown, pairing source and visual editing with live preview and document collaboration.",
+    "brew:cask:tendedero": {
+      "agentSummary": "Tendedero keeps screenshots and recordings on a private, animated menu-bar line, offering quick copy, markup, sharing, pinning, trimming, and drag-out workflows.",
       "assessment": {
         "alternatives": [
-          "Oleafly",
-          "Overleaf",
-          "TeXstudio"
+          "The built-in floating screenshot thumbnail",
+          "A conventional screenshot organizer or clipboard manager"
         ],
         "audiences": [
-          "Students and researchers writing technical documents",
-          "Authors wanting both source and visual editing"
+          "Mac users who take many screenshots",
+          "Designers and writers moving captures between applications"
         ],
         "caveats": [
-          "The young release line is still evolving",
-          "Visual editing cannot represent every source-level construct cleanly",
-          "Collaboration features introduce network and account dependencies"
+          "Mac-only application",
+          "Taking over screenshot storage changes the usual Desktop workflow",
+          "The project is young and its interaction model may continue evolving"
         ],
         "complements": [
-          "TeX distributions",
-          "Typst",
-          "Git-based document repositories"
+          "macOS Screenshot and Markup",
+          "Finder and system sharing services"
         ],
         "prerequisites": [
-          "A supported desktop operating system",
-          "An appropriate document toolchain for project-specific packages"
+          "macOS 14 Sonoma or later",
+          "Permission to manage the Mac screenshot destination for its inbox workflow"
         ],
         "useCases": [
-          "Edit LaTeX, Typst, and Markdown projects offline",
-          "Preview compiled documents while writing",
-          "Review suggestions and side-by-side comments"
+          "Keep recent screenshots off the Desktop",
+          "Copy, annotate, share, pin, or discard captures quickly",
+          "Trim screen recordings before saving them"
         ]
       },
-      "category": "productivity",
+      "category": "media",
       "discovery": {
-        "admittedAt": "2026-11-08",
+        "admittedAt": "2026-11-07",
         "analytics": {
           "30": {
-            "count": 32,
-            "endDate": "2026-11-08",
+            "count": 40,
+            "endDate": "2026-11-09",
             "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
-            "startDate": "2026-10-09"
+            "startDate": "2026-10-10"
           },
           "365": {
-            "count": 32,
-            "endDate": "2026-11-08",
+            "count": 40,
+            "endDate": "2026-11-09",
             "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
-            "startDate": "2025-11-08"
+            "startDate": "2025-11-09"
           },
           "90": {
-            "count": 32,
-            "endDate": "2026-11-08",
+            "count": 40,
+            "endDate": "2026-11-09",
             "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
-            "startDate": "2026-08-10"
+            "startDate": "2026-08-11"
           }
         },
-        "firstObservedAt": "2026-11-08",
+        "firstObservedAt": "2026-11-07",
         "lastVerifiedAt": null,
         "recentlyDiscovered": true,
         "status": "official",
         "trend": {
-          "endDate": "2026-11-08",
+          "endDate": "2026-11-09",
           "growthPercent": null,
-          "installs30d": 32,
+          "installs30d": 40,
           "previousMonthlyRate": 0.0,
-          "score": 7.239132,
+          "score": 8.622647,
           "sources": [
             "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
             "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
           ],
-          "startDate": "2026-08-10"
+          "startDate": "2026-08-11"
         }
       },
-      "displayName": "Texpile",
-      "docs": "https://github.com/texpile/texpile#readme",
-      "homepage": "https://texpile.com/",
-      "id": "brew:cask:texpile",
-      "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Atexpile",
-      "lastUpdatedAt": "2026-11-07T13:05:20Z",
+      "displayName": "Tendedero",
+      "docs": "https://github.com/alejandrobujan/tendedero#readme",
+      "homepage": "https://tendedero.app/",
+      "id": "brew:cask:tendedero",
+      "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Atendedero",
+      "lastUpdatedAt": "2026-11-10T01:57:18Z",
       "manager": "homebrew",
-      "repository": "https://github.com/texpile/texpile",
-      "researchedAt": "2026-11-08T08:15:34Z",
+      "repository": "https://github.com/alejandrobujan/tendedero",
+      "researchedAt": "2026-11-10T07:07:52Z",
       "sources": [
         {
           "kind": "primary",
-          "title": "Texpile repository",
-          "url": "https://github.com/texpile/texpile"
+          "title": "Tendedero upstream repository and documentation",
+          "url": "https://github.com/alejandrobujan/tendedero"
         },
         {
           "kind": "primary",
-          "title": "Texpile v1.2.0 release notes",
-          "url": "https://github.com/texpile/texpile/releases/tag/v1.2.0"
+          "title": "Tendedero v1.0.0 initial release",
+          "url": "https://github.com/alejandrobujan/tendedero/releases/tag/v1.0.0"
         }
       ],
-      "upstreamSummary": "Desktop editor for LaTeX, Typst, and Markdown",
-      "version": "1.6.2"
+      "upstreamSummary": "Screenshot and screen recording manager",
+      "version": "1.8.1"
     },
     "brew:cask:tinycast@beta": {
       "agentSummary": "Tinycast is a native macOS launcher with clipboard history, hotkeys, file search, snippets, window controls, notes, optional AI, and Raycast-extension compatibility.",
@@ -3220,99 +3395,6 @@
       "upstreamSummary": "Security and risk audit tool for project dependencies and container images",
       "version": "6.3.0"
     },
-    "brew:designcraft-cli": {
-      "agentSummary": "DesignCraft provides open-source desktop publishing with professional typography, broad import and export support, native desktop builds, browser access, and agent control through MCP.",
-      "assessment": {
-        "alternatives": [
-          "Scribus for a more established open-source desktop publishing application",
-          "Typst or LaTeX for source-first typesetting workflows"
-        ],
-        "audiences": [
-          "Designers and publishers evaluating open page-layout tooling",
-          "Developers automating document composition and export"
-        ],
-        "caveats": [
-          "Upstream labels the project pre-alpha and documents known compatibility gaps",
-          "Professional file round-tripping should be tested against representative documents before adoption"
-        ],
-        "complements": [
-          "A desktop DesignCraft build for visual editing and review",
-          "CI pipelines for repeatable document rendering and validation"
-        ],
-        "prerequisites": [
-          "A supported macOS, Windows, or Linux system",
-          "Source documents, fonts, and linked assets required by the layout"
-        ],
-        "useCases": [
-          "Script page layouts and render them headlessly",
-          "Import publishing formats and export PDF, images, EPUB, or editable files",
-          "Drive layout operations through CLI commands or MCP"
-        ]
-      },
-      "category": "media",
-      "discovery": {
-        "admittedAt": "2026-10-17",
-        "analytics": {
-          "30": {
-            "count": 38,
-            "endDate": "2026-11-07",
-            "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
-            "startDate": "2026-10-08"
-          },
-          "365": {
-            "count": 38,
-            "endDate": "2026-11-07",
-            "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
-            "startDate": "2025-11-07"
-          },
-          "90": {
-            "count": 38,
-            "endDate": "2026-11-07",
-            "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
-            "startDate": "2026-08-09"
-          }
-        },
-        "firstObservedAt": "2026-10-17",
-        "lastVerifiedAt": null,
-        "recentlyDiscovered": false,
-        "status": "official",
-        "trend": {
-          "endDate": "2026-11-07",
-          "growthPercent": null,
-          "installs30d": 38,
-          "previousMonthlyRate": 0.0,
-          "score": 8.290766,
-          "sources": [
-            "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
-            "https://formulae.brew.sh/api/analytics/install-on-request/90d.json"
-          ],
-          "startDate": "2026-08-09"
-        }
-      },
-      "displayName": "designcraft-cli",
-      "docs": "https://getartcraft.com/apps/designcraft",
-      "homepage": "https://getartcraft.com/apps/designcraft",
-      "id": "brew:designcraft-cli",
-      "installURL": "pkgmgrmgr://install?package=brew%3Adesigncraft-cli",
-      "lastUpdatedAt": "2026-11-07T01:35:31Z",
-      "manager": "homebrew",
-      "repository": "https://github.com/storytold/designcraft",
-      "researchedAt": "2026-11-07T07:18:06Z",
-      "sources": [
-        {
-          "kind": "primary",
-          "title": "DesignCraft upstream documentation",
-          "url": "https://github.com/storytold/designcraft#readme"
-        },
-        {
-          "kind": "primary",
-          "title": "DesignCraft v0.1.0 release",
-          "url": "https://github.com/storytold/designcraft/releases/tag/v0.1.0"
-        }
-      ],
-      "upstreamSummary": "Headless DesignCraft CLI and MCP server to script, export and validate layouts",
-      "version": "0.18.0"
-    },
     "brew:diskwatch": {
       "agentSummary": "Presents read-only disk capacity, I/O, latency, health, volume, and hot-file signals in one terminal dashboard, with explicit limits for unavailable measurements.",
       "assessment": {
@@ -3410,35 +3492,33 @@
       "version": "0.6.1"
     },
     "brew:drydock": {
-      "agentSummary": "Drydock is a live terminal dashboard for finding uncommitted, unpushed, behind, conflicted, or unreleased work across a configured fleet of Git repositories.",
+      "agentSummary": "drydock gives developers a live fleet-wide view of dirty, unpushed, behind, conflicted, and unreleased Git repositories, with filtering, history, fetch, and handoff actions.",
       "assessment": {
         "alternatives": [
-          "Shell scripts that iterate over repository directories",
-          "IDE workspace dashboards",
-          "Hosted source-control organization views"
+          "Shell scripts built around git status and git fetch",
+          "A graphical Git client opened repository by repository"
         ],
         "audiences": [
-          "Developers maintaining many local Git repositories",
-          "Release engineers tracking unfinished repository work"
+          "Developers maintaining many local repositories",
+          "Release maintainers tracking unfinished or untagged work"
         ],
         "caveats": [
-          "Remote status is only as current as the last fetch unless network fetching is requested",
-          "Large or unusual repository trees may need explicit root and cache configuration",
-          "The dashboard coordinates inspection but does not replace a full Git client"
+          "Fleet scans and fetches can be expensive across very large trees",
+          "Release-needed state is heuristic and still requires maintainer judgment",
+          "The project is new and its interface may change"
         ],
         "complements": [
-          "ghq-style repository layouts",
-          "Graphical Git clients and editors",
-          "Release automation and changelog tools"
+          "ghq-managed checkout trees",
+          "A preferred editor, terminal, browser, or Git client for handoff"
         ],
         "prerequisites": [
-          "Local Git repositories under one or more configured roots",
-          "Git and a terminal capable of running the dashboard"
+          "macOS or Linux",
+          "Local Git checkouts arranged under configured root directories"
         ],
         "useCases": [
-          "Find dirty, unpushed, behind, or conflicted repositories",
-          "Review recent history and release readiness across project roots",
-          "Open selected repositories in an editor, terminal, browser, or Git client"
+          "Find uncommitted and unpushed work across repository trees",
+          "Review commits and diffs without opening each repository",
+          "Identify repositories that may need a release"
         ]
       },
       "category": "developer-tools",
@@ -3475,19 +3555,19 @@
       "homepage": "https://github.com/yetidevworks/drydock",
       "id": "brew:drydock",
       "installURL": "pkgmgrmgr://install?package=brew%3Adrydock",
-      "lastUpdatedAt": "2026-11-09T00:13:29Z",
+      "lastUpdatedAt": "2026-11-09T23:44:59Z",
       "manager": "homebrew",
       "repository": "https://github.com/yetidevworks/drydock",
-      "researchedAt": "2026-11-09T12:18:28Z",
+      "researchedAt": "2026-11-10T07:07:52Z",
       "sources": [
         {
           "kind": "primary",
-          "title": "Drydock repository and user guide",
+          "title": "drydock upstream repository and usage guide",
           "url": "https://github.com/yetidevworks/drydock"
         },
         {
           "kind": "primary",
-          "title": "Drydock v0.1.0 release",
+          "title": "drydock v0.1.0 initial release",
           "url": "https://github.com/yetidevworks/drydock/releases/tag/v0.1.0"
         }
       ],
@@ -5262,35 +5342,33 @@
       "version": "0.29.6"
     },
     "brew:sqlmux": {
-      "agentSummary": "sqlmux is a keyboard-driven terminal database client that combines tmux-style panes, Vim navigation, query editing, and connections to several SQL and key-value engines.",
+      "agentSummary": "sqlmux combines five database engines in a terminal workspace with Vim editing, tmux-style panes, saved layouts, completion, guarded writes, keychain support, and SSH tunnels.",
       "assessment": {
         "alternatives": [
-          "Engine-specific command-line clients",
-          "Graphical database administration applications",
-          "Other terminal database clients"
+          "Database-specific command-line clients",
+          "Graphical database clients such as DBeaver or TablePlus"
         ],
         "audiences": [
-          "Terminal-focused database developers and operators",
-          "Vim and tmux users who prefer keyboard navigation"
+          "Terminal-first database developers",
+          "Vim and tmux users managing several database connections"
         ],
         "caveats": [
-          "The project is young and its interface may change across 0.x releases",
-          "Database permissions and credential handling still require careful local configuration",
-          "A terminal interface does not replace every visual modeling or administration workflow"
+          "It edits live databases, so production access should rely on server-enforced permissions",
+          "SQL hidden inside functions or procedures can evade client-side write detection",
+          "The 0.x release line may change keys or configuration between minor versions"
         ],
         "complements": [
-          "PostgreSQL, MySQL, SQL Server, or Redis",
-          "tmux-based development workflows",
-          "Database migration and backup tools"
+          "Read-only database accounts and Redis ACLs",
+          "SSH configuration and operating-system keychains"
         ],
         "prerequisites": [
-          "Network access and credentials for the target database",
-          "Comfort with terminal and Vim-style keybindings"
+          "Database endpoints and appropriately scoped credentials",
+          "A supported terminal, with a Nerd Font unless ASCII icons are configured"
         ],
         "useCases": [
-          "Browse schemas and data without leaving the terminal",
-          "Work with several database connections in pane-based sessions",
-          "Edit and run ad hoc queries from a keyboard-driven interface"
+          "Browse and edit PostgreSQL, MySQL, SQLite, SQL Server, and Redis data",
+          "Run SQL with completion and inspect results in panes",
+          "Save reusable sessions and connection layouts"
         ]
       },
       "category": "data",
@@ -5327,24 +5405,24 @@
       "homepage": "https://github.com/kackerx/sqlmux",
       "id": "brew:sqlmux",
       "installURL": "pkgmgrmgr://install?package=brew%3Asqlmux",
-      "lastUpdatedAt": "2026-11-09T08:55:20Z",
+      "lastUpdatedAt": "2026-11-09T15:27:15Z",
       "manager": "homebrew",
       "repository": "https://github.com/kackerx/sqlmux",
-      "researchedAt": "2026-11-09T12:18:28Z",
+      "researchedAt": "2026-11-10T07:07:52Z",
       "sources": [
         {
           "kind": "primary",
-          "title": "sqlmux repository and usage guide",
+          "title": "sqlmux upstream repository, safety notes, and documentation",
           "url": "https://github.com/kackerx/sqlmux"
         },
         {
           "kind": "primary",
-          "title": "sqlmux v0.2.0 release",
+          "title": "sqlmux v0.2.0 earliest public release",
           "url": "https://github.com/kackerx/sqlmux/releases/tag/v0.2.0"
         }
       ],
       "upstreamSummary": "Terminal database client with tmux-style panes and Vim keybindings",
-      "version": "0.9.0"
+      "version": "0.10.0"
     },
     "brew:talosctl": {
       "agentSummary": "The administrative CLI for Talos Linux, used to configure machines, query the Talos API, inspect services, and manage Kubernetes node lifecycles.",
@@ -5960,7 +6038,7 @@
   },
   "schemaVersion": 1,
   "source": {
-    "generatedAt": "2026-11-09T12:16:57Z",
+    "generatedAt": "2026-11-10T07:06:17Z",
     "url": "https://www.automicvault.com/db.json"
   }
 }
