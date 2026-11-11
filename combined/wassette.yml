@@ -6,8 +6,15 @@ docs:
   - https://github.com/microsoft/wassette#readme
   - https://microsoft.github.io/wassette
   - https://microsoft.github.io/wassette/latest/concepts.html
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  unix:
+    - $XDG_CONFIG_HOME/wassette/config.toml
+    - ~/.config/wassette/config.toml
+  windows: '%APPDATA%\wassette\config.toml'
+credentials-file-location:
+  unix:
+    - $XDG_CONFIG_HOME/wassette/secrets/
+    - ~/.config/wassette/secrets/
 history:
   adoption-history:
     - >
@@ -88,6 +95,16 @@ history:
       Component Model, publish them as OCI artifacts, and let Wassette fetch and run
       them. That makes it a package-oriented security layer for agent tools rather than
       a general-purpose Wasm CLI.
+related-packages:
+  - id: brew:wasmtime
+    reason: >
+      Use Wasmtime alongside Wassette to inspect or test WebAssembly Components
+      directly; Wassette's documented architecture embeds Wasmtime as its component
+      execution engine.
+    rel: adjacent_workflow
+    sources:
+      - https://microsoft.github.io/wassette/latest/design/architecture.html
+      - https://docs.wasmtime.dev/
 category: ai
 package-manager:
   brew: wassette
