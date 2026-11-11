@@ -49,6 +49,33 @@ history:
       writes, extension, deletion, renames, link-count changes, attribute changes, and
       revocation. That makes it a compact bridge between shell scripting and kernel
       event delivery on systems with kqueue.
+related-packages:
+  - id: brew:kqwait
+    reason: >
+      Choose kqwait for a similarly compact kqueue-oriented waiter whose documented
+      interface prints the changed path and is aimed particularly at macOS shell
+      workflows.
+    rel: alternative
+    sources:
+      - https://man.freebsd.org/cgi/man.cgi?query=wait_on
+      - https://github.com/sschober/kqwait#readme
+  - id: brew:fswatch
+    reason: >
+      Choose fswatch when the same file-event streaming workflow must work across macOS,
+      BSD, Linux, Solaris, and Windows through a common command and library.
+    rel: alternative
+    sources:
+      - https://man.freebsd.org/cgi/man.cgi?query=wait_on
+      - https://emcrisostomo.github.io/fswatch/documentation.html
+  - id: brew:entr
+    reason: >
+      Choose entr when the desired outcome is to rerun or restart an arbitrary command
+      after input files change rather than merely wake a shell script with an
+      event-specific status.
+    rel: alternative
+    sources:
+      - https://man.freebsd.org/cgi/man.cgi?query=wait_on
+      - https://eradman.com/entrproject/
 tags:
   - cli
   - directory-monitoring
@@ -78,8 +105,9 @@ provenance:
     - https://www.freshports.org/sysutils/wait_on/
   repo-sources:
     - >
-      No official HTTP(S) source-control project URL is documented by the official
-      FreeBSD manual; source_facts.repo is empty.
+      The official FreeBSD manual identifies the author and history but does not
+      document an official HTTP(S) source-control project URL:
+      https://man.freebsd.org/cgi/man.cgi?query=wait_on
   tags-sources:
     - https://man.freebsd.org/cgi/man.cgi?query=kqueue&sektion=2
     - https://man.freebsd.org/cgi/man.cgi?query=wait_on
