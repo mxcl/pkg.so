@@ -76,6 +76,23 @@ history:
       Because it is useful in pipelines, CI smoke tests, reverse-proxy debugging, and ad
       hoc protocol work, websocat is often installed alongside curl, netcat, socat, and
       jq on developer machines rather than deployed as an application dependency.
+related-packages:
+  - id: brew:websocketd
+    reason: >
+      Use websocketd to expose an existing stdin/stdout program as a WebSocket server,
+      then use websocat to test, inspect, or pipe data through that endpoint.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/vi/websocat#readme
+      - https://websocketd.com/docs/
+  - id: brew:socat
+    reason: >
+      Compose socat with websocat when a relay needs socat's wider socket or TLS
+      transports around websocat's WebSocket framing.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/vi/websocat/blob/master/moreexamples.md
+      - http://www.dest-unreach.org/socat/doc/socat.html
 category: networking
 package-manager:
   apk: websocat
