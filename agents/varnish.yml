@@ -4,7 +4,9 @@ repo: null
 docs:
   - https://www.varnish.org/docs
   - https://www.varnish.org/docs/reference
-config-file-location: null
+config-file-location:
+  unix:
+    - $HOMEBREW_PREFIX/etc/varnish/default.vcl
 credentials-file-location: null
 history:
   adoption-history:
@@ -106,6 +108,25 @@ history:
       interactive admin CLI, request logs, Apache-style access logging, real-time
       counters, histogram views, test tooling, and VCL validation, making Varnish feel
       more like a small HTTP-cache operating environment than a single binary.
+related-packages:
+  - id: brew:nginx
+    reason: >
+      Choose NGINX when reverse proxying and HTTP caching must be combined with a
+      general web server and gateway; choose Varnish for a cache-centered deployment
+      with programmable VCL policy and its dedicated observability suite.
+    rel: alternative
+    sources:
+      - https://nginx.org/en/docs/http/ngx_http_proxy_module.html
+      - https://www.varnish.org/docs/
+  - id: brew:squid
+    reason: >
+      Choose Squid for a general caching proxy that also serves forward-proxy use cases;
+      choose Varnish when the primary task is accelerating HTTP origin servers with
+      VCL-controlled reverse caching.
+    rel: alternative
+    sources:
+      - https://www.squid-cache.org/Doc/
+      - https://www.varnish.org/docs/
 tags:
   - cli
   - http-cache
