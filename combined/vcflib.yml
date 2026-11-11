@@ -84,6 +84,32 @@ history:
       decomposing or merging alleles, checking reference consistency, generating
       statistics, population-genetics metrics, converting VCF to other representations,
       and annotating records from BED or genotype information.
+related-packages:
+  - id: brew:bcftools
+    reason: >
+      Use bcftools alongside vcflib when a pipeline needs HTSlib-backed VCF/BCF querying
+      and manipulation; vcflib explicitly documents piping data between the two
+      toolkits.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/vcflib/vcflib
+      - https://www.htslib.org/
+  - id: brew:freebayes
+    reason: >
+      FreeBayes calls genomic variants and emits VCF for downstream vcflib processing;
+      vcflib also documents that FreeBayes incorporates the library.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/vcflib/vcflib
+      - https://github.com/freebayes/freebayes
+  - id: brew:htslib
+    reason: >
+      HTSlib supplies foundational VCF/BCF and indexing functionality that vcflib
+      commands can compose with in streaming workflows.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/vcflib/vcflib
+      - https://www.htslib.org/
 category: science
 package-manager:
   brew: vcflib
