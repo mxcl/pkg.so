@@ -60,6 +60,22 @@ history:
       file descriptor, then connects the corresponding vhost-user-fs device from a
       hypervisor such as QEMU. The daemon is normally run as root or as fake root in a
       user namespace and drops capabilities and limits syscalls during startup.
+related-packages:
+  - id: brew:qemu
+    reason: >
+      QEMU presents the guest-facing virtio-fs device and connects it over vhost-user to
+      the filesystem backend implemented by virtiofsd.
+    rel: adjacent_workflow
+    sources:
+      - https://virtio-fs.gitlab.io/design.html
+      - https://www.qemu.org/docs/master/tools/virtiofsd.html
+  - id: brew:libvirt
+    reason: >
+      libvirt can configure virtio-fs domain devices, launch virtiofsd, or connect a
+      guest to an externally managed virtiofsd socket.
+    rel: adjacent_workflow
+    sources:
+      - https://libvirt.org/kbase/virtiofs
 category: system
 package-manager:
   apk: virtiofsd
