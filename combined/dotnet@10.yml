@@ -1,12 +1,110 @@
 id: brew:dotnet@10
-display-name: dotnet@10
+display-name: .NET 10
 homepage: https://dotnet.microsoft.com/
 repo: https://github.com/dotnet/dotnet
+docs:
+  - https://learn.microsoft.com/dotnet
+  - https://learn.microsoft.com/dotnet/core/tools
+config-file-location:
+  unix: <working-directory-or-ancestor>/global.json
+  windows: <working-directory-or-ancestor>/global.json
+credentials-file-location: null
+history:
+  adoption-history:
+    - >
+      Modern .NET expanded Microsoft's managed-development ecosystem beyond the
+      Windows-only .NET Framework model. Official downloads, Linux repositories,
+      containers, CI images, and operating-system package managers now distribute the
+      SDK and runtimes, making the dotnet command a common cross-platform automation
+      primitive.
+    - >
+      Versioned packages such as dotnet@10 let workstations and CI systems retain a
+      particular SDK generation while Microsoft's annual release train moves onward.
+      .NET 10 is an LTS line, making this formula especially relevant to users who value
+      an extended support window.
+  package-nerd-significance:
+    - >
+      For package maintainers, .NET is unusual because one host fronts an SDK, multiple
+      runtimes, workload packs, templates, MSBuild, and NuGet integration. Correct
+      packaging must preserve side-by-side SDK discovery and the runtime's
+      architecture-specific layout.
+    - >
+      The versioned formula expresses .NET's support lifecycle directly in
+      package-manager form. global.json provides the corresponding project-level
+      mechanism for selecting an SDK and controlling roll-forward behavior.
+  project-history:
+    - >
+      Microsoft announced that .NET Core would be open source in 2014. .NET Core 1.0
+      followed in 2016 as a cross-platform runtime and development platform, and .NET 5
+      began the unified post-Core naming line in 2020.
+    - >
+      Microsoft now releases a major .NET generation each November under either Long
+      Term Support or Standard Term Support. .NET 10 was released in November 2025 as an
+      LTS generation.
+  related-projects:
+    - C#
+    - F#
+    - ASP.NET Core
+    - NuGet
+    - MSBuild
+    - Entity Framework Core
+  sources:
+    - https://devblogs.microsoft.com/dotnet/net-core-is-open-source/
+    - https://github.com/dotnet/core/blob/main/releases.md
+    - https://learn.microsoft.com/dotnet/core/tools/
+    - https://learn.microsoft.com/dotnet/core/tools/global-json
+  summary:
+    - >
+      .NET 10 is the Long Term Support generation of Microsoft's cross-platform managed
+      runtime, SDK, libraries, and command-line toolchain. The Homebrew formula supplies
+      the dotnet host used to create, restore, build, test, run, and publish
+      applications.
+  timeline:
+    - '2014: Microsoft announced that .NET Core would be open source.'
+    - '2016: .NET Core 1.0 was released.'
+    - '2020: .NET 5 began the unified .NET naming line.'
+    - '2025: .NET 10 was released as an LTS generation.'
+  usage:
+    - >
+      Developers use the dotnet CLI to create projects, restore NuGet dependencies,
+      compile applications, run tests, manage workloads and tools, and produce
+      deployment artifacts. A global.json file can select an SDK version for a working
+      tree.
+    - >
+      The versioned Homebrew formula is useful on developer machines and build agents
+      whose projects must remain on the .NET 10 SDK line rather than automatically
+      adopting the newest major SDK.
+related-packages:
+  - id: brew:dotnet
+    reason: >
+      Choose the unversioned formula to follow the current .NET SDK line; choose
+      dotnet@10 when builds specifically require the .NET 10 SDK family.
+    rel: alternative
+    sources:
+      - https://github.com/dotnet/core/blob/main/releases.md
+      - https://learn.microsoft.com/dotnet/core/tools/global-json
+  - id: brew:mono
+    reason: >
+      Choose Mono for applications tied to the older Mono or .NET Framework-compatible
+      runtime ecosystem; choose .NET 10 for Microsoft's actively supported modern
+      cross-platform platform.
+    rel: alternative
+    sources:
+      - https://www.mono-project.com/
+      - https://dotnet.microsoft.com/
+category: language-runtime
 package-manager:
   brew: dotnet@10
   chocolatey: dotnet
 package-manager-url: https://formulae.brew.sh/formula/dotnet@10
 license: MIT
+tags:
+  - cli
+  - cross-platform
+  - dotnet
+  - managed-runtime
+  - sdk
+  - software-development
 description: .NET Core
 executables:
   - dotnet

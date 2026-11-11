@@ -1,0 +1,132 @@
+id: brew:strobealign
+display-name: strobealign
+repo: null
+docs:
+  - https://github.com/ksahlin/strobealign#readme
+  - https://github.com/ksahlin/strobealign/blob/main/evaluation.md
+config-file-location: null
+credentials-file-location: null
+history:
+  adoption-history:
+    - >
+      strobealign is distributed through Bioconda and Homebrew and is designed to fit
+      established sequencing pipelines by accepting FASTA/FASTQ input and emitting
+      standard SAM or PAF output. Its README recommends installing it with SAMtools in a
+      dedicated Conda environment.
+    - >
+      Development continued beyond the research prototype through performance, memory,
+      standards-compliance, and indexing work. A Bioinformatics Long-Term Support grant
+      supported the large 0.8 release, while subsequent releases added large-reference
+      support, multi-context seeds, improved multicore scaling, and a Rust
+      implementation.
+  package-nerd-significance:
+    - >
+      strobealign represents research software maturing into a regularly packaged
+      command-line tool: its scientific algorithm, index compatibility, SIMD behavior,
+      compression stack, and SAM conformance all affect reproducibility.
+    - >
+      Its on-disk .sti indexes are normally tied to the strobealign version. Package
+      upgrades can therefore require index regeneration, an operational detail that
+      matters in reproducible genomics environments.
+  project-history:
+    - >
+      Kristoffer Sahlin and collaborators developed strobealign around dynamic seed
+      sizing with syncmer-thinned strobemers. The associated 2022 work presented the
+      approach as an ultra-fast, accurate short-read alignment technique.
+    - >
+      The implementation evolved from its original C++ codebase through new index
+      layouts and chaining strategies. Version 0.18 moved the main implementation to
+      Rust while retaining the project's focus on speed and alignment accuracy.
+  related-projects:
+    - SAMtools processes strobealign's SAM output.
+    - BWA and Bowtie 2 are established short-read aligners.
+    - minimap2 supplied the model for strobealign's later collinear-chaining implementation.
+  sources:
+    - https://github.com/ksahlin/strobealign
+    - https://github.com/ksahlin/strobealign/blob/main/CHANGES.md
+    - https://github.com/ksahlin/strobealign/blob/main/evaluation.md
+  summary:
+    - >
+      strobealign is a multithreaded mapper for short DNA sequencing reads. It uses
+      strobemer-based dynamic seeds to provide fast single-end and paired-end alignment,
+      particularly for reads around 100–500 base pairs.
+  timeline:
+    - '2022: The strobealign method was presented in its research paper and at RECOMB-Seq.'
+    - '2023: Version 0.8 added reusable on-disk indexes and major maintainability improvements.'
+    - '2024: Releases improved multicore scaling and introduced multi-context seed work.'
+    - '2026: Version 0.18 ported the principal implementation from C++ to Rust.'
+  usage:
+    - >
+      Users map single-end or paired-end FASTQ reads against a FASTA reference and write
+      SAM or PAF for downstream processing. Indexing happens automatically, but repeated
+      mappings can use a precomputed .sti index.
+    - >
+      A typical pipeline streams SAM output directly into SAMtools. Users should
+      regenerate stored indexes after an incompatible strobealign upgrade.
+related-packages:
+  - id: brew:samtools
+    reason: >
+      Use SAMtools immediately downstream to convert, sort, index, inspect, or filter
+      the SAM output produced by strobealign.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/ksahlin/strobealign#readme
+      - https://www.htslib.org/doc/samtools.html
+  - id: brew:bwa
+    reason: >
+      Choose BWA for established BWA-MEM or legacy BWA short-read pipelines; choose
+      strobealign when strobemer-based dynamic seeding and very fast indexing are
+      desirable.
+    rel: alternative
+    sources:
+      - https://github.com/ksahlin/strobealign#readme
+      - https://github.com/lh3/bwa#readme
+  - id: brew:bowtie2
+    reason: >
+      Choose Bowtie 2 for its mature end-to-end and local-alignment tuning model; choose
+      strobealign for its strobemer-based approach to fast short-read mapping.
+    rel: alternative
+    sources:
+      - https://github.com/ksahlin/strobealign#readme
+      - https://bowtie-bio.sourceforge.net/bowtie2/manual.shtml
+tags:
+  - bioinformatics
+  - cli
+  - dna
+  - genomics
+  - read-mapping
+  - short-reads
+  - strobemers
+provenance:
+  category-sources:
+    - 'Official README: https://github.com/ksahlin/strobealign#readme'
+    - source_facts.description
+  display-name-sources:
+    - 'Official README: https://github.com/ksahlin/strobealign#readme'
+  docs-sources:
+    - >
+      The official repository README is the primary user guide; the repository's
+      evaluation document covers performance methodology.
+  history-sources:
+    - https://github.com/ksahlin/strobealign
+    - https://github.com/ksahlin/strobealign/blob/main/CHANGES.md
+    - https://github.com/ksahlin/strobealign/blob/main/evaluation.md
+  repo-sources:
+    - >
+      source_facts.repo is already populated; per the task rule, the repository was not
+      re-determined.
+  tags-sources:
+    - >
+      Official repository topics: alignment, bioinformatics, Illumina,
+      short-read-mapping, and strobemers.
+    - https://github.com/ksahlin/strobealign#readme
+category-confidence: high
+category-path:
+  - science
+  - bioinformatics
+  - sequence-alignment
+display-name-confidence: high
+docs-confidence: high
+history-confidence: high
+repo-confidence: high
+tags-confidence: high

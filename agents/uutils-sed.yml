@@ -1,0 +1,128 @@
+id: brew:uutils-sed
+display-name: uutils sed
+repo: null
+docs:
+  - https://github.com/uutils/sed#readme
+  - https://uutils.org/sed
+config-file-location: null
+credentials-file-location: null
+history:
+  adoption-history:
+    - >
+      uutils sed has progressed from an experimental rewrite into a packaged
+      cross-platform command. Its first formal release supplied binaries for Linux,
+      macOS, and Windows, while Homebrew exposes the executable as uu-sed to avoid
+      silently replacing the platform sed.
+    - >
+      The project reports complete POSIX feature coverage but continues to expand GNU
+      compatibility. Its release engineering includes differential testing against GNU
+      sed, fuzzing, performance benchmarks, and cross-platform binary builds.
+  package-nerd-significance:
+    - >
+      sed is embedded in innumerable shell, build, and packaging scripts, so
+      compatibility differences that appear minor can have wide consequences. uutils sed
+      is therefore both a Rust-rewrite project and a demanding portability experiment.
+    - >
+      The package is a useful example of namespaced installation policy: Homebrew's
+      uu-sed name lets users evaluate a replacement implementation without shadowing the
+      operating system's sed by default.
+  project-history:
+    - >
+      The uutils organization undertook a Rust reimplementation of sed as part of its
+      broader effort to recreate foundational Unix utilities with cross-platform code.
+      Diomidis Spinellis is credited by the project as the principal architect of the
+      implementation.
+    - >
+      The first formal release described a broad command engine, in-place editing,
+      multiple-file operation, fuzzing, and initial GNU compatibility while explicitly
+      warning that it was not yet production-ready. Later work added GNU-specific
+      commands and refined the behavioral details on which real scripts depend.
+  related-projects:
+    - GNU sed is the principal compatibility reference.
+    - FreeBSD sed supplies another documented extension and behavior reference.
+    - uutils-coreutils is the best-known sibling project in the uutils family.
+  sources:
+    - https://github.com/uutils/sed
+    - https://github.com/uutils/sed/releases
+    - https://uutils.org/sed
+  summary:
+    - >
+      uutils sed is a Rust implementation of the POSIX stream editor with selected GNU,
+      FreeBSD, and project-specific extensions. It aims to make familiar scripted text
+      transformations fast and portable across operating systems.
+  timeline:
+    - 'Initial development: The project began implementing sed within the uutils ecosystem.'
+    - >
+      First formal release: Cross-platform binaries and the principal command engine
+      were published with an explicit pre-production warning.
+    - >
+      Later releases: GNU test-suite comparison, additional GNU commands, diagnostics,
+      and behavioral compatibility continued to improve.
+  usage:
+    - >
+      Users apply sed programs to files or standard input for substitutions, deletions,
+      selected printing, transliteration, in-place edits, and other line-oriented
+      transformations. The implementation supports every POSIX feature and documents
+      remaining GNU incompatibilities.
+    - >
+      Homebrew installs this package as uu-sed, making it possible to test or
+      deliberately invoke the Rust implementation alongside the system sed.
+related-packages:
+  - id: brew:gnu-sed
+    reason: >
+      Choose GNU sed when exact GNU behavior and its complete extension set are
+      required; choose uutils sed to evaluate a cross-platform Rust implementation while
+      retaining POSIX sed functionality.
+    rel: alternative
+    sources:
+      - https://github.com/uutils/sed#readme
+      - https://www.gnu.org/software/sed/manual/sed.html
+  - id: brew:sd
+    reason: >
+      Choose sd for straightforward find-and-replace with a deliberately simpler
+      interface; choose uutils sed when a full stream-editing language and POSIX sed
+      scripts are required.
+    rel: alternative
+    sources:
+      - https://github.com/chmln/sd#readme
+      - https://github.com/uutils/sed#readme
+tags:
+  - cli
+  - cross-platform
+  - rust
+  - sed
+  - stream-editor
+  - text-processing
+  - unix-utilities
+provenance:
+  category-sources:
+    - 'Official README: https://github.com/uutils/sed#readme'
+    - source_facts.description
+  display-name-sources:
+    - 'Official README: https://github.com/uutils/sed#readme'
+    - 'Official uutils project page: https://uutils.org/sed'
+  docs-sources:
+    - >
+      The official uutils page identifies the project and maturity; the official README
+      documents usage, extensions, compatibility, and limitations.
+  history-sources:
+    - https://github.com/uutils/sed
+    - https://github.com/uutils/sed/releases
+    - https://uutils.org/sed
+  repo-sources:
+    - >
+      source_facts.repo is already populated; per the task rule, the repository was not
+      re-determined.
+  tags-sources:
+    - https://github.com/uutils/sed#readme
+    - https://uutils.org/sed
+    - source_facts.description
+category-confidence: high
+category-path:
+  - developer-tools
+  - text-processing
+display-name-confidence: high
+docs-confidence: high
+history-confidence: medium
+repo-confidence: high
+tags-confidence: high
