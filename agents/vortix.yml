@@ -5,8 +5,21 @@ docs:
   - https://github.com/Harry-kp/vortix/blob/main/docs/configuration.md
   - https://github.com/Harry-kp/vortix/blob/main/docs/troubleshooting.md
   - https://github.com/Harry-kp/vortix/blob/main/docs/usage.md
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  linux:
+    - $XDG_CONFIG_HOME/vortix/config.toml
+    - $XDG_CONFIG_HOME/vortix/settings.toml
+    - ~/.config/vortix/config.toml
+    - ~/.config/vortix/settings.toml
+  macos:
+    - ~/.config/vortix/config.toml
+    - ~/.config/vortix/settings.toml
+credentials-file-location:
+  linux:
+    - $XDG_CONFIG_HOME/vortix/auth/
+    - ~/.config/vortix/auth/
+  macos:
+    - ~/.config/vortix/auth/
 history:
   adoption-history:
     - >
@@ -51,6 +64,24 @@ history:
       The tool is suited to local terminals, SSH sessions, scripts consuming JSON
       output, and systems where native VPN tools are preferred over a provider-specific
       desktop client.
+related-packages:
+  - id: brew:wireguard-tools
+    reason: >
+      Install WireGuard Tools when using Vortix with WireGuard because Vortix directly
+      orchestrates its `wg` and `wg-quick` commands rather than implementing the
+      protocol itself.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/Harry-kp/vortix#quick-start
+      - https://www.wireguard.com/repositories/
+  - id: brew:openvpn
+    reason: >
+      Install OpenVPN when importing `.ovpn` profiles because Vortix launches the system
+      OpenVPN implementation as its protocol backend.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/Harry-kp/vortix#quick-start
+      - https://openvpn.net/community/
 tags:
   - cli
   - leak-detection
