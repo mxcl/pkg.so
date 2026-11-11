@@ -2,6 +2,462 @@
   "content": [
     {
       "artwork": {
+        "alt": "Layered dependency manifests flow through a comparison instrument into a signed provenance graph and organized archive.",
+        "attribution": "Generated with OpenAI image generation for pkg.so",
+        "boxColors": {
+          "backgroundEnd": "#064D5A",
+          "backgroundStart": "#061B36",
+          "foreground": "#F2FFFF"
+        },
+        "license": "Original generated artwork",
+        "path": "feed/assets/sbom-evidence-chain-2026-11-11.png"
+      },
+      "batchID": "20261111T124955Z-7f8db258",
+      "body": "## The inventory is only the beginning\n\nA software bill of materials began as a straightforward idea: record the components inside a software product in a machine-readable form. The NTIA minimum-elements work gave that idea a practical baseline, including component names, versions, identifiers, dependency relationships, authorship, and timestamps. SPDX and CycloneDX made automation possible. More recent CISA guidance sharpens an important operational point: each software version or update should have an associated SBOM, and corrected information should produce a revised one.\n\nThat turns an SBOM from a one-time receipt into a timeline. A file generated during one release is useful, but a sequence of inventories is far more valuable. It can show which dependency arrived, which identifier disappeared, whether coverage improved, and whether a newly reported vulnerability could apply to a deployed build. The OpenSSF has also documented why mere existence is not enough: SBOM quality varies, and missing dependency relationships, versions, identifiers, licenses, supplier data, or integrity information can weaken downstream decisions.\n\n## Make changes reviewable\n\n`sbom-tools` sits after generation. It reads CycloneDX and SPDX documents into a common model, then exposes semantic comparison, quality checks, compliance profiles, vulnerability context, VEX handling, and reports for terminals, HTML, JSON, Markdown, and SARIF. That makes it useful at the review boundary, where a team needs to understand a candidate build rather than simply archive another large JSON document.\n\nA modest pipeline can start with three explicit steps:\n\n- Generate an SBOM from the build, using a build-native plugin or a tool such as Syft, Trivy, or cdxgen.\n- Run quality and compliance checks, then compare the candidate SBOM with the last accepted release. Review additions, removals, identifier changes, and policy failures.\n- Preserve the accepted document and its relationship to the exact build output, rather than leaving it as an anonymous CI artifact.\n\nThe first step matters because generation method affects fidelity. OpenSSF guidance notes that build-integrated generation can see dependency resolution more accurately, while a separate scanner may be easier to operate across multiple ecosystems. The second step makes that imperfect input inspectable. `sbom-tools` runs locally without telemetry by default, while optional vulnerability enrichment can consult OSV or CISA KEV. Its exit behavior and SARIF output let teams place gates where they are useful without pretending every warning deserves the same response.\n\n## Bind evidence to the build\n\nA well-reviewed SBOM can still lose meaning if nobody can prove which artifact it describes. This is where `chainloop-cli` complements the local analysis. Chainloop's documented workflow records materials such as container images, binaries, and SBOMs during CI, addresses content by digest, and wraps the resulting evidence in signed attestations. The control plane and content-addressable storage make those records searchable after a transient CI workspace has vanished.\n\nThe distinction is useful: `sbom-tools` answers questions about the document, while Chainloop answers questions about custody and relationships. In a release pipeline, the same digest can connect an image, its SBOM, its provenance, and a later deployment record. That graph is more useful during incident response than a folder full of files named after jobs. It lets an operator ask which released artifact carried a component and then follow the evidence back to the build that recorded it.\n\nThis approach also matches the broader history of SBOM practice. The NTIA described SBOMs as a foundational data layer rather than a complete security solution. CISA's current minimum-elements guidance emphasizes frequency, comprehensive dependency coverage, explicit known unknowns, prompt delivery, and correction. Attestation and durable storage do not replace those properties; they preserve the context needed to judge them later.\n\n## Know what the tools cannot decide\n\nNeither tool turns an inventory into a security verdict. A quality score says that expected fields and relationships are present, not that every component is safe or even identified correctly. Vulnerability results can be stale, identifiers can be ambiguous, and VEX claims need their own trust policy. CISA's SBOM-consumption guidance warns that vulnerability lists become outdated quickly; ongoing correlation and applicability information are more useful than freezing a CVE snapshot into the inventory.\n\nChainloop adds another system to operate. Teams need identity, signing, retention, access-control, and control-plane decisions. A cryptographically signed mistake remains a mistake, and a complete evidence graph can still reflect a weak generation process. Small teams should resist building an elaborate compliance theater before they can reliably generate one representative SBOM per artifact.\n\n## Start with one release path\n\nChoose a service with repeatable builds and an existing SBOM generator. Keep one accepted release as the baseline. Use `sbom-tools` to document what a quality failure means, which changes require review, and when enrichment is allowed to reach external services. Then record the SBOM and artifact digest through Chainloop, and rehearse a concrete query: find every deployed build containing a named component.\n\nThat exercise exposes missing identifiers, broken handoffs, and retention gaps quickly. Once the loop works, expand it to more repositories and formats. The durable outcome is not simply an SBOM file. It is a reviewable sequence of inventories, connected to the artifacts they describe and still understandable when the next vulnerability turns yesterday's build metadata into today's operational evidence.",
+      "deck": "Generate the inventory, then make every change reviewable and bind the result to the build that produced it.",
+      "id": "editorial:2026-11-11:sbom-evidence-over-time",
+      "package": {
+        "agentSummary": "sbom-tools compares CycloneDX and SPDX inventories, measures quality and compliance, adds vulnerability context, and produces local reports suitable for CI review.",
+        "assessment": {
+          "alternatives": [
+            "bomctl",
+            "NTIA Conformance Checker",
+            "SBOM Scorecard"
+          ],
+          "audiences": [
+            "Release engineers maintaining software supply-chain evidence",
+            "Application security teams consuming SBOMs",
+            "Developers reviewing dependency changes in CI"
+          ],
+          "caveats": [
+            "Quality scores measure document properties, not whether the software itself is secure",
+            "Vulnerability enrichment requires network access and sufficiently precise component identifiers",
+            "Fuzzy component matching and policy thresholds still require human review"
+          ],
+          "complements": [
+            "Syft, Trivy, cdxgen, or build-native SBOM generators",
+            "Chainloop or another attestation and evidence store"
+          ],
+          "prerequisites": [
+            "A CycloneDX or SPDX SBOM generated for the artifact under review",
+            "Stable artifact identifiers and build baselines for meaningful comparisons"
+          ],
+          "useCases": [
+            "Semantically comparing SBOMs between builds",
+            "Checking SBOM quality and policy conformance",
+            "Producing SARIF, HTML, JSON, or terminal reports",
+            "Correlating inventories with OSV, KEV, and VEX information"
+          ]
+        },
+        "category": "security",
+        "discovery": {
+          "admittedAt": "2026-11-07",
+          "analytics": {
+            "30": {
+              "count": 21,
+              "endDate": "2026-11-11",
+              "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+              "startDate": "2026-10-12"
+            },
+            "365": {
+              "count": 21,
+              "endDate": "2026-11-11",
+              "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
+              "startDate": "2025-11-11"
+            },
+            "90": {
+              "count": 21,
+              "endDate": "2026-11-11",
+              "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
+              "startDate": "2026-08-13"
+            }
+          },
+          "firstObservedAt": "2026-11-07",
+          "lastVerifiedAt": null,
+          "recentlyDiscovered": true,
+          "status": "official",
+          "trend": null
+        },
+        "displayName": "sbom-tools",
+        "docs": "https://github.com/sbom-tool/sbom-tools/blob/main/README.md#documentation",
+        "homepage": "https://sbom.tools",
+        "id": "brew:sbom-tools",
+        "installURL": "pkgmgrmgr://install?package=brew%3Asbom-tools",
+        "lastUpdatedAt": "2026-11-11T04:32:37Z",
+        "manager": "homebrew",
+        "repository": "https://github.com/sbom-tool/sbom-tools",
+        "researchedAt": "2026-11-11T12:49:55Z",
+        "sources": [
+          {
+            "kind": "primary",
+            "title": "sbom-tools documentation",
+            "url": "https://sbom.tools/"
+          },
+          {
+            "kind": "primary",
+            "title": "sbom-tools frequently asked questions",
+            "url": "https://sbom.tools/faq"
+          },
+          {
+            "kind": "independent",
+            "title": "OpenSSF: How to Make High-Quality SBOMs",
+            "url": "https://openssf.org/blog/2023/03/02/how-to-make-high-quality-sboms/"
+          }
+        ],
+        "upstreamSummary": "SBOM multi-tool: diff, quality, compliance, vulnerability tracking, VEXes, etc.",
+        "version": "0.4.0"
+      },
+      "primaryPackageID": "brew:sbom-tools",
+      "publishedAt": "2026-11-11T12:49:55Z",
+      "relatedPackages": [
+        {
+          "agentSummary": "sbom-tools compares CycloneDX and SPDX inventories, measures quality and compliance, adds vulnerability context, and produces local reports suitable for CI review.",
+          "assessment": {
+            "alternatives": [
+              "bomctl",
+              "NTIA Conformance Checker",
+              "SBOM Scorecard"
+            ],
+            "audiences": [
+              "Release engineers maintaining software supply-chain evidence",
+              "Application security teams consuming SBOMs",
+              "Developers reviewing dependency changes in CI"
+            ],
+            "caveats": [
+              "Quality scores measure document properties, not whether the software itself is secure",
+              "Vulnerability enrichment requires network access and sufficiently precise component identifiers",
+              "Fuzzy component matching and policy thresholds still require human review"
+            ],
+            "complements": [
+              "Syft, Trivy, cdxgen, or build-native SBOM generators",
+              "Chainloop or another attestation and evidence store"
+            ],
+            "prerequisites": [
+              "A CycloneDX or SPDX SBOM generated for the artifact under review",
+              "Stable artifact identifiers and build baselines for meaningful comparisons"
+            ],
+            "useCases": [
+              "Semantically comparing SBOMs between builds",
+              "Checking SBOM quality and policy conformance",
+              "Producing SARIF, HTML, JSON, or terminal reports",
+              "Correlating inventories with OSV, KEV, and VEX information"
+            ]
+          },
+          "category": "security",
+          "discovery": {
+            "admittedAt": "2026-11-07",
+            "analytics": {
+              "30": {
+                "count": 21,
+                "endDate": "2026-11-11",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+                "startDate": "2026-10-12"
+              },
+              "365": {
+                "count": 21,
+                "endDate": "2026-11-11",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
+                "startDate": "2025-11-11"
+              },
+              "90": {
+                "count": 21,
+                "endDate": "2026-11-11",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
+                "startDate": "2026-08-13"
+              }
+            },
+            "firstObservedAt": "2026-11-07",
+            "lastVerifiedAt": null,
+            "recentlyDiscovered": true,
+            "status": "official",
+            "trend": null
+          },
+          "displayName": "sbom-tools",
+          "docs": "https://github.com/sbom-tool/sbom-tools/blob/main/README.md#documentation",
+          "homepage": "https://sbom.tools",
+          "id": "brew:sbom-tools",
+          "installURL": "pkgmgrmgr://install?package=brew%3Asbom-tools",
+          "lastUpdatedAt": "2026-11-11T04:32:37Z",
+          "manager": "homebrew",
+          "repository": "https://github.com/sbom-tool/sbom-tools",
+          "researchedAt": "2026-11-11T12:49:55Z",
+          "sources": [
+            {
+              "kind": "primary",
+              "title": "sbom-tools documentation",
+              "url": "https://sbom.tools/"
+            },
+            {
+              "kind": "primary",
+              "title": "sbom-tools frequently asked questions",
+              "url": "https://sbom.tools/faq"
+            },
+            {
+              "kind": "independent",
+              "title": "OpenSSF: How to Make High-Quality SBOMs",
+              "url": "https://openssf.org/blog/2023/03/02/how-to-make-high-quality-sboms/"
+            }
+          ],
+          "upstreamSummary": "SBOM multi-tool: diff, quality, compliance, vulnerability tracking, VEXes, etc.",
+          "version": "0.4.0"
+        },
+        {
+          "agentSummary": "Chainloop CLI records build artifacts and SBOMs as signed attestations, linking content by digest so teams can trace evidence through delivery workflows.",
+          "assessment": {
+            "alternatives": [
+              "in-toto and Sigstore-based custom pipelines",
+              "GUAC",
+              "An artifact registry with provenance support"
+            ],
+            "audiences": [
+              "Platform teams standardizing software supply-chain evidence",
+              "Release engineers connecting CI artifacts to deployments",
+              "Security teams that need centrally queryable attestations"
+            ],
+            "caveats": [
+              "A control plane introduces operational and governance overhead",
+              "Attestation proves what was recorded and signed, not that the underlying artifact is vulnerability-free",
+              "Useful traceability depends on disciplined workflow and digest capture"
+            ],
+            "complements": [
+              "sbom-tools for local validation and semantic comparison",
+              "An SBOM generator",
+              "A signing and identity strategy"
+            ],
+            "prerequisites": [
+              "A Chainloop control plane and configured workflow",
+              "CI access to the Chainloop CLI and required credentials"
+            ],
+            "useCases": [
+              "Attesting SBOMs, images, and binaries during CI",
+              "Storing evidence by content digest",
+              "Tracing build outputs across release and deployment stages"
+            ]
+          },
+          "category": "security",
+          "discovery": {
+            "admittedAt": "2026-10-17",
+            "analytics": {
+              "30": {
+                "count": 116,
+                "endDate": "2026-11-11",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+                "startDate": "2026-10-12"
+              },
+              "365": {
+                "count": 1332,
+                "endDate": "2026-11-11",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
+                "startDate": "2025-11-11"
+              },
+              "90": {
+                "count": 303,
+                "endDate": "2026-11-11",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
+                "startDate": "2026-08-13"
+              }
+            },
+            "firstObservedAt": "2026-10-17",
+            "lastVerifiedAt": null,
+            "recentlyDiscovered": false,
+            "status": "official",
+            "trend": {
+              "endDate": "2026-11-11",
+              "growthPercent": 24.1,
+              "installs30d": 116,
+              "previousMonthlyRate": 93.5,
+              "score": 0.895935,
+              "sources": [
+                "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+                "https://formulae.brew.sh/api/analytics/install-on-request/90d.json"
+              ],
+              "startDate": "2026-08-13"
+            }
+          },
+          "displayName": "chainloop-cli",
+          "docs": "https://docs.chainloop.dev/",
+          "homepage": "https://docs.chainloop.dev",
+          "id": "brew:chainloop-cli",
+          "installURL": "pkgmgrmgr://install?package=brew%3Achainloop-cli",
+          "lastUpdatedAt": "2026-11-11T10:06:56Z",
+          "manager": "homebrew",
+          "repository": "https://github.com/chainloop-dev/chainloop",
+          "researchedAt": "2026-11-11T12:49:55Z",
+          "sources": [
+            {
+              "kind": "primary",
+              "title": "Chainloop SBOM traceability",
+              "url": "https://chainloop.dev/solutions/sbom-traceability/"
+            },
+            {
+              "kind": "primary",
+              "title": "Chainloop documentation",
+              "url": "https://docs.chainloop.dev/"
+            },
+            {
+              "kind": "primary",
+              "title": "Chainloop: From prompt to production",
+              "url": "https://chainloop.dev/blog/from-prompt-to-production/"
+            }
+          ],
+          "upstreamSummary": "CLI for interacting with Chainloop",
+          "version": "1.134.0"
+        }
+      ],
+      "selection": {
+        "rationale": "underexposed",
+        "underexposedReason": "This specialized bridge between SBOM generation and ongoing comparison, quality review, and VEX-aware operations receives little general tooling coverage."
+      },
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "sbom-tools documentation",
+          "url": "https://sbom.tools/"
+        },
+        {
+          "kind": "primary",
+          "title": "Chainloop SBOM traceability",
+          "url": "https://chainloop.dev/solutions/sbom-traceability/"
+        },
+        {
+          "kind": "independent",
+          "title": "CISA Minimum Elements for an SBOM",
+          "url": "https://www.cisa.gov/sites/default/files/2025-08/2025_CISA_SBOM_Minimum_Elements.pdf"
+        },
+        {
+          "kind": "independent",
+          "title": "NTIA: The Minimum Elements for an SBOM",
+          "url": "https://www.ntia.gov/files/ntia/publications/sbom_minimum_elements_report.pdf"
+        },
+        {
+          "kind": "independent",
+          "title": "OpenSSF: How to Make High-Quality SBOMs",
+          "url": "https://openssf.org/blog/2023/03/02/how-to-make-high-quality-sboms/"
+        },
+        {
+          "kind": "independent",
+          "title": "OpenSSF SBOM Everywhere getting started guide",
+          "url": "https://sbom-catalog.openssf.org/getting-started"
+        },
+        {
+          "kind": "independent",
+          "title": "CISA Recommended Practices for SBOM Consumption",
+          "url": "https://www.cisa.gov/sites/default/files/2024-08/SECURING_THE_SOFTWARE_SUPPLY_CHAIN_RECOMMENDED_PRACTICES_FOR_SOFTWARE_BILL_OF_MATERIALS_CONSUMPTION-508.pdf"
+        }
+      ],
+      "title": "An SBOM Is a Timeline, Not a Receipt",
+      "type": "editorial"
+    },
+    {
+      "batchID": "20261111T124955Z-dbe29ce0",
+      "id": "recently-updated:toys:20261111T124955Z-f220bb45",
+      "packages": [
+        {
+          "agentSummary": "Desktop pet that reacts to AI coding agents",
+          "category": "toys",
+          "displayName": "Clawd on Desk",
+          "homepage": "https://github.com/rullerzhou-afk/clawd-on-desk",
+          "id": "brew:cask:clawd-on-desk",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Aclawd-on-desk",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Generates ASCII tractor art",
+          "category": "toys",
+          "displayName": "tractorgen",
+          "homepage": "https://vergenet.net/~conrad/software/tractorgen/",
+          "id": "brew:tractorgen",
+          "installURL": "pkgmgrmgr://install?package=brew%3Atractorgen",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Aquarium animation in ASCII art",
+          "category": "toys",
+          "displayName": "asciiquarium",
+          "homepage": "https://robobunny.com/projects/asciiquarium/html/",
+          "id": "brew:asciiquarium",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aasciiquarium",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Console Matrix",
+          "category": "toys",
+          "displayName": "cmatrix",
+          "homepage": "https://github.com/abishekvashok/cmatrix/",
+          "id": "brew:cmatrix",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acmatrix",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Apjanke's fork of the classic cowsay project",
+          "category": "toys",
+          "displayName": "cowsay",
+          "homepage": "https://cowsay.diamonds",
+          "id": "brew:cowsay",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acowsay",
+          "manager": "homebrew"
+        }
+      ],
+      "publishedAt": "2026-11-11T12:49:55Z",
+      "title": "Recently Updated in Toys",
+      "type": "recentlyUpdated"
+    },
+    {
+      "batchID": "20261111T124955Z-dbe29ce0",
+      "id": "for-you:system:20261111T124955Z-f220bb45",
+      "packages": [
+        {
+          "agentSummary": "Like which(1) unix command. Find the first instance of an executable in the PATH.",
+          "category": "system",
+          "displayName": "which",
+          "homepage": "https://github.com/npm/node-which#readme",
+          "id": "npm:which",
+          "installURL": "pkgmgrmgr://install?package=npm%3Awhich",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "A deep deletion module for node (like `rm -rf`)",
+          "category": "system",
+          "displayName": "rimraf",
+          "homepage": "https://github.com/isaacs/rimraf#readme",
+          "id": "npm:rimraf",
+          "installURL": "pkgmgrmgr://install?package=npm%3Arimraf",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Recursively mkdir, like `mkdir -p`",
+          "category": "system",
+          "displayName": "mkdirp",
+          "homepage": "https://github.com/isaacs/node-mkdirp#readme",
+          "id": "npm:mkdirp",
+          "installURL": "pkgmgrmgr://install?package=npm%3Amkdirp",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Check if the process is running inside a Docker container",
+          "category": "system",
+          "displayName": "is-docker",
+          "homepage": "https://github.com/sindresorhus/is-docker#readme",
+          "id": "npm:is-docker",
+          "installURL": "pkgmgrmgr://install?package=npm%3Ais-docker",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Check if the process is running inside a container (Docker/Podman)",
+          "category": "system",
+          "displayName": "is-inside-container",
+          "homepage": "https://github.com/sindresorhus/is-inside-container#readme",
+          "id": "npm:is-inside-container",
+          "installURL": "pkgmgrmgr://install?package=npm%3Ais-inside-container",
+          "manager": "npm"
+        }
+      ],
+      "publishedAt": "2026-11-11T12:49:55Z",
+      "title": "For You in System",
+      "type": "personalizedRecommendations"
+    },
+    {
+      "artwork": {
         "alt": "A luminous desktop display links layered interactive scenes on one side with a calm gallery of cinematic landscapes on the other.",
         "attribution": "Generated with OpenAI image generation for Package Manager Manager.",
         "boxColors": {
@@ -327,174 +783,57 @@
     },
     {
       "batchID": "20261108T081534Z-94beb9d5",
-      "id": "for-you:cloud-infrastructure:20261108T081534Z-f220bb45",
+      "id": "recently-updated:science:20261111T124955Z-f220bb45",
       "packages": [
         {
-          "agentSummary": "Fun, full-featured, fully-local simulator for Cloudflare Workers",
-          "category": "cloud-infrastructure",
-          "displayName": "miniflare",
-          "homepage": "https://github.com/cloudflare/workers-sdk/tree/main/packages/miniflare#readme",
-          "id": "npm:miniflare",
-          "installURL": "pkgmgrmgr://install?package=npm%3Aminiflare",
-          "manager": "npm"
-        },
-        {
-          "agentSummary": "Command-line interface for all things Cloudflare Workers",
-          "category": "cloud-infrastructure",
-          "displayName": "wrangler",
-          "homepage": "https://github.com/cloudflare/workers-sdk#readme",
-          "id": "npm:wrangler",
-          "installURL": "pkgmgrmgr://install?package=npm%3Awrangler",
-          "manager": "npm"
-        },
-        {
-          "agentSummary": "AWS CDK Toolkit CLI, the command line tool for CDK apps",
-          "category": "cloud-infrastructure",
-          "displayName": "aws-cdk",
-          "homepage": "https://github.com/aws/aws-cdk",
-          "id": "npm:aws-cdk",
-          "installURL": "pkgmgrmgr://install?package=npm%3Aaws-cdk",
-          "manager": "npm"
-        },
-        {
-          "agentSummary": "The command-line interface for Vercel",
-          "category": "cloud-infrastructure",
-          "displayName": "vercel",
-          "homepage": "https://vercel.com",
-          "id": "npm:vercel",
-          "installURL": "pkgmgrmgr://install?package=npm%3Avercel",
-          "manager": "npm"
-        },
-        {
-          "agentSummary": "Supabase CLI",
-          "category": "cloud-infrastructure",
-          "displayName": "supabase",
-          "homepage": "https://github.com/supabase/cli#readme",
-          "id": "npm:supabase",
-          "installURL": "pkgmgrmgr://install?package=npm%3Asupabase",
-          "manager": "npm"
-        }
-      ],
-      "publishedAt": "2026-11-08T08:15:34Z",
-      "title": "For You in Cloud Infrastructure",
-      "type": "personalizedRecommendations"
-    },
-    {
-      "batchID": "20261108T081534Z-94beb9d5",
-      "id": "new-packages:ai:20261108T081534Z-f220bb45",
-      "packages": [
-        {
-          "agentSummary": "Local OpenAI-compatible LLM router",
-          "category": "ai",
-          "displayName": "FreeLLMAPI",
-          "homepage": "https://freellmapi.co/",
-          "id": "brew:cask:freellmapi",
-          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Afreellmapi",
+          "agentSummary": "DNAnexus toolkit utilities and platform API bindings for Python",
+          "category": "science",
+          "displayName": "dxpy",
+          "homepage": "https://github.com/dnanexus/dx-toolkit",
+          "id": "brew:dxpy",
+          "installURL": "pkgmgrmgr://install?package=brew%3Adxpy",
           "manager": "homebrew"
         },
         {
-          "agentSummary": "Terminal-native local LLM orchestrator and proxy",
-          "category": "ai",
-          "displayName": "llamastash",
-          "homepage": "https://github.com/llamastash/llamastash",
-          "id": "brew:llamastash",
-          "installURL": "pkgmgrmgr://install?package=brew%3Allamastash",
+          "agentSummary": "High-performance theorem prover",
+          "category": "science",
+          "displayName": "z3",
+          "homepage": "https://github.com/Z3Prover/z3",
+          "id": "brew:z3",
+          "installURL": "pkgmgrmgr://install?package=brew%3Az3",
           "manager": "homebrew"
         },
         {
-          "agentSummary": "Supervisor for coding agents running in parallel Git worktrees",
-          "category": "ai",
-          "displayName": "Agent Orchestrator",
-          "homepage": "https://orchestrator.inc/",
-          "id": "brew:cask:agent-orchestrator",
-          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Aagent-orchestrator",
+          "agentSummary": "3D CAD software",
+          "category": "science",
+          "displayName": "Shapr3D",
+          "homepage": "https://www.shapr3d.com/",
+          "id": "brew:cask:shapr3d",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Ashapr3d",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Collect, organise, cite, and share research sources",
+          "category": "science",
+          "displayName": "Zotero",
+          "homepage": "https://www.zotero.org/",
+          "id": "brew:cask:zotero",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Azotero",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "HP-42S calculator simulator",
+          "category": "science",
+          "displayName": "Free42 Decimal",
+          "homepage": "https://thomasokken.com/free42/",
+          "id": "brew:cask:free42-decimal",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Afree42-decimal",
           "manager": "homebrew"
         }
       ],
       "publishedAt": "2026-11-08T08:15:34Z",
-      "title": "New Packages in Ai",
-      "type": "newPackages"
-    },
-    {
-      "batchID": "20261108T081534Z-94beb9d5",
-      "id": "for-you:games:20261108T081534Z-f220bb45",
-      "packages": [
-        {
-          "agentSummary": "Query for the status of any game server in Node.JS",
-          "category": "games",
-          "displayName": "gamedig",
-          "homepage": "https://github.com/gamedig/node-gamedig#readme",
-          "id": "npm:gamedig",
-          "installURL": "pkgmgrmgr://install?package=npm%3Agamedig",
-          "manager": "npm"
-        },
-        {
-          "agentSummary": "The Stockfish chess engine in Web Assembly (WASM)",
-          "category": "games",
-          "displayName": "stockfish",
-          "homepage": "https://github.com/nmrugg/stockfish.js#readme",
-          "id": "npm:stockfish",
-          "installURL": "pkgmgrmgr://install?package=npm%3Astockfish",
-          "manager": "npm"
-        },
-        {
-          "agentSummary": "Rom manager for AdvanceMAME/MESS",
-          "category": "games",
-          "displayName": "advancescan",
-          "homepage": "https://www.advancemame.it/scan-readme.html",
-          "id": "brew:advancescan",
-          "installURL": "pkgmgrmgr://install?package=brew%3Aadvancescan",
-          "manager": "homebrew"
-        },
-        {
-          "agentSummary": "Near-future Sci-Fi roguelike and tactical squad combat game",
-          "category": "games",
-          "displayName": "allureofthestars",
-          "homepage": "https://allureofthestars.com/",
-          "id": "brew:allureofthestars",
-          "installURL": "pkgmgrmgr://install?package=brew%3Aallureofthestars",
-          "manager": "homebrew"
-        },
-        {
-          "agentSummary": "Dungeon exploration game",
-          "category": "games",
-          "displayName": "angband",
-          "homepage": "https://rephial.org/",
-          "id": "brew:angband",
-          "installURL": "pkgmgrmgr://install?package=brew%3Aangband",
-          "manager": "homebrew"
-        }
-      ],
-      "publishedAt": "2026-11-08T08:15:34Z",
-      "title": "For You in Games",
-      "type": "personalizedRecommendations"
-    },
-    {
-      "batchID": "20261108T081534Z-94beb9d5",
-      "id": "new-packages:networking:20261108T081534Z-f220bb45",
-      "packages": [
-        {
-          "agentSummary": "Tunnel for sharing local web services",
-          "category": "networking",
-          "displayName": "Expose",
-          "homepage": "https://expose.dev/",
-          "id": "brew:cask:expose",
-          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Aexpose",
-          "manager": "homebrew"
-        },
-        {
-          "agentSummary": "Securely connects across any network with one identity-based platform",
-          "category": "networking",
-          "displayName": "netbird",
-          "homepage": "https://netbird.io",
-          "id": "brew:netbird",
-          "installURL": "pkgmgrmgr://install?package=brew%3Anetbird",
-          "manager": "homebrew"
-        }
-      ],
-      "publishedAt": "2026-11-08T08:15:34Z",
-      "title": "New Packages in Networking",
-      "type": "newPackages"
+      "title": "Recently Updated in Science",
+      "type": "recentlyUpdated"
     },
     {
       "artwork": {
@@ -932,57 +1271,30 @@
     },
     {
       "batchID": "20261104T122837Z-b13a6a5f",
-      "id": "for-you:science:20261108T081534Z-f220bb45",
+      "id": "new-packages:system:20261111T124955Z-f220bb45",
       "packages": [
         {
-          "agentSummary": "Miller Rabin algorithm for primality test",
-          "category": "science",
-          "displayName": "miller-rabin",
-          "homepage": "https://github.com/indutny/miller-rabin",
-          "id": "npm:miller-rabin",
-          "installURL": "pkgmgrmgr://install?package=npm%3Amiller-rabin",
-          "manager": "npm"
+          "agentSummary": "System monitor tool",
+          "category": "system",
+          "displayName": "ftop",
+          "homepage": "https://github.com/Nongfsq/ftop",
+          "id": "brew:cask:ftop",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Aftop",
+          "manager": "homebrew"
         },
         {
-          "agentSummary": "Math.js is an extensive math library for JavaScript and Node.js. It features a flexible expression parser with support for symbolic computation, comes with a large set of built-in functions and constants, and offers an integrated solution to work with dif",
-          "category": "science",
-          "displayName": "mathjs",
-          "homepage": "https://mathjs.org",
-          "id": "npm:mathjs",
-          "installURL": "pkgmgrmgr://install?package=npm%3Amathjs",
-          "manager": "npm"
-        },
-        {
-          "agentSummary": "Simple and Performant Language detection library (pure JS and zero dependencies)",
-          "category": "science",
-          "displayName": "tinyld",
-          "homepage": null,
-          "id": "npm:tinyld",
-          "installURL": "pkgmgrmgr://install?package=npm%3Atinyld",
-          "manager": "npm"
-        },
-        {
-          "agentSummary": "convert wkt to geojson",
-          "category": "science",
-          "displayName": "wellknown",
-          "homepage": "https://github.com/mapbox/wellknown#readme",
-          "id": "npm:wellknown",
-          "installURL": "pkgmgrmgr://install?package=npm%3Awellknown",
-          "manager": "npm"
-        },
-        {
-          "agentSummary": "Porter Stemmer algorithm",
-          "category": "science",
-          "displayName": "stemmer",
-          "homepage": "https://words.github.io/stemmer/",
-          "id": "npm:stemmer",
-          "installURL": "pkgmgrmgr://install?package=npm%3Astemmer",
-          "manager": "npm"
+          "agentSummary": "List listening TCP and UDP ports",
+          "category": "system",
+          "displayName": "lsoff",
+          "homepage": "https://github.com/yutat23/lsoff",
+          "id": "brew:lsoff",
+          "installURL": "pkgmgrmgr://install?package=brew%3Alsoff",
+          "manager": "homebrew"
         }
       ],
       "publishedAt": "2026-11-04T12:28:37Z",
-      "title": "For You in Science",
-      "type": "personalizedRecommendations"
+      "title": "New Packages in System",
+      "type": "newPackages"
     },
     {
       "artwork": {
@@ -1416,111 +1728,93 @@
     },
     {
       "batchID": "20261101T062437Z-1f517f38",
-      "id": "recently-updated:networking:20261108T081534Z-f220bb45",
+      "id": "recently-updated:games:20261111T124955Z-f220bb45",
       "packages": [
         {
-          "agentSummary": "Proxy utility",
-          "category": "networking",
-          "displayName": "Karing",
-          "homepage": "https://karing.app/",
-          "id": "brew:cask:karing",
-          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Akaring",
+          "agentSummary": "Unofficial downloader for GOG.com games",
+          "category": "games",
+          "displayName": "lgogdownloader",
+          "homepage": "https://sites.google.com/site/gogdownloader/",
+          "id": "brew:lgogdownloader",
+          "installURL": "pkgmgrmgr://install?package=brew%3Algogdownloader",
           "manager": "homebrew"
         },
         {
-          "agentSummary": "Multi-platform web browser",
-          "category": "networking",
-          "displayName": "Microsoft Edge",
-          "homepage": "https://www.microsoft.com/en-us/edge?form=",
-          "id": "brew:cask:microsoft-edge",
-          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Amicrosoft-edge",
+          "agentSummary": "Third-party Remote Play client for PlayStation consoles",
+          "category": "games",
+          "displayName": "PXPlay",
+          "homepage": "https://streamingdv.github.io/pxplay/",
+          "id": "brew:cask:pxplay",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Apxplay",
           "manager": "homebrew"
         },
         {
-          "agentSummary": "Privacy-focused web browser",
-          "category": "networking",
-          "displayName": "Brave Origin Nightly",
-          "homepage": "https://brave.com/origin/#nightly",
-          "id": "brew:cask:brave-origin@nightly",
-          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Abrave-origin%40nightly",
+          "agentSummary": "Performance analysis software",
+          "category": "games",
+          "displayName": "Blitz",
+          "homepage": "https://blitz.gg/",
+          "id": "brew:cask:blitz-gg",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Ablitz-gg",
           "manager": "homebrew"
         },
         {
-          "agentSummary": "Web browser focusing on privacy",
-          "category": "networking",
-          "displayName": "Brave Nightly",
-          "homepage": "https://brave.com/download-nightly/",
-          "id": "brew:cask:brave-browser@nightly",
-          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Abrave-browser%40nightly",
+          "agentSummary": "World of Warcraft addon manager",
+          "category": "games",
+          "displayName": "WowUp with CurseForge",
+          "homepage": "https://wowup.io/",
+          "id": "brew:cask:wowup-cf",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Awowup-cf",
           "manager": "homebrew"
         },
         {
-          "agentSummary": "Fast and lightweight DNS proxy as ad-blocker for local network",
-          "category": "networking",
-          "displayName": "blocky",
-          "homepage": "https://0xerr0r.github.io/blocky/",
-          "id": "brew:blocky",
-          "installURL": "pkgmgrmgr://install?package=brew%3Ablocky",
+          "agentSummary": "World of Warcraft addon manager",
+          "category": "games",
+          "displayName": "WowUp",
+          "homepage": "https://wowup.io/",
+          "id": "brew:cask:wowup",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Awowup",
           "manager": "homebrew"
         }
       ],
       "publishedAt": "2026-11-01T06:24:37Z",
-      "title": "Recently Updated in Networking",
+      "title": "Recently Updated in Games",
       "type": "recentlyUpdated"
     },
     {
       "batchID": "20261101T062437Z-1f517f38",
-      "id": "for-you:productivity:20261108T081534Z-f220bb45",
+      "id": "new-packages:security:20261111T124955Z-f220bb45",
       "packages": [
         {
-          "agentSummary": "A live preview of your emails right in your browser.",
-          "category": "productivity",
-          "displayName": "react-email",
-          "homepage": null,
-          "id": "npm:react-email",
-          "installURL": "pkgmgrmgr://install?package=npm%3Areact-email",
-          "manager": "npm"
+          "agentSummary": "SBOM multi-tool: diff, quality, compliance, vulnerability tracking, VEXes, etc.",
+          "category": "security",
+          "displayName": "sbom-tools",
+          "homepage": "https://sbom.tools",
+          "id": "brew:sbom-tools",
+          "installURL": "pkgmgrmgr://install?package=brew%3Asbom-tools",
+          "manager": "homebrew"
         },
         {
-          "agentSummary": "Read and modify Office Add-in manifest files.",
-          "category": "productivity",
-          "displayName": "office-addin-manifest",
-          "homepage": "https://github.com/OfficeDev/Office-Addin-Scripts#readme",
-          "id": "npm:office-addin-manifest",
-          "installURL": "pkgmgrmgr://install?package=npm%3Aoffice-addin-manifest",
-          "manager": "npm"
+          "agentSummary": "Reverse engineering toolkit for PE, ELF, and Mach-O binaries",
+          "category": "security",
+          "displayName": "knife",
+          "homepage": "https://github.com/bl4ckr0ss3/knife",
+          "id": "brew:knife",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aknife",
+          "manager": "homebrew"
         },
         {
-          "agentSummary": "This package helps to transform resources to be used in a typesafe i18next project.",
-          "category": "productivity",
-          "displayName": "i18next-resources-for-ts",
-          "homepage": "https://github.com/i18next/i18next-resources-for-ts",
-          "id": "npm:i18next-resources-for-ts",
-          "installURL": "pkgmgrmgr://install?package=npm%3Ai18next-resources-for-ts",
-          "manager": "npm"
-        },
-        {
-          "agentSummary": "A unified, high-performance i18next CLI.",
-          "category": "productivity",
-          "displayName": "i18next-cli",
-          "homepage": "https://github.com/i18next/i18next-cli",
-          "id": "npm:i18next-cli",
-          "installURL": "pkgmgrmgr://install?package=npm%3Ai18next-cli",
-          "manager": "npm"
-        },
-        {
-          "agentSummary": "The Bump CLI is used to interact with your API documentation hosted on Bump.sh by using the APIs of developers.bump.sh",
-          "category": "productivity",
-          "displayName": "bump-cli",
-          "homepage": "https://bump.sh",
-          "id": "npm:bump-cli",
-          "installURL": "pkgmgrmgr://install?package=npm%3Abump-cli",
-          "manager": "npm"
+          "agentSummary": "Malware protection for npm, yarn, pnpm, pip, uv and other package managers",
+          "category": "security",
+          "displayName": "safe-chain",
+          "homepage": "https://github.com/AikidoSec/safe-chain",
+          "id": "brew:safe-chain",
+          "installURL": "pkgmgrmgr://install?package=brew%3Asafe-chain",
+          "manager": "homebrew"
         }
       ],
       "publishedAt": "2026-11-01T06:24:37Z",
-      "title": "For You in Productivity",
-      "type": "personalizedRecommendations"
+      "title": "New Packages in Security",
+      "type": "newPackages"
     },
     {
       "artwork": {
@@ -1952,110 +2246,164 @@
     },
     {
       "batchID": "20261028T110433Z-f79c05ad",
-      "id": "recently-updated:data:20261108T081534Z-f220bb45",
+      "id": "for-you:productivity:20261111T124955Z-f220bb45",
       "packages": [
         {
-          "agentSummary": "Lightweight, distributed relational database built on SQLite",
-          "category": "data",
-          "displayName": "rqlite",
-          "homepage": "https://www.rqlite.io/",
-          "id": "brew:rqlite",
-          "installURL": "pkgmgrmgr://install?package=brew%3Arqlite",
+          "agentSummary": "A live preview of your emails right in your browser.",
+          "category": "productivity",
+          "displayName": "react-email",
+          "homepage": null,
+          "id": "npm:react-email",
+          "installURL": "pkgmgrmgr://install?package=npm%3Areact-email",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Read and modify Office Add-in manifest files.",
+          "category": "productivity",
+          "displayName": "office-addin-manifest",
+          "homepage": "https://github.com/OfficeDev/Office-Addin-Scripts#readme",
+          "id": "npm:office-addin-manifest",
+          "installURL": "pkgmgrmgr://install?package=npm%3Aoffice-addin-manifest",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "This package helps to transform resources to be used in a typesafe i18next project.",
+          "category": "productivity",
+          "displayName": "i18next-resources-for-ts",
+          "homepage": "https://github.com/i18next/i18next-resources-for-ts",
+          "id": "npm:i18next-resources-for-ts",
+          "installURL": "pkgmgrmgr://install?package=npm%3Ai18next-resources-for-ts",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "A unified, high-performance i18next CLI.",
+          "category": "productivity",
+          "displayName": "i18next-cli",
+          "homepage": "https://github.com/i18next/i18next-cli",
+          "id": "npm:i18next-cli",
+          "installURL": "pkgmgrmgr://install?package=npm%3Ai18next-cli",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "The Bump CLI is used to interact with your API documentation hosted on Bump.sh by using the APIs of developers.bump.sh",
+          "category": "productivity",
+          "displayName": "bump-cli",
+          "homepage": "https://bump.sh",
+          "id": "npm:bump-cli",
+          "installURL": "pkgmgrmgr://install?package=npm%3Abump-cli",
+          "manager": "npm"
+        }
+      ],
+      "publishedAt": "2026-10-28T11:04:33Z",
+      "title": "For You in Productivity",
+      "type": "personalizedRecommendations"
+    },
+    {
+      "batchID": "20261028T110433Z-f79c05ad",
+      "id": "recently-updated:other:20261111T124955Z-f220bb45",
+      "packages": [
+        {
+          "agentSummary": "Command-line editing facilities similar to the tcsh shell",
+          "category": "other",
+          "displayName": "libtecla",
+          "homepage": "https://sites.astro.caltech.edu/~mcs/tecla/",
+          "id": "brew:libtecla",
+          "installURL": "pkgmgrmgr://install?package=brew%3Alibtecla",
           "manager": "homebrew"
         },
         {
-          "agentSummary": "High-performance cache-store",
-          "category": "data",
-          "displayName": "garnet",
-          "homepage": "https://microsoft.github.io/garnet/",
-          "id": "brew:garnet",
-          "installURL": "pkgmgrmgr://install?package=brew%3Agarnet",
+          "agentSummary": "ASN.1 structure parser library",
+          "category": "other",
+          "displayName": "libtasn1",
+          "homepage": "https://www.gnu.org/software/libtasn1/",
+          "id": "brew:libtasn1",
+          "installURL": "pkgmgrmgr://install?package=brew%3Alibtasn1",
           "manager": "homebrew"
         },
         {
-          "agentSummary": "Graph database",
-          "category": "data",
-          "displayName": "orientdb",
-          "homepage": "https://orientdb.dev",
-          "id": "brew:orientdb",
-          "installURL": "pkgmgrmgr://install?package=brew%3Aorientdb",
+          "agentSummary": "C library for manipulating POSIX tar files",
+          "category": "other",
+          "displayName": "libtar",
+          "homepage": "https://repo.or.cz/libtar.git",
+          "id": "brew:libtar",
+          "installURL": "pkgmgrmgr://install?package=brew%3Alibtar",
           "manager": "homebrew"
         },
         {
-          "agentSummary": "Python-based fake data generator",
-          "category": "data",
-          "displayName": "faker",
-          "homepage": "https://faker.readthedocs.io",
-          "id": "brew:faker",
-          "installURL": "pkgmgrmgr://install?package=brew%3Afaker",
+          "agentSummary": "Provides cross-platform access to statistics about the system",
+          "category": "other",
+          "displayName": "libstatgrab",
+          "homepage": "https://libstatgrab.org/",
+          "id": "brew:libstatgrab",
+          "installURL": "pkgmgrmgr://install?package=brew%3Alibstatgrab",
           "manager": "homebrew"
         },
         {
-          "agentSummary": "Cube.js command-line interface",
-          "category": "data",
-          "displayName": "cubejs-cli",
-          "homepage": "https://cube.dev/",
-          "id": "brew:cubejs-cli",
-          "installURL": "pkgmgrmgr://install?package=brew%3Acubejs-cli",
+          "agentSummary": "Dash - Reinventing Cryptocurrency",
+          "category": "other",
+          "displayName": "Dash Core",
+          "homepage": "https://www.dash.org/",
+          "id": "brew:cask:dash-dash",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Adash-dash",
           "manager": "homebrew"
         }
       ],
       "publishedAt": "2026-10-28T11:04:33Z",
-      "title": "Recently Updated in Data",
+      "title": "Recently Updated in Other",
       "type": "recentlyUpdated"
     },
     {
       "batchID": "20261028T110433Z-f79c05ad",
-      "id": "for-you:media:20261108T081534Z-f220bb45",
+      "id": "for-you:games:20261111T124955Z-f220bb45",
       "packages": [
         {
-          "agentSummary": "SVGO is a Node.js library and command-line application for optimizing vector images.",
-          "category": "media",
-          "displayName": "svgo",
-          "homepage": "https://svgo.dev",
-          "id": "npm:svgo",
-          "installURL": "pkgmgrmgr://install?package=npm%3Asvgo",
+          "agentSummary": "Query for the status of any game server in Node.JS",
+          "category": "games",
+          "displayName": "gamedig",
+          "homepage": "https://github.com/gamedig/node-gamedig#readme",
+          "id": "npm:gamedig",
+          "installURL": "pkgmgrmgr://install?package=npm%3Agamedig",
           "manager": "npm"
         },
         {
-          "agentSummary": "get dimensions of any image file",
-          "category": "media",
-          "displayName": "image-size",
-          "homepage": null,
-          "id": "npm:image-size",
-          "installURL": "pkgmgrmgr://install?package=npm%3Aimage-size",
+          "agentSummary": "The Stockfish chess engine in Web Assembly (WASM)",
+          "category": "games",
+          "displayName": "stockfish",
+          "homepage": "https://github.com/nmrugg/stockfish.js#readme",
+          "id": "npm:stockfish",
+          "installURL": "pkgmgrmgr://install?package=npm%3Astockfish",
           "manager": "npm"
         },
         {
-          "agentSummary": "Fast math typesetting for the web.",
-          "category": "media",
-          "displayName": "katex",
-          "homepage": "https://katex.org",
-          "id": "npm:katex",
-          "installURL": "pkgmgrmgr://install?package=npm%3Akatex",
-          "manager": "npm"
+          "agentSummary": "Rom manager for AdvanceMAME/MESS",
+          "category": "games",
+          "displayName": "advancescan",
+          "homepage": "https://www.advancemame.it/scan-readme.html",
+          "id": "brew:advancescan",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aadvancescan",
+          "manager": "homebrew"
         },
         {
-          "agentSummary": "QRCode / 2d Barcode api with both server side and client side support using canvas",
-          "category": "media",
-          "displayName": "qrcode",
-          "homepage": null,
-          "id": "npm:qrcode",
-          "installURL": "pkgmgrmgr://install?package=npm%3Aqrcode",
-          "manager": "npm"
+          "agentSummary": "Near-future Sci-Fi roguelike and tactical squad combat game",
+          "category": "games",
+          "displayName": "allureofthestars",
+          "homepage": "https://allureofthestars.com/",
+          "id": "brew:allureofthestars",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aallureofthestars",
+          "manager": "homebrew"
         },
         {
-          "agentSummary": "The smallest and fastest pixel-level image comparison library.",
-          "category": "media",
-          "displayName": "pixelmatch",
-          "homepage": "https://github.com/mapbox/pixelmatch#readme",
-          "id": "npm:pixelmatch",
-          "installURL": "pkgmgrmgr://install?package=npm%3Apixelmatch",
-          "manager": "npm"
+          "agentSummary": "Dungeon exploration game",
+          "category": "games",
+          "displayName": "angband",
+          "homepage": "https://rephial.org/",
+          "id": "brew:angband",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aangband",
+          "manager": "homebrew"
         }
       ],
       "publishedAt": "2026-10-28T11:04:33Z",
-      "title": "For You in Media",
+      "title": "For You in Games",
       "type": "personalizedRecommendations"
     },
     {
@@ -2518,30 +2866,111 @@
     },
     {
       "batchID": "20261025T102927Z-7b8f4d42",
-      "id": "new-packages:cloud-infrastructure:20261108T081534Z-f220bb45",
+      "id": "recently-updated:cloud-infrastructure:20261111T124955Z-f220bb45",
       "packages": [
         {
-          "agentSummary": "CLI tool to start VMs with libkrun",
+          "agentSummary": "Manage GitHub organizations at scale using an infrastructure as code approach",
           "category": "cloud-infrastructure",
-          "displayName": "krunkit",
-          "homepage": "https://github.com/libkrun/krunkit",
-          "id": "brew:krunkit",
-          "installURL": "pkgmgrmgr://install?package=brew%3Akrunkit",
+          "displayName": "otterdog",
+          "homepage": "https://otterdog.readthedocs.io/en/latest/",
+          "id": "brew:otterdog",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aotterdog",
           "manager": "homebrew"
         },
         {
-          "agentSummary": "Kubernetes deployment tool that manages and deploys Helm Charts",
+          "agentSummary": "Shell Tools for Qiniu Cloud",
           "category": "cloud-infrastructure",
-          "displayName": "nelm@1",
-          "homepage": "https://github.com/werf/nelm",
-          "id": "brew:nelm@1",
-          "installURL": "pkgmgrmgr://install?package=brew%3Anelm%401",
+          "displayName": "qshell",
+          "homepage": "https://github.com/qiniu/qshell",
+          "id": "brew:qshell",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aqshell",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Work with remote images registries",
+          "category": "cloud-infrastructure",
+          "displayName": "skopeo",
+          "homepage": "https://github.com/podman-container-tools/skopeo",
+          "id": "brew:skopeo",
+          "installURL": "pkgmgrmgr://install?package=brew%3Askopeo",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "App for monitoring server status with SSH terminal, SFTP, Container management",
+          "category": "cloud-infrastructure",
+          "displayName": "Server Box",
+          "homepage": "https://github.com/lollipopkit/flutter_server_box",
+          "id": "brew:cask:server-box",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Aserver-box",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Client for LazyCat hardware",
+          "category": "cloud-infrastructure",
+          "displayName": "LazyCat",
+          "homepage": "https://lazycat.cloud/",
+          "id": "brew:cask:lazycat",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Alazycat",
           "manager": "homebrew"
         }
       ],
       "publishedAt": "2026-10-25T10:29:27Z",
-      "title": "New Packages in Cloud Infrastructure",
-      "type": "newPackages"
+      "title": "Recently Updated in Cloud Infrastructure",
+      "type": "recentlyUpdated"
+    },
+    {
+      "batchID": "20261025T102927Z-7b8f4d42",
+      "id": "for-you:toys:20261111T124955Z-f220bb45",
+      "packages": [
+        {
+          "agentSummary": "Returns from a pool of 15m human-readable IDs",
+          "category": "toys",
+          "displayName": "human-id",
+          "homepage": "https://github.com/RienNeVaPlus/human-id#readme",
+          "id": "npm:human-id",
+          "installURL": "pkgmgrmgr://install?package=npm%3Ahuman-id",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Creates ASCII Art from text. A full implementation of the FIGfont spec.",
+          "category": "toys",
+          "displayName": "figlet",
+          "homepage": "https://github.com/patorjk/figlet.js#readme",
+          "id": "npm:figlet",
+          "installURL": "pkgmgrmgr://install?package=npm%3Afiglet",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Tell Yeoman what to say",
+          "category": "toys",
+          "displayName": "yosay",
+          "homepage": "https://github.com/yeoman/yosay#readme",
+          "id": "npm:yosay",
+          "installURL": "pkgmgrmgr://install?package=npm%3Ayosay",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Generates lorem ipsum placeholder text for Node.js, Deno, browsers, and React Native. Developed with Bun.",
+          "category": "toys",
+          "displayName": "lorem-ipsum",
+          "homepage": null,
+          "id": "npm:lorem-ipsum",
+          "installURL": "pkgmgrmgr://install?package=npm%3Alorem-ipsum",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "The Yeoman character in your CLI. Like wat.",
+          "category": "toys",
+          "displayName": "yeoman-character",
+          "homepage": "https://github.com/yeoman/yeoman-character#readme",
+          "id": "npm:yeoman-character",
+          "installURL": "pkgmgrmgr://install?package=npm%3Ayeoman-character",
+          "manager": "npm"
+        }
+      ],
+      "publishedAt": "2026-10-25T10:29:27Z",
+      "title": "For You in Toys",
+      "type": "personalizedRecommendations"
     },
     {
       "artwork": {
@@ -3007,57 +3436,57 @@
     },
     {
       "batchID": "20261022T070248Z-d7a3111f",
-      "id": "for-you:toys:20261108T081534Z-f220bb45",
+      "id": "recently-updated:productivity:20261111T124955Z-f220bb45",
       "packages": [
         {
-          "agentSummary": "Returns from a pool of 15m human-readable IDs",
-          "category": "toys",
-          "displayName": "human-id",
-          "homepage": "https://github.com/RienNeVaPlus/human-id#readme",
-          "id": "npm:human-id",
-          "installURL": "pkgmgrmgr://install?package=npm%3Ahuman-id",
-          "manager": "npm"
+          "agentSummary": "Resumes as code in YAML",
+          "category": "productivity",
+          "displayName": "yamlresume",
+          "homepage": "https://github.com/yamlresume/yamlresume",
+          "id": "brew:yamlresume",
+          "installURL": "pkgmgrmgr://install?package=brew%3Ayamlresume",
+          "manager": "homebrew"
         },
         {
-          "agentSummary": "Creates ASCII Art from text. A full implementation of the FIGfont spec.",
-          "category": "toys",
-          "displayName": "figlet",
-          "homepage": "https://github.com/patorjk/figlet.js#readme",
-          "id": "npm:figlet",
-          "installURL": "pkgmgrmgr://install?package=npm%3Afiglet",
-          "manager": "npm"
+          "agentSummary": "Free messaging and calling application",
+          "category": "productivity",
+          "displayName": "WeChat for Mac",
+          "homepage": "https://mac.weixin.qq.com/",
+          "id": "brew:cask:wechat",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Awechat",
+          "manager": "homebrew"
         },
         {
-          "agentSummary": "Tell Yeoman what to say",
-          "category": "toys",
-          "displayName": "yosay",
-          "homepage": "https://github.com/yeoman/yosay#readme",
-          "id": "npm:yosay",
-          "installURL": "pkgmgrmgr://install?package=npm%3Ayosay",
-          "manager": "npm"
+          "agentSummary": "Instant fuzzy finder for files including system and hidden files",
+          "category": "productivity",
+          "displayName": "Cling",
+          "homepage": "https://lowtechguys.com/cling",
+          "id": "brew:cask:thelowtechguys-cling",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Athelowtechguys-cling",
+          "manager": "homebrew"
         },
         {
-          "agentSummary": "Generates lorem ipsum placeholder text for Node.js, Deno, browsers, and React Native. Developed with Bun.",
-          "category": "toys",
-          "displayName": "lorem-ipsum",
-          "homepage": null,
-          "id": "npm:lorem-ipsum",
-          "installURL": "pkgmgrmgr://install?package=npm%3Alorem-ipsum",
-          "manager": "npm"
+          "agentSummary": "Save articles to read, highlight key content, and organise notes for review",
+          "category": "productivity",
+          "displayName": "Readwise Reader",
+          "homepage": "https://readwise.io/read/",
+          "id": "brew:cask:reader",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Areader",
+          "manager": "homebrew"
         },
         {
-          "agentSummary": "The Yeoman character in your CLI. Like wat.",
-          "category": "toys",
-          "displayName": "yeoman-character",
-          "homepage": "https://github.com/yeoman/yeoman-character#readme",
-          "id": "npm:yeoman-character",
-          "installURL": "pkgmgrmgr://install?package=npm%3Ayeoman-character",
-          "manager": "npm"
+          "agentSummary": "App switcher driven by the Right Command key",
+          "category": "productivity",
+          "displayName": "rcmd",
+          "homepage": "https://lowtechguys.com/rcmd/",
+          "id": "brew:cask:rcmd",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Arcmd",
+          "manager": "homebrew"
         }
       ],
       "publishedAt": "2026-10-22T07:02:48Z",
-      "title": "For You in Toys",
-      "type": "personalizedRecommendations"
+      "title": "Recently Updated in Productivity",
+      "type": "recentlyUpdated"
     },
     {
       "artwork": {
@@ -3465,322 +3894,10 @@
       ],
       "title": "Diagnose the port before you kill it",
       "type": "editorial"
-    },
-    {
-      "batchID": "20261018T103040Z-fd56ff4d",
-      "id": "new-packages:media:20261108T081534Z-f220bb45",
-      "packages": [
-        {
-          "agentSummary": "Screenshot and screen recording manager",
-          "category": "media",
-          "displayName": "Tendedero",
-          "homepage": "https://tendedero.app/",
-          "id": "brew:cask:tendedero",
-          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Atendedero",
-          "manager": "homebrew"
-        },
-        {
-          "agentSummary": "Player for Wallpaper Engine live wallpapers",
-          "category": "media",
-          "displayName": "WallpaperMachine",
-          "homepage": "https://www.wallpapermachine.app/",
-          "id": "brew:cask:wallpapermachine",
-          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Awallpapermachine",
-          "manager": "homebrew"
-        },
-        {
-          "agentSummary": "Headless VectorCraft CLI and MCP server to convert, inspect and script artwork",
-          "category": "media",
-          "displayName": "vectorcraft-cli",
-          "homepage": "https://getartcraft.com/apps/vectorcraft",
-          "id": "brew:vectorcraft-cli",
-          "installURL": "pkgmgrmgr://install?package=brew%3Avectorcraft-cli",
-          "manager": "homebrew"
-        },
-        {
-          "agentSummary": "Headless LightCraft CLI and MCP server to develop and export photos",
-          "category": "media",
-          "displayName": "lightcraft-cli",
-          "homepage": "https://getartcraft.com/apps/lightcraft",
-          "id": "brew:lightcraft-cli",
-          "installURL": "pkgmgrmgr://install?package=brew%3Alightcraft-cli",
-          "manager": "homebrew"
-        },
-        {
-          "agentSummary": "Headless DesignCraft CLI and MCP server to script, export and validate layouts",
-          "category": "media",
-          "displayName": "designcraft-cli",
-          "homepage": "https://getartcraft.com/apps/designcraft",
-          "id": "brew:designcraft-cli",
-          "installURL": "pkgmgrmgr://install?package=brew%3Adesigncraft-cli",
-          "manager": "homebrew"
-        }
-      ],
-      "publishedAt": "2026-10-18T10:30:40Z",
-      "title": "New Packages in Media",
-      "type": "newPackages"
-    },
-    {
-      "artwork": {
-        "alt": "Reviewable request cards flow into ivory files, then branch through glowing braided connections toward distinct API environments and a central vault.",
-        "attribution": "Generated with OpenAI image_gen for Package Manager Manager.",
-        "boxColors": {
-          "backgroundEnd": "#102F3C",
-          "backgroundStart": "#071A25",
-          "foreground": "#F4E7D2"
-        },
-        "license": "AI-generated artwork; no third-party source artwork used.",
-        "path": "feed/assets/noodle-file-first-api-workflows-20261015.png"
-      },
-      "batchID": "20261015T075024Z-e26bf66f",
-      "body": "## The collection is a directory, not a database\n\nAPI clients often begin as scratchpads: send a request, inspect the response, and keep enough state around to repeat it. Noodle makes a stronger choice. A collection is a directory of readable YAML request files, with dotenv-style environments and optional settings alongside them. The same files feed its terminal interface and command-line runner. That makes an API workflow visible to an editor, a diff, and ordinary repository review rather than trapping the useful definition inside one application's private store.\n\nThe [collections guide](https://noodlerest.dev/docs/guides/collections/) explains the boundary carefully. Noodle creates `.noodle` UI state and `.timeline` response history inside a collection, but warns that timeline data may include sensitive payloads and should stay out of version control. The durable request definition and the local execution residue occupy neighboring directories, not the same trust category. A good adoption therefore starts with ignore rules and a review of exactly which files a team intends to share.\n\n## Exploration and automation use the same source\n\nNoodle's terminal workspace can edit, send, and inspect a single request, but the collection model continues into ordered runs. Environments select endpoints and ordinary variables; captured response values can feed later requests; assertions can fail checks; CSV or JSON rows can drive repeated iterations. The [runner documentation](https://noodlerest.dev/docs/guides/collection-runner/) describes selection, ordering, fail-fast behavior, tags, and data files. The CLI can run the same collection in CI and return structured results.\n\nThat continuity is the main appeal. A request investigated interactively does not need to be translated into a separate test format before it becomes repeatable. It also creates a responsibility: a successful interactive request is not automatically a durable test. Teams still need explicit assertions, controlled test data, stable environments, and failure handling. Formatting and audit commands can modify files, so their diffs belong in review just like changes made in an editor.\n\nSecrets receive a similarly explicit boundary. Declarations remain in environment files while values can live in the operating-system credential vault or process environment. The documentation notes that scripts can read selected secrets and should be treated as trusted code. On headless Linux, vault access also depends on a usable D-Bus session and unlocked keyring. File-first is helpful because the behavior is inspectable; it does not make an untrusted collection safe to execute.\n\n## Slumber shows the established version of the idea\n\nNoodle is not the first terminal client to make source files central. [Slumber](https://github.com/LucasPickering/slumber) defines request recipes in a collection file and exposes them through a TUI, CLI, and Python package. It supports profiles, dynamic templates, imports, JSONPath response browsing, and locally stored history. Its February 2026 5.0 release reorganized commands and redesigned the interface while keeping collection-format breakage relatively narrow, useful evidence that source-first clients still have compatibility decisions to manage as they mature.\n\nThe structural difference is worth testing rather than declaring a winner. Noodle's directory of per-request YAML files can align naturally with a project's folders and granular diffs. Slumber's collection and recipe model is established, compact, and backed by years of releases. Both can keep request definitions local and reviewable; both can also evaluate dynamic behavior, retain response history, or expose secrets when configured carelessly. `curl` or HTTPie remains a simpler fit when a team only needs a few independent commands.\n\n## Early usage evidence is small but concrete\n\nNoodle's first non-prerelease, [v0.1.0](https://github.com/wilfredinni/noodle/releases/tag/v0.1.0), appeared on July 3, 2026. At research time, Homebrew's public formula analytics reported 83 install events across the available 90-day and 365-day windows, including 48 in the last 30 days. These are manager-specific events, not unique users, and they exclude direct installers and upgrades outside Homebrew. They show real packaging activity, but not broad adoption or production reliability.\n\nFor comparison, the same Homebrew endpoint reported 495 Slumber install events in its 365-day window. That difference is consistent with Slumber's longer history, but the counts are too narrow to rank the tools' total audiences. GitHub release assets and repository interest have similar limitations: they indicate retrieval or attention, not whether a collection became part of a dependable team workflow.\n\n## Evaluate the boundary before the feature list\n\nA useful trial starts with one noncritical API and a deliberately small collection. Import or write a few requests, place the shareable files under Git, and confirm that UI state, response history, and secret values remain outside the commit. Run the same request interactively and from the CLI, then add one assertion and one captured value. Review what appears in logs and structured output when the request fails.\n\nNext, ask another developer to reproduce the run from a clean checkout using their own environment values. If the collection requires scripts, review them as executable code. If CI is the destination, verify headless secret injection rather than assuming a desktop keyring will exist. Finally, repeat the exercise in Slumber or a few explicit shell commands. The important result is not the richest terminal screen. It is a request workflow whose source, secrets, generated history, and automation behavior have boundaries the whole team can explain.",
-      "deck": "A new terminal client treats request definitions as ordinary project files; the useful test is how safely those files move from exploration to automation.",
-      "id": "editorial:2026-10-15:noodle-file-first-api-workflows",
-      "package": {
-        "agentSummary": "Noodle keeps API requests in reviewable YAML collections, combining an interactive terminal client with repeatable CLI runs, assertions, captures, scripting, and guarded secret storage.",
-        "assessment": {
-          "alternatives": [
-            "Slumber for a mature source-first terminal HTTP client",
-            "curl or HTTPie for individual command-line requests",
-            "Graphical clients such as Postman or Insomnia"
-          ],
-          "audiences": [
-            "Developers who want API collections beside application code",
-            "Terminal-first teams reviewing HTTP workflows in Git"
-          ],
-          "caveats": [
-            "The project is young and its collection format is still evolving",
-            "Timeline history can contain response data and should normally stay out of version control",
-            "Collection scripts are trusted code and can read selected secrets"
-          ],
-          "complements": [
-            "Git for reviewing and sharing request definitions",
-            "A CI system for repeatable collection runs"
-          ],
-          "prerequisites": [
-            "A terminal on a supported Linux or macOS system",
-            "An initialized directory of YAML requests for collection workflows"
-          ],
-          "useCases": [
-            "Explore and edit HTTP requests in a terminal interface",
-            "Run ordered API checks with environments, assertions, captures, and data files",
-            "Import existing OpenAPI, Postman, or Insomnia collections"
-          ]
-        },
-        "category": "developer-tools",
-        "displayName": "noodle",
-        "docs": "https://noodlerest.dev/docs",
-        "homepage": "https://noodlerest.dev",
-        "id": "brew:noodle",
-        "installURL": "pkgmgrmgr://install?package=brew%3Anoodle",
-        "lastUpdatedAt": "2026-10-14T19:58:08Z",
-        "manager": "homebrew",
-        "repository": "https://github.com/wilfredinni/noodle",
-        "researchedAt": "2026-10-15T07:50:24Z",
-        "sources": [
-          {
-            "kind": "primary",
-            "title": "Noodle project repository",
-            "url": "https://github.com/wilfredinni/noodle"
-          },
-          {
-            "kind": "primary",
-            "title": "Noodle collections guide",
-            "url": "https://noodlerest.dev/docs/guides/collections/"
-          },
-          {
-            "kind": "primary",
-            "title": "Noodle v0.1.0 release",
-            "url": "https://github.com/wilfredinni/noodle/releases/tag/v0.1.0"
-          }
-        ],
-        "upstreamSummary": "Terminal REST client with file-based collections",
-        "version": "0.10.0"
-      },
-      "primaryPackageID": "brew:noodle",
-      "publishedAt": "2026-10-15T07:50:24Z",
-      "relatedPackages": [
-        {
-          "agentSummary": "Noodle keeps API requests in reviewable YAML collections, combining an interactive terminal client with repeatable CLI runs, assertions, captures, scripting, and guarded secret storage.",
-          "assessment": {
-            "alternatives": [
-              "Slumber for a mature source-first terminal HTTP client",
-              "curl or HTTPie for individual command-line requests",
-              "Graphical clients such as Postman or Insomnia"
-            ],
-            "audiences": [
-              "Developers who want API collections beside application code",
-              "Terminal-first teams reviewing HTTP workflows in Git"
-            ],
-            "caveats": [
-              "The project is young and its collection format is still evolving",
-              "Timeline history can contain response data and should normally stay out of version control",
-              "Collection scripts are trusted code and can read selected secrets"
-            ],
-            "complements": [
-              "Git for reviewing and sharing request definitions",
-              "A CI system for repeatable collection runs"
-            ],
-            "prerequisites": [
-              "A terminal on a supported Linux or macOS system",
-              "An initialized directory of YAML requests for collection workflows"
-            ],
-            "useCases": [
-              "Explore and edit HTTP requests in a terminal interface",
-              "Run ordered API checks with environments, assertions, captures, and data files",
-              "Import existing OpenAPI, Postman, or Insomnia collections"
-            ]
-          },
-          "category": "developer-tools",
-          "displayName": "noodle",
-          "docs": "https://noodlerest.dev/docs",
-          "homepage": "https://noodlerest.dev",
-          "id": "brew:noodle",
-          "installURL": "pkgmgrmgr://install?package=brew%3Anoodle",
-          "lastUpdatedAt": "2026-10-14T19:58:08Z",
-          "manager": "homebrew",
-          "repository": "https://github.com/wilfredinni/noodle",
-          "researchedAt": "2026-10-15T07:50:24Z",
-          "sources": [
-            {
-              "kind": "primary",
-              "title": "Noodle project repository",
-              "url": "https://github.com/wilfredinni/noodle"
-            },
-            {
-              "kind": "primary",
-              "title": "Noodle collections guide",
-              "url": "https://noodlerest.dev/docs/guides/collections/"
-            },
-            {
-              "kind": "primary",
-              "title": "Noodle v0.1.0 release",
-              "url": "https://github.com/wilfredinni/noodle/releases/tag/v0.1.0"
-            }
-          ],
-          "upstreamSummary": "Terminal REST client with file-based collections",
-          "version": "0.10.0"
-        },
-        {
-          "agentSummary": "Slumber is a mature source-first HTTP client whose local collections drive a terminal interface, command-line automation, Python access, profiles, templates, imports, and response history.",
-          "assessment": {
-            "alternatives": [
-              "Noodle for directory-based YAML requests and collection runs",
-              "curl or HTTPie for lightweight individual requests",
-              "Graphical API clients"
-            ],
-            "audiences": [
-              "Developers seeking an established terminal HTTP client",
-              "Teams that want shareable request recipes under version control"
-            ],
-            "caveats": [
-              "Dynamic templates can execute commands, so shared collections require code-review discipline",
-              "Major releases can reorganize commands or adjust the collection format",
-              "Local request history may retain sensitive response data"
-            ],
-            "complements": [
-              "Git for source-first collection review",
-              "Shell scripts or Python programs that call its noninteractive interfaces"
-            ],
-            "prerequisites": [
-              "A supported terminal environment",
-              "A Slumber collection file for reusable recipes"
-            ],
-            "useCases": [
-              "Define and execute reusable HTTP request recipes",
-              "Switch endpoints and credentials through profiles and templates",
-              "Use the same collections from a TUI, CLI, or Python package"
-            ]
-          },
-          "category": "developer-tools",
-          "displayName": "slumber",
-          "docs": "https://slumber.lucaspickering.me/",
-          "homepage": "https://slumber.lucaspickering.me/",
-          "id": "brew:slumber",
-          "installURL": "pkgmgrmgr://install?package=brew%3Aslumber",
-          "lastUpdatedAt": "2026-10-15T01:22:14Z",
-          "manager": "homebrew",
-          "repository": "https://github.com/LucasPickering/slumber",
-          "researchedAt": "2026-10-15T07:50:24Z",
-          "sources": [
-            {
-              "kind": "primary",
-              "title": "Slumber project repository",
-              "url": "https://github.com/LucasPickering/slumber"
-            },
-            {
-              "kind": "primary",
-              "title": "Slumber official documentation",
-              "url": "https://slumber.lucaspickering.me/"
-            },
-            {
-              "kind": "primary",
-              "title": "Slumber release history",
-              "url": "https://github.com/LucasPickering/slumber/releases"
-            }
-          ],
-          "upstreamSummary": "Terminal-based HTTP/REST client",
-          "version": "5.4.0"
-        }
-      ],
-      "selection": {
-        "firstStableReleaseAt": "2026-07-03T20:32:47Z",
-        "firstStableReleaseSourceURL": "https://github.com/wilfredinni/noodle/releases/tag/v0.1.0",
-        "rationale": "newer"
-      },
-      "sources": [
-        {
-          "kind": "primary",
-          "title": "Noodle project repository",
-          "url": "https://github.com/wilfredinni/noodle"
-        },
-        {
-          "kind": "primary",
-          "title": "Noodle collections guide",
-          "url": "https://noodlerest.dev/docs/guides/collections/"
-        },
-        {
-          "kind": "primary",
-          "title": "Noodle collection runner guide",
-          "url": "https://noodlerest.dev/docs/guides/collection-runner/"
-        },
-        {
-          "kind": "primary",
-          "title": "Noodle automation and secret-handling guide",
-          "url": "https://noodlerest.dev/docs/guides/automation/"
-        },
-        {
-          "kind": "primary",
-          "title": "Noodle v0.1.0 release",
-          "url": "https://github.com/wilfredinni/noodle/releases/tag/v0.1.0"
-        },
-        {
-          "kind": "independent",
-          "title": "Homebrew analytics for Noodle",
-          "url": "https://formulae.brew.sh/api/formula/noodle.json"
-        },
-        {
-          "kind": "primary",
-          "title": "Slumber project documentation",
-          "url": "https://github.com/LucasPickering/slumber"
-        },
-        {
-          "kind": "primary",
-          "title": "Slumber release history",
-          "url": "https://github.com/LucasPickering/slumber/releases"
-        },
-        {
-          "kind": "independent",
-          "title": "Homebrew analytics for Slumber",
-          "url": "https://formulae.brew.sh/api/formula/slumber.json"
-        }
-      ],
-      "title": "Noodle and the API Collection You Can Review",
-      "type": "editorial"
     }
   ],
-  "generatedAt": "2026-11-10T07:07:52Z",
-  "nextPageURL": "https://pkg.so/discover/feed/v2/pages/20261110T070752Z-ff93ace2.json",
-  "pageID": "20261110T070752Z-bb2ea5d7",
+  "generatedAt": "2026-11-11T12:49:55Z",
+  "nextPageURL": "https://pkg.so/discover/feed/v2/pages/20261111T124955Z-13d31ec1.json",
+  "pageID": "20261111T124955Z-3e8f254b",
   "schemaVersion": 2
 }

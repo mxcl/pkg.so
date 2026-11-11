@@ -2,6 +2,166 @@
   "content": [
     {
       "artwork": {
+        "alt": "Layered dependency manifests flow through a comparison instrument into a signed provenance graph and organized archive.",
+        "attribution": "Generated with OpenAI image generation for pkg.so",
+        "boxColors": {
+          "backgroundEnd": "#064D5A",
+          "backgroundStart": "#061B36",
+          "foreground": "#F2FFFF"
+        },
+        "license": "Original generated artwork",
+        "path": "feed/assets/sbom-evidence-chain-2026-11-11.png"
+      },
+      "body": "## The inventory is only the beginning\n\nA software bill of materials began as a straightforward idea: record the components inside a software product in a machine-readable form. The NTIA minimum-elements work gave that idea a practical baseline, including component names, versions, identifiers, dependency relationships, authorship, and timestamps. SPDX and CycloneDX made automation possible. More recent CISA guidance sharpens an important operational point: each software version or update should have an associated SBOM, and corrected information should produce a revised one.\n\nThat turns an SBOM from a one-time receipt into a timeline. A file generated during one release is useful, but a sequence of inventories is far more valuable. It can show which dependency arrived, which identifier disappeared, whether coverage improved, and whether a newly reported vulnerability could apply to a deployed build. The OpenSSF has also documented why mere existence is not enough: SBOM quality varies, and missing dependency relationships, versions, identifiers, licenses, supplier data, or integrity information can weaken downstream decisions.\n\n## Make changes reviewable\n\n`sbom-tools` sits after generation. It reads CycloneDX and SPDX documents into a common model, then exposes semantic comparison, quality checks, compliance profiles, vulnerability context, VEX handling, and reports for terminals, HTML, JSON, Markdown, and SARIF. That makes it useful at the review boundary, where a team needs to understand a candidate build rather than simply archive another large JSON document.\n\nA modest pipeline can start with three explicit steps:\n\n- Generate an SBOM from the build, using a build-native plugin or a tool such as Syft, Trivy, or cdxgen.\n- Run quality and compliance checks, then compare the candidate SBOM with the last accepted release. Review additions, removals, identifier changes, and policy failures.\n- Preserve the accepted document and its relationship to the exact build output, rather than leaving it as an anonymous CI artifact.\n\nThe first step matters because generation method affects fidelity. OpenSSF guidance notes that build-integrated generation can see dependency resolution more accurately, while a separate scanner may be easier to operate across multiple ecosystems. The second step makes that imperfect input inspectable. `sbom-tools` runs locally without telemetry by default, while optional vulnerability enrichment can consult OSV or CISA KEV. Its exit behavior and SARIF output let teams place gates where they are useful without pretending every warning deserves the same response.\n\n## Bind evidence to the build\n\nA well-reviewed SBOM can still lose meaning if nobody can prove which artifact it describes. This is where `chainloop-cli` complements the local analysis. Chainloop's documented workflow records materials such as container images, binaries, and SBOMs during CI, addresses content by digest, and wraps the resulting evidence in signed attestations. The control plane and content-addressable storage make those records searchable after a transient CI workspace has vanished.\n\nThe distinction is useful: `sbom-tools` answers questions about the document, while Chainloop answers questions about custody and relationships. In a release pipeline, the same digest can connect an image, its SBOM, its provenance, and a later deployment record. That graph is more useful during incident response than a folder full of files named after jobs. It lets an operator ask which released artifact carried a component and then follow the evidence back to the build that recorded it.\n\nThis approach also matches the broader history of SBOM practice. The NTIA described SBOMs as a foundational data layer rather than a complete security solution. CISA's current minimum-elements guidance emphasizes frequency, comprehensive dependency coverage, explicit known unknowns, prompt delivery, and correction. Attestation and durable storage do not replace those properties; they preserve the context needed to judge them later.\n\n## Know what the tools cannot decide\n\nNeither tool turns an inventory into a security verdict. A quality score says that expected fields and relationships are present, not that every component is safe or even identified correctly. Vulnerability results can be stale, identifiers can be ambiguous, and VEX claims need their own trust policy. CISA's SBOM-consumption guidance warns that vulnerability lists become outdated quickly; ongoing correlation and applicability information are more useful than freezing a CVE snapshot into the inventory.\n\nChainloop adds another system to operate. Teams need identity, signing, retention, access-control, and control-plane decisions. A cryptographically signed mistake remains a mistake, and a complete evidence graph can still reflect a weak generation process. Small teams should resist building an elaborate compliance theater before they can reliably generate one representative SBOM per artifact.\n\n## Start with one release path\n\nChoose a service with repeatable builds and an existing SBOM generator. Keep one accepted release as the baseline. Use `sbom-tools` to document what a quality failure means, which changes require review, and when enrichment is allowed to reach external services. Then record the SBOM and artifact digest through Chainloop, and rehearse a concrete query: find every deployed build containing a named component.\n\nThat exercise exposes missing identifiers, broken handoffs, and retention gaps quickly. Once the loop works, expand it to more repositories and formats. The durable outcome is not simply an SBOM file. It is a reviewable sequence of inventories, connected to the artifacts they describe and still understandable when the next vulnerability turns yesterday's build metadata into today's operational evidence.",
+      "deck": "Generate the inventory, then make every change reviewable and bind the result to the build that produced it.",
+      "id": "editorial:2026-11-11:sbom-evidence-over-time",
+      "primaryPackageID": "brew:sbom-tools",
+      "publishedAt": "2026-11-11T12:49:55Z",
+      "relatedPackageIDs": [
+        "brew:sbom-tools",
+        "brew:chainloop-cli"
+      ],
+      "selection": {
+        "rationale": "underexposed",
+        "underexposedReason": "This specialized bridge between SBOM generation and ongoing comparison, quality review, and VEX-aware operations receives little general tooling coverage."
+      },
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "sbom-tools documentation",
+          "url": "https://sbom.tools/"
+        },
+        {
+          "kind": "primary",
+          "title": "Chainloop SBOM traceability",
+          "url": "https://chainloop.dev/solutions/sbom-traceability/"
+        },
+        {
+          "kind": "independent",
+          "title": "CISA Minimum Elements for an SBOM",
+          "url": "https://www.cisa.gov/sites/default/files/2025-08/2025_CISA_SBOM_Minimum_Elements.pdf"
+        },
+        {
+          "kind": "independent",
+          "title": "NTIA: The Minimum Elements for an SBOM",
+          "url": "https://www.ntia.gov/files/ntia/publications/sbom_minimum_elements_report.pdf"
+        },
+        {
+          "kind": "independent",
+          "title": "OpenSSF: How to Make High-Quality SBOMs",
+          "url": "https://openssf.org/blog/2023/03/02/how-to-make-high-quality-sboms/"
+        },
+        {
+          "kind": "independent",
+          "title": "OpenSSF SBOM Everywhere getting started guide",
+          "url": "https://sbom-catalog.openssf.org/getting-started"
+        },
+        {
+          "kind": "independent",
+          "title": "CISA Recommended Practices for SBOM Consumption",
+          "url": "https://www.cisa.gov/sites/default/files/2024-08/SECURING_THE_SOFTWARE_SUPPLY_CHAIN_RECOMMENDED_PRACTICES_FOR_SOFTWARE_BILL_OF_MATERIALS_CONSUMPTION-508.pdf"
+        }
+      ],
+      "title": "An SBOM Is a Timeline, Not a Receipt",
+      "type": "editorial"
+    },
+    {
+      "candidatePackageIDs": [
+        "brew:prek",
+        "brew:tgrep",
+        "brew:oras",
+        "brew:nub",
+        "brew:cask:jarvis322/tap/sysdata",
+        "brew:dekit",
+        "brew:pyrefly",
+        "brew:worktrunk",
+        "brew:plakar",
+        "brew:python@3.15",
+        "brew:uv",
+        "brew:fastapi",
+        "brew:zvec-grep",
+        "brew:fortitude",
+        "brew:buildkite",
+        "brew:gitea-cli",
+        "brew:pgpdump",
+        "brew:cue",
+        "brew:dep-scan",
+        "brew:erpc",
+        "brew:noodle",
+        "brew:cask:kero",
+        "brew:cask:vercel",
+        "brew:cask:b451c/quickmd/quickmd"
+      ],
+      "fallbackPackageIDs": [
+        "brew:cask:b451c/quickmd/quickmd",
+        "brew:cask:vercel",
+        "brew:cask:kero",
+        "brew:gitea-cli",
+        "brew:noodle",
+        "brew:erpc",
+        "brew:dep-scan",
+        "brew:pgpdump",
+        "brew:cue",
+        "brew:zvec-grep",
+        "brew:fortitude",
+        "brew:buildkite",
+        "brew:uv",
+        "brew:python@3.15",
+        "brew:pyrefly",
+        "brew:fastapi",
+        "brew:worktrunk",
+        "brew:plakar",
+        "brew:nub",
+        "brew:dekit",
+        "brew:cask:jarvis322/tap/sysdata",
+        "brew:tgrep",
+        "brew:prek",
+        "brew:oras"
+      ],
+      "id": "for-you",
+      "title": "For You",
+      "type": "personalizedRecommendations"
+    },
+    {
+      "id": "new-packages",
+      "packageIDs": [
+        "brew:cask:tendedero",
+        "brew:drydock",
+        "brew:cask:obelisk",
+        "brew:cask:freellmapi",
+        "brew:sqlmux",
+        "brew:abtop",
+        "brew:cask:oleafly",
+        "brew:emeraldian",
+        "brew:knife",
+        "brew:upmd",
+        "brew:cask:codeburn-app",
+        "brew:cask:tinycast@beta"
+      ],
+      "title": "New Packages",
+      "type": "newPackages"
+    },
+    {
+      "id": "recently-updated",
+      "packageIDs": [
+        "brew:chainloop-cli",
+        "brew:sbom-tools",
+        "brew:cask:tendedero",
+        "brew:drydock",
+        "brew:cask:obelisk",
+        "brew:cask:freellmapi",
+        "brew:sqlmux",
+        "brew:abtop",
+        "brew:cask:oleafly",
+        "brew:emeraldian",
+        "brew:knife",
+        "brew:upmd"
+      ],
+      "title": "Recently Updated",
+      "type": "recentlyUpdated"
+    },
+    {
+      "artwork": {
         "alt": "A luminous desktop display links layered interactive scenes on one side with a calm gallery of cinematic landscapes on the other.",
         "attribution": "Generated with OpenAI image generation for Package Manager Manager.",
         "boxColors": {
@@ -50,101 +210,6 @@
       ],
       "title": "When a wallpaper becomes a compatibility layer",
       "type": "editorial"
-    },
-    {
-      "candidatePackageIDs": [
-        "brew:cask:hol-guard",
-        "brew:prek",
-        "brew:tgrep",
-        "brew:oras",
-        "brew:nub",
-        "brew:cask:jarvis322/tap/sysdata",
-        "brew:dekit",
-        "brew:pyrefly",
-        "brew:worktrunk",
-        "brew:plakar",
-        "brew:python@3.15",
-        "brew:uv",
-        "brew:fastapi",
-        "brew:zvec-grep",
-        "brew:fortitude",
-        "brew:buildkite",
-        "brew:gitea-cli",
-        "brew:pgpdump",
-        "brew:cue",
-        "brew:dep-scan",
-        "brew:erpc",
-        "brew:noodle",
-        "brew:cask:kero",
-        "brew:cask:vercel"
-      ],
-      "fallbackPackageIDs": [
-        "brew:cask:vercel",
-        "brew:cask:kero",
-        "brew:gitea-cli",
-        "brew:noodle",
-        "brew:erpc",
-        "brew:dep-scan",
-        "brew:pgpdump",
-        "brew:cue",
-        "brew:zvec-grep",
-        "brew:fortitude",
-        "brew:buildkite",
-        "brew:uv",
-        "brew:python@3.15",
-        "brew:pyrefly",
-        "brew:fastapi",
-        "brew:worktrunk",
-        "brew:plakar",
-        "brew:nub",
-        "brew:dekit",
-        "brew:cask:jarvis322/tap/sysdata",
-        "brew:tgrep",
-        "brew:prek",
-        "brew:oras",
-        "brew:cask:hol-guard"
-      ],
-      "id": "for-you",
-      "title": "For You",
-      "type": "personalizedRecommendations"
-    },
-    {
-      "id": "new-packages",
-      "packageIDs": [
-        "brew:cask:tendedero",
-        "brew:drydock",
-        "brew:cask:obelisk",
-        "brew:cask:freellmapi",
-        "brew:sqlmux",
-        "brew:abtop",
-        "brew:cask:oleafly",
-        "brew:emeraldian",
-        "brew:knife",
-        "brew:upmd",
-        "brew:cask:codeburn-app",
-        "brew:cask:tinycast@beta"
-      ],
-      "title": "New Packages",
-      "type": "newPackages"
-    },
-    {
-      "id": "recently-updated",
-      "packageIDs": [
-        "brew:cask:tendedero",
-        "brew:drydock",
-        "brew:cask:obelisk",
-        "brew:cask:freellmapi",
-        "brew:sqlmux",
-        "brew:abtop",
-        "brew:cask:oleafly",
-        "brew:emeraldian",
-        "brew:knife",
-        "brew:upmd",
-        "brew:cask:codeburn-app",
-        "brew:cask:tinycast@beta"
-      ],
-      "title": "Recently Updated",
-      "type": "recentlyUpdated"
     },
     {
       "artwork": {
@@ -791,61 +856,9 @@
       ],
       "title": "Kotlin LSP Moves Language Intelligence Between Editors",
       "type": "editorial"
-    },
-    {
-      "artwork": {
-        "alt": "An operator watches luminous workload clusters above guarded infrastructure nodes while abstract deployment sheets flow into the system.",
-        "attribution": "Generated with OpenAI image generation for Package Manager Manager.",
-        "boxColors": {
-          "backgroundEnd": "#152B46",
-          "backgroundStart": "#0B192D",
-          "foreground": "#F4F7FF"
-        },
-        "license": "OpenAI terms of use",
-        "path": "feed/assets/sofka-layered-kubernetes-operations-2026-09-30.png"
-      },
-      "body": "## A new terminal window into the cluster\n\nKubernetes operators rarely lack commands. The harder problem is choosing the right control surface while an incident is unfolding. `kubectl` is exact and scriptable, dashboards are broad, and established terminal interfaces make resource navigation fast. Sofka enters that crowded space with a sharper premise: keep the interface asynchronous, make safety policy enforceable, and explain unhealthy state from cluster evidence rather than an external AI service.\n\nThe project is genuinely young. Its first non-prerelease GitHub release, v0.1.5, appeared in July 2026, and its documentation already describes a surprisingly wide operating surface. Sofka browses built-in resources and CRDs through one pipeline, follows logs, manages background port-forwards, edits resources, restarts rollouts, and exposes native actions for Flux and Argo CD objects. The `X` view assembles a deterministic incident explanation from observed state, while the timeline view emphasizes change over a static snapshot.\n\nThat breadth could sound like another attempt to put every Kubernetes task behind one screen. The more useful reading is different: sofka is strongest when treated as the **observation and interaction layer**, not the sole source of truth. Its read-only mode, per-context settings, production guardrails, action journal, and RBAC-aware checks all acknowledge that a convenient interface can also make dangerous actions convenient.\n\n## What actual use looks like\n\nA practical session begins with the same credential and context material used by other Kubernetes clients. An operator can open pods in the current namespace, start with `-A` for all namespaces, or use a context picker before connecting. During a rollout, the terminal can filter objects, follow logs, inspect live events, compare state changes, and keep port-forwards running without freezing the interface. For automation or a quick confidence check, `sofka --check` performs discovery and exits, while `--snapshot` renders a resource view to standard output without an interactive terminal.\n\nThe interesting day-two features are the ones that reduce context switching. Native Flux and Argo CD actions let an operator reconcile or suspend supported objects without invoking separate CLIs. A Helm inspector decodes release Secrets, custom-resource views honor printer columns, and workspaces can group related resources. None of that removes the need to understand the API beneath the screen. It does make the first five minutes of investigation more coherent.\n\nThere are real tradeoffs. Sofka is evolving quickly, its downloaded macOS binaries are not yet signed or notarized, and a young TUI cannot inherit years of operational familiarity overnight. Teams should begin in read-only mode, confirm how custom resources render, and keep exact commands in runbooks. A terminal that exposes bulk delete or force-delete deserves the same change discipline as any other privileged client.\n\n## Node lifecycle belongs to talosctl\n\nSofka sees Kubernetes resources after a cluster API is available. Talosctl operates a layer lower. It talks to the Talos API to configure machines, inspect services, bootstrap control planes, gather diagnostics, upgrade nodes, and perform lifecycle operations on Talos Linux. Those are machine-management responsibilities, not merely another resource view.\n\nThat boundary matters during failures. If the Kubernetes API is healthy but a workload is stuck, sofka can organize the evidence. If the node operating system, certificates, or Talos services are the problem, talosctl is the appropriate instrument. Sidero Labs also warns that the talosctl version should match the Talos Linux version on the host. Package upgrades therefore need coordination with cluster upgrades rather than an automatic assumption that newest is always best.\n\nThe credentials differ too. Sofka generally follows kubeconfig and Kubernetes RBAC; talosctl uses talosconfig and Talos API roles. Keeping those files separate, narrowly distributed, and auditable preserves the architectural boundary the tools themselves reflect.\n\n## Desired releases belong in Helmfile\n\nHelmfile occupies the third layer: declared deployment intent. Its state files collect Helm releases, repositories, environments, and values in version control. Teams can review a diff in CI, apply a selected environment, and periodically synchronize to reduce configuration skew. That is a different rhythm from an operator navigating a live cluster.\n\nThe separation creates a clean loop:\n\n- **Helmfile** records and reviews what releases should exist.\n- **sofka** shows what workloads are doing now and supports bounded intervention.\n- **talosctl** manages the machines and services beneath Kubernetes when node-level work is necessary.\n\nOverlap still exists. Sofka can inspect Helm data and trigger GitOps actions; Helmfile can surface changes through diff; talosctl exposes an interactive dashboard in the Talos ecosystem. The test is authority, not interface style. Durable application changes should return to version-controlled release state. Node lifecycle changes should use the node-management API. Live diagnosis should begin with the least-mutating view that answers the question.\n\n## A useful newcomer with an explicit boundary\n\nSofka is compelling because it does not merely redraw a table of pods. Its async architecture, deterministic explanations, custom-resource pipeline, and safety controls make a thoughtful case for a modern Kubernetes TUI. The project is still young enough that operators should validate it against their clusters and policies before depending on every feature.\n\nUsed with clear boundaries, however, it fits a mature workflow. Observe and investigate with sofka. Change declared releases through Helmfile and review. Reach for talosctl when the machine layer is actually at fault. The result is not one magical operations console, but something more reliable: three tools whose scopes explain where each change belongs.",
-      "deck": "A young Rust TUI makes a useful distinction visible: observing workloads, managing nodes, and declaring releases are related jobs, not one job.",
-      "id": "editorial:2026-09-30:sofka-three-layers-kubernetes-operations",
-      "primaryPackageID": "brew:sofka",
-      "publishedAt": "2026-09-30T09:03:25Z",
-      "relatedPackageIDs": [
-        "brew:sofka",
-        "brew:talosctl",
-        "brew:helmfile"
-      ],
-      "selection": {
-        "firstStableReleaseAt": "2026-07-03T17:13:21Z",
-        "firstStableReleaseSourceURL": "https://github.com/nklmilojevic/sofka/releases/tag/v0.1.5",
-        "rationale": "newer"
-      },
-      "sources": [
-        {
-          "kind": "primary",
-          "title": "sofka project documentation and usage guide",
-          "url": "https://github.com/nklmilojevic/sofka"
-        },
-        {
-          "kind": "primary",
-          "title": "sofka v0.1.5 release",
-          "url": "https://github.com/nklmilojevic/sofka/releases/tag/v0.1.5"
-        },
-        {
-          "kind": "primary",
-          "title": "Official talosctl getting-started guide",
-          "url": "https://docs.siderolabs.com/talos/v1.12/getting-started/talosctl"
-        },
-        {
-          "kind": "primary",
-          "title": "Official Helmfile documentation",
-          "url": "https://helmfile.readthedocs.io/en/stable/"
-        }
-      ],
-      "title": "Sofka and the Three Layers of Kubernetes Operations",
-      "type": "editorial"
     }
   ],
-  "generatedAt": "2026-11-10T07:07:52Z",
+  "generatedAt": "2026-11-11T12:49:55Z",
   "packages": {
     "brew:abtop": {
       "agentSummary": "abtop monitors Claude Code, Codex CLI, and OpenCode sessions in one terminal, surfacing tokens, context, status, processes, ports, rate limits, and scriptable snapshots.",
@@ -1009,6 +1022,104 @@
       ],
       "upstreamSummary": "Work with Buildkite from the command-line",
       "version": "3.65.0"
+    },
+    "brew:cask:b451c/quickmd/quickmd": {
+      "agentSummary": "QuickMD is a native macOS Markdown viewer with live preview, Mermaid, LaTeX, PDF export, and an explicitly local, analytics-free processing model.",
+      "assessment": {
+        "alternatives": [
+          "Marked",
+          "MacDown",
+          "An editor with built-in Markdown preview"
+        ],
+        "audiences": [
+          "Mac users who regularly review Markdown documents",
+          "Developers and technical writers who need diagram and math rendering"
+        ],
+        "caveats": [
+          "It is a viewer rather than a full Markdown authoring environment",
+          "Its native focus makes it unsuitable for cross-platform teams seeking one identical preview application"
+        ],
+        "complements": [
+          "A preferred text editor",
+          "Git-based documentation workflows"
+        ],
+        "prerequisites": [
+          "macOS 13 or later"
+        ],
+        "useCases": [
+          "Previewing Markdown files without opening a full editor",
+          "Exporting rendered documents to vector PDF",
+          "Reviewing Mermaid diagrams and LaTeX formulas locally"
+        ]
+      },
+      "category": null,
+      "discovery": {
+        "admittedAt": "2026-10-28",
+        "analytics": {
+          "30": {
+            "count": 752,
+            "endDate": "2026-11-11",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+            "startDate": "2026-10-12"
+          },
+          "365": {
+            "count": 1806,
+            "endDate": "2026-11-11",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
+            "startDate": "2025-11-11"
+          },
+          "90": {
+            "count": 1382,
+            "endDate": "2026-11-11",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
+            "startDate": "2026-08-13"
+          }
+        },
+        "firstObservedAt": "2026-10-17",
+        "lastVerifiedAt": "2026-11-11",
+        "recentlyDiscovered": false,
+        "status": "resolved",
+        "trend": {
+          "endDate": "2026-11-11",
+          "growthPercent": 138.7,
+          "installs30d": 752,
+          "previousMonthlyRate": 315.0,
+          "score": 7.477184,
+          "sources": [
+            "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+            "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
+          ],
+          "startDate": "2026-08-13"
+        }
+      },
+      "displayName": "QuickMD",
+      "docs": null,
+      "homepage": "https://qmd.app/",
+      "id": "brew:cask:b451c/quickmd/quickmd",
+      "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Ab451c%2Fquickmd%2Fquickmd",
+      "lastUpdatedAt": null,
+      "manager": "homebrew",
+      "repository": "https://github.com/b451c/quickmd",
+      "researchedAt": "2026-11-11T12:49:55Z",
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "QuickMD product page",
+          "url": "https://qmd.app/"
+        },
+        {
+          "kind": "primary",
+          "title": "QuickMD source repository",
+          "url": "https://github.com/b451c/quickmd"
+        },
+        {
+          "kind": "primary",
+          "title": "QuickMD privacy policy",
+          "url": "https://github.com/b451c/quickmd/blob/main/PRIVACY.md"
+        }
+      ],
+      "upstreamSummary": "Lightning-fast native Markdown viewer",
+      "version": "1.14.4"
     },
     "brew:cask:backdrop": {
       "agentSummary": "Backdrop offers curated animated wallpapers, community discovery, custom video imports, playlists, per-display playback, and Mac lock-screen integration through a commercial native application.",
@@ -3123,6 +3234,108 @@
       "upstreamSummary": "CLI tool for analyzing Claude Code usage from local JSONL files",
       "version": "20.0.30"
     },
+    "brew:chainloop-cli": {
+      "agentSummary": "Chainloop CLI records build artifacts and SBOMs as signed attestations, linking content by digest so teams can trace evidence through delivery workflows.",
+      "assessment": {
+        "alternatives": [
+          "in-toto and Sigstore-based custom pipelines",
+          "GUAC",
+          "An artifact registry with provenance support"
+        ],
+        "audiences": [
+          "Platform teams standardizing software supply-chain evidence",
+          "Release engineers connecting CI artifacts to deployments",
+          "Security teams that need centrally queryable attestations"
+        ],
+        "caveats": [
+          "A control plane introduces operational and governance overhead",
+          "Attestation proves what was recorded and signed, not that the underlying artifact is vulnerability-free",
+          "Useful traceability depends on disciplined workflow and digest capture"
+        ],
+        "complements": [
+          "sbom-tools for local validation and semantic comparison",
+          "An SBOM generator",
+          "A signing and identity strategy"
+        ],
+        "prerequisites": [
+          "A Chainloop control plane and configured workflow",
+          "CI access to the Chainloop CLI and required credentials"
+        ],
+        "useCases": [
+          "Attesting SBOMs, images, and binaries during CI",
+          "Storing evidence by content digest",
+          "Tracing build outputs across release and deployment stages"
+        ]
+      },
+      "category": "security",
+      "discovery": {
+        "admittedAt": "2026-10-17",
+        "analytics": {
+          "30": {
+            "count": 116,
+            "endDate": "2026-11-11",
+            "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+            "startDate": "2026-10-12"
+          },
+          "365": {
+            "count": 1332,
+            "endDate": "2026-11-11",
+            "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
+            "startDate": "2025-11-11"
+          },
+          "90": {
+            "count": 303,
+            "endDate": "2026-11-11",
+            "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
+            "startDate": "2026-08-13"
+          }
+        },
+        "firstObservedAt": "2026-10-17",
+        "lastVerifiedAt": null,
+        "recentlyDiscovered": false,
+        "status": "official",
+        "trend": {
+          "endDate": "2026-11-11",
+          "growthPercent": 24.1,
+          "installs30d": 116,
+          "previousMonthlyRate": 93.5,
+          "score": 0.895935,
+          "sources": [
+            "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+            "https://formulae.brew.sh/api/analytics/install-on-request/90d.json"
+          ],
+          "startDate": "2026-08-13"
+        }
+      },
+      "displayName": "chainloop-cli",
+      "docs": "https://docs.chainloop.dev/",
+      "homepage": "https://docs.chainloop.dev",
+      "id": "brew:chainloop-cli",
+      "installURL": "pkgmgrmgr://install?package=brew%3Achainloop-cli",
+      "lastUpdatedAt": "2026-11-11T10:06:56Z",
+      "manager": "homebrew",
+      "repository": "https://github.com/chainloop-dev/chainloop",
+      "researchedAt": "2026-11-11T12:49:55Z",
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "Chainloop SBOM traceability",
+          "url": "https://chainloop.dev/solutions/sbom-traceability/"
+        },
+        {
+          "kind": "primary",
+          "title": "Chainloop documentation",
+          "url": "https://docs.chainloop.dev/"
+        },
+        {
+          "kind": "primary",
+          "title": "Chainloop: From prompt to production",
+          "url": "https://chainloop.dev/blog/from-prompt-to-production/"
+        }
+      ],
+      "upstreamSummary": "CLI for interacting with Chainloop",
+      "version": "1.134.0"
+    },
     "brew:cue": {
       "agentSummary": "CUE unifies data, schemas, and policy constraints for validation and generation across JSON, YAML, OpenAPI, Protobuf, and configuration-heavy automation workflows.",
       "assessment": {
@@ -4018,64 +4231,6 @@
       ],
       "upstreamSummary": "Official command-line tool for Gitea",
       "version": "0.1.0"
-    },
-    "brew:helmfile": {
-      "agentSummary": "A declarative layer over Helm that versions release definitions, coordinates environments and values, previews changes, and reconciles many charts consistently.",
-      "assessment": {
-        "alternatives": [
-          "Direct Helm commands",
-          "Flux HelmRelease resources",
-          "Argo CD Applications"
-        ],
-        "audiences": [
-          "Platform engineers managing multiple Helm releases",
-          "GitOps and CI/CD teams",
-          "Operators maintaining environment-specific chart values"
-        ],
-        "caveats": [
-          "Adds another templating and state layer above Helm",
-          "Repository and environment structure require team conventions",
-          "Synchronization can make broad changes, so diff and review discipline matter"
-        ],
-        "complements": [
-          "sofka for interactive observation after deployment",
-          "Git and CI systems for reviewable change delivery",
-          "Argo CD for GitOps reconciliation"
-        ],
-        "prerequisites": [
-          "Helm knowledge and access to target Kubernetes clusters",
-          "Version-controlled Helmfile state and values"
-        ],
-        "useCases": [
-          "Declare many Helm releases in version-controlled files",
-          "Preview release differences before synchronization",
-          "Apply consistent chart state across environments"
-        ]
-      },
-      "category": "cloud-infrastructure",
-      "displayName": "helmfile",
-      "docs": "https://helmfile.readthedocs.io/en/stable",
-      "homepage": "https://github.com/helmfile/helmfile",
-      "id": "brew:helmfile",
-      "installURL": "pkgmgrmgr://install?package=brew%3Ahelmfile",
-      "lastUpdatedAt": "2026-09-30T04:06:27Z",
-      "manager": "homebrew",
-      "repository": "https://github.com/helmfile/helmfile",
-      "researchedAt": "2026-09-30T09:03:25Z",
-      "sources": [
-        {
-          "kind": "primary",
-          "title": "Official Helmfile documentation",
-          "url": "https://helmfile.readthedocs.io/en/stable/"
-        },
-        {
-          "kind": "primary",
-          "title": "Helmfile source repository",
-          "url": "https://github.com/helmfile/helmfile"
-        }
-      ],
-      "upstreamSummary": "Deploy Kubernetes Helm Charts",
-      "version": "1.8.1"
     },
     "brew:knife": {
       "agentSummary": "Knife is a terminal-first reverse-engineering toolkit for inspecting PE, ELF, and Mach-O binaries through command-line, interactive terminal, and MCP interfaces.",
@@ -5222,6 +5377,97 @@
       "upstreamSummary": "Unified AI rules management CLI tool",
       "version": "43.4.0"
     },
+    "brew:sbom-tools": {
+      "agentSummary": "sbom-tools compares CycloneDX and SPDX inventories, measures quality and compliance, adds vulnerability context, and produces local reports suitable for CI review.",
+      "assessment": {
+        "alternatives": [
+          "bomctl",
+          "NTIA Conformance Checker",
+          "SBOM Scorecard"
+        ],
+        "audiences": [
+          "Release engineers maintaining software supply-chain evidence",
+          "Application security teams consuming SBOMs",
+          "Developers reviewing dependency changes in CI"
+        ],
+        "caveats": [
+          "Quality scores measure document properties, not whether the software itself is secure",
+          "Vulnerability enrichment requires network access and sufficiently precise component identifiers",
+          "Fuzzy component matching and policy thresholds still require human review"
+        ],
+        "complements": [
+          "Syft, Trivy, cdxgen, or build-native SBOM generators",
+          "Chainloop or another attestation and evidence store"
+        ],
+        "prerequisites": [
+          "A CycloneDX or SPDX SBOM generated for the artifact under review",
+          "Stable artifact identifiers and build baselines for meaningful comparisons"
+        ],
+        "useCases": [
+          "Semantically comparing SBOMs between builds",
+          "Checking SBOM quality and policy conformance",
+          "Producing SARIF, HTML, JSON, or terminal reports",
+          "Correlating inventories with OSV, KEV, and VEX information"
+        ]
+      },
+      "category": "security",
+      "discovery": {
+        "admittedAt": "2026-11-07",
+        "analytics": {
+          "30": {
+            "count": 21,
+            "endDate": "2026-11-11",
+            "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+            "startDate": "2026-10-12"
+          },
+          "365": {
+            "count": 21,
+            "endDate": "2026-11-11",
+            "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
+            "startDate": "2025-11-11"
+          },
+          "90": {
+            "count": 21,
+            "endDate": "2026-11-11",
+            "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
+            "startDate": "2026-08-13"
+          }
+        },
+        "firstObservedAt": "2026-11-07",
+        "lastVerifiedAt": null,
+        "recentlyDiscovered": true,
+        "status": "official",
+        "trend": null
+      },
+      "displayName": "sbom-tools",
+      "docs": "https://github.com/sbom-tool/sbom-tools/blob/main/README.md#documentation",
+      "homepage": "https://sbom.tools",
+      "id": "brew:sbom-tools",
+      "installURL": "pkgmgrmgr://install?package=brew%3Asbom-tools",
+      "lastUpdatedAt": "2026-11-11T04:32:37Z",
+      "manager": "homebrew",
+      "repository": "https://github.com/sbom-tool/sbom-tools",
+      "researchedAt": "2026-11-11T12:49:55Z",
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "sbom-tools documentation",
+          "url": "https://sbom.tools/"
+        },
+        {
+          "kind": "primary",
+          "title": "sbom-tools frequently asked questions",
+          "url": "https://sbom.tools/faq"
+        },
+        {
+          "kind": "independent",
+          "title": "OpenSSF: How to Make High-Quality SBOMs",
+          "url": "https://openssf.org/blog/2023/03/02/how-to-make-high-quality-sboms/"
+        }
+      ],
+      "upstreamSummary": "SBOM multi-tool: diff, quality, compliance, vulnerability tracking, VEXes, etc.",
+      "version": "0.4.0"
+    },
     "brew:slumber": {
       "agentSummary": "Slumber is a mature source-first HTTP client whose local collections drive a terminal interface, command-line automation, Python access, profiles, templates, imports, and response history.",
       "assessment": {
@@ -5282,64 +5528,6 @@
       ],
       "upstreamSummary": "Terminal-based HTTP/REST client",
       "version": "5.4.0"
-    },
-    "brew:sofka": {
-      "agentSummary": "A fast Rust Kubernetes TUI that combines resource browsing, deterministic incident explanations, GitOps actions, background port-forwards, and enforceable production guardrails.",
-      "assessment": {
-        "alternatives": [
-          "k9s",
-          "Headlamp",
-          "Lens"
-        ],
-        "audiences": [
-          "Kubernetes operators and platform engineers",
-          "SREs who prefer terminal-first incident response",
-          "Flux CD and Argo CD users"
-        ],
-        "caveats": [
-          "The project is young and evolving quickly",
-          "Downloaded macOS release binaries are not yet signed or notarized",
-          "Mutating actions still depend on Kubernetes RBAC and operator judgment"
-        ],
-        "complements": [
-          "kubectl for scripts and exact API operations",
-          "Helmfile for declarative release state",
-          "talosctl for Talos Linux node lifecycle"
-        ],
-        "prerequisites": [
-          "A reachable Kubernetes cluster and valid kubeconfig",
-          "RBAC permissions appropriate to the intended actions"
-        ],
-        "useCases": [
-          "Browse built-in and custom Kubernetes resources",
-          "Inspect unhealthy workloads with deterministic evidence",
-          "Manage logs, port-forwards, rollouts, and selected GitOps actions"
-        ]
-      },
-      "category": "cloud-infrastructure",
-      "displayName": "sofka",
-      "docs": "https://github.com/nklmilojevic/sofka#readme",
-      "homepage": "https://github.com/nklmilojevic/sofka",
-      "id": "brew:sofka",
-      "installURL": "pkgmgrmgr://install?package=brew%3Asofka",
-      "lastUpdatedAt": "2026-09-30T04:05:54Z",
-      "manager": "homebrew",
-      "repository": "https://github.com/nklmilojevic/sofka",
-      "researchedAt": "2026-09-30T09:03:25Z",
-      "sources": [
-        {
-          "kind": "primary",
-          "title": "sofka project documentation",
-          "url": "https://github.com/nklmilojevic/sofka"
-        },
-        {
-          "kind": "primary",
-          "title": "sofka v0.1.5 first stable release",
-          "url": "https://github.com/nklmilojevic/sofka/releases/tag/v0.1.5"
-        }
-      ],
-      "upstreamSummary": "Kubernetes TUI, reimagined in Rust",
-      "version": "0.29.6"
     },
     "brew:sqlmux": {
       "agentSummary": "sqlmux combines five database engines in a terminal workspace with Vim editing, tmux-style panes, saved layouts, completion, guarded writes, keychain support, and SSH tunnels.",
@@ -5423,62 +5611,6 @@
       ],
       "upstreamSummary": "Terminal database client with tmux-style panes and Vim keybindings",
       "version": "0.10.0"
-    },
-    "brew:talosctl": {
-      "agentSummary": "The administrative CLI for Talos Linux, used to configure machines, query the Talos API, inspect services, and manage Kubernetes node lifecycles.",
-      "assessment": {
-        "alternatives": [
-          "Talos Linux API clients",
-          "Distribution-specific node administration tools"
-        ],
-        "audiences": [
-          "Talos Linux cluster administrators",
-          "Platform teams operating immutable Kubernetes nodes"
-        ],
-        "caveats": [
-          "It manages Talos machines rather than serving as a general Kubernetes resource browser",
-          "The CLI version should match the Talos Linux version on managed nodes",
-          "Credential-bearing talosconfig files require careful protection"
-        ],
-        "complements": [
-          "sofka or kubectl for Kubernetes workload inspection",
-          "Omni for managed Talos operations"
-        ],
-        "prerequisites": [
-          "Talos Linux nodes or a planned Talos deployment",
-          "A valid talosconfig with appropriate credentials",
-          "A talosctl version compatible with the cluster"
-        ],
-        "useCases": [
-          "Apply and inspect Talos machine configuration",
-          "Bootstrap, upgrade, reset, and troubleshoot Talos nodes",
-          "Query node services, logs, resources, and health through the Talos API"
-        ]
-      },
-      "category": "cloud-infrastructure",
-      "displayName": "talosctl",
-      "docs": "https://docs.siderolabs.com/talos/v1.12/getting-started/talosctl",
-      "homepage": "https://www.talos.dev/",
-      "id": "brew:talosctl",
-      "installURL": "pkgmgrmgr://install?package=brew%3Atalosctl",
-      "lastUpdatedAt": "2026-09-30T04:06:27Z",
-      "manager": "homebrew",
-      "repository": "https://github.com/siderolabs/talos",
-      "researchedAt": "2026-09-30T09:03:25Z",
-      "sources": [
-        {
-          "kind": "primary",
-          "title": "Official talosctl getting-started guide",
-          "url": "https://docs.siderolabs.com/talos/v1.12/getting-started/talosctl"
-        },
-        {
-          "kind": "primary",
-          "title": "Talos Linux source repository",
-          "url": "https://github.com/siderolabs/talos"
-        }
-      ],
-      "upstreamSummary": "CLI for out-of-band management of Kubernetes nodes created by Talos",
-      "version": "1.14.2"
     },
     "brew:texres": {
       "agentSummary": "texres is an experimental Rust TeX engine focused on fast typesetting, offering a young implementation for developers exploring modern alternatives to established TeX engines.",
@@ -6038,7 +6170,7 @@
   },
   "schemaVersion": 1,
   "source": {
-    "generatedAt": "2026-11-10T07:06:17Z",
+    "generatedAt": "2026-11-11T12:47:37Z",
     "url": "https://www.automicvault.com/db.json"
   }
 }
