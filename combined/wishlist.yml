@@ -4,8 +4,18 @@ homepage: https://github.com/charmbracelet/wishlist
 repo: https://github.com/charmbracelet/wishlist
 docs:
   - https://github.com/charmbracelet/wishlist#readme
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  unix:
+    - <working-directory>/.wishlist/config.yaml
+    - <working-directory>/.wishlist/config.yml
+    - <working-directory>/.wishlist/config
+    - $XDG_CONFIG_HOME/wishlist/config.yaml
+    - $XDG_CONFIG_HOME/wishlist/config.yml
+    - $XDG_CONFIG_HOME/wishlist/config
+    - ~/.ssh/config
+    - /etc/ssh/ssh_config
+credentials-file-location:
+  unix: <working-directory>/.wishlist/client_ed25519
 history:
   project-history:
     - >
@@ -33,6 +43,23 @@ history:
       like a bastion that offers a selectable list of hosts or SSH applications. The
       Tailscale integration made it especially relevant for private tailnets, where
       endpoints can appear and disappear without public DNS.
+related-packages:
+  - id: brew:tailscale
+    reason: >
+      Wishlist has documented Tailscale discovery support, allowing it to enumerate
+      SSH-capable nodes in a tailnet and present them in its terminal directory.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/charmbracelet/wishlist#readme
+      - https://tailscale.com/blog/charm-wishlist
+  - id: brew:openssh
+    reason: >
+      Wishlist can consume OpenSSH configuration files and identity settings, turning an
+      existing SSH host inventory into a navigable terminal directory.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/charmbracelet/wishlist#readme
+      - https://www.openssh.com/manual.html
 category: networking
 package-manager:
   brew: wishlist
