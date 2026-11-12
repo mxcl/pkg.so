@@ -4,7 +4,8 @@ homepage: https://savannah.gnu.org/projects/grub
 repo: https://gitlab.freedesktop.org/gnu-grub/grub
 docs:
   - https://www.gnu.org/software/grub/manual/grub/grub.html
-config-file-location: null
+config-file-location:
+  unix: /boot/grub/grub.cfg
 credentials-file-location: null
 history:
   adoption-history:
@@ -81,6 +82,32 @@ history:
       UEFI binary that can be tested in an emulator or on hardware. The target-prefixed
       tools keep that flow separate from any GRUB installation that might boot the
       developer's own machine.
+related-packages:
+  - id: brew:x86_64-elf-gcc
+    reason: >
+      Use the matching cross GCC to compile x86-64 ELF kernels and target code for boot
+      artifacts assembled with these GRUB utilities.
+    rel: adjacent_workflow
+    sources:
+      - https://formulae.brew.sh/formula/x86_64-elf-grub
+      - https://gcc.gnu.org/install/build.html
+  - id: brew:x86_64-elf-binutils
+    reason: >
+      Use the matching Binutils for target assembly, linking, and ELF inspection in the
+      same GRUB cross-build workflow.
+    rel: adjacent_workflow
+    sources:
+      - https://formulae.brew.sh/formula/x86_64-elf-grub
+      - https://sourceware.org/binutils/
+  - id: brew:qemu
+    reason: >
+      Use QEMU to boot and test GRUB images locally; GRUB's developer documentation
+      explicitly runs non-native target tests in QEMU virtual machines.
+    rel: adjacent_workflow
+    sources:
+      - https://www.gnu.org/software/grub/manual/grub-dev/html_node/Writing-new-tests.html
+      - https://www.gnu.org/software/grub/manual/grub/grub.html
+      - https://www.qemu.org/docs/master/system/
 category: system
 package-manager:
   brew: x86_64-elf-grub

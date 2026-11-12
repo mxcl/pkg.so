@@ -100,6 +100,33 @@ history:
       issues such as separate 32-bit and 64-bit toolchains, bootloader expectations, and
       x86-64 red-zone behavior; the package gives the target compiler, but the build
       still has to define the freestanding environment correctly.
+related-packages:
+  - id: brew:x86_64-elf-binutils
+    reason: >
+      Install the matching Binutils because GCC's official cross-build workflow requires
+      target assembler and linker tools, and the Homebrew formula declares this package
+      as a dependency.
+    rel: adjacent_workflow
+    sources:
+      - https://gcc.gnu.org/install/build.html
+      - https://formulae.brew.sh/formula/x86_64-elf-gcc
+  - id: brew:x86_64-elf-gdb
+    reason: >
+      Use the matching cross GDB to inspect source-level symbols, registers, memory, and
+      execution in x86-64 ELF programs produced by this compiler.
+    rel: adjacent_workflow
+    sources:
+      - https://sourceware.org/gdb/current/onlinedocs/gdb.html/Compilation.html
+      - https://www.sourceware.org/gdb/current/onlinedocs/gdb.html/Remote-Debugging.html
+      - https://formulae.brew.sh/formula/x86_64-elf-gdb
+  - id: brew:x86_64-elf-grub
+    reason: >
+      Use the cross GRUB tools to turn a kernel built with x86_64-elf-gcc into
+      GRUB-loadable or rescue boot images.
+    rel: adjacent_workflow
+    sources:
+      - https://formulae.brew.sh/formula/x86_64-elf-grub
+      - https://www.gnu.org/software/grub/manual/grub/grub.html
 tags:
   - cli
   - cross-compilation

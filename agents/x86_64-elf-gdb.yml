@@ -4,7 +4,16 @@ repo: https://sourceware.org/git/binutils-gdb.git
 docs:
   - https://www.gnu.org/software/gdb/documentation
   - https://sourceware.org/gdb/current/onlinedocs/gdb
-config-file-location: null
+config-file-location:
+  linux:
+    - $XDG_CONFIG_HOME/gdb/gdbinit
+    - ~/.config/gdb/gdbinit
+    - ~/.gdbinit
+    - ./.gdbinit
+  macos:
+    - ~/Library/Preferences/gdb/gdbinit
+    - ~/.gdbinit
+    - ./.gdbinit
 credentials-file-location: null
 history:
   adoption-history:
@@ -78,6 +87,24 @@ history:
       remote target with commands such as target remote localhost:1234, set breakpoints
       in early boot or kernel code, inspect registers and memory, and single-step code
       running under QEMU, Bochs, hardware stubs, or another simulator.
+related-packages:
+  - id: brew:qemu
+    reason: >
+      Use QEMU's documented gdbstub with x86_64-elf-gdb to pause an emulated machine,
+      connect remotely, and debug guest kernels through registers, memory, breakpoints,
+      and watchpoints.
+    rel: adjacent_workflow
+    sources:
+      - https://www.qemu.org/docs/master/system/gdb.html
+      - https://www.sourceware.org/gdb/current/onlinedocs/gdb.html/Remote-Debugging.html
+  - id: brew:x86_64-elf-gcc
+    reason: >
+      Use the matching cross compiler to build x86-64 ELF programs with symbols that
+      this target-aware GDB can debug.
+    rel: adjacent_workflow
+    sources:
+      - https://www.sourceware.org/gdb/current/onlinedocs/gdb.html/Compilation.html
+      - https://gcc.gnu.org/onlinedocs/
 tags:
   - cli
   - cross-development
