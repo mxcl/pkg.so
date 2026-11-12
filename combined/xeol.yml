@@ -4,8 +4,16 @@ homepage: https://www.xeol.io/
 repo: https://github.com/xeol-io/xeol
 docs:
   - https://github.com/xeol-io/xeol#readme
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  unix:
+    - ./.xeol.yaml
+    - ./.xeol/config.yaml
+    - ~/.xeol.yaml
+    - $XDG_CONFIG_HOME/xeol/config.yaml
+credentials-file-location:
+  unix:
+    - ~/.docker/config.json
+    - $DOCKER_CONFIG/config.json
 history:
   adoption-history:
     - >
@@ -59,6 +67,15 @@ history:
       filesystem, or `xeol sbom:file` for an existing SBOM. It maintains a local SQLite
       EOL database sourced from endoflife.date, package registries, vendor-package
       feeds, and browser data, with automatic update and offline-management commands.
+related-packages:
+  - id: brew:syft
+    reason: >
+      Syft generates Syft, SPDX, or CycloneDX SBOMs that Xeol can scan repeatedly for
+      end-of-life components without rescanning the original image or filesystem.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/xeol-io/xeol#readme
+      - https://oss.anchore.com/docs/guides/sbom/getting-started/
 category: security
 package-manager:
   brew: xeol
