@@ -10,7 +10,10 @@ config-file-location:
     - /etc/wmbusmeters/wmbusmeters.d
     - /home/me/.config/wmbusmeters/wmbusmeters.conf
     - /home/me/.config/wmbusmeters/wmbusmeters.d
-credentials-file-location: null
+credentials-file-location:
+  unix:
+    - /etc/wmbusmeters.d
+    - ~/.config/wmbusmeters/wmbusmeters.d
 history:
   adoption-history:
     - >
@@ -79,6 +82,16 @@ history:
       keys. Users run it as an interactive decoder while commissioning meters, or as the
       wmbusmetersd daemon to publish recurring readings to MQTT, REST endpoints,
       databases, or logs.
+related-packages:
+  - id: brew:rtl_433
+    reason: >
+      Use rtl_433 alongside wmbusmeters when an RTL-SDR receiver should capture
+      supported Wireless M-Bus traffic and pass its telegrams into the wmbusmeters
+      decoding pipeline.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/wmbusmeters/wmbusmeters
+      - https://github.com/merbanan/rtl_433
 tags:
   - cli
   - meter-reading
