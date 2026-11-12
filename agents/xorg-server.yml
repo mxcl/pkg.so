@@ -11,7 +11,10 @@ config-file-location:
     - /etc/xorg.conf
     - /etc/X11/xorg.conf.d
     - /usr/share/X11/xorg.conf.d
-credentials-file-location: null
+credentials-file-location:
+  unix:
+    - ~/.Xauthority
+    - $XAUTHORITY
 history:
   adoption-history:
     - >
@@ -125,6 +128,23 @@ history:
       convergence point for kernel device access, input stacks, graphics drivers, font
       paths, extension versions, and security policy. Small changes in this package can
       affect everything from terminal emulators to browser tests.
+related-packages:
+  - id: brew:xinit
+    reason: >
+      Xinit starts X.Org Server together with the first client, providing a direct way
+      to launch an X session without a display manager.
+    rel: adjacent_workflow
+    sources:
+      - https://www.x.org/releases/current/doc/man/man1/xinit.1.xhtml
+      - https://www.x.org/ModuleDescriptions/
+  - id: brew:xauth
+    reason: >
+      Xauth manages the Xauthority records that X.Org Server and its clients use for
+      shared-secret authentication.
+    rel: adjacent_workflow
+    sources:
+      - https://www.x.org/guide/communication/
+      - https://www.x.org/guide/client-ecosystem/
 tags:
   - cli
   - display-server
