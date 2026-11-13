@@ -2,9 +2,97 @@ id: cask:jamesyc/tap/timecapsulesmb
 display-name: TimeCapsuleSMB
 homepage: https://github.com/jamesyc/TimeCapsuleSMB
 repo: https://github.com/jamesyc/TimeCapsuleSMB
+docs:
+  - https://github.com/jamesyc/TimeCapsuleSMB#readme
+  - https://github.com/jamesyc/TimeCapsuleSMB/blob/main/DETAIL.md
+  - https://github.com/jamesyc/TimeCapsuleSMB/blob/main/FAQ.md
+config-file-location:
+  linux: ~/.local/share/timecapsulesmb/CLI/ (Homebrew CLI settings)
+  macos: ~/Library/Application Support/TimeCapsuleSMB/CLI/ (Homebrew CLI settings)
+  unix: /mnt/Flash/tcapsulesmb.conf (deployed Time Capsule runtime configuration)
+credentials-file-location:
+  linux: ~/.local/share/timecapsulesmb/CLI/ (CLI device configuration retains TC_PASSWORD)
+  macos: >
+    ~/Library/Application Support/TimeCapsuleSMB/CLI/ (CLI device configuration retains
+    TC_PASSWORD)
+history:
+  adoption-history:
+    - >
+      TimeCapsuleSMB targets owners of discontinued Apple AirPort Time Capsules whose
+      firmware natively offers only AFP and SMB1. It preserves the appliance-style
+      experience by running a modern Samba service directly on the device and
+      advertising it through Bonjour.
+    - >
+      The project added both a Python command-line installer for macOS and Linux and a
+      native macOS management application. A third-party Homebrew tap distributes the
+      GUI as a cask and the CLI as a formula.
+  package-nerd-significance:
+    - >
+      TimeCapsuleSMB is an unusual package because it extends unsupported embedded Apple
+      hardware rather than merely running on the host Mac. Its installer deploys
+      prebuilt, statically linked NetBSD binaries into extremely constrained flash, RAM,
+      and disk storage.
+    - >
+      It is especially interesting to package and systems enthusiasts for its mixture of
+      Samba, Bonjour, Time Machine metadata, legacy NetBSD, firmware boot hooks,
+      cross-device deployment, and non-destructive diagnostics.
+  project-history:
+    - >
+      The project was created to make aging AirPort Time Capsules usable with current
+      SMB and Time Machine clients after Apple deprecated the protocols supported by the
+      stock firmware.
+    - >
+      Its design evolved into a managed Samba runtime with device discovery, deployment,
+      health checks, optional firmware boot-hook patching, metadata migration, and a
+      native macOS interface. The deployed service derives SMB authentication from the
+      Time Capsule's live device password at boot.
+  related-projects:
+    - Samba
+    - Time Machine
+    - Bonjour/mDNS
+    - Apple AirPort Time Capsule
+    - NetBSD
+  sources:
+    - https://github.com/jamesyc/TimeCapsuleSMB#readme
+    - https://github.com/jamesyc/TimeCapsuleSMB/blob/main/DETAIL.md
+    - https://github.com/jamesyc/TimeCapsuleSMB/blob/main/FAQ.md
+    - https://github.com/jamesyc/TimeCapsuleSMB/releases
+  summary:
+    - >
+      TimeCapsuleSMB deploys a modified modern Samba server to Apple AirPort Time
+      Capsules so current Macs can use them as SMB network shares and Time Machine
+      destinations.
+  timeline:
+    - >
+      2026: The project matured into a managed Samba runtime with both CLI and native
+      macOS installers.
+    - 'October 2026: The native macOS application gained an integrated update mechanism.'
+    - >
+      November 2026: Homebrew distribution documented separate cask and CLI installation
+      paths.
+  usage:
+    - >
+      Users add or discover a Time Capsule, provide its device password, deploy the
+      managed Samba runtime, and run the built-in doctor or Checkup workflow after
+      installation and reboots.
+    - >
+      Clients connect through Finder or an smb:// URL and authenticate with the Time
+      Capsule device password. The project is intended for trusted local networks and
+      should not be exposed to the public internet.
+related-packages: []
+category: networking
 package-manager:
   brew-cask: jamesyc/tap/timecapsulesmb
 package-manager-url: https://github.com/jamesyc/homebrew-tap/blob/HEAD/Casks/timecapsulesmb.rb
+tags:
+  - airport
+  - bonjour
+  - netbsd
+  - network-storage
+  - samba
+  - smb
+  - time-capsule
+  - time-machine
 description: Install Samba 4 on Apple Time Capsules and AirPort Extremes
 applications:
   - TimeCapsuleSMB.app
