@@ -9,7 +9,12 @@ config-file-location:
   unix:
     - $ANDROID_USER_HOME
     - ~/.android/
-credentials-file-location: null
+credentials-file-location:
+  unix:
+    - $ANDROID_USER_HOME/adbkey
+    - ~/.android/adbkey
+  windows:
+    - '%USERPROFILE%\.android\adbkey'
 history:
   adoption-history:
     - >
@@ -84,6 +89,16 @@ history:
       Android platform behavior, USB/device protocol changes, and security fixes.
       Installing platform-tools from a package manager gives scripts a stable executable
       path while still following Google's SDK releases.
+related-packages:
+  - id: cask:android-cli
+    reason: >
+      Choose Android CLI for higher-level project, SDK, emulator, testing, and agent
+      automation workflows; keep Platform-Tools for direct adb and fastboot device
+      operations.
+    rel: adjacent_workflow
+    sources:
+      - https://developer.android.com/tools/agents/android-cli
+      - https://developer.android.com/tools/adb
 tags:
   - adb
   - android
