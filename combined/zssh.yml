@@ -69,6 +69,23 @@ history:
       The practical failure modes are terminal-oriented: escape-key conflicts,
       non-8-bit-clean pty chains, incompatible rz/sz versions, and programs such as
       remote screen sessions interfering with the transparent channel.
+related-packages:
+  - id: brew:lrzsz
+    reason: >
+      zssh delegates its actual ZMODEM transfers to the `rz` and `sz` programs supplied
+      by lrzsz, which must be available on the participating machines.
+    rel: adjacent_workflow
+    sources:
+      - https://zssh.sourceforge.net/
+      - https://www.ohse.de/uwe/software/lrzsz.html
+  - id: brew:openssh
+    reason: >
+      zssh normally wraps the local OpenSSH client and temporarily redirects its
+      authenticated terminal channel to transfer processes.
+    rel: adjacent_workflow
+    sources:
+      - https://zssh.sourceforge.net/
+      - https://www.openssh.com/
 category: networking
 package-manager:
   brew: zssh
