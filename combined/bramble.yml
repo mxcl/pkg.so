@@ -6,8 +6,108 @@ docs:
   - https://bramble.sh/privacy
   - https://bramble.sh/support
 config-file-location: null
-credentials-file-location: null
-history: null
+credentials-file-location:
+  macos: macOS Keychain (device sync identity and configured cloud-backup credentials)
+history:
+  adoption-history:
+    - >
+      Bramble initially reached users as a Chromium browser extension. During 2026 it
+      expanded to Firefox, iOS, Android, macOS, and Linux while retaining one vault
+      format and a shared Rust cryptographic core.
+    - >
+      The desktop application entered beta in 2026. It added a global quick-access
+      panel, browser-extension pairing, an always-available peer-to-peer synchronization
+      endpoint, and scheduled encrypted backups.
+  package-nerd-significance:
+    - >
+      Bramble is an unusually local-first entry in the password-manager catalog: it
+      requires no vendor account and has no central vault service. Package users retain
+      responsibility for backups and recovery while gaining peer-to-peer synchronization
+      and inspectable open-source clients.
+    - >
+      Its packaging spans browser stores, mobile stores, Homebrew, native Linux
+      packages, AppImage, and Nix. The desktop builds deliberately leave updates to the
+      package manager when installed from a managed Linux package.
+  project-history:
+    - >
+      Bramble began as a browser extension built around an encrypted vault that remains
+      on the user's devices. It subsequently added mobile clients, direct
+      device-to-device synchronization, passkeys, native autofill, and a desktop
+      application.
+    - >
+      The project uses Argon2id for password-based key derivation and AES-256-GCM for
+      encrypted vault content. Its clients share a Rust cryptographic core, compiled to
+      WebAssembly in browsers and native libraries on supported mobile platforms.
+  related-projects:
+    - >
+      KeePass databases are supported as an import source, providing a migration path
+      from the KeePass ecosystem.
+    - >
+      The desktop application can pair with the Bramble browser extension through an
+      authenticated native-messaging connection.
+    - >
+      Optional encrypted backups can target Dropbox, S3-compatible storage, or WebDAV
+      without introducing a Bramble-hosted vault service.
+  sources:
+    - https://bramble.sh/
+    - https://bramble.sh/blog/desktop-app-for-macos-and-linux
+    - https://bramble.sh/blog/one-month-on
+    - https://bramble.sh/docs
+    - https://bramble.sh/privacy
+    - https://github.com/flythenimbus/bramble
+  summary:
+    - >
+      Bramble is an open-source, local-first password manager whose encrypted vault
+      remains on the user's devices. It supports passwords, payment cards, secure notes,
+      TOTP secrets, passkeys, autofill, direct peer-to-peer synchronization, and
+      user-controlled encrypted backups.
+  timeline:
+    - '2026: Bramble is introduced publicly as a local-first password manager.'
+    - '2026: Firefox, iOS, and Android clients join the Chromium extension.'
+    - 'August 2026: The macOS and Linux desktop application is publicly introduced in beta.'
+    - >
+      November 2026: The official privacy policy documents desktop credential-store
+      integration and the project's account-free storage model.
+  usage:
+    - >
+      Users create a locally encrypted vault protected by a master password and may add
+      recovery methods such as a recovery code or supported security key. Because
+      Bramble holds neither the master password nor a server-side vault copy, losing
+      every unlock and recovery method makes the vault unrecoverable.
+    - >
+      Users can keep devices synchronized directly, enable browser or operating-system
+      autofill, store passkeys and TOTP seeds, and export encrypted backups. The desktop
+      application can remain in the tray as a synchronization hub and schedule backups
+      to storage controlled by the user.
+related-packages:
+  - id: cask:keepassxc
+    reason: >
+      Choose KeePassXC for a mature, offline-first password manager centered on portable
+      KeePass database files; Bramble can import KDBX4 data when moving to its
+      peer-to-peer, multi-device model.
+    rel: alternative
+    sources:
+      - https://keepassxc.org/project/
+      - https://bramble.sh/support
+  - id: cask:bitwarden
+    reason: >
+      Choose Bitwarden when you want an established account-based synchronization
+      service or supported self-hosting, rather than Bramble's account-free
+      device-to-device synchronization.
+    rel: alternative
+    sources:
+      - https://bitwarden.com/help/about-bitwarden/
+      - https://bitwarden.com/help/self-host-an-organization/
+      - https://bramble.sh/
+  - id: cask:1password
+    reason: >
+      Choose 1Password for a managed password service with family and business
+      administration; choose Bramble when a local vault with no vendor account or
+      central vault server is the priority.
+    rel: alternative
+    sources:
+      - https://support.1password.com/explore/get-started/
+      - https://bramble.sh/
 category: security
 package-manager:
   brew-cask: bramble
