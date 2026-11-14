@@ -2,9 +2,81 @@ id: cask:sidebarfavorites-manager
 display-name: SidebarFavorites Manager
 homepage: https://github.com/ivg-design/SidebarFavorites
 repo: https://github.com/ivg-design/SidebarFavorites
+docs:
+  - https://github.com/ivg-design/SidebarFavorites/blob/main/docs/ARCHITECTURE.md
+  - https://github.com/ivg-design/SidebarFavorites/blob/main/README.md
+config-file-location:
+  macos: ~/Library/Application Support/SidebarFavorites/config.json
+credentials-file-location: null
+history:
+  adoption-history:
+    - >
+      The project supports direct installation and package-managed installation on
+      macOS. Its official README documents a Homebrew cask alongside signed and
+      notarized release images.
+  package-nerd-significance:
+    - >
+      SidebarFavorites is notable for customizing a normally rigid part of Finder
+      without requiring a continuously running background application. Its architecture
+      persists favorite definitions and generates helper bundles that let Launch
+      Services resolve custom sidebar icons.
+    - >
+      For packaging enthusiasts, it is an instructive example of a narrowly focused
+      macOS utility distributed as a conventional application while carefully managing
+      Finder-owned state, migrations, generated assets, and uninstall behavior.
+  project-history:
+    - >
+      SidebarFavorites was created to assign SF Symbols or user-supplied SVG artwork to
+      folders in Finder's Favorites sidebar. Its scope expanded to cover cloud-storage
+      folders, mounted disks, network shares, spacers, and separate sidebar and folder
+      icons.
+    - >
+      Before the 1.0 architecture, each favorite used a generated application containing
+      a Finder Sync extension. The project replaced that mechanism with a shared helper
+      bundle and Launch Services icon declarations, retaining migration support for
+      earlier installations.
+  related-projects:
+    - macOS Finder
+    - SF Symbols
+    - Launch Services
+  sources:
+    - https://github.com/ivg-design/SidebarFavorites/blob/main/README.md
+    - https://github.com/ivg-design/SidebarFavorites/blob/main/docs/ARCHITECTURE.md
+  summary:
+    - >
+      SidebarFavorites is a macOS utility for adding folders to Finder's sidebar with
+      custom SF Symbol or SVG icons. The installed application is named SidebarFavorites
+      Manager.
+  timeline:
+    - >
+      Pre-1.0: Each favorite relied on a generated application containing a Finder Sync
+      extension.
+    - '1.0 era: The project adopted a shared Launch Services helper-bundle architecture.'
+    - >
+      Current design: Local, cloud, disk, and network favorites are supported without a
+      normally running background process.
+  usage:
+    - >
+      Users choose a folder and an SF Symbol or imported SVG, then let the application
+      add or update its Finder sidebar entry. The application can be quit after editing
+      because the resulting icons survive Finder restarts and system reboots.
+    - >
+      Persistent definitions and imported artwork live under `~/Library/Application
+      Support/SidebarFavorites`; the README recommends removing managed favorites before
+      uninstalling the application.
+related-packages: []
+category: system
 package-manager:
   brew-cask: sidebarfavorites-manager
 package-manager-url: https://formulae.brew.sh/cask/sidebarfavorites-manager
+tags:
+  - finder
+  - finder-sidebar
+  - macos
+  - sf-symbols
+  - sidebar
+  - svg
+  - system-customization
 description: Finder sidebar icon customiser
 applications:
   - SidebarFavorites Manager.app
