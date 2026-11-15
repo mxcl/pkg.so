@@ -2,67 +2,64 @@
   "content": [
     {
       "artwork": {
-        "alt": "Layered dependency manifests flow through a comparison instrument into a signed provenance graph and organized archive.",
-        "attribution": "Generated with OpenAI image generation for pkg.so",
+        "alt": "An abstract AI node observes, acts on, and verifies desktop interface panels through a luminous accessibility loop.",
+        "attribution": "Generated with OpenAI image generation for Package Manager Manager.",
         "boxColors": {
-          "backgroundEnd": "#064D5A",
-          "backgroundStart": "#061B36",
-          "foreground": "#F2FFFF"
+          "backgroundEnd": "#2B2F68",
+          "backgroundStart": "#101936",
+          "foreground": "#F5F7FF"
         },
-        "license": "Original generated artwork",
-        "path": "feed/assets/sbom-evidence-chain-2026-11-11.png"
+        "license": "OpenAI terms of use",
+        "path": "feed/assets/agent-desktop-accessibility-loop-20261115.png"
       },
-      "body": "## The inventory is only the beginning\n\nA software bill of materials began as a straightforward idea: record the components inside a software product in a machine-readable form. The NTIA minimum-elements work gave that idea a practical baseline, including component names, versions, identifiers, dependency relationships, authorship, and timestamps. SPDX and CycloneDX made automation possible. More recent CISA guidance sharpens an important operational point: each software version or update should have an associated SBOM, and corrected information should produce a revised one.\n\nThat turns an SBOM from a one-time receipt into a timeline. A file generated during one release is useful, but a sequence of inventories is far more valuable. It can show which dependency arrived, which identifier disappeared, whether coverage improved, and whether a newly reported vulnerability could apply to a deployed build. The OpenSSF has also documented why mere existence is not enough: SBOM quality varies, and missing dependency relationships, versions, identifiers, licenses, supplier data, or integrity information can weaken downstream decisions.\n\n## Make changes reviewable\n\n`sbom-tools` sits after generation. It reads CycloneDX and SPDX documents into a common model, then exposes semantic comparison, quality checks, compliance profiles, vulnerability context, VEX handling, and reports for terminals, HTML, JSON, Markdown, and SARIF. That makes it useful at the review boundary, where a team needs to understand a candidate build rather than simply archive another large JSON document.\n\nA modest pipeline can start with three explicit steps:\n\n- Generate an SBOM from the build, using a build-native plugin or a tool such as Syft, Trivy, or cdxgen.\n- Run quality and compliance checks, then compare the candidate SBOM with the last accepted release. Review additions, removals, identifier changes, and policy failures.\n- Preserve the accepted document and its relationship to the exact build output, rather than leaving it as an anonymous CI artifact.\n\nThe first step matters because generation method affects fidelity. OpenSSF guidance notes that build-integrated generation can see dependency resolution more accurately, while a separate scanner may be easier to operate across multiple ecosystems. The second step makes that imperfect input inspectable. `sbom-tools` runs locally without telemetry by default, while optional vulnerability enrichment can consult OSV or CISA KEV. Its exit behavior and SARIF output let teams place gates where they are useful without pretending every warning deserves the same response.\n\n## Bind evidence to the build\n\nA well-reviewed SBOM can still lose meaning if nobody can prove which artifact it describes. This is where `chainloop-cli` complements the local analysis. Chainloop's documented workflow records materials such as container images, binaries, and SBOMs during CI, addresses content by digest, and wraps the resulting evidence in signed attestations. The control plane and content-addressable storage make those records searchable after a transient CI workspace has vanished.\n\nThe distinction is useful: `sbom-tools` answers questions about the document, while Chainloop answers questions about custody and relationships. In a release pipeline, the same digest can connect an image, its SBOM, its provenance, and a later deployment record. That graph is more useful during incident response than a folder full of files named after jobs. It lets an operator ask which released artifact carried a component and then follow the evidence back to the build that recorded it.\n\nThis approach also matches the broader history of SBOM practice. The NTIA described SBOMs as a foundational data layer rather than a complete security solution. CISA's current minimum-elements guidance emphasizes frequency, comprehensive dependency coverage, explicit known unknowns, prompt delivery, and correction. Attestation and durable storage do not replace those properties; they preserve the context needed to judge them later.\n\n## Know what the tools cannot decide\n\nNeither tool turns an inventory into a security verdict. A quality score says that expected fields and relationships are present, not that every component is safe or even identified correctly. Vulnerability results can be stale, identifiers can be ambiguous, and VEX claims need their own trust policy. CISA's SBOM-consumption guidance warns that vulnerability lists become outdated quickly; ongoing correlation and applicability information are more useful than freezing a CVE snapshot into the inventory.\n\nChainloop adds another system to operate. Teams need identity, signing, retention, access-control, and control-plane decisions. A cryptographically signed mistake remains a mistake, and a complete evidence graph can still reflect a weak generation process. Small teams should resist building an elaborate compliance theater before they can reliably generate one representative SBOM per artifact.\n\n## Start with one release path\n\nChoose a service with repeatable builds and an existing SBOM generator. Keep one accepted release as the baseline. Use `sbom-tools` to document what a quality failure means, which changes require review, and when enrichment is allowed to reach external services. Then record the SBOM and artifact digest through Chainloop, and rehearse a concrete query: find every deployed build containing a named component.\n\nThat exercise exposes missing identifiers, broken handoffs, and retention gaps quickly. Once the loop works, expand it to more repositories and formats. The durable outcome is not simply an SBOM file. It is a reviewable sequence of inventories, connected to the artifacts they describe and still understandable when the next vulnerability turns yesterday's build metadata into today's operational evidence.",
-      "deck": "Generate the inventory, then make every change reviewable and bind the result to the build that produced it.",
-      "id": "editorial:2026-11-11:sbom-evidence-over-time",
-      "primaryPackageID": "brew:sbom-tools",
-      "publishedAt": "2026-11-11T12:49:55Z",
+      "body": "## The missing layer between intent and a window\n\nA capable model can decide that a settings checkbox should change, but it still needs a reliable way to find that checkbox, activate it, and confirm the result. **Agent Desktop** is designed for that middle layer. It exposes the accessibility tree of native applications as structured data, assigns references to actionable elements, and lets an external agent perform operations against those references. The important architectural choice is what it does not include: it is a CLI and C library, not another model or a complete autonomous assistant.\n\nThat separation makes the workflow easier to reason about. A coding agent such as Codex can plan and supervise a task; Agent Desktop can observe and act on native interfaces; a browser-specific tool can handle the web. Each component has a bounded job and a distinct permission surface. This is less magical than a universal computer operator, but it is also more inspectable.\n\n## Accessibility trees instead of pixel hunting\n\nTraditional computer-use systems often begin with screenshots, then infer where to click. Agent Desktop starts with the interfaces operating systems already maintain for assistive technologies: macOS Accessibility, Windows UI Automation, and Linux AT-SPI. Its snapshot presents roles, labels, values, states, and element references. The agent can target a control by reference, then take another snapshot to verify that the state actually changed.\n\nIn practice, the loop is deliberately plain:\n\n- inspect the current application and obtain a structured snapshot;\n- choose an element whose role, name, and state match the intended action;\n- click, type, select, or invoke a supported command;\n- inspect again and compare the result with the intended state.\n\nThis observe-act-verify cycle matters more than a dramatic one-shot demo. Desktop interfaces change, dialogs steal focus, and operations fail. Re-reading state gives the supervising agent evidence instead of encouraging it to assume that a click worked. Version 1.0 established the cross-platform command surface, while subsequent releases added capabilities such as an MCP server, making the tool easier to expose to compatible agent hosts.\n\nThe accessibility approach also has an honest boundary: an application that does not expose useful accessibility information may be partly or entirely invisible. Canvas-heavy interfaces, custom controls, games, and some remote desktops can defeat structured inspection. Screenshot tools remain useful as a fallback, while deterministic application APIs remain preferable when they exist.\n\n## Three tools, three different jobs\n\nThe useful comparison is not which package is the single best agent. These packages occupy different layers. `Codex` supplies an agent loop that can gather context, reason through a task, use configured tools, work within sandbox and approval policies, and carry work across turns. It can call a desktop capability, but it is not itself the operating system's accessibility API.\n\n`Agent Desktop` supplies that native application capability. It is appropriate when a task crosses Finder, a settings application, an editor, or another desktop program that exposes an accessibility tree. It does not operate web pages as a browser automation engine, and it does not decide the broader goal.\n\n`BrowserOS neo` covers another surface: authenticated web work. It is a separate Chromium-based browser that an MCP-capable agent can drive using imported logins. Sessions run in visible tabs and can be watched or replayed. That makes it useful for browser tasks where Playwright-style clean profiles are inconvenient, but it also concentrates authority: an agent working inside signed-in accounts can send messages, submit forms, or reach sensitive data.\n\nA practical stack might therefore use Codex for orchestration, Agent Desktop for native applications, and BrowserOS neo only when the task genuinely needs the signed-in web. Keeping these roles explicit helps an operator grant less authority and diagnose failures at the right layer.\n\n## Actual use starts with permissions and review\n\nBefore automating a real workflow, test one reversible path. Grant the platform accessibility permission, inspect the target application, and check whether labels and state are meaningful. Run the operation on disposable data, then confirm that the second snapshot proves the expected change. If a workflow includes a browser, payment, message, deletion, or account setting, put a human approval immediately before the consequential action.\n\nPrivacy needs the same specificity. Accessibility snapshots can contain document titles, message text, form values, and other information visible on the desktop. Clipboard operations, screenshots, and command output can reveal more. Local tools reduce some transport exposure, but any external model or connected service may still receive the context supplied by the agent host. Review logs and recordings with the same care as the underlying application data.\n\nThe broader lesson is that desktop agency is an integration problem. A model, an accessibility bridge, and a browser can cooperate, but they do not collapse into one security boundary. Agent Desktop is interesting because it makes one of those boundaries concrete: structured desktop observation and action, with enough feedback to check what happened next.",
+      "deck": "Agent Desktop turns accessibility trees into an observable action loop, clarifying where the agent ends and the desktop, browser, and permissions begin.",
+      "id": "editorial:2026-11-15:desktop-agents-need-a-control-surface",
+      "primaryPackageID": "brew:agent-desktop",
+      "publishedAt": "2026-11-15T07:16:22Z",
       "relatedPackageIDs": [
-        "brew:sbom-tools",
-        "brew:chainloop-cli"
+        "brew:agent-desktop",
+        "brew:cask:codex",
+        "brew:cask:browseros-ai/tap/browseros-neo"
       ],
       "selection": {
-        "rationale": "underexposed",
-        "underexposedReason": "This specialized bridge between SBOM generation and ongoing comparison, quality review, and VEX-aware operations receives little general tooling coverage."
+        "firstStableReleaseAt": "2026-10-27T00:00:00Z",
+        "firstStableReleaseSourceURL": "https://github.com/vercel-labs/agent-desktop/blob/main/CHANGELOG.md",
+        "rationale": "newer"
       },
       "sources": [
         {
           "kind": "primary",
-          "title": "sbom-tools documentation",
-          "url": "https://sbom.tools/"
+          "title": "Agent Desktop README",
+          "url": "https://github.com/vercel-labs/agent-desktop/blob/main/README.md"
         },
         {
           "kind": "primary",
-          "title": "Chainloop SBOM traceability",
-          "url": "https://chainloop.dev/solutions/sbom-traceability/"
+          "title": "Agent Desktop changelog",
+          "url": "https://github.com/vercel-labs/agent-desktop/blob/main/CHANGELOG.md"
         },
         {
-          "kind": "independent",
-          "title": "CISA Minimum Elements for an SBOM",
-          "url": "https://www.cisa.gov/sites/default/files/2025-08/2025_CISA_SBOM_Minimum_Elements.pdf"
+          "kind": "primary",
+          "title": "Agent Desktop FAQ",
+          "url": "https://github.com/vercel-labs/agent-desktop/blob/main/docs/faq.md"
         },
         {
-          "kind": "independent",
-          "title": "NTIA: The Minimum Elements for an SBOM",
-          "url": "https://www.ntia.gov/files/ntia/publications/sbom_minimum_elements_report.pdf"
+          "kind": "primary",
+          "title": "Codex as an open agent harness",
+          "url": "https://developers.openai.com/blog/codex-as-a-platform"
         },
         {
-          "kind": "independent",
-          "title": "OpenSSF: How to Make High-Quality SBOMs",
-          "url": "https://openssf.org/blog/2023/03/02/how-to-make-high-quality-sboms/"
+          "kind": "primary",
+          "title": "BrowserOS neo overview",
+          "url": "https://www.browseros.ai/neo/"
         },
         {
-          "kind": "independent",
-          "title": "OpenSSF SBOM Everywhere getting started guide",
-          "url": "https://sbom-catalog.openssf.org/getting-started"
-        },
-        {
-          "kind": "independent",
-          "title": "CISA Recommended Practices for SBOM Consumption",
-          "url": "https://www.cisa.gov/sites/default/files/2024-08/SECURING_THE_SOFTWARE_SUPPLY_CHAIN_RECOMMENDED_PRACTICES_FOR_SOFTWARE_BILL_OF_MATERIALS_CONSUMPTION-508.pdf"
+          "kind": "primary",
+          "title": "BrowserOS project README",
+          "url": "https://github.com/browseros-ai/BrowserOS/blob/main/README.md"
         }
       ],
-      "title": "An SBOM Is a Timeline, Not a Receipt",
+      "title": "Desktop Agents Need a Control Surface, Not Just a Model",
       "type": "editorial"
     },
     {
@@ -146,19 +143,84 @@
       "packageIDs": [
         "brew:engram",
         "brew:cask:nod",
+        "brew:agent-desktop",
         "brew:lsoff",
         "brew:cask:kiwidesk",
         "brew:rea",
         "brew:cask:lattice",
+        "brew:cask:codex",
         "brew:cask:texpile",
         "brew:cask:tinycast@beta",
         "brew:cask:ftop",
-        "brew:chainloop-cli",
-        "brew:sbom-tools",
-        "brew:cask:tendedero"
+        "brew:chainloop-cli"
       ],
       "title": "Recently Updated",
       "type": "recentlyUpdated"
+    },
+    {
+      "artwork": {
+        "alt": "Layered dependency manifests flow through a comparison instrument into a signed provenance graph and organized archive.",
+        "attribution": "Generated with OpenAI image generation for pkg.so",
+        "boxColors": {
+          "backgroundEnd": "#064D5A",
+          "backgroundStart": "#061B36",
+          "foreground": "#F2FFFF"
+        },
+        "license": "Original generated artwork",
+        "path": "feed/assets/sbom-evidence-chain-2026-11-11.png"
+      },
+      "body": "## The inventory is only the beginning\n\nA software bill of materials began as a straightforward idea: record the components inside a software product in a machine-readable form. The NTIA minimum-elements work gave that idea a practical baseline, including component names, versions, identifiers, dependency relationships, authorship, and timestamps. SPDX and CycloneDX made automation possible. More recent CISA guidance sharpens an important operational point: each software version or update should have an associated SBOM, and corrected information should produce a revised one.\n\nThat turns an SBOM from a one-time receipt into a timeline. A file generated during one release is useful, but a sequence of inventories is far more valuable. It can show which dependency arrived, which identifier disappeared, whether coverage improved, and whether a newly reported vulnerability could apply to a deployed build. The OpenSSF has also documented why mere existence is not enough: SBOM quality varies, and missing dependency relationships, versions, identifiers, licenses, supplier data, or integrity information can weaken downstream decisions.\n\n## Make changes reviewable\n\n`sbom-tools` sits after generation. It reads CycloneDX and SPDX documents into a common model, then exposes semantic comparison, quality checks, compliance profiles, vulnerability context, VEX handling, and reports for terminals, HTML, JSON, Markdown, and SARIF. That makes it useful at the review boundary, where a team needs to understand a candidate build rather than simply archive another large JSON document.\n\nA modest pipeline can start with three explicit steps:\n\n- Generate an SBOM from the build, using a build-native plugin or a tool such as Syft, Trivy, or cdxgen.\n- Run quality and compliance checks, then compare the candidate SBOM with the last accepted release. Review additions, removals, identifier changes, and policy failures.\n- Preserve the accepted document and its relationship to the exact build output, rather than leaving it as an anonymous CI artifact.\n\nThe first step matters because generation method affects fidelity. OpenSSF guidance notes that build-integrated generation can see dependency resolution more accurately, while a separate scanner may be easier to operate across multiple ecosystems. The second step makes that imperfect input inspectable. `sbom-tools` runs locally without telemetry by default, while optional vulnerability enrichment can consult OSV or CISA KEV. Its exit behavior and SARIF output let teams place gates where they are useful without pretending every warning deserves the same response.\n\n## Bind evidence to the build\n\nA well-reviewed SBOM can still lose meaning if nobody can prove which artifact it describes. This is where `chainloop-cli` complements the local analysis. Chainloop's documented workflow records materials such as container images, binaries, and SBOMs during CI, addresses content by digest, and wraps the resulting evidence in signed attestations. The control plane and content-addressable storage make those records searchable after a transient CI workspace has vanished.\n\nThe distinction is useful: `sbom-tools` answers questions about the document, while Chainloop answers questions about custody and relationships. In a release pipeline, the same digest can connect an image, its SBOM, its provenance, and a later deployment record. That graph is more useful during incident response than a folder full of files named after jobs. It lets an operator ask which released artifact carried a component and then follow the evidence back to the build that recorded it.\n\nThis approach also matches the broader history of SBOM practice. The NTIA described SBOMs as a foundational data layer rather than a complete security solution. CISA's current minimum-elements guidance emphasizes frequency, comprehensive dependency coverage, explicit known unknowns, prompt delivery, and correction. Attestation and durable storage do not replace those properties; they preserve the context needed to judge them later.\n\n## Know what the tools cannot decide\n\nNeither tool turns an inventory into a security verdict. A quality score says that expected fields and relationships are present, not that every component is safe or even identified correctly. Vulnerability results can be stale, identifiers can be ambiguous, and VEX claims need their own trust policy. CISA's SBOM-consumption guidance warns that vulnerability lists become outdated quickly; ongoing correlation and applicability information are more useful than freezing a CVE snapshot into the inventory.\n\nChainloop adds another system to operate. Teams need identity, signing, retention, access-control, and control-plane decisions. A cryptographically signed mistake remains a mistake, and a complete evidence graph can still reflect a weak generation process. Small teams should resist building an elaborate compliance theater before they can reliably generate one representative SBOM per artifact.\n\n## Start with one release path\n\nChoose a service with repeatable builds and an existing SBOM generator. Keep one accepted release as the baseline. Use `sbom-tools` to document what a quality failure means, which changes require review, and when enrichment is allowed to reach external services. Then record the SBOM and artifact digest through Chainloop, and rehearse a concrete query: find every deployed build containing a named component.\n\nThat exercise exposes missing identifiers, broken handoffs, and retention gaps quickly. Once the loop works, expand it to more repositories and formats. The durable outcome is not simply an SBOM file. It is a reviewable sequence of inventories, connected to the artifacts they describe and still understandable when the next vulnerability turns yesterday's build metadata into today's operational evidence.",
+      "deck": "Generate the inventory, then make every change reviewable and bind the result to the build that produced it.",
+      "id": "editorial:2026-11-11:sbom-evidence-over-time",
+      "primaryPackageID": "brew:sbom-tools",
+      "publishedAt": "2026-11-11T12:49:55Z",
+      "relatedPackageIDs": [
+        "brew:sbom-tools",
+        "brew:chainloop-cli"
+      ],
+      "selection": {
+        "rationale": "underexposed",
+        "underexposedReason": "This specialized bridge between SBOM generation and ongoing comparison, quality review, and VEX-aware operations receives little general tooling coverage."
+      },
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "sbom-tools documentation",
+          "url": "https://sbom.tools/"
+        },
+        {
+          "kind": "primary",
+          "title": "Chainloop SBOM traceability",
+          "url": "https://chainloop.dev/solutions/sbom-traceability/"
+        },
+        {
+          "kind": "independent",
+          "title": "CISA Minimum Elements for an SBOM",
+          "url": "https://www.cisa.gov/sites/default/files/2025-08/2025_CISA_SBOM_Minimum_Elements.pdf"
+        },
+        {
+          "kind": "independent",
+          "title": "NTIA: The Minimum Elements for an SBOM",
+          "url": "https://www.ntia.gov/files/ntia/publications/sbom_minimum_elements_report.pdf"
+        },
+        {
+          "kind": "independent",
+          "title": "OpenSSF: How to Make High-Quality SBOMs",
+          "url": "https://openssf.org/blog/2023/03/02/how-to-make-high-quality-sboms/"
+        },
+        {
+          "kind": "independent",
+          "title": "OpenSSF SBOM Everywhere getting started guide",
+          "url": "https://sbom-catalog.openssf.org/getting-started"
+        },
+        {
+          "kind": "independent",
+          "title": "CISA Recommended Practices for SBOM Consumption",
+          "url": "https://www.cisa.gov/sites/default/files/2024-08/SECURING_THE_SOFTWARE_SUPPLY_CHAIN_RECOMMENDED_PRACTICES_FOR_SOFTWARE_BILL_OF_MATERIALS_CONSUMPTION-508.pdf"
+        }
+      ],
+      "title": "An SBOM Is a Timeline, Not a Receipt",
+      "type": "editorial"
     },
     {
       "artwork": {
@@ -802,64 +864,110 @@
       ],
       "title": "Three Young Rust Tools Rework Document Pipelines",
       "type": "editorial"
-    },
-    {
-      "artwork": {
-        "alt": "A luminous violet language-intelligence core sends semantic data streams into three distinct abstract code editor panels.",
-        "attribution": "Generated with OpenAI image generation for Package Manager Manager.",
-        "boxColors": {
-          "backgroundEnd": "#26134F",
-          "backgroundStart": "#090D2D",
-          "foreground": "#F7F4FF"
-        },
-        "license": "OpenAI terms of use",
-        "path": "feed/assets/kotlin-lsp-editor-boundary-2026-10-04.png"
+    }
+  ],
+  "generatedAt": "2026-11-15T07:16:22Z",
+  "packages": {
+    "brew:agent-desktop": {
+      "agentSummary": "Cross-platform CLI exposes native desktop accessibility trees to AI agents, enabling structured observation, targeted actions, and verification without relying primarily on screenshots.",
+      "assessment": {
+        "alternatives": [
+          "Platform-native accessibility automation frameworks",
+          "Screenshot-and-coordinate computer-use tools",
+          "Playwright for browser-only workflows"
+        ],
+        "audiences": [
+          "Developers building agents that must operate native desktop applications",
+          "Automation engineers who need inspectable accessibility-tree interactions"
+        ],
+        "caveats": [
+          "Applications that expose poor accessibility trees may remain difficult or impossible to control",
+          "Snapshots, clipboard contents, screenshots, and command output can contain sensitive desktop data",
+          "It supplies desktop controls rather than an embedded model or autonomous agent"
+        ],
+        "complements": [
+          "Codex or another tool-using agent",
+          "Browser-specific automation for workflows inside web pages"
+        ],
+        "prerequisites": [
+          "A supported macOS, Windows, or Linux desktop",
+          "Platform accessibility permissions and an external agent or model"
+        ],
+        "useCases": [
+          "Inspecting visible controls and state in native applications",
+          "Driving repeatable desktop workflows through structured element references",
+          "Verifying interface changes after each agent action"
+        ]
       },
-      "body": "## An official server changes the starting point\n\nKotlin developers outside IntelliJ IDEA have long depended on editor-specific plugins, community servers, or a deliberately lighter editing experience. JetBrains' official Kotlin language server changes that baseline. The repository appeared in 2025, and its first published GitHub release in May shipped both a Visual Studio Code extension and a standalone archive for other Language Server Protocol clients. The project now describes itself as official Kotlin support for VS Code, built from IntelliJ IDEA and Kotlin plugin technology.\n\nThat provenance matters more than the badge. Language tooling is not only syntax coloring. Useful completion needs a project model; navigation must understand dependencies; rename needs semantic references; diagnostics must agree with the language and build. Kotlin LSP currently advertises IntelliJ-derived completion, diagnostics, quick fixes, formatting, call hierarchy, imports, hover information, and refactoring. It can import JVM projects using Gradle or Maven, with experimental Android Gradle Plugin support. In practical terms, the server moves a meaningful portion of JetBrains' Kotlin knowledge behind a standard editor protocol.\n\nIt does **not** turn every editor into IntelliJ IDEA. The project is explicitly alpha, Kotlin Multiplatform support is still planned, and the implementation includes proprietary components drawn from JetBrains products. The public repository is primarily a mirror, not a conventional community implementation accepting core contributions. Those constraints should shape expectations from the first installation.\n\n## The protocol is a boundary, not a guarantee\n\nLSP separates language intelligence from the interface that displays it. The server can answer requests for completion, definitions, symbols, edits, and diagnostics; the client decides how those answers fit into buffers, keybindings, panels, and workflows. That boundary creates portability, but it also creates two moving parts. When an action behaves strangely, users must ask whether the problem is in the project import, the server, the protocol exchange, the editor client, or another plugin.\n\nThe Kotlin project says releases are generally tested with Visual Studio Code. That makes VS Code the most direct path: install the Kotlin by JetBrains extension, open a Kotlin workspace, and let the extension activate the bundled server. Visual Studio Code Insiders is useful when extension developers or early adopters need to test upcoming editor behavior, but its frequent preview updates add another source of change. A reproducible report should record both editor and server versions.\n\nNeovim exposes the other side of the bargain. Its built-in LSP client can attach external servers to buffers and provide diagnostics, navigation, completion hooks, and workspace operations. Kotlin LSP publishes a standalone distribution and community-maintained scripts for editors beyond VS Code, so a Neovim setup is possible. It is also less packaged: users are responsible for the launch command, workspace root, capabilities, completion integration, and any plugin interactions. That control is the attraction and the maintenance cost.\n\n## What day-to-day use looks like\n\nA realistic evaluation begins with one ordinary JVM repository, not the most complicated multiplatform build in the company. Confirm that the server imports the Gradle or Maven model, resolves the intended JDK, and reaches a quiet diagnostic state. Then test a short workflow:\n\n- navigate from a call to source and back;\n- rename a symbol across more than one file;\n- apply a quick fix and inspect the resulting edit;\n- compare formatting with the team's committed style;\n- run the real build and test suite after semantic edits.\n\nThe last step is essential. An editor service accelerates feedback; it does not replace the compiler, build tool, or CI. Teams should also measure startup and indexing on representative repositories, because a language server derived from IDE infrastructure has a different resource profile from a minimal syntax plugin. Recent releases have worked on bundle size, caching, Gradle import, completion latency, Maven support, and memory leaks, evidence that the project is actively addressing exactly these operational edges.\n\n## Choose the client by responsibility\n\nFor the smoothest supported path, use the packaged VS Code extension and stay conscious that alpha releases can regress. Use Insiders when testing future editor integration is itself the job, not merely because it is newer. Choose Neovim when explicit configuration and terminal-native editing are worth owning more integration detail. Keep IntelliJ IDEA or Android Studio available when a project depends on mature Kotlin-specific inspections, Android tooling, or workflows the server has not reached.\n\nKotlin LSP is interesting because it is neither a complete IDE replacement nor a thin community bridge. It is a new official boundary around JetBrains' language intelligence. That makes more editor choices credible, while placing new importance on version pinning, reproducible configurations, and clear bug reports across both sides of the protocol.",
-      "deck": "JetBrains' alpha language server brings IntelliJ-derived Kotlin analysis to VS Code and other LSP clients, while making the editor-server boundary impossible to ignore.",
-      "id": "editorial:2026-10-04:kotlin-lsp-moves-language-intelligence-between-editors",
-      "primaryPackageID": "brew:cask:kotlin-lsp",
-      "publishedAt": "2026-10-04T08:01:30Z",
-      "relatedPackageIDs": [
-        "brew:cask:kotlin-lsp",
-        "brew:cask:visual-studio-code@insiders",
-        "brew:neovim"
-      ],
-      "selection": {
-        "newerOverride": {
-          "reason": "JetBrains introduced its official Kotlin language server and VS Code integration as a new alpha product direction in 2025, with a standalone LSP distribution for other editors.",
-          "sourceURL": "https://github.com/Kotlin/kotlin-lsp/releases/tag/kotlin-lsp/v0.252.17811"
+      "category": "developer-tools",
+      "discovery": {
+        "admittedAt": "2026-11-01",
+        "analytics": {
+          "30": {
+            "count": 646,
+            "endDate": "2026-11-15",
+            "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+            "startDate": "2026-10-16"
+          },
+          "365": {
+            "count": 646,
+            "endDate": "2026-11-15",
+            "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
+            "startDate": "2025-11-15"
+          },
+          "90": {
+            "count": 646,
+            "endDate": "2026-11-15",
+            "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
+            "startDate": "2026-08-17"
+          }
         },
-        "rationale": "newer"
+        "firstObservedAt": "2026-11-01",
+        "lastVerifiedAt": null,
+        "recentlyDiscovered": true,
+        "status": "official",
+        "trend": {
+          "endDate": "2026-11-15",
+          "growthPercent": null,
+          "installs30d": 646,
+          "previousMonthlyRate": 0.0,
+          "score": 39.064648,
+          "sources": [
+            "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+            "https://formulae.brew.sh/api/analytics/install-on-request/90d.json"
+          ],
+          "startDate": "2026-08-17"
+        }
       },
+      "displayName": "agent-desktop",
+      "docs": "https://agent-browser.dev/desktop",
+      "homepage": "https://agent-browser.dev/desktop",
+      "id": "brew:agent-desktop",
+      "installURL": "pkgmgrmgr://install?package=brew%3Aagent-desktop",
+      "lastUpdatedAt": "2026-11-13T23:41:46Z",
+      "manager": "homebrew",
+      "repository": "https://github.com/vercel-labs/agent-desktop",
+      "researchedAt": "2026-11-15T07:16:22Z",
       "sources": [
         {
           "kind": "primary",
-          "title": "Official Kotlin language server repository and documentation",
-          "url": "https://github.com/Kotlin/kotlin-lsp"
+          "title": "Agent Desktop documentation",
+          "url": "https://github.com/vercel-labs/agent-desktop/blob/main/README.md"
         },
         {
           "kind": "primary",
-          "title": "First published Kotlin LSP release",
-          "url": "https://github.com/Kotlin/kotlin-lsp/releases/tag/kotlin-lsp/v0.252.17811"
+          "title": "Agent Desktop installation guide",
+          "url": "https://github.com/vercel-labs/agent-desktop/blob/main/docs/install.md"
         },
         {
           "kind": "primary",
-          "title": "Visual Studio Code Insiders",
-          "url": "https://code.visualstudio.com/insiders/"
-        },
-        {
-          "kind": "primary",
-          "title": "Neovim LSP client documentation",
-          "url": "https://neovim.io/doc/user/lsp.html"
+          "title": "Agent Desktop FAQ and limitations",
+          "url": "https://github.com/vercel-labs/agent-desktop/blob/main/docs/faq.md"
         }
       ],
-      "title": "Kotlin LSP Moves Language Intelligence Between Editors",
-      "type": "editorial"
-    }
-  ],
-  "generatedAt": "2026-11-14T07:37:47Z",
-  "packages": {
+      "upstreamSummary": "Native desktop automation CLI for AI agents",
+      "version": "1.3.1"
+    },
     "brew:buildkite": {
       "agentSummary": "Buildkite's official CLI manages pipelines, builds, jobs, agents, and authentication from scripts or terminals, complementing the hosted platform while requiring account access and careful token handling.",
       "assessment": {
@@ -1126,6 +1234,101 @@
       "upstreamSummary": "Live wallpaper app",
       "version": "2.10.7,148"
     },
+    "brew:cask:browseros-ai/tap/browseros-neo": {
+      "agentSummary": "Local Chromium-based secondary browser gives MCP agents signed-in tabs, parallel sessions, live observation, and replayable action histories while users keep browsing separately.",
+      "assessment": {
+        "alternatives": [
+          "Playwright or agent-browser for browser automation",
+          "Cloud-hosted browser automation services",
+          "A general-purpose browser with an agent extension"
+        ],
+        "audiences": [
+          "People delegating authenticated web tasks to MCP-capable agents",
+          "Teams that want visible, replayable browser automation"
+        ],
+        "caveats": [
+          "Giving an agent authenticated browser sessions increases the impact of mistaken or malicious instructions",
+          "Local execution does not remove the need to review consequential submissions and purchases",
+          "The project reports anonymous product-usage events while excluding URLs, page content, prompts, results, and screenshots"
+        ],
+        "complements": [
+          "Codex for planning and supervising web tasks",
+          "Agent Desktop for native applications outside the browser"
+        ],
+        "prerequisites": [
+          "BrowserOS neo installed as a separate browser",
+          "An MCP-capable agent such as Codex"
+        ],
+        "useCases": [
+          "Letting an agent work in sites that require existing logins",
+          "Running multiple browser tasks in separate tab groups",
+          "Reviewing an agent session live or replaying it afterward"
+        ]
+      },
+      "category": null,
+      "discovery": {
+        "admittedAt": "2026-10-21",
+        "analytics": {
+          "30": {
+            "count": 110,
+            "endDate": "2026-11-15",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+            "startDate": "2026-10-16"
+          },
+          "365": {
+            "count": 231,
+            "endDate": "2026-11-15",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
+            "startDate": "2025-11-15"
+          },
+          "90": {
+            "count": 231,
+            "endDate": "2026-11-15",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
+            "startDate": "2026-08-17"
+          }
+        },
+        "firstObservedAt": "2026-10-17",
+        "lastVerifiedAt": "2026-11-11",
+        "recentlyDiscovered": false,
+        "status": "resolved",
+        "trend": {
+          "endDate": "2026-11-15",
+          "growthPercent": 81.8,
+          "installs30d": 110,
+          "previousMonthlyRate": 60.5,
+          "score": 3.009484,
+          "sources": [
+            "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+            "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
+          ],
+          "startDate": "2026-08-17"
+        }
+      },
+      "displayName": "BrowserOS neo",
+      "docs": null,
+      "homepage": "https://browseros.com/",
+      "id": "brew:cask:browseros-ai/tap/browseros-neo",
+      "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Abrowseros-ai%2Ftap%2Fbrowseros-neo",
+      "lastUpdatedAt": null,
+      "manager": "homebrew",
+      "repository": null,
+      "researchedAt": "2026-11-15T07:16:22Z",
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "BrowserOS neo product overview",
+          "url": "https://www.browseros.ai/neo/"
+        },
+        {
+          "kind": "primary",
+          "title": "BrowserOS project documentation",
+          "url": "https://github.com/browseros-ai/BrowserOS/blob/main/README.md"
+        }
+      ],
+      "upstreamSummary": "Browser for agents",
+      "version": "0.52.1.1"
+    },
     "brew:cask:claudoscope": {
       "agentSummary": "Claudoscope turns local Claude Code and Cowork transcripts into a native Mac dashboard for sessions, costs, files, configuration health, and opt-in alerts.",
       "assessment": {
@@ -1185,6 +1388,101 @@
       ],
       "upstreamSummary": "Menu bar dashboard for Claude Code sessions",
       "version": "1.4.0"
+    },
+    "brew:cask:codex": {
+      "agentSummary": "Open-source agent harness works through terminal, app, and IDE interfaces to inspect repositories, use tools, edit files, and carry bounded tasks forward.",
+      "assessment": {
+        "alternatives": [
+          "Other terminal coding agents",
+          "IDE-native coding assistants",
+          "Purpose-built automation scripts for deterministic jobs"
+        ],
+        "audiences": [
+          "Developers delegating repository work to a coding agent",
+          "Teams embedding an inspectable agent loop into engineering workflows"
+        ],
+        "caveats": [
+          "Tool access and approval settings should match the consequences of the task",
+          "Generated changes still require proportionate review and testing",
+          "The open-source harness and integration surface are separate from model access and managed services"
+        ],
+        "complements": [
+          "Agent Desktop for native application controls",
+          "BrowserOS neo for authenticated browser sessions"
+        ],
+        "prerequisites": [
+          "An OpenAI account or configured API access as appropriate",
+          "A repository or working directory with explicitly scoped permissions"
+        ],
+        "useCases": [
+          "Investigating and changing a local codebase",
+          "Running bounded noninteractive agent jobs",
+          "Coordinating tools while preserving approval and sandbox boundaries"
+        ]
+      },
+      "category": "ai",
+      "discovery": {
+        "admittedAt": "2026-10-17",
+        "analytics": {
+          "30": {
+            "count": 453632,
+            "endDate": "2026-11-15",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+            "startDate": "2026-10-16"
+          },
+          "365": {
+            "count": 1331929,
+            "endDate": "2026-11-15",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
+            "startDate": "2025-11-15"
+          },
+          "90": {
+            "count": 698276,
+            "endDate": "2026-11-15",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
+            "startDate": "2026-08-17"
+          }
+        },
+        "firstObservedAt": "2026-10-17",
+        "lastVerifiedAt": null,
+        "recentlyDiscovered": false,
+        "status": "official",
+        "trend": {
+          "endDate": "2026-11-15",
+          "growthPercent": 270.9,
+          "installs30d": 453632,
+          "previousMonthlyRate": 122322.0,
+          "score": 24.033,
+          "sources": [
+            "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+            "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
+          ],
+          "startDate": "2026-08-17"
+        }
+      },
+      "displayName": "Codex",
+      "docs": "https://developers.openai.com/codex",
+      "homepage": "https://github.com/openai/codex",
+      "id": "brew:cask:codex",
+      "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Acodex",
+      "lastUpdatedAt": "2026-11-13T09:43:29Z",
+      "manager": "homebrew",
+      "repository": "https://github.com/openai/codex",
+      "researchedAt": "2026-11-15T07:16:22Z",
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "Codex as an open agent harness",
+          "url": "https://developers.openai.com/blog/codex-as-a-platform"
+        },
+        {
+          "kind": "primary",
+          "title": "Codex documentation",
+          "url": "https://developers.openai.com/codex"
+        }
+      ],
+      "upstreamSummary": "OpenAI's coding agent that runs in your terminal",
+      "version": "0.169.0"
     },
     "brew:cask:ftop": {
       "agentSummary": "ftop presents live Apple-silicon CPU, GPU, memory, network, power, temperature, and process activity in a resizable native panel and configurable menu-bar display.",
@@ -1818,65 +2116,6 @@
       ],
       "upstreamSummary": "Tiling window manager",
       "version": "4.2.1"
-    },
-    "brew:cask:kotlin-lsp": {
-      "agentSummary": "JetBrains' official Kotlin language server brings IntelliJ-derived completion, diagnostics, navigation, refactoring, and Gradle or Maven project support to LSP-capable editors.",
-      "assessment": {
-        "alternatives": [
-          "IntelliJ IDEA or Android Studio for the most complete Kotlin IDE experience",
-          "Community Kotlin language servers for workflows the official alpha does not yet support"
-        ],
-        "audiences": [
-          "Kotlin developers who work outside IntelliJ IDEA",
-          "Editor integrators evaluating official Kotlin language intelligence",
-          "Teams using VS Code for JVM projects"
-        ],
-        "caveats": [
-          "The project is explicitly alpha and feature completeness is still evolving",
-          "Kotlin Multiplatform support is not yet available",
-          "Android Gradle Plugin support is experimental",
-          "The implementation includes proprietary JetBrains components and the repository is mainly a read-only mirror"
-        ],
-        "complements": [
-          "Gradle or Maven for project models and dependency resolution",
-          "A Kotlin compiler and project test suite",
-          "Editor-specific LSP configuration and diagnostics tooling"
-        ],
-        "prerequisites": [
-          "A supported macOS, Linux, or Windows system",
-          "An LSP-capable editor or the bundled Visual Studio Code extension",
-          "A compatible JDK and build-tool configuration for the project"
-        ],
-        "useCases": [
-          "Add completion, diagnostics, navigation, formatting, and refactoring to Kotlin workspaces",
-          "Import Gradle and Maven JVM projects into an LSP-based editor",
-          "Test Kotlin editor workflows against JetBrains' evolving language engine"
-        ]
-      },
-      "category": "developer-tools",
-      "displayName": "Kotlin LSP",
-      "docs": "https://github.com/Kotlin/kotlin-lsp#readme",
-      "homepage": "https://github.com/Kotlin/kotlin-lsp",
-      "id": "brew:cask:kotlin-lsp",
-      "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Akotlin-lsp",
-      "lastUpdatedAt": "2026-10-03T14:41:59Z",
-      "manager": "homebrew",
-      "repository": "https://github.com/Kotlin/kotlin-lsp",
-      "researchedAt": "2026-10-04T08:01:30Z",
-      "sources": [
-        {
-          "kind": "primary",
-          "title": "Official Kotlin language server repository and documentation",
-          "url": "https://github.com/Kotlin/kotlin-lsp"
-        },
-        {
-          "kind": "primary",
-          "title": "First published Kotlin LSP release",
-          "url": "https://github.com/Kotlin/kotlin-lsp/releases/tag/kotlin-lsp/v0.252.17811"
-        }
-      ],
-      "upstreamSummary": "Official Kotlin Language Server",
-      "version": "263.6379.0"
     },
     "brew:cask:lattice": {
       "agentSummary": "Lattice is a local-first LaTeX workspace combining source and PDF editing, research libraries, review tools, Overleaf synchronization, and optional bring-your-own AI agents.",
@@ -3157,64 +3396,6 @@
       ],
       "upstreamSummary": "Command-line interface for Vercel",
       "version": "65.8.0"
-    },
-    "brew:cask:visual-studio-code@insiders": {
-      "agentSummary": "Visual Studio Code Insiders delivers Microsoft's frequently updated preview editor, providing the primary tested client for JetBrains' official Kotlin language server extension.",
-      "assessment": {
-        "alternatives": [
-          "Stable Visual Studio Code for a slower release cadence",
-          "Neovim or another editor with an LSP client",
-          "IntelliJ IDEA for deeply integrated Kotlin tooling"
-        ],
-        "audiences": [
-          "Developers who want early access to Visual Studio Code changes",
-          "Extension authors testing against upcoming editor behavior",
-          "Kotlin developers evaluating JetBrains' official VS Code integration"
-        ],
-        "caveats": [
-          "Insiders builds change frequently and may include regressions",
-          "Preview behavior can differ from the stable channel",
-          "An editor update and a language-server update can introduce separate variables during troubleshooting"
-        ],
-        "complements": [
-          "The Kotlin by JetBrains extension",
-          "Extension development and integration test suites",
-          "Stable Visual Studio Code for daily production work"
-        ],
-        "prerequisites": [
-          "Tolerance for frequent preview updates",
-          "A separate plan for stable-editor workflows and settings synchronization"
-        ],
-        "useCases": [
-          "Evaluate preview editor and extension-host changes",
-          "Run the officially tested Kotlin LSP client experience",
-          "Reproduce extension issues against current Insiders builds"
-        ]
-      },
-      "category": "developer-tools",
-      "displayName": "Visual Studio Code Insiders",
-      "docs": "https://code.visualstudio.com/docs",
-      "homepage": "https://code.visualstudio.com/insiders/",
-      "id": "brew:cask:visual-studio-code@insiders",
-      "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Avisual-studio-code%40insiders",
-      "lastUpdatedAt": "2026-10-03T23:15:15Z",
-      "manager": "homebrew",
-      "repository": "https://github.com/microsoft/vscode",
-      "researchedAt": "2026-10-04T08:01:30Z",
-      "sources": [
-        {
-          "kind": "primary",
-          "title": "Visual Studio Code Insiders",
-          "url": "https://code.visualstudio.com/insiders/"
-        },
-        {
-          "kind": "primary",
-          "title": "Visual Studio Code source repository",
-          "url": "https://github.com/microsoft/vscode"
-        }
-      ],
-      "upstreamSummary": "Open-source code editor",
-      "version": "1.141.0-insider,1791051985777,429a4ec703266abbd31f6886764e4127955bdc9d"
     },
     "brew:cask:wallpapermachine": {
       "agentSummary": "WallpaperMachine is an open-source Apple-silicon client that renders Wallpaper Engine scene, video, and web wallpapers with Workshop browsing, previews, and per-display controls.",
@@ -4574,65 +4755,6 @@
       ],
       "upstreamSummary": "List listening TCP and UDP ports",
       "version": "0.1.6"
-    },
-    "brew:neovim": {
-      "agentSummary": "Neovim combines modal editing with a built-in LSP client, letting users connect Kotlin and other language servers through explicit, scriptable configuration.",
-      "assessment": {
-        "alternatives": [
-          "Visual Studio Code for a packaged extension workflow",
-          "Helix for another terminal editor with integrated language-server support",
-          "IntelliJ IDEA for the most complete Kotlin integration"
-        ],
-        "audiences": [
-          "Terminal-oriented developers who prefer modal editing",
-          "Users who want direct control over language-server configuration",
-          "Plugin authors building editor workflows around Neovim's APIs"
-        ],
-        "caveats": [
-          "The Kotlin project officially tests releases with Visual Studio Code rather than every LSP client",
-          "Users own more of the launch, root-detection, capability, and plugin configuration",
-          "Editor plugins can add compatibility variables beyond the language server itself"
-        ],
-        "complements": [
-          "Completion and snippet plugins",
-          "Treesitter parsers for syntax-aware editing",
-          "Project-specific formatter, linter, and test commands"
-        ],
-        "prerequisites": [
-          "A working Neovim configuration",
-          "A separately installed and configured language server",
-          "Project roots and launch commands appropriate to each server"
-        ],
-        "useCases": [
-          "Connect external language servers to buffers and workspaces",
-          "Build keyboard-driven diagnostics, navigation, completion, and refactoring workflows",
-          "Experiment with the standalone Kotlin LSP outside its primary VS Code client"
-        ]
-      },
-      "category": "developer-tools",
-      "displayName": "neovim",
-      "docs": "https://neovim.io/doc",
-      "homepage": "https://neovim.io/",
-      "id": "brew:neovim",
-      "installURL": "pkgmgrmgr://install?package=brew%3Aneovim",
-      "lastUpdatedAt": "2026-10-03T15:40:59Z",
-      "manager": "homebrew",
-      "repository": "https://github.com/neovim/neovim",
-      "researchedAt": "2026-10-04T08:01:30Z",
-      "sources": [
-        {
-          "kind": "primary",
-          "title": "Neovim LSP client documentation",
-          "url": "https://neovim.io/doc/user/lsp.html"
-        },
-        {
-          "kind": "primary",
-          "title": "Neovim source repository",
-          "url": "https://github.com/neovim/neovim"
-        }
-      ],
-      "upstreamSummary": "Ambitious Vim-fork focused on extensibility and agility",
-      "version": "0.12.5"
     },
     "brew:noodle": {
       "agentSummary": "Noodle is a terminal REST client with file-based collections, keeping repeatable requests beside project files while offering an interactive interface for sending and inspecting calls.",
@@ -6259,7 +6381,7 @@
   },
   "schemaVersion": 1,
   "source": {
-    "generatedAt": "2026-11-14T07:36:15Z",
+    "generatedAt": "2026-11-15T07:14:49Z",
     "url": "https://www.automicvault.com/db.json"
   }
 }
