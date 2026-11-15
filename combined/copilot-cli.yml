@@ -4,8 +4,22 @@ homepage: https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli
 repo: https://github.com/github/copilot-cli
 docs:
   - https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  unix:
+    - ~/.copilot/settings.json
+    - ~/.copilot/config.json
+    - .github/copilot/settings.json
+    - .github/copilot/settings.local.json
+credentials-file-location:
+  linux:
+    - Secret Service/libsecret entry for copilot-cli
+    - ~/.copilot/config.json (plaintext fallback)
+  macos:
+    - macOS Keychain service copilot-cli
+    - ~/.copilot/config.json (plaintext fallback)
+  windows:
+    - Windows Credential Manager
+    - '%USERPROFILE%\.copilot\config.json (plaintext fallback)'
 history:
   adoption-history:
     - >
@@ -54,6 +68,35 @@ history:
       `-p` or `--prompt`. The CLI supports ask/execute and plan modes, tool approvals,
       local and cloud sandboxing, GitHub.com workflows, custom agents, hooks, MCP
       servers, and programmatic automation.
+related-packages:
+  - id: cask:codex
+    reason: >
+      Choose Codex for OpenAI's terminal coding-agent workflow and its TOML-based
+      configuration; choose Copilot CLI when deep GitHub issue, pull-request, and
+      Copilot-platform integration is the priority.
+    rel: alternative
+    sources:
+      - https://developers.openai.com/codex
+      - https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli
+  - id: cask:claude-code
+    reason: >
+      Choose Claude Code for Anthropic's terminal agent and its project-scoped CLAUDE.md
+      and settings model; choose Copilot CLI for first-party GitHub and Copilot account
+      integration.
+    rel: alternative
+    sources:
+      - https://code.claude.com/docs/en/overview
+      - https://code.claude.com/docs/en/settings
+      - https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli
+  - id: cask:github-copilot-app
+    reason: >
+      Use the GitHub Copilot app alongside the CLI when you want a graphical control
+      center for parallel local and cloud agent sessions, reviewed diffs, worktrees, and
+      pull-request delivery.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.github.com/en/copilot/how-tos/github-copilot-app/getting-started
+      - https://github.blog/changelog/2026-02-25-github-copilot-cli-is-now-generally-available/
 category: ai
 package-manager:
   brew-cask: copilot-cli
