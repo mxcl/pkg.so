@@ -3,7 +3,15 @@ display-name: GitComet
 repo: null
 docs:
   - https://docs.gitcomet.dev/
-config-file-location: null
+config-file-location:
+  linux:
+    - $XDG_DATA_HOME/gitcomet
+    - ~/.local/share/gitcomet (when XDG_DATA_HOME is unset)
+  macos:
+    - ~/Library/Application Support/gitcomet
+  windows:
+    - '%LOCALAPPDATA%\gitcomet'
+    - '%APPDATA%\gitcomet (fallback)'
 credentials-file-location: null
 history:
   adoption-history:
@@ -46,6 +54,33 @@ history:
       Users open or clone repositories to inspect history, stage changes, commit,
       branch, merge, rebase, and manage worktrees. The `gitcomet setup` command can
       register it globally or locally as Git's diff and merge tool.
+related-packages:
+  - id: cask:gitbutler
+    reason: >
+      Choose GitButler when parallel and stacked branches, automatic restacking, an undo
+      timeline, and agent-facing version-control workflows are more important than a
+      conventional Git GUI.
+    rel: alternative
+    sources:
+      - https://docs.gitcomet.dev/
+      - https://github.com/gitbutlerapp/gitbutler#readme
+  - id: cask:gitdifferent
+    reason: >
+      Choose GitDifferent on macOS for a commercial client centered on always-available
+      three-pane conflict resolution and stack-aware pull-request merging.
+    rel: alternative
+    sources:
+      - https://docs.gitcomet.dev/diff-and-merge-tools/
+      - https://vheissulabs.com/projects/gitdifferent
+  - id: brew:git
+    reason: >
+      Git is a required runtime and can invoke GitComet through the difftool and
+      mergetool configuration installed by `gitcomet setup`.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.gitcomet.dev/installation/
+      - https://docs.gitcomet.dev/diff-and-merge-tools/
+      - https://git-scm.com/docs/git-difftool
 tags:
   - cross-platform
   - diff-tool
