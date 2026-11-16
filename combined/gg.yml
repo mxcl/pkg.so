@@ -6,7 +6,15 @@ docs:
   - https://github.com/gulbanana/gg#readme
   - https://github.com/gulbanana/gg/blob/main/CHANGELOG.md
   - https://github.com/gulbanana/gg/blob/main/doc/config.toml
-config-file-location: null
+config-file-location:
+  unix:
+    - ~/.jjconfig.toml
+    - $XDG_CONFIG_HOME/jj/config.toml
+    - $XDG_CONFIG_HOME/jj/conf.d/*.toml
+  windows:
+    - '%USERPROFILE%\.jjconfig.toml'
+    - '%APPDATA%\jj\config.toml'
+    - '%APPDATA%\jj\conf.d\*.toml'
 credentials-file-location: null
 history:
   adoption-history:
@@ -61,6 +69,35 @@ history:
       GG documentation does not itself state a single portable configuration-file path;
       therefore the location is left null rather than inferring Jujutsu's
       platform-specific paths.
+related-packages:
+  - id: brew:jj
+    reason: >
+      Install the Jujutsu CLI alongside GG for repository operations and advanced
+      workflows that GG's own README says its graphical interface does not cover.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/gulbanana/gg/blob/master/README.md
+      - https://github.com/jj-vcs/jj
+      - https://github.com/jj-vcs/jj/blob/main/docs/install-and-setup.md
+  - id: brew:jjui
+    reason: >
+      Choose jjui when you want comparable graph browsing, rebasing, squashing,
+      bookmark, Git-remote, and operation-log workflows in a keyboard-driven terminal
+      interface rather than GG's desktop GUI.
+    rel: alternative
+    sources:
+      - https://github.com/gulbanana/gg/blob/master/README.md
+      - https://idursun.github.io/jjui/overview/
+      - https://github.com/idursun/jjui
+  - id: brew:lazyjj
+    reason: >
+      Choose lazyjj for a lighter terminal UI centered on Jujutsu logs, files,
+      bookmarks, and direct `jj` command execution instead of GG's mouse-oriented
+      graphical revision editor.
+    rel: alternative
+    sources:
+      - https://github.com/gulbanana/gg/blob/master/README.md
+      - https://github.com/Cretezy/lazyjj
 category: developer-tools
 package-manager:
   brew-cask: gg
