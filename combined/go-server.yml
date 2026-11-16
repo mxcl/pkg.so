@@ -12,7 +12,13 @@ config-file-location:
   macos:
     - ${INSTALL_DIR}/config
     - ${INSTALL_DIR}/wrapper-config/wrapper-properties.conf
-credentials-file-location: null
+credentials-file-location:
+  linux:
+    - /etc/go/cruise-config.xml
+    - /etc/go/db.properties
+  macos:
+    - ${INSTALL_DIR}/config/cruise-config.xml
+    - ${INSTALL_DIR}/config/db.properties
 history:
   adoption-history:
     - >
@@ -62,6 +68,24 @@ history:
       pipelines made of stages, jobs, and tasks. GoCD polls source materials, triggers
       pipelines on changes or upstream dependencies, publishes artifacts, assigns jobs
       to agents, and uses value stream maps to show upstream and downstream flow.
+related-packages:
+  - id: cask:go-agent
+    reason: >
+      GoCD Server needs one or more GoCD Agents to execute pipeline jobs; the server
+      schedules and coordinates work while agents perform it.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.gocd.org/current/installation/
+  - id: brew:jenkins-lts
+    reason: >
+      Jenkins LTS is an alternative automation server with Pipeline-as-Code and a very
+      broad plugin ecosystem; choose GoCD when its first-class deployment pipelines and
+      value-stream model better match the delivery workflow.
+    rel: alternative
+    sources:
+      - https://www.gocd.org/
+      - https://www.jenkins.io/doc/book/pipeline/
+      - https://www.jenkins.io/download/lts/
 category: developer-tools
 package-manager:
   brew-cask: go-server
