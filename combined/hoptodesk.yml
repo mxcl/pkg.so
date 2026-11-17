@@ -14,7 +14,12 @@ config-file-location:
   windows:
     - '%APPDATA%\HopToDesk\config\api.json'
     - C:\ProgramData\HopToDesk\config\api.json (all users and service)
-credentials-file-location: null
+credentials-file-location:
+  linux: >
+    ~/.config/hoptodesk/mcp.json (temporary MCP discovery token when the authenticated
+    TCP transport is running)
+  macos: ~/Library/Preferences/com.hoptodesk.HopToDesk/mcp.json (temporary MCP discovery token)
+  windows: '%APPDATA%\HopToDesk\config\mcp.json (temporary MCP discovery token)'
 history:
   adoption-history:
     - >
@@ -61,6 +66,27 @@ history:
       permanent password, and optionally enable two-factor authentication.
       Administrators can enroll devices in the Dashboard or point clients at custom
       infrastructure using the documented api.json override.
+related-packages:
+  - id: cask:rustdesk
+    reason: >
+      Choose RustDesk for an open-source remote-desktop client with a separately
+      deployable open-source rendezvous and relay server and extensive self-hosting
+      documentation.
+    rel: alternative
+    sources:
+      - https://www.hoptodesk.com/
+      - https://rustdesk.com/docs/en/client/
+      - https://rustdesk.com/docs/en/self-host/
+  - id: cask:anydesk
+    reason: >
+      Choose AnyDesk when a proprietary commercial remote-support ecosystem with
+      portable and installed-service modes is preferred over HopToDesk’s open-source
+      client and self-hosting options.
+    rel: alternative
+    sources:
+      - https://www.hoptodesk.com/
+      - https://anydesk.com/en/solutions/remote-desktop
+      - https://support.anydesk.com/docs/quick-start-guide
 category: networking
 package-manager:
   brew-cask: hoptodesk
