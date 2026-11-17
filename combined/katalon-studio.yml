@@ -5,8 +5,16 @@ repo: null
 docs:
   - https://docs.katalon.com/katalon-studio
   - https://docs.katalon.com/katalon-studio/get-started/install-katalon-studio
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  unix:
+    - <project-directory>/*.prj
+    - <project-directory>/settings/internal/
+  windows:
+    - <project-directory>/*.prj
+    - <project-directory>/settings/internal/
+credentials-file-location:
+  unix: <project-directory>/settings/internal/com.kms.katalon.integration.analytics.properties
+  windows: <project-directory>/settings/internal/com.kms.katalon.integration.analytics.properties
 history:
   adoption-history:
     - >
@@ -51,6 +59,17 @@ history:
       through connected Katalon services. A Katalon account and network access are
       required for activation, but the official installation material does not document
       a standalone credentials file.
+related-packages:
+  - id: brew:appium
+    reason: >
+      Install Appium alongside Katalon Studio when running mobile tests, because
+      Katalon's official workflow uses a separately installed Appium server and platform
+      drivers that Studio locates through its preferences.
+    rel: adjacent_workflow
+    sources:
+      - >
+        https://docs.katalon.com/katalon-studio/manage-projects/set-up-projects/mobile-testing/execute-mobile-tests-with-appium
+      - https://appium.io/docs/en/latest/intro/
 category: developer-tools
 package-manager:
   brew-cask: katalon-studio
