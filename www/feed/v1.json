@@ -2,64 +2,74 @@
   "content": [
     {
       "artwork": {
-        "alt": "An abstract AI node observes, acts on, and verifies desktop interface panels through a luminous accessibility loop.",
-        "attribution": "Generated with OpenAI image generation for Package Manager Manager.",
+        "alt": "A watchful operator reviews three glowing browser task paths as they pass through visible locks and approval checkpoints.",
+        "attribution": "Generated with OpenAI image_gen for Package Manager Manager.",
         "boxColors": {
-          "backgroundEnd": "#2B2F68",
-          "backgroundStart": "#101936",
-          "foreground": "#F5F7FF"
+          "backgroundEnd": "#1C2A73",
+          "backgroundStart": "#08163A",
+          "foreground": "#FFF1D6"
         },
-        "license": "OpenAI terms of use",
-        "path": "feed/assets/agent-desktop-accessibility-loop-20261115.png"
+        "license": "AI-generated artwork; no third-party source artwork used.",
+        "path": "feed/assets/agent-browser-workbench-2026-11-18.png"
       },
-      "body": "## The missing layer between intent and a window\n\nA capable model can decide that a settings checkbox should change, but it still needs a reliable way to find that checkbox, activate it, and confirm the result. **Agent Desktop** is designed for that middle layer. It exposes the accessibility tree of native applications as structured data, assigns references to actionable elements, and lets an external agent perform operations against those references. The important architectural choice is what it does not include: it is a CLI and C library, not another model or a complete autonomous assistant.\n\nThat separation makes the workflow easier to reason about. A coding agent such as Codex can plan and supervise a task; Agent Desktop can observe and act on native interfaces; a browser-specific tool can handle the web. Each component has a bounded job and a distinct permission surface. This is less magical than a universal computer operator, but it is also more inspectable.\n\n## Accessibility trees instead of pixel hunting\n\nTraditional computer-use systems often begin with screenshots, then infer where to click. Agent Desktop starts with the interfaces operating systems already maintain for assistive technologies: macOS Accessibility, Windows UI Automation, and Linux AT-SPI. Its snapshot presents roles, labels, values, states, and element references. The agent can target a control by reference, then take another snapshot to verify that the state actually changed.\n\nIn practice, the loop is deliberately plain:\n\n- inspect the current application and obtain a structured snapshot;\n- choose an element whose role, name, and state match the intended action;\n- click, type, select, or invoke a supported command;\n- inspect again and compare the result with the intended state.\n\nThis observe-act-verify cycle matters more than a dramatic one-shot demo. Desktop interfaces change, dialogs steal focus, and operations fail. Re-reading state gives the supervising agent evidence instead of encouraging it to assume that a click worked. Version 1.0 established the cross-platform command surface, while subsequent releases added capabilities such as an MCP server, making the tool easier to expose to compatible agent hosts.\n\nThe accessibility approach also has an honest boundary: an application that does not expose useful accessibility information may be partly or entirely invisible. Canvas-heavy interfaces, custom controls, games, and some remote desktops can defeat structured inspection. Screenshot tools remain useful as a fallback, while deterministic application APIs remain preferable when they exist.\n\n## Three tools, three different jobs\n\nThe useful comparison is not which package is the single best agent. These packages occupy different layers. `Codex` supplies an agent loop that can gather context, reason through a task, use configured tools, work within sandbox and approval policies, and carry work across turns. It can call a desktop capability, but it is not itself the operating system's accessibility API.\n\n`Agent Desktop` supplies that native application capability. It is appropriate when a task crosses Finder, a settings application, an editor, or another desktop program that exposes an accessibility tree. It does not operate web pages as a browser automation engine, and it does not decide the broader goal.\n\n`BrowserOS neo` covers another surface: authenticated web work. It is a separate Chromium-based browser that an MCP-capable agent can drive using imported logins. Sessions run in visible tabs and can be watched or replayed. That makes it useful for browser tasks where Playwright-style clean profiles are inconvenient, but it also concentrates authority: an agent working inside signed-in accounts can send messages, submit forms, or reach sensitive data.\n\nA practical stack might therefore use Codex for orchestration, Agent Desktop for native applications, and BrowserOS neo only when the task genuinely needs the signed-in web. Keeping these roles explicit helps an operator grant less authority and diagnose failures at the right layer.\n\n## Actual use starts with permissions and review\n\nBefore automating a real workflow, test one reversible path. Grant the platform accessibility permission, inspect the target application, and check whether labels and state are meaningful. Run the operation on disposable data, then confirm that the second snapshot proves the expected change. If a workflow includes a browser, payment, message, deletion, or account setting, put a human approval immediately before the consequential action.\n\nPrivacy needs the same specificity. Accessibility snapshots can contain document titles, message text, form values, and other information visible on the desktop. Clipboard operations, screenshots, and command output can reveal more. Local tools reduce some transport exposure, but any external model or connected service may still receive the context supplied by the agent host. Review logs and recordings with the same care as the underlying application data.\n\nThe broader lesson is that desktop agency is an integration problem. A model, an accessibility bridge, and a browser can cooperate, but they do not collapse into one security boundary. Agent Desktop is interesting because it makes one of those boundaries concrete: structured desktop observation and action, with enough feedback to check what happened next.",
-      "deck": "Agent Desktop turns accessibility trees into an observable action loop, clarifying where the agent ends and the desktop, browser, and permissions begin.",
-      "id": "editorial:2026-11-15:desktop-agents-need-a-control-surface",
-      "primaryPackageID": "brew:agent-desktop",
-      "publishedAt": "2026-11-15T07:16:22Z",
+      "body": "## The browser is no longer just the destination\n\nBrowser agents used to arrive from outside: a script launched a headless engine, performed a task, and returned a result. Zephium starts from a different premise. It is a complete browser whose **Work** canvas lets agents operate beside the person using it. Sources, intermediate pages, questions, and results remain visible instead of disappearing behind a remote automation job. The browser can also be used with AI disabled, which makes the agent layer a choice rather than the price of entry.\n\nZephium is genuinely new. Its public repository began in June 2026, and the upstream release history reached a stable `v1.0.3` in October. That does not establish long-term reliability, but it does satisfy the editorial policy's definition of a newer tool. More important is what the documentation makes inspectable: the app uses WebKit on macOS and WebView2 on Windows, separates untrusted pages from its privileged interface, and publishes where those boundaries stop.\n\n## Permission belongs where the action happens\n\nThe most useful part of Zephium's design is not a model picker. It is the moment an agent crosses from reading to acting. Work asks before it reads history, notes, open tabs, or a folder. Site access can be set to **Always**, **Ask**, or **Never** for a particular site. Sending, posting, merging, deleting, or saving is documented as a prepare-then-approve operation. Banks, payment services, and health sites always require a prompt.\n\nThose controls still demand judgment. Zephium explicitly warns that approving a command decides when it may run, not what the operating-system command is capable of doing. Its privacy documentation also says the browser profile is protected by the computer account and disk encryption rather than by separate profile encryption. Windows builds are not yet code-signed, and the project describes itself as beta despite its stable-numbered release. These are useful disclosures, not details to wave away.\n\nA careful trial should use a disposable profile and low-value accounts:\n\n- Ask the agent to compare several public pages and inspect every cited source.\n- Give one site `Ask` access, then confirm exactly when the browser pauses.\n- Let it draft a harmless form submission, but stop before approval.\n- Repeat with AI disabled to verify which ordinary browser features remain.\n\nThis is actual usage evidence in the practical sense: a reproducible evaluation of documented behavior, without treating catalog discovery or installation events as proof of adoption.\n\n## Three ways to share a browser with an agent\n\nBrowserOS neo draws the boundary around an external agent. Its official material describes a local Chromium browser driven over MCP by clients such as Codex, Claude Code, or Cursor. It uses the accounts already signed into the browser, displays each step live, and keeps sessions, screenshots, and replays on the machine. That makes it attractive when the agent already lives in a development tool and needs a real authenticated browser. It also raises the central risk plainly: the agent is acting with the authority of those signed-in accounts. A separate browser profile and narrowly privileged accounts are sensible prerequisites, not optional polish.\n\nOpera represents the mature-browser end of the spectrum. Its AI sits beside ordinary browsing and can summarize, compare, translate, or draft from page context. That is valuable when assistance matters more than autonomous execution. Opera's broader feature set and established daily-browser model reduce the need to adopt a new workspace, but integrated page-aware AI should not be confused with a carefully scoped action protocol. Users still need to understand what context leaves the browser and which service receives it.\n\nZephium tries to combine both ideas: a daily browser and an agent workspace designed together. Its canvas keeps results such as comparisons, tables, plans, files, and drafts as objects rather than a long chat transcript. BrowserOS neo instead makes the browser a controllable tool for an outside agent. Opera keeps AI closer to an assistant embedded in a conventional browser. None is universally safer; each places review, identity, and model context at a different layer.\n\n## Choose the trust boundary before the feature list\n\nThe deciding question is not which browser can click a button. It is **who holds the session, who sees the page, and where approval occurs**. Before adopting any agent browser, map the signed-in accounts it can reach, the model provider receiving content, the local files it may read, and the actions that require confirmation. Test recovery after a canceled run, a network failure, and a mistaken instruction. Confirm that logs and replays do not become a second store of secrets.\n\nAgent browsers can make web work legible instead of hiding it in automation infrastructure. Their value depends on preserving the human's ability to inspect, interrupt, and refuse. Zephium's contribution is to make those handoffs part of the browser's visible workspace. Its youth means the right posture is evaluation, not automatic trust—but the experiment is concrete enough to run and the boundaries are documented well enough to challenge.",
+      "deck": "Zephium, BrowserOS neo, and Opera place sessions, models, approvals, and human review at different layers of the browsing experience.",
+      "id": "editorial:2026-11-18:browser-becomes-the-agent-workbench",
+      "primaryPackageID": "brew:cask:zephium",
+      "publishedAt": "2026-11-18T11:04:10Z",
       "relatedPackageIDs": [
-        "brew:agent-desktop",
-        "brew:cask:codex",
-        "brew:cask:browseros-ai/tap/browseros-neo"
+        "brew:cask:zephium",
+        "brew:cask:browseros-ai/tap/browseros-neo",
+        "brew:cask:opera"
       ],
       "selection": {
-        "firstStableReleaseAt": "2026-10-27T00:00:00Z",
-        "firstStableReleaseSourceURL": "https://github.com/vercel-labs/agent-desktop/blob/main/CHANGELOG.md",
+        "firstStableReleaseAt": "2026-10-24T19:34:51Z",
+        "firstStableReleaseSourceURL": "https://github.com/zephium-browser/Zephium/releases/tag/v1.0.3",
         "rationale": "newer"
       },
       "sources": [
         {
           "kind": "primary",
-          "title": "Agent Desktop README",
-          "url": "https://github.com/vercel-labs/agent-desktop/blob/main/README.md"
+          "title": "Zephium upstream repository",
+          "url": "https://github.com/zephium-browser/Zephium"
         },
         {
           "kind": "primary",
-          "title": "Agent Desktop changelog",
-          "url": "https://github.com/vercel-labs/agent-desktop/blob/main/CHANGELOG.md"
+          "title": "Zephium v1.0.3 release",
+          "url": "https://github.com/zephium-browser/Zephium/releases/tag/v1.0.3"
         },
         {
           "kind": "primary",
-          "title": "Agent Desktop FAQ",
-          "url": "https://github.com/vercel-labs/agent-desktop/blob/main/docs/faq.md"
+          "title": "Zephium work and agents documentation",
+          "url": "https://zephium.app/docs/work"
         },
         {
           "kind": "primary",
-          "title": "Codex as an open agent harness",
-          "url": "https://developers.openai.com/blog/codex-as-a-platform"
+          "title": "Zephium privacy and security documentation",
+          "url": "https://zephium.app/docs/privacy"
         },
         {
           "kind": "primary",
-          "title": "BrowserOS neo overview",
-          "url": "https://www.browseros.ai/neo/"
+          "title": "BrowserOS neo official site",
+          "url": "https://browseros.com/"
         },
         {
           "kind": "primary",
-          "title": "BrowserOS project README",
-          "url": "https://github.com/browseros-ai/BrowserOS/blob/main/README.md"
+          "title": "BrowserOS upstream repository",
+          "url": "https://github.com/browseros-ai/BrowserOS"
+        },
+        {
+          "kind": "primary",
+          "title": "Opera browser AI overview",
+          "url": "https://www.opera.com/features/browser-ai"
+        },
+        {
+          "kind": "primary",
+          "title": "Opera AI FAQ",
+          "url": "https://help.opera.com/en/browser-ai-faq/"
         }
       ],
-      "title": "Desktop Agents Need a Control Surface, Not Just a Model",
+      "title": "When the browser becomes the agent workbench",
       "type": "editorial"
     },
     {
@@ -123,6 +133,8 @@
       "id": "new-packages",
       "packageIDs": [
         "brew:cask:hyperframes",
+        "brew:cask:weftcut",
+        "brew:cask:zephium",
         "brew:cask:teamwork-graph-cli",
         "brew:cask:nod",
         "brew:cask:sable",
@@ -131,9 +143,7 @@
         "brew:engram",
         "brew:lsoff",
         "brew:cask:kiwidesk",
-        "brew:rea",
-        "brew:cask:texpile",
-        "brew:cask:tinycast@beta"
+        "brew:rea"
       ],
       "title": "New Packages",
       "type": "newPackages"
@@ -141,7 +151,10 @@
     {
       "id": "recently-updated",
       "packageIDs": [
+        "brew:cask:opera",
         "brew:cask:hyperframes",
+        "brew:cask:weftcut",
+        "brew:cask:zephium",
         "brew:cask:teamwork-graph-cli",
         "brew:cask:nod",
         "brew:cask:sable",
@@ -149,13 +162,72 @@
         "brew:cask:sidebarfavorites-manager",
         "brew:engram",
         "brew:agent-desktop",
-        "brew:lsoff",
-        "brew:cask:kiwidesk",
-        "brew:rea",
-        "brew:cask:codex"
+        "brew:lsoff"
       ],
       "title": "Recently Updated",
       "type": "recentlyUpdated"
+    },
+    {
+      "artwork": {
+        "alt": "An abstract AI node observes, acts on, and verifies desktop interface panels through a luminous accessibility loop.",
+        "attribution": "Generated with OpenAI image generation for Package Manager Manager.",
+        "boxColors": {
+          "backgroundEnd": "#2B2F68",
+          "backgroundStart": "#101936",
+          "foreground": "#F5F7FF"
+        },
+        "license": "OpenAI terms of use",
+        "path": "feed/assets/agent-desktop-accessibility-loop-20261115.png"
+      },
+      "body": "## The missing layer between intent and a window\n\nA capable model can decide that a settings checkbox should change, but it still needs a reliable way to find that checkbox, activate it, and confirm the result. **Agent Desktop** is designed for that middle layer. It exposes the accessibility tree of native applications as structured data, assigns references to actionable elements, and lets an external agent perform operations against those references. The important architectural choice is what it does not include: it is a CLI and C library, not another model or a complete autonomous assistant.\n\nThat separation makes the workflow easier to reason about. A coding agent such as Codex can plan and supervise a task; Agent Desktop can observe and act on native interfaces; a browser-specific tool can handle the web. Each component has a bounded job and a distinct permission surface. This is less magical than a universal computer operator, but it is also more inspectable.\n\n## Accessibility trees instead of pixel hunting\n\nTraditional computer-use systems often begin with screenshots, then infer where to click. Agent Desktop starts with the interfaces operating systems already maintain for assistive technologies: macOS Accessibility, Windows UI Automation, and Linux AT-SPI. Its snapshot presents roles, labels, values, states, and element references. The agent can target a control by reference, then take another snapshot to verify that the state actually changed.\n\nIn practice, the loop is deliberately plain:\n\n- inspect the current application and obtain a structured snapshot;\n- choose an element whose role, name, and state match the intended action;\n- click, type, select, or invoke a supported command;\n- inspect again and compare the result with the intended state.\n\nThis observe-act-verify cycle matters more than a dramatic one-shot demo. Desktop interfaces change, dialogs steal focus, and operations fail. Re-reading state gives the supervising agent evidence instead of encouraging it to assume that a click worked. Version 1.0 established the cross-platform command surface, while subsequent releases added capabilities such as an MCP server, making the tool easier to expose to compatible agent hosts.\n\nThe accessibility approach also has an honest boundary: an application that does not expose useful accessibility information may be partly or entirely invisible. Canvas-heavy interfaces, custom controls, games, and some remote desktops can defeat structured inspection. Screenshot tools remain useful as a fallback, while deterministic application APIs remain preferable when they exist.\n\n## Three tools, three different jobs\n\nThe useful comparison is not which package is the single best agent. These packages occupy different layers. `Codex` supplies an agent loop that can gather context, reason through a task, use configured tools, work within sandbox and approval policies, and carry work across turns. It can call a desktop capability, but it is not itself the operating system's accessibility API.\n\n`Agent Desktop` supplies that native application capability. It is appropriate when a task crosses Finder, a settings application, an editor, or another desktop program that exposes an accessibility tree. It does not operate web pages as a browser automation engine, and it does not decide the broader goal.\n\n`BrowserOS neo` covers another surface: authenticated web work. It is a separate Chromium-based browser that an MCP-capable agent can drive using imported logins. Sessions run in visible tabs and can be watched or replayed. That makes it useful for browser tasks where Playwright-style clean profiles are inconvenient, but it also concentrates authority: an agent working inside signed-in accounts can send messages, submit forms, or reach sensitive data.\n\nA practical stack might therefore use Codex for orchestration, Agent Desktop for native applications, and BrowserOS neo only when the task genuinely needs the signed-in web. Keeping these roles explicit helps an operator grant less authority and diagnose failures at the right layer.\n\n## Actual use starts with permissions and review\n\nBefore automating a real workflow, test one reversible path. Grant the platform accessibility permission, inspect the target application, and check whether labels and state are meaningful. Run the operation on disposable data, then confirm that the second snapshot proves the expected change. If a workflow includes a browser, payment, message, deletion, or account setting, put a human approval immediately before the consequential action.\n\nPrivacy needs the same specificity. Accessibility snapshots can contain document titles, message text, form values, and other information visible on the desktop. Clipboard operations, screenshots, and command output can reveal more. Local tools reduce some transport exposure, but any external model or connected service may still receive the context supplied by the agent host. Review logs and recordings with the same care as the underlying application data.\n\nThe broader lesson is that desktop agency is an integration problem. A model, an accessibility bridge, and a browser can cooperate, but they do not collapse into one security boundary. Agent Desktop is interesting because it makes one of those boundaries concrete: structured desktop observation and action, with enough feedback to check what happened next.",
+      "deck": "Agent Desktop turns accessibility trees into an observable action loop, clarifying where the agent ends and the desktop, browser, and permissions begin.",
+      "id": "editorial:2026-11-15:desktop-agents-need-a-control-surface",
+      "primaryPackageID": "brew:agent-desktop",
+      "publishedAt": "2026-11-15T07:16:22Z",
+      "relatedPackageIDs": [
+        "brew:agent-desktop",
+        "brew:cask:codex",
+        "brew:cask:browseros-ai/tap/browseros-neo"
+      ],
+      "selection": {
+        "firstStableReleaseAt": "2026-10-27T00:00:00Z",
+        "firstStableReleaseSourceURL": "https://github.com/vercel-labs/agent-desktop/blob/main/CHANGELOG.md",
+        "rationale": "newer"
+      },
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "Agent Desktop README",
+          "url": "https://github.com/vercel-labs/agent-desktop/blob/main/README.md"
+        },
+        {
+          "kind": "primary",
+          "title": "Agent Desktop changelog",
+          "url": "https://github.com/vercel-labs/agent-desktop/blob/main/CHANGELOG.md"
+        },
+        {
+          "kind": "primary",
+          "title": "Agent Desktop FAQ",
+          "url": "https://github.com/vercel-labs/agent-desktop/blob/main/docs/faq.md"
+        },
+        {
+          "kind": "primary",
+          "title": "Codex as an open agent harness",
+          "url": "https://developers.openai.com/blog/codex-as-a-platform"
+        },
+        {
+          "kind": "primary",
+          "title": "BrowserOS neo overview",
+          "url": "https://www.browseros.ai/neo/"
+        },
+        {
+          "kind": "primary",
+          "title": "BrowserOS project README",
+          "url": "https://github.com/browseros-ai/BrowserOS/blob/main/README.md"
+        }
+      ],
+      "title": "Desktop Agents Need a Control Surface, Not Just a Model",
+      "type": "editorial"
     },
     {
       "artwork": {
@@ -792,81 +864,9 @@
       ],
       "title": "Claudoscope and the missing view of agent work",
       "type": "editorial"
-    },
-    {
-      "artwork": {
-        "alt": "Layered image panels, marked-up document sheets, and geometric page components connect through glowing orange and cyan paths.",
-        "attribution": "Generated with OpenAI image generation for Package Manager Manager.",
-        "boxColors": {
-          "backgroundEnd": "#2B3442",
-          "backgroundStart": "#06182A",
-          "foreground": "#F7F2E8"
-        },
-        "license": "OpenAI terms of use",
-        "path": "feed/assets/rust-document-tools-2026-10-08.png"
-      },
-      "body": "## Three projects, one recurring instinct\n\nPhotoCraft, typdiff, and TeXres are not a suite. They do not share a maintainer, file format, or promised integration. What connects them is a young-project instinct: take a workflow normally spread across a large application or distribution, rebuild a focused path in Rust, and expose enough structure that users can inspect the result. Each project published its first non-prerelease build in 2026. That makes them interesting experiments, not automatic replacements for mature tools.\n\nPhotoCraft is the broadest bet. Its first release appeared on October 2, two days after the public repository was created. The project describes a native editor with layers, masks, adjustments, type, vectors, brushes, local selection tools, GPU rendering, and layered PSD or PSB support. It targets desktop platforms and the browser, while its engine-first architecture also supports command-line and structured automation. The ambition is immediately legible: familiar image-editing concepts, local files, and a permissively licensed implementation rather than a web wrapper.\n\nThe project is equally direct about its state. Its repository labels the application **early alpha**. The roadmap warns that a feature-surface estimate can overstate user-facing readiness, and the issue tracker contains reports about brush behavior, transforms, large documents, and interface details. That public friction is useful evidence of actual testing, but it is also a reason to work on copies and keep an established editor nearby. Homebrew now distributes the application, which lowers the evaluation barrier without changing those maturity facts.\n\n## A diff that remains a document\n\ntypdiff makes a narrower intervention. Given old and new Typst sources, it emits another Typst document containing addition and deletion markup. It parses headings, paragraphs, and list structures, performs block and word comparisons, and uses character-level handling for Chinese, Japanese, and Korean text. The resulting source can be compiled into a visual PDF redline. That is different from merely coloring a raw text patch: the review artifact remains inside the document system.\n\nIts first v0.1.0 release arrived on February 18. An independent Typst feature discussion supplies an early usage signal: participants describe visual diffs as useful for manuscripts, peer-review responses, legal redlines, internal documentation, and CI artifacts, and later point to typdiff as a working parser-aware option. That discussion does not prove broad adoption, but it demonstrates a concrete need outside the project’s own README.\n\nThe boundaries matter. Raw blocks, equations, and function calls are atomic, so reviewers should not assume every semantic change receives a fine-grained explanation. typdiff produces Typst; a separate Typst compiler produces the PDF. For source review, ordinary Git diff remains simpler. The tool becomes valuable when a reader needs a document-shaped comparison rather than only changed lines.\n\n## A TeX distribution compressed into one executable\n\nTeXres tackles packaging rather than editing or comparison. Its first v0.1.0 release appeared on September 16. The project combines pdfLaTeX, XeLaTeX, LuaLaTeX, formats, a package archive, fonts, BibTeX, and Biber in a Rust-written distribution that says it downloads nothing during a build. The front-end reruns the necessary passes until references converge, supports watch mode, and offers C and WebAssembly interfaces for in-memory compilation. Its CI compares output with TeX Live 2026.\n\nThat design promises a smaller operational surface, not a simpler language. LaTeX documents can depend on obscure packages, engine behavior, fonts, and years of compatibility assumptions. TeXres uses a bundled font set rather than system fonts; additional fonts must travel with the project. ARM64 Linux requires a recent glibc, while musl systems are unsupported. A responsible trial starts with representative documents and compares PDFs, logs, bibliography output, links, and font substitution before changing a production pipeline.\n\n## Evaluate outcomes, not implementation language\n\nRust is part of all three stories, but it is not the user benefit by itself. The measurable questions sit at the workflow boundary:\n\n- Does PhotoCraft round-trip the layered files and color modes a team actually uses?\n- Does typdiff make review faster without hiding important source changes?\n- Does TeXres reproduce the documents, packages, fonts, and bibliography behavior a project depends on?\n\nThe projects’ youth makes those tests especially important. PhotoCraft already attracts active bug reports and package-manager distribution; typdiff has surfaced in a pre-existing community discussion about visual review; TeXres exposes hundreds of commits and explicit compatibility claims in public. Those are meaningful usage and development signals, but none is a guarantee of production fitness.\n\nThe compelling shared direction is control. Image operations stay local and scriptable. A diff becomes inspectable source rather than an opaque screenshot. A typesetting environment can travel as a bounded executable and archive. If those properties solve a real constraint, each tool now has enough public evidence for a careful pilot. The right next step is not wholesale migration; it is one representative file, one reproducible comparison, and a written record of what still fails.",
-      "deck": "PhotoCraft, typdiff, and TeXres take sharply different approaches to making creative and publishing workflows local, inspectable, and easier to package.",
-      "id": "editorial:2026-10-08:three-young-rust-tools-rework-document-pipelines",
-      "primaryPackageID": "brew:cask:photocraft",
-      "publishedAt": "2026-10-08T07:48:26Z",
-      "relatedPackageIDs": [
-        "brew:cask:photocraft",
-        "brew:typdiff",
-        "brew:texres"
-      ],
-      "selection": {
-        "firstStableReleaseAt": "2026-10-02T00:09:14Z",
-        "firstStableReleaseSourceURL": "https://github.com/storytold/photocraft/releases/tag/v0.1.0",
-        "rationale": "newer"
-      },
-      "sources": [
-        {
-          "kind": "primary",
-          "title": "PhotoCraft product overview",
-          "url": "https://getartcraft.com/apps/photocraft"
-        },
-        {
-          "kind": "primary",
-          "title": "PhotoCraft source, status, and architecture",
-          "url": "https://github.com/storytold/photocraft"
-        },
-        {
-          "kind": "primary",
-          "title": "PhotoCraft first v0.1.0 release",
-          "url": "https://github.com/storytold/photocraft/releases/tag/v0.1.0"
-        },
-        {
-          "kind": "independent",
-          "title": "PhotoCraft availability in Homebrew",
-          "url": "https://formulae.brew.sh/cask/photocraft"
-        },
-        {
-          "kind": "primary",
-          "title": "typdiff documentation and implementation overview",
-          "url": "https://github.com/sou1118/typdiff"
-        },
-        {
-          "kind": "independent",
-          "title": "Typst community discussion of visual document diffs",
-          "url": "https://github.com/typst/typst/issues/3049"
-        },
-        {
-          "kind": "primary",
-          "title": "TeXres documentation and compatibility notes",
-          "url": "https://github.com/leoliu0/texres"
-        },
-        {
-          "kind": "primary",
-          "title": "TeXres first v0.1.0 release",
-          "url": "https://github.com/leoliu0/texres/releases/tag/v0.1.0"
-        }
-      ],
-      "title": "Three Young Rust Tools Rework Document Pipelines",
-      "type": "editorial"
     }
   ],
-  "generatedAt": "2026-11-17T11:50:04Z",
+  "generatedAt": "2026-11-18T11:04:10Z",
   "packages": {
     "brew:agent-desktop": {
       "agentSummary": "Cross-platform CLI exposes native desktop accessibility trees to AI agents, enabling structured observation, targeted actions, and verification without relying primarily on screenshots.",
@@ -1235,34 +1235,32 @@
       "version": "2.10.7,148"
     },
     "brew:cask:browseros-ai/tap/browseros-neo": {
-      "agentSummary": "Local Chromium-based secondary browser gives MCP agents signed-in tabs, parallel sessions, live observation, and replayable action histories while users keep browsing separately.",
+      "agentSummary": "BrowserOS neo gives MCP agents a visible local Chromium session with existing logins, live steps, replay, and files kept on the user's machine.",
       "assessment": {
         "alternatives": [
-          "Playwright or agent-browser for browser automation",
-          "Cloud-hosted browser automation services",
-          "A general-purpose browser with an agent extension"
+          "Zephium for an integrated browser-and-agent canvas",
+          "Headless browser automation for isolated test accounts"
         ],
         "audiences": [
-          "People delegating authenticated web tasks to MCP-capable agents",
-          "Teams that want visible, replayable browser automation"
+          "Developers connecting external MCP agents to websites",
+          "Users who need agents to work in authenticated browser sessions"
         ],
         "caveats": [
-          "Giving an agent authenticated browser sessions increases the impact of mistaken or malicious instructions",
-          "Local execution does not remove the need to review consequential submissions and purchases",
-          "The project reports anonymous product-usage events while excluding URLs, page content, prompts, results, and screenshots"
+          "An agent in a signed-in browser can act with the user's account authority",
+          "The neo name is still replacing BrowserClaw terminology in parts of the project"
         ],
         "complements": [
-          "Codex for planning and supervising web tasks",
-          "Agent Desktop for native applications outside the browser"
+          "Claude Code, Codex, Cursor, or another MCP client",
+          "Separate low-privilege web accounts for risky automation"
         ],
         "prerequisites": [
-          "BrowserOS neo installed as a separate browser",
-          "An MCP-capable agent such as Codex"
+          "A supported desktop operating system",
+          "An MCP-capable client and deliberate handling of signed-in accounts"
         ],
         "useCases": [
-          "Letting an agent work in sites that require existing logins",
-          "Running multiple browser tasks in separate tab groups",
-          "Reviewing an agent session live or replaying it afterward"
+          "Drive signed-in web tasks from an MCP client",
+          "Watch actions live and replay them",
+          "Keep browser state and recordings local"
         ]
       },
       "category": null,
@@ -1270,39 +1268,39 @@
         "admittedAt": "2026-10-21",
         "analytics": {
           "30": {
-            "count": 110,
-            "endDate": "2026-11-15",
+            "count": 118,
+            "endDate": "2026-11-18",
             "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
-            "startDate": "2026-10-16"
+            "startDate": "2026-10-19"
           },
           "365": {
-            "count": 231,
-            "endDate": "2026-11-15",
+            "count": 249,
+            "endDate": "2026-11-18",
             "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
-            "startDate": "2025-11-15"
+            "startDate": "2025-11-18"
           },
           "90": {
-            "count": 231,
-            "endDate": "2026-11-15",
+            "count": 249,
+            "endDate": "2026-11-18",
             "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
-            "startDate": "2026-08-17"
+            "startDate": "2026-08-20"
           }
         },
         "firstObservedAt": "2026-10-17",
-        "lastVerifiedAt": "2026-11-11",
+        "lastVerifiedAt": "2026-11-18",
         "recentlyDiscovered": false,
         "status": "resolved",
         "trend": {
-          "endDate": "2026-11-15",
-          "growthPercent": 81.8,
-          "installs30d": 110,
-          "previousMonthlyRate": 60.5,
-          "score": 3.009484,
+          "endDate": "2026-11-18",
+          "growthPercent": 80.2,
+          "installs30d": 118,
+          "previousMonthlyRate": 65.5,
+          "score": 3.030907,
           "sources": [
             "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
             "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
           ],
-          "startDate": "2026-08-17"
+          "startDate": "2026-08-20"
         }
       },
       "displayName": "BrowserOS neo",
@@ -1313,17 +1311,22 @@
       "lastUpdatedAt": null,
       "manager": "homebrew",
       "repository": null,
-      "researchedAt": "2026-11-15T07:16:22Z",
+      "researchedAt": "2026-11-18T11:04:10Z",
       "sources": [
         {
           "kind": "primary",
-          "title": "BrowserOS neo product overview",
-          "url": "https://www.browseros.ai/neo/"
+          "title": "BrowserOS neo official site",
+          "url": "https://browseros.com/"
         },
         {
           "kind": "primary",
-          "title": "BrowserOS project documentation",
-          "url": "https://github.com/browseros-ai/BrowserOS/blob/main/README.md"
+          "title": "BrowserOS upstream repository",
+          "url": "https://github.com/browseros-ai/BrowserOS"
+        },
+        {
+          "kind": "primary",
+          "title": "BrowserOS neo MCP documentation",
+          "url": "https://github.com/browseros-ai/BrowserOS/blob/main/docs/neo/mcp/index.mdx"
         }
       ],
       "upstreamSummary": "Browser for agents",
@@ -1645,35 +1648,33 @@
       "version": "3.0.132"
     },
     "brew:cask:hyperframes": {
-      "agentSummary": "Open-source HyperFrames turns HTML, CSS, media, and seekable animation into deterministic MP4 video through a local CLI, desktop editor, and agent-oriented skills.",
+      "agentSummary": "HyperFrames turns editable HTML, CSS, and JavaScript compositions into deterministic video frames, with a desktop studio and command-line rendering through Chrome and FFmpeg.",
       "assessment": {
         "alternatives": [
-          "Remotion for React-centered programmatic video",
-          "A conventional nonlinear video editor for timeline-first manual editing",
-          "Browser recording when exact deterministic frame rendering is unnecessary"
+          "WeftCut for a conventional timeline exposed to agents",
+          "A traditional motion-graphics editor"
         ],
         "audiences": [
-          "Developers and creative technologists producing video from code",
-          "Teams using coding agents to author repeatable video compositions"
+          "Web developers producing motion graphics",
+          "Creators who want agents to author editable video source"
         ],
         "caveats": [
-          "Frame-by-frame browser rendering can demand substantial CPU, storage, and time",
-          "Authors must follow HyperFrames timing and composition conventions rather than arbitrary page behavior",
-          "Some hosted publishing and generation features involve accounts, quotas, or paid services"
+          "Complex browser effects can make rendering slow",
+          "Generated code and licensed media still require human review",
+          "The project has not reached a 1.0 release"
         ],
         "complements": [
-          "Codex, Claude Code, Cursor, or another coding agent",
-          "GSAP, browser-native animation, and existing image, audio, or video assets",
-          "HeyGen services when hosted generation models are useful"
+          "GSAP, CSS animations, Lottie, Three.js, and Anime.js",
+          "Version control for composition source"
         ],
         "prerequisites": [
-          "Node.js 22 or later and FFmpeg for the CLI workflow",
-          "A supported Chrome or Chromium runtime and enough local resources for frame-by-frame rendering"
+          "Node.js 22 or newer and FFmpeg for the command-line workflow",
+          "Comfort reviewing generated web code and media assets"
         ],
         "useCases": [
-          "Building deterministic videos from HTML, CSS, media, and JavaScript animation",
-          "Previewing, linting, checking, and rendering compositions from one project workflow",
-          "Publishing private previews or embedding compositions in web applications"
+          "Render HTML animation to MP4, WebM, MOV, or GIF",
+          "Edit generated compositions in the desktop studio",
+          "Automate repeatable frame-exact video builds"
         ]
       },
       "category": "media",
@@ -1681,22 +1682,22 @@
         "admittedAt": "2026-11-17",
         "analytics": {
           "30": {
-            "count": 9,
-            "endDate": "2026-11-17",
+            "count": 24,
+            "endDate": "2026-11-18",
             "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
-            "startDate": "2026-10-18"
+            "startDate": "2026-10-19"
           },
           "365": {
-            "count": 9,
-            "endDate": "2026-11-17",
+            "count": 24,
+            "endDate": "2026-11-18",
             "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
-            "startDate": "2025-11-17"
+            "startDate": "2025-11-18"
           },
           "90": {
-            "count": 9,
-            "endDate": "2026-11-17",
+            "count": 24,
+            "endDate": "2026-11-18",
             "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
-            "startDate": "2026-08-19"
+            "startDate": "2026-08-20"
           }
         },
         "firstObservedAt": "2026-11-17",
@@ -1710,29 +1711,29 @@
       "homepage": "https://hyperframes.heygen.com/",
       "id": "brew:cask:hyperframes",
       "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Ahyperframes",
-      "lastUpdatedAt": "2026-11-17T01:48:35Z",
+      "lastUpdatedAt": "2026-11-18T04:03:22Z",
       "manager": "homebrew",
       "repository": "https://github.com/heygen-com/hyperframes",
-      "researchedAt": "2026-11-17T11:50:04Z",
+      "researchedAt": "2026-11-18T11:04:10Z",
       "sources": [
         {
           "kind": "primary",
-          "title": "HyperFrames official repository and overview",
+          "title": "HyperFrames upstream repository",
           "url": "https://github.com/heygen-com/hyperframes"
         },
         {
           "kind": "primary",
-          "title": "HyperFrames CLI documentation",
-          "url": "https://github.com/heygen-com/hyperframes/blob/main/packages/cli/README.md"
+          "title": "HyperFrames official site",
+          "url": "https://hyperframes.heygen.com/"
         },
         {
           "kind": "primary",
-          "title": "HyperFrames release history",
-          "url": "https://github.com/heygen-com/hyperframes/releases"
+          "title": "HyperFrames HTML-to-video guide",
+          "url": "https://hyperframes.heygen.com/tools/html-to-video"
         }
       ],
       "upstreamSummary": "Video editor for HTML-based compositions",
-      "version": "1054,2a9539df4"
+      "version": "1086,10769d0d6"
     },
     "brew:cask:jarvis322/tap/sysdata": {
       "agentSummary": "System Data Unpacked explains macOS storage categories and previews cleanup commands before execution, but deleting caches or developer data still requires careful review and backups.",
@@ -2605,62 +2606,103 @@
       "upstreamSummary": "Proxy that connects AI coding agents to other LLM providers",
       "version": "2.95.0"
     },
-    "brew:cask:photocraft": {
-      "agentSummary": "PhotoCraft is an early-alpha Rust image editor pursuing layered PSD compatibility, native and web builds, local processing, automation, and measurable feature-parity goals.",
+    "brew:cask:opera": {
+      "agentSummary": "Opera offers an established general browser with page-aware AI assistance and optional agentic features, while retaining familiar tabs, extensions, privacy controls, and daily browsing tools.",
       "assessment": {
         "alternatives": [
-          "GIMP",
-          "Krita",
-          "Adobe Photoshop"
+          "Zephium for an open agent-work canvas",
+          "BrowserOS neo for external MCP control of a signed-in session"
         ],
         "audiences": [
-          "Early adopters of open-source creative tools",
-          "Developers interested in Rust graphics and PSD interoperability"
+          "General browser users wanting integrated AI help",
+          "People comparing mature browsers with agent-first newcomers"
         ],
         "caveats": [
-          "Upstream explicitly describes the editor as early alpha",
-          "Compatibility goals do not guarantee perfect PSD fidelity",
-          "Untrusted image and document inputs should be treated as potentially malicious"
+          "AI availability and model behavior can vary by release and region",
+          "Integrated assistance is not equivalent to a permissioned autonomous workflow"
         ],
         "complements": [
-          "ImageMagick for batch conversion",
-          "Versioned test assets and checksums",
-          "A mature editor for final-production fallback"
+          "Opera's sidebar and workspace features",
+          "Local model features where available"
         ],
         "prerequisites": [
-          "A supported desktop platform or browser build",
-          "Backups of source artwork before testing round trips"
+          "A supported Opera desktop build",
+          "Review of which AI services receive page context"
         ],
         "useCases": [
-          "Layered raster-image editing",
-          "Inspecting and round-tripping PSD or PSB files",
-          "Headless or MCP-driven image workflows"
+          "Summarize and compare page content",
+          "Draft or transform text beside a webpage",
+          "Use a full daily browser without agent workflows"
         ]
       },
-      "category": "media",
-      "displayName": "PhotoCraft",
-      "docs": "https://getartcraft.com/apps/photocraft",
-      "homepage": "https://getartcraft.com/apps/photocraft",
-      "id": "brew:cask:photocraft",
-      "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Aphotocraft",
-      "lastUpdatedAt": "2026-10-11T04:24:14Z",
+      "category": "networking",
+      "discovery": {
+        "admittedAt": "2026-10-17",
+        "analytics": {
+          "30": {
+            "count": 882,
+            "endDate": "2026-11-18",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+            "startDate": "2026-10-19"
+          },
+          "365": {
+            "count": 9582,
+            "endDate": "2026-11-18",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
+            "startDate": "2025-11-18"
+          },
+          "90": {
+            "count": 2341,
+            "endDate": "2026-11-18",
+            "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
+            "startDate": "2026-08-20"
+          }
+        },
+        "firstObservedAt": "2026-10-17",
+        "lastVerifiedAt": null,
+        "recentlyDiscovered": false,
+        "status": "official",
+        "trend": {
+          "endDate": "2026-11-18",
+          "growthPercent": 20.9,
+          "installs30d": 882,
+          "previousMonthlyRate": 729.5,
+          "score": 1.361584,
+          "sources": [
+            "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+            "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
+          ],
+          "startDate": "2026-08-20"
+        }
+      },
+      "displayName": "Opera",
+      "docs": "https://help.opera.com/en/faq",
+      "homepage": "https://www.opera.com/",
+      "id": "brew:cask:opera",
+      "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Aopera",
+      "lastUpdatedAt": "2026-11-18T10:25:06Z",
       "manager": "homebrew",
-      "repository": "https://github.com/storytold/photocraft",
-      "researchedAt": "2026-10-11T07:32:14Z",
+      "repository": null,
+      "researchedAt": "2026-11-18T11:04:10Z",
       "sources": [
         {
           "kind": "primary",
-          "title": "PhotoCraft upstream repository and status",
-          "url": "https://github.com/storytold/photocraft"
+          "title": "Opera browser AI overview",
+          "url": "https://www.opera.com/features/browser-ai"
         },
         {
           "kind": "primary",
-          "title": "PhotoCraft v0.1.0 release",
-          "url": "https://github.com/storytold/photocraft/releases/tag/v0.1.0"
+          "title": "Opera AI FAQ",
+          "url": "https://help.opera.com/en/browser-ai-faq/"
+        },
+        {
+          "kind": "primary",
+          "title": "Opera browser help",
+          "url": "https://help.opera.com/en/latest/"
         }
       ],
-      "upstreamSummary": "Image editor",
-      "version": "0.7.0"
+      "upstreamSummary": "Web browser",
+      "version": "140.0.6074.18"
     },
     "brew:cask:portkiller": {
       "agentSummary": "Monitors local ports from a desktop menu-bar application and can terminate owning processes, favoring quick intervention while making destructive actions deliberately visible.",
@@ -3213,200 +3255,6 @@
       "upstreamSummary": "Command-line interface for Atlassian Teamwork Graph",
       "version": "1.4.5"
     },
-    "brew:cask:texpile": {
-      "agentSummary": "Texpile combines visual and source editing for LaTeX, Typst, and Markdown, with local compilation, live PDF preview, collaboration, and optional coding-agent integrations.",
-      "assessment": {
-        "alternatives": [
-          "TeXstudio or TeXShop for established LaTeX workflows",
-          "Typst's web application for hosted collaboration",
-          "A general-purpose editor with language extensions"
-        ],
-        "audiences": [
-          "Researchers and technical writers using LaTeX or Typst",
-          "Writers who want visual and source editing in one desktop application"
-        ],
-        "caveats": [
-          "The project is young and its editing behavior is still evolving",
-          "Collaboration and optional agent features expand beyond the offline core's trust boundary",
-          "Complex projects may still require external build commands or package troubleshooting"
-        ],
-        "complements": [
-          "Git for document history and review",
-          "BibTeX-compatible bibliography files",
-          "External LaTeX or Typst tooling for specialized build workflows"
-        ],
-        "prerequisites": [
-          "A supported Windows, macOS, or Linux desktop",
-          "An existing coding-agent CLI only when enabling optional agent integration"
-        ],
-        "useCases": [
-          "Edit multi-file technical documents visually or as source",
-          "Preview compiled PDFs while writing",
-          "Collaborate on documents with end-to-end encryption"
-        ]
-      },
-      "category": "productivity",
-      "discovery": {
-        "admittedAt": "2026-11-08",
-        "analytics": {
-          "30": {
-            "count": 108,
-            "endDate": "2026-11-13",
-            "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
-            "startDate": "2026-10-14"
-          },
-          "365": {
-            "count": 108,
-            "endDate": "2026-11-13",
-            "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
-            "startDate": "2025-11-13"
-          },
-          "90": {
-            "count": 108,
-            "endDate": "2026-11-13",
-            "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
-            "startDate": "2026-08-15"
-          }
-        },
-        "firstObservedAt": "2026-11-08",
-        "lastVerifiedAt": null,
-        "recentlyDiscovered": true,
-        "status": "official",
-        "trend": {
-          "endDate": "2026-11-13",
-          "growthPercent": null,
-          "installs30d": 108,
-          "previousMonthlyRate": 0.0,
-          "score": 16.704553,
-          "sources": [
-            "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
-            "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
-          ],
-          "startDate": "2026-08-15"
-        }
-      },
-      "displayName": "Texpile",
-      "docs": "https://github.com/texpile/texpile#readme",
-      "homepage": "https://texpile.com/",
-      "id": "brew:cask:texpile",
-      "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Atexpile",
-      "lastUpdatedAt": "2026-11-13T01:36:07Z",
-      "manager": "homebrew",
-      "repository": "https://github.com/texpile/texpile",
-      "researchedAt": "2026-11-13T12:34:31Z",
-      "sources": [
-        {
-          "kind": "primary",
-          "title": "Texpile upstream repository",
-          "url": "https://github.com/texpile/texpile"
-        },
-        {
-          "kind": "primary",
-          "title": "Texpile product and feature documentation",
-          "url": "https://texpile.com/"
-        },
-        {
-          "kind": "primary",
-          "title": "Texpile initial upstream release",
-          "url": "https://github.com/texpile/texpile/releases/tag/v0.13.1"
-        }
-      ],
-      "upstreamSummary": "Desktop editor for LaTeX, Typst, and Markdown",
-      "version": "2.0.0"
-    },
-    "brew:cask:tinycast@beta": {
-      "agentSummary": "Tinycast is a native macOS launcher combining search, productivity commands, and Raycast-extension compatibility without Electron or telemetry, aimed at Apple-silicon users on macOS 26.",
-      "assessment": {
-        "alternatives": [
-          "Raycast",
-          "Alfred",
-          "Spotlight"
-        ],
-        "audiences": [
-          "Mac users seeking a lightweight keyboard-driven launcher",
-          "Raycast-extension users interested in a native open-source host"
-        ],
-        "caveats": [
-          "This package tracks Tinycast's beta channel",
-          "The standard build targets a recent macOS release and Apple silicon; Intel uses a separate tap build"
-        ],
-        "complements": [
-          "Raycast extensions",
-          "Keyboard-centric macOS workflows"
-        ],
-        "prerequisites": [
-          "macOS 26 or newer for the standard Apple-silicon build",
-          "Acceptance of beta-channel changes for this package"
-        ],
-        "useCases": [
-          "Launching applications and everyday productivity commands",
-          "Running compatible Raycast extensions in a native Swift application"
-        ]
-      },
-      "category": "productivity",
-      "discovery": {
-        "admittedAt": "2026-11-08",
-        "analytics": {
-          "30": {
-            "count": 41,
-            "endDate": "2026-11-12",
-            "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
-            "startDate": "2026-10-13"
-          },
-          "365": {
-            "count": 41,
-            "endDate": "2026-11-12",
-            "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
-            "startDate": "2025-11-12"
-          },
-          "90": {
-            "count": 41,
-            "endDate": "2026-11-12",
-            "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
-            "startDate": "2026-08-14"
-          }
-        },
-        "firstObservedAt": "2026-11-08",
-        "lastVerifiedAt": null,
-        "recentlyDiscovered": true,
-        "status": "official",
-        "trend": {
-          "endDate": "2026-11-12",
-          "growthPercent": null,
-          "installs30d": 41,
-          "previousMonthlyRate": 0.0,
-          "score": 8.785382,
-          "sources": [
-            "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
-            "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
-          ],
-          "startDate": "2026-08-14"
-        }
-      },
-      "displayName": "Tinycast Beta",
-      "docs": "https://tinycast.dev/docs",
-      "homepage": "https://tinycast.dev/",
-      "id": "brew:cask:tinycast@beta",
-      "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Atinycast%40beta",
-      "lastUpdatedAt": "2026-11-12T02:10:59Z",
-      "manager": "homebrew",
-      "repository": "https://github.com/abue-ammar/tinycast",
-      "researchedAt": "2026-11-12T12:03:14Z",
-      "sources": [
-        {
-          "kind": "primary",
-          "title": "Tinycast repository and installation requirements",
-          "url": "https://github.com/abue-ammar/tinycast"
-        },
-        {
-          "kind": "primary",
-          "title": "Tinycast releases",
-          "url": "https://github.com/abue-ammar/tinycast/releases"
-        }
-      ],
-      "upstreamSummary": "Application launcher and productivity tool",
-      "version": "0.12.12-beta.139"
-    },
     "brew:cask:vercel": {
       "agentSummary": "Vercel CLI links local projects, runs the Vercel development environment, manages deployments and platform resources, and supports scripted workflows from a terminal.",
       "assessment": {
@@ -3591,6 +3439,128 @@
       ],
       "upstreamSummary": "Player for Wallpaper Engine live wallpapers",
       "version": "1.9.3"
+    },
+    "brew:cask:weftcut": {
+      "agentSummary": "WeftCut is an open-source desktop video editor whose localhost MCP server exposes timeline edits, analysis, review checkpoints, and export to a connected agent.",
+      "assessment": {
+        "alternatives": [
+          "HyperFrames for code-first HTML video",
+          "Established nonlinear editors for mature collaboration ecosystems"
+        ],
+        "audiences": [
+          "Video editors experimenting with agent-assisted cuts",
+          "Open-source creators needing a cross-platform nonlinear editor"
+        ],
+        "caveats": [
+          "It is a one-maintainer pre-1.0 project",
+          "Cloud analysis sends selected media to the configured provider",
+          "Agent access can make consequential project changes despite review controls"
+        ],
+        "complements": [
+          "FFmpeg codecs and export formats",
+          "Local whisper.cpp or FunASR models for private transcription"
+        ],
+        "prerequisites": [
+          "A supported macOS, Windows, or Linux system",
+          "An MCP-capable agent for automated workflows"
+        ],
+        "useCases": [
+          "Trim and split clips through an MCP client",
+          "Review timeline diffs before accepting work",
+          "Use local or configured speech and vision analysis"
+        ]
+      },
+      "category": "media",
+      "discovery": {},
+      "displayName": "WeftCut",
+      "docs": "https://github.com/WeftCut/WeftCut/blob/main/docs/mcp.md",
+      "homepage": "https://weftcut.com/",
+      "id": "brew:cask:weftcut",
+      "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Aweftcut",
+      "lastUpdatedAt": "2026-11-18T01:40:06Z",
+      "manager": "homebrew",
+      "repository": "https://github.com/WeftCut/WeftCut",
+      "researchedAt": "2026-11-18T11:04:10Z",
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "WeftCut upstream repository",
+          "url": "https://github.com/WeftCut/WeftCut"
+        },
+        {
+          "kind": "primary",
+          "title": "WeftCut agent editing overview",
+          "url": "https://github.com/WeftCut/WeftCut-site/blob/main/mcp/index.md"
+        },
+        {
+          "kind": "primary",
+          "title": "WeftCut MCP architecture and security",
+          "url": "https://github.com/WeftCut/WeftCut/blob/main/docs/mcp.md"
+        }
+      ],
+      "upstreamSummary": "Video editor controlled from MCP clients",
+      "version": "0.8.1"
+    },
+    "brew:cask:zephium": {
+      "agentSummary": "Zephium combines a native-system-engine browser with visible agent workspaces, per-site approvals, selectable hosted or local models, and an explicit security-boundary document.",
+      "assessment": {
+        "alternatives": [
+          "BrowserOS neo for MCP-driven work in a Chromium browser",
+          "Opera for mature everyday browsing with integrated AI assistance"
+        ],
+        "audiences": [
+          "People evaluating agent-assisted browsing",
+          "Users wanting a browser built on their operating system's web engine"
+        ],
+        "caveats": [
+          "The project describes itself as beta",
+          "Windows builds are not yet code-signed",
+          "Native web engines have different isolation and extension behavior from Chromium"
+        ],
+        "complements": [
+          "Local model servers such as Ollama or LM Studio",
+          "Disk encryption and operating-system account security"
+        ],
+        "prerequisites": [
+          "Apple Silicon macOS 14 or later, or supported Windows",
+          "Careful review of agent permissions and model data paths"
+        ],
+        "useCases": [
+          "Run research and planning tasks visibly",
+          "Choose per-site approval rules",
+          "Use hosted, bring-your-own-key, or local models"
+        ]
+      },
+      "category": "networking",
+      "discovery": {},
+      "displayName": "Zephium",
+      "docs": "https://github.com/zephium-browser/Zephium#readme",
+      "homepage": "https://zephium.app/",
+      "id": "brew:cask:zephium",
+      "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Azephium",
+      "lastUpdatedAt": "2026-11-17T18:27:55Z",
+      "manager": "homebrew",
+      "repository": "https://github.com/zephium-browser/Zephium",
+      "researchedAt": "2026-11-18T11:04:10Z",
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "Zephium upstream repository",
+          "url": "https://github.com/zephium-browser/Zephium"
+        },
+        {
+          "kind": "primary",
+          "title": "Zephium work and agents documentation",
+          "url": "https://zephium.app/docs/work"
+        },
+        {
+          "kind": "primary",
+          "title": "Zephium privacy and security documentation",
+          "url": "https://zephium.app/docs/privacy"
+        }
+      ],
+      "upstreamSummary": "WebKit-based browser with built-in AI tools",
+      "version": "1.0.5"
     },
     "brew:ccusage": {
       "agentSummary": "ccusage reads local coding-agent usage files and produces terminal or JSON reports across days, sessions, models, costs, and active usage blocks.",
@@ -5927,53 +5897,6 @@
       "upstreamSummary": "Terminal-based HTTP/REST client",
       "version": "5.4.0"
     },
-    "brew:texres": {
-      "agentSummary": "texres is an experimental Rust TeX engine focused on fast typesetting, offering a young implementation for developers exploring modern alternatives to established TeX engines.",
-      "assessment": {
-        "alternatives": [
-          "Established TeX engines such as pdfTeX, XeTeX, LuaTeX, or Tectonic"
-        ],
-        "audiences": [
-          "TeX users, typesetting researchers, and Rust developers interested in document engines"
-        ],
-        "caveats": [
-          "The project is young, so compatibility and workflow coverage may trail mature TeX engines"
-        ],
-        "complements": [
-          "TeX editors, bibliography tools, and PDF inspection utilities"
-        ],
-        "prerequisites": [
-          "Comfort with an early-stage command-line typesetting tool and TeX source files"
-        ],
-        "useCases": [
-          "Experimenting with TeX-compatible typesetting through a modern Rust implementation"
-        ]
-      },
-      "category": "productivity",
-      "displayName": "texres",
-      "docs": "https://github.com/leoliu0/texres#readme",
-      "homepage": "https://github.com/leoliu0/texres",
-      "id": "brew:texres",
-      "installURL": "pkgmgrmgr://install?package=brew%3Atexres",
-      "lastUpdatedAt": "2026-10-09T06:35:46Z",
-      "manager": "homebrew",
-      "repository": "https://github.com/leoliu0/texres",
-      "researchedAt": "2026-10-09T07:33:06Z",
-      "sources": [
-        {
-          "kind": "primary",
-          "title": "texres source repository and README",
-          "url": "https://github.com/leoliu0/texres"
-        },
-        {
-          "kind": "primary",
-          "title": "texres v0.1.0 release",
-          "url": "https://github.com/leoliu0/texres/releases/tag/v0.1.0"
-        }
-      ],
-      "upstreamSummary": "Fast TeX engine written in Rust",
-      "version": "0.7.6"
-    },
     "brew:tgrep": {
       "agentSummary": "tgrep builds a trigram index and serves fast regular-expression searches across large local codebases, trading indexing overhead for repeated-query speed and agent-friendly workflows.",
       "assessment": {
@@ -6066,69 +5989,6 @@
       ],
       "upstreamSummary": "Trigram-indexed grep for fast regex search in large codebases",
       "version": "1.2.3"
-    },
-    "brew:typdiff": {
-      "agentSummary": "typdiff compares two Typst sources and emits compilable Typst with structural and word-level change markup, including character-level handling for Chinese, Japanese, and Korean text.",
-      "assessment": {
-        "alternatives": [
-          "A raw Git text diff for source-level review",
-          "latexdiff for LaTeX documents",
-          "Manual tracked-change workflows in a word processor"
-        ],
-        "audiences": [
-          "Typst authors reviewing revisions to papers, reports, or documentation",
-          "Academic and technical writers who need a printable redline",
-          "Teams adding human-readable document comparison to review pipelines"
-        ],
-        "caveats": [
-          "Raw blocks, equations, and function calls are treated as atomic rather than diffed internally",
-          "The output adds markup but still depends on Typst for PDF rendering",
-          "A young parser-aware tool may encounter valid Typst constructs not covered by its current tests"
-        ],
-        "complements": [
-          "Git for selecting document revisions",
-          "Typst for compiling the generated comparison",
-          "Continuous integration artifacts for reviewable PDFs"
-        ],
-        "prerequisites": [
-          "Two Typst source files representing old and new revisions",
-          "A Typst compiler when a rendered PDF is required"
-        ],
-        "useCases": [
-          "Generate a visual Typst document showing additions and deletions",
-          "Compare headings, paragraphs, lists, and modified text within blocks",
-          "Produce a PDF redline by compiling the generated Typst source"
-        ]
-      },
-      "category": "developer-tools",
-      "displayName": "typdiff",
-      "docs": "https://github.com/sou1118/typdiff#readme",
-      "homepage": "https://github.com/sou1118/typdiff",
-      "id": "brew:typdiff",
-      "installURL": "pkgmgrmgr://install?package=brew%3Atypdiff",
-      "lastUpdatedAt": "2026-10-08T00:44:54Z",
-      "manager": "homebrew",
-      "repository": "https://github.com/sou1118/typdiff",
-      "researchedAt": "2026-10-08T07:48:26Z",
-      "sources": [
-        {
-          "kind": "primary",
-          "title": "typdiff documentation and implementation overview",
-          "url": "https://github.com/sou1118/typdiff"
-        },
-        {
-          "kind": "primary",
-          "title": "typdiff initial v0.1.0 release",
-          "url": "https://github.com/sou1118/typdiff/releases/tag/v0.1.0"
-        },
-        {
-          "kind": "independent",
-          "title": "Typst community discussion of visual document diffs",
-          "url": "https://github.com/typst/typst/issues/3049"
-        }
-      ],
-      "upstreamSummary": "Diff tool that generates Typst documents highlighting differences between inputs",
-      "version": "0.1.3"
     },
     "brew:uv": {
       "agentSummary": "uv manages Python interpreters, environments, dependencies, lockfiles, workspaces, scripts, and tools through one fast CLI, with exact synchronization and a shared package cache.",
@@ -6400,7 +6260,7 @@
   },
   "schemaVersion": 1,
   "source": {
-    "generatedAt": "2026-11-17T11:48:28Z",
+    "generatedAt": "2026-11-18T11:02:40Z",
     "url": "https://www.automicvault.com/db.json"
   }
 }
