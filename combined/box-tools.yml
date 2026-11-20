@@ -2,9 +2,94 @@ id: cask:box-tools
 display-name: Box Tools
 homepage: https://www.box.com/resources/downloads
 repo: null
+docs:
+  - >
+    https://support.box.com/hc/en-us/articles/360043696694-Opening-and-Editing-Files-with-Box-Tools
+  - https://support.box.com/hc/en-us/articles/360043697334-Installing-Box-Tools
+  - >
+    https://support.box.com/hc/en-us/articles/360044195453-Box-Tools-Box-Edit-Frequently-Asked-Questions
+config-file-location: null
+credentials-file-location: null
+history:
+  adoption-history:
+    - >
+      Box distributes Box Tools for managed and per-user desktop installations. Its
+      support material covers enterprise-scale deployment, browser and operating-system
+      compatibility, automatic updates, virtual environments, endpoint controls, and
+      Device Trust, reflecting its role in managed Box environments as well as
+      individual workstations.
+  package-nerd-significance:
+    - >
+      Box Tools is unusual desktop middleware: it has no primary application window and
+      instead connects a cloud web application to native desktop software through a
+      loopback service. Packaging must account for background startup, browser
+      permissions, a Safari extension on macOS, local ports, and mutually exclusive
+      per-user and machine-wide installers.
+    - >
+      The bundle also couples two distinct enterprise functions—Box Edit and Device
+      Trust—so installing a seemingly simple browser editing helper can add
+      device-posture components that remain inactive unless an administrator enables the
+      corresponding Box policy.
+  project-history:
+    - >
+      Box Tools evolved as the combined installer for Box Edit and Device Trust
+      functionality. Its current architecture packages Box Edit, a local communication
+      server, browser integration, and conditional Device Trust components rather than
+      presenting a conventional standalone desktop interface.
+  related-projects:
+    - >
+      Box Edit is the component that opens Box web files in their associated native
+      applications and uploads saved changes as new versions.
+    - >
+      Box Device Trust uses installed components to evaluate a computer when an
+      organization's administrator enables the policy.
+    - >
+      Box Drive exposes Box content through Finder or File Explorer; Box's documentation
+      distinguishes that filesystem workflow from Box Edit's web-first workflow.
+  sources:
+    - >
+      https://support.box.com/hc/en-us/articles/360043696694-Opening-and-Editing-Files-with-Box-Tools
+    - https://support.box.com/hc/en-us/articles/360043697334-Installing-Box-Tools
+    - >
+      https://support.box.com/hc/en-us/articles/360044195453-Box-Tools-Box-Edit-Frequently-Asked-Questions
+    - >
+      https://support.box.com/hc/en-us/articles/360044196533-Box-Desktop-Application-Update-Behavior
+  summary:
+    - >
+      Box Tools is Box's desktop integration bundle for opening files from the Box web
+      application in native editors and for supporting optional Device Trust checks. It
+      contains Box Edit, a local communication service, browser integration, and Device
+      Trust components.
+  timeline:
+    - >
+      Box Tools v4: Box standardized the bundle around Box Edit, local browser
+      communication, and Device Trust components.
+    - >
+      2020: Box's established Box Tools and Box Edit FAQ documented the combined product
+      and its desktop editing workflow.
+  usage:
+    - >
+      From the Box web application, users choose Open With to launch a stored file in an
+      associated desktop program. Saving—not Save As—causes Box Edit to upload the
+      modified content to Box as a new version.
+    - >
+      Box Tools runs in the background. The browser communicates with its local service
+      over loopback HTTP, and macOS Safari users must enable and authorize the Box Tools
+      extension. Device Trust remains unused unless enabled by the Box administrator.
+related-packages: []
+category: productivity
 package-manager:
   brew-cask: box-tools
 package-manager-url: https://formulae.brew.sh/cask/box-tools
+tags:
+  - background-service
+  - browser-integration
+  - cloud-storage
+  - desktop-integration
+  - device-trust
+  - enterprise
+  - file-editing
+  - proprietary
 description: Create and edit any file directly from a web browser
 applications:
   - Box Device Trust.app

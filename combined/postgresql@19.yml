@@ -1,7 +1,127 @@
 id: brew:postgresql@19
-display-name: postgresql@19
+display-name: PostgreSQL 19
 homepage: https://www.postgresql.org/
-repo: null
+repo: https://git.postgresql.org/gitweb?p=postgresql.git
+docs:
+  - https://www.postgresql.org/docs/19
+  - https://www.postgresql.org/docs/19/app-psql.html
+  - https://www.postgresql.org/docs/19/config-setting.html
+  - https://www.postgresql.org/docs/19/libpq-pgpass.html
+config-file-location:
+  unix:
+    - $PGDATA/postgresql.conf
+    - $PGDATA/pg_hba.conf
+    - $PGDATA/pg_ident.conf
+    - ~/.psqlrc
+  windows:
+    - '%PGDATA%\postgresql.conf'
+    - '%PGDATA%\pg_hba.conf'
+    - '%PGDATA%\pg_ident.conf'
+    - '%APPDATA%\postgresql\psqlrc.conf'
+credentials-file-location:
+  unix: ~/.pgpass
+  windows: '%APPDATA%\postgresql\pgpass.conf'
+history:
+  adoption-history:
+    - >
+      POSTGRES moved from a Berkeley research system into an open-source community
+      project, gained SQL support during the Postgres95 phase, and adopted the
+      PostgreSQL name in 1996. It subsequently became a widely packaged database server
+      across Unix-like systems, Windows, containers, and managed-cloud platforms.
+    - >
+      The project attributes its adoption to reliability, data integrity,
+      standards-oriented SQL, extensibility, and a community development model. Its
+      extension ecosystem includes prominent projects such as PostGIS, while its client
+      protocol and utilities support a broad range of programming languages and
+      administration tools.
+  package-nerd-significance:
+    - >
+      PostgreSQL is a package-manager cornerstone because one installation supplies a
+      server, the `psql` shell, cluster-management commands, backup and restore
+      utilities, benchmarking tools, client headers, and extension infrastructure.
+    - >
+      Versioned formulae matter to developers and operators who must align local
+      clusters, extensions, dump formats, and upgrade paths with a specific major server
+      line. PostgreSQL's separation of executables, data directories, configuration
+      files, client credentials, and extensions makes packaging choices operationally
+      significant.
+  project-history:
+    - >
+      PostgreSQL descends from the POSTGRES research project led by Michael Stonebraker
+      at the University of California, Berkeley. Implementation began in 1986; an
+      operational demonstration appeared in 1987, the system was shown at SIGMOD in
+      1988, and the first version reached external users in 1989.
+    - >
+      After Berkeley ended the original project, Andrew Yu and Jolly Chen added an SQL
+      interpreter and released Postgres95. The community renamed the system PostgreSQL
+      in 1996 to reflect its SQL support while retaining the POSTGRES heritage;
+      “Postgres” remains an accepted project name.
+  related-projects:
+    - >
+      PostGIS adds spatial data types, indexes, analysis functions, and import/export
+      tools through PostgreSQL's extension system.
+    - pgAdmin provides a graphical administration and development environment for PostgreSQL.
+    - >
+      Postgres95 was the immediate open-source predecessor that introduced SQL before
+      the PostgreSQL name was adopted.
+  sources:
+    - https://www.postgresql.org/about/
+    - https://www.postgresql.org/docs/19/
+    - https://www.postgresql.org/docs/19/history.html
+    - https://www.postgresql.org/download/
+  summary:
+    - >
+      PostgreSQL is an open-source object-relational database system descended from the
+      University of California, Berkeley's POSTGRES research project. It combines an SQL
+      database server with command-line clients, administration utilities, procedural
+      languages, and a large extension ecosystem.
+  timeline:
+    - '1986: Implementation of the Berkeley POSTGRES project began.'
+    - '1987: The first operational demonstration system was completed.'
+    - '1989: POSTGRES Version 1 was released to external users.'
+    - '1994–1995: Postgres95 added SQL support and was released as open source.'
+    - '1996: The community adopted the PostgreSQL name.'
+    - '1997: PostgreSQL 6.0 became the first release under the new name.'
+  usage:
+    - >
+      Developers and operators use PostgreSQL for transactional applications, analytical
+      workloads, structured and semi-structured data, geospatial systems, and extensible
+      domain-specific databases. The package includes `postgres`, `psql`, cluster
+      initialization and control commands, backup and restore tools, replication
+      utilities, and `pgbench`.
+    - >
+      Server configuration normally resides with a database cluster under `PGDATA`,
+      while `psql` has per-user startup files. Libpq clients can read passwords from
+      `.pgpass`; PostgreSQL requires restrictive permissions on that file on Unix
+      systems.
+related-packages:
+  - id: cask:pgadmin4
+    reason: >
+      Use pgAdmin 4 alongside PostgreSQL when you want a graphical environment for
+      server administration, object management, SQL development, monitoring, backup, and
+      restore workflows.
+    rel: adjacent_workflow
+    sources:
+      - https://www.pgadmin.org/
+      - https://www.postgresql.org/about/
+  - id: brew:postgis
+    reason: >
+      Install PostGIS with PostgreSQL when the database must store, index, query,
+      import, or export geographic and geometric data.
+    rel: adjacent_workflow
+    sources:
+      - https://postgis.net/docs/index.html
+      - https://www.postgresql.org/about/
+  - id: brew:sqlite
+    reason: >
+      Choose SQLite instead when the task calls for an embedded, zero-administration
+      database stored in a local file rather than a separately managed client/server
+      database.
+    rel: alternative
+    sources:
+      - https://www.sqlite.org/whentouse.html
+      - https://www.postgresql.org/about/
+category: data
 package-manager:
   brew: postgresql@19
   chocolatey: psql
@@ -21,6 +141,16 @@ package-manager-match:
   zypper: fallback
 package-manager-url: https://formulae.brew.sh/formula/postgresql@19
 license: PostgreSQL
+tags:
+  - acid
+  - cli
+  - database-client
+  - database-server
+  - extensible
+  - object-relational
+  - open-source
+  - relational-database
+  - sql
 description: Object-relational database system
 executables:
   - clusterdb
