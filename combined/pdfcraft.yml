@@ -6,8 +6,16 @@ docs:
   - https://github.com/storytold/pdfcraft/tree/main/docs
   - https://getartcraft.com/apps/pdfcraft
   - https://github.com/storytold/pdfcraft#readme
-config-file-location: null
-credentials-file-location: null
+config-file-location:
+  linux:
+    - $XDG_CONFIG_HOME/pdfcraft/app.ron
+    - ~/.config/pdfcraft/app.ron
+credentials-file-location:
+  linux:
+    - $XDG_DATA_HOME/pdfcraft/
+    - ~/.local/share/pdfcraft/
+  macos: ~/Library/Application Support/PdfCraft/
+  windows: '%APPDATA%\PdfCraft\data\'
 history:
   adoption-history:
     - >
@@ -75,6 +83,33 @@ history:
       embed the Rust automation API, or connect agents through the opt-in stdio MCP
       server. The official project states that it requires no account and has no
       telemetry or cloud dependency.
+related-packages:
+  - id: brew:pdfcraft-cli
+    reason: >
+      Install PdfCraft CLI alongside the desktop app to use the same local engine from
+      shell scripts, CI jobs, JSON automation, or an opt-in MCP server.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/storytold/pdfcraft#readme
+      - https://getartcraft.com/apps/pdfcraft
+  - id: brew:qpdf
+    reason: >
+      Use qpdf for mature low-level structural inspection and transformations or to
+      validate PdfCraft output independently, as PdfCraft itself does in continuous
+      integration.
+    rel: adjacent_workflow
+    sources:
+      - https://qpdf.readthedocs.io/en/latest/overview.html
+      - https://github.com/storytold/pdfcraft#readme
+  - id: brew:poppler
+    reason: >
+      Use Poppler's command-line utilities to independently render or extract text from
+      documents produced by PdfCraft; PdfCraft documents Poppler as an on-demand corpus
+      oracle.
+    rel: adjacent_workflow
+    sources:
+      - https://poppler.freedesktop.org/
+      - https://github.com/storytold/pdfcraft#readme
 category: productivity
 package-manager:
   brew-cask: pdfcraft
