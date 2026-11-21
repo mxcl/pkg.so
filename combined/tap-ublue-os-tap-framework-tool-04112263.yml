@@ -2,9 +2,98 @@ id: cask:ublue-os/tap/framework-tool
 display-name: Framework System Tool
 homepage: https://github.com/FrameworkComputer/framework-system
 repo: https://github.com/FrameworkComputer/framework-system
+docs:
+  - https://github.com/FrameworkComputer/framework-system#readme
+  - https://github.com/FrameworkComputer/framework-system/blob/main/EXAMPLES.md
+  - https://github.com/FrameworkComputer/framework-system/blob/main/EXAMPLES_ADVANCED.md
+  - https://github.com/FrameworkComputer/framework-system/blob/main/support-matrices.md
+config-file-location: null
+credentials-file-location: null
+history:
+  adoption-history:
+    - >
+      The official README documents distribution through NixOS, Arch Linux, Aurora,
+      Bazzite, Bluefin, Fedora, OpenSUSE, Gentoo, Debian, Ubuntu, Snap, Homebrew,
+      Windows, FreeBSD, Cargo, and other community packaging routes.
+    - >
+      Bazzite includes the tool in its base image, while Project Bluefin installs it
+      automatically on Framework devices, demonstrating adoption within image-based
+      Linux distributions tailored to desktop and laptop hardware.
+  package-nerd-significance:
+    - >
+      Framework System Tool exposes vendor-specific laptop and desktop hardware
+      inspection and controls through a portable Rust command-line program and reusable
+      library. It lets distribution maintainers package hardware support without
+      requiring a monolithic vendor GUI.
+    - >
+      The project explicitly distinguishes its unstable human-oriented CLI from
+      framework_lib, which is the recommended integration surface for programs. That
+      separation matters to downstream automation and interface-stability expectations.
+  project-history:
+    - >
+      Framework Computer developed framework-system as a collection of Rust libraries
+      and tools for interacting with its systems. The workspace contains framework_tool
+      for Linux and Windows, framework_uefi for the UEFI shell, and framework_lib for
+      reusable hardware access.
+    - >
+      Over time the tool accumulated firmware inspection, battery and charger reporting,
+      thermal and fan controls, sensors, input-module information, keyboard and lighting
+      controls, expansion-bay inspection, and advanced embedded-controller diagnostics.
+  related-projects:
+    - >
+      framework_lib is the reusable library within the same workspace and is recommended
+      for programmatic integrations.
+    - framework_uefi provides related inspection capabilities in the UEFI shell.
+    - Framework System TUI builds a terminal dashboard around Framework hardware access.
+  sources:
+    - https://github.com/FrameworkComputer/framework-system
+    - https://github.com/FrameworkComputer/framework-system/blob/main/Cargo.toml
+    - https://github.com/FrameworkComputer/framework-system/blob/main/EXAMPLES.md
+  summary:
+    - >
+      Framework System Tool is Framework Computer's open-source Rust command-line
+      utility for inspecting and controlling supported Framework laptop and desktop
+      hardware.
+  timeline:
+    - >
+      Active development: The workspace established separate framework_tool,
+      framework_uefi, and framework_lib components.
+    - >
+      Subsequent development: Hardware coverage expanded across firmware, power,
+      thermal, sensor, input, lighting, and expansion-module functions.
+    - >
+      Current distribution: The official README documents packages across numerous Linux
+      distributions, Windows, FreeBSD, Snap, Cargo, and Homebrew.
+  usage:
+    - >
+      Run framework_tool to list available options, inspect firmware versions, power
+      state, thermals, sensors, input modules, expansion hardware, and other platform
+      data. Mutating hardware operations commonly require elevated privileges.
+    - >
+      The project warns that the command-line interface is intended for manual use and
+      is not guaranteed stable; software integrations should use framework_lib instead.
+related-packages:
+  - id: brew:framework-tool-tui
+    reason: >
+      Choose Framework System TUI for an interactive terminal dashboard over Framework
+      hardware; choose Framework System Tool for the vendor-maintained command-oriented
+      interface and broader diagnostic examples.
+    rel: alternative
+    sources:
+      - https://github.com/FrameworkComputer/framework-system
+      - https://github.com/grouzen/framework-tool-tui
+category: system
 package-manager:
   brew-cask: ublue-os/tap/framework-tool
 package-manager-url: https://github.com/ublue-os/homebrew-tap/blob/HEAD/Casks/framework-tool.rb
+tags:
+  - cli
+  - firmware
+  - framework-laptop
+  - hardware-control
+  - hardware-monitoring
+  - rust
+  - system-diagnostics
 description: System tool for Framework laptop hardware management
 executables:
   - 'framework_tool", target: "framework_tool'
