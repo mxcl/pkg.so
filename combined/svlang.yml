@@ -1,7 +1,95 @@
 id: brew:svlang
-display-name: svlang
+display-name: slang
 homepage: https://sv-lang.com/
 repo: https://github.com/MikePopoloski/slang
+docs:
+  - https://www.sv-lang.com/
+  - https://www.sv-lang.com/command-line-ref.html
+  - https://www.sv-lang.com/developer-guide.html
+  - https://www.sv-lang.com/tools.html
+  - https://www.sv-lang.com/user-manual.html
+config-file-location:
+  unix:
+    - .slang-tidy (current directory
+    - nearest ancestor)
+  windows:
+    - .slang-tidy (current directory
+    - nearest ancestor)
+credentials-file-location: null
+history:
+  adoption-history:
+    - >
+      slang expanded from a useful partial SystemVerilog frontend into a compiler and
+      reusable library with broad parsing, type-checking, elaboration, and
+      static-analysis coverage. Its changelog records complete passage of the Chips
+      Alliance sv-tests suite by the 3.0 release.
+    - >
+      Downstream projects adopted slang as infrastructure rather than only as a
+      standalone checker. Official documentation names Yosys-slang, CIRCT, language
+      servers, netlist tools, and Python-based linting among its users.
+  package-nerd-significance:
+    - >
+      Open-source SystemVerilog tooling has historically lagged commercial simulators in
+      language coverage. slang is notable because it packages a modern, reusable
+      frontend with a fast CLI, C++ API, Python bindings, lint tooling, and
+      compatibility controls.
+    - >
+      Its role in Yosys and CIRCT workflows makes it infrastructure for open hardware
+      toolchains: the same frontend can support editor services, static checks,
+      synthesis, source transformation, and experimental EDA tools.
+  project-history:
+    - >
+      Michael Popoloski developed slang as a C++ SystemVerilog language-services library
+      and compiler frontend. The first useful checkpoint was released in 2019 with
+      lexing, preprocessing, parsing, type checking, and elaboration for substantial
+      codebases.
+    - >
+      The project added structured release tracking in 2020, reached a 1.0 release in
+      2022, and reported complete sv-tests coverage in 2023. It subsequently broadened
+      its command-line diagnostics, Python bindings, slang-tidy checks, reflection
+      tools, and support for newer SystemVerilog standards.
+  related-projects:
+    - >
+      Yosys can use the slang frontend through read_slang to elaborate SystemVerilog
+      into a synthesis-ready netlist.
+    - >
+      CIRCT documents slang as its official SystemVerilog frontend, while pyslang
+      exposes the library to Python programs.
+  sources:
+    - https://github.com/MikePopoloski/slang/blob/master/CHANGELOG.md
+    - https://www.sv-lang.com/
+    - https://www.sv-lang.com/language-support.html
+    - https://yosyshq.readthedocs.io/projects/yosys/en/latest/cmd/index_frontends.html
+  summary:
+    - >
+      slang is an open-source SystemVerilog compiler frontend, static-analysis CLI, and
+      embeddable language-services library. It serves both direct HDL checking and
+      downstream EDA integrations.
+  timeline:
+    - '2019: The first useful slang release is published.'
+    - '2020: Structured feature tracking begins with the 0.2 release.'
+    - '2022: slang 1.0 is released.'
+    - '2023: slang 3.0 reports complete passage of the Chips Alliance sv-tests suite.'
+  usage:
+    - >
+      Run slang over Verilog or SystemVerilog sources for parsing, type checking,
+      elaboration, diagnostics, and optional AST serialization. File lists, library
+      searches, macros, compatibility modes, warning controls, and compilation-unit
+      behavior support established EDA projects.
+    - >
+      Use slang-tidy for project-specific lint rules; it accepts an explicit
+      configuration path or searches upward for .slang-tidy. Developers can embed the
+      C++ library or install pyslang for Python scripting.
+related-packages:
+  - id: brew:yosys
+    reason: >
+      Use Yosys after or with slang when SystemVerilog elaboration needs to feed an open
+      RTL synthesis flow; Yosys exposes the slang-backed read_slang frontend.
+    rel: adjacent_workflow
+    sources:
+      - https://www.sv-lang.com/
+      - https://yosyshq.readthedocs.io/projects/yosys/en/latest/cmd/index_frontends.html
+category: developer-tools
 package-manager:
   apk: slang
   brew: svlang
@@ -14,6 +102,15 @@ package-manager:
   zypper: libslang2
 package-manager-url: https://formulae.brew.sh/formula/svlang
 license: MIT
+tags:
+  - cli
+  - compiler-frontend
+  - eda
+  - hardware-development
+  - linting
+  - static-analysis
+  - systemverilog
+  - verilog
 description: SystemVerilog compiler and language services
 executables:
   - slang
