@@ -7,7 +7,76 @@ config-file-location:
   unix:
     - ~/.Retrospective/<version>/
 credentials-file-location: null
-history: null
+history:
+  adoption-history:
+    - >
+      Retrospective originated as an internal tool for an integration project involving
+      dozens of servers. Centeractive first released it publicly in 2012 and reports
+      more than 30 releases since then.
+  package-nerd-significance:
+    - >
+      Retrospective occupies the space between command-line log readers and centralized
+      logging platforms. It queries logs where they already reside, including rotated
+      files and container output, without requiring an agent on each server.
+    - >
+      Its ability to reuse SSH configuration and invoke existing Docker and Kubernetes
+      command-line tools makes it particularly useful on heterogeneous estates and
+      customer systems whose logs were never ingested into the main observability
+      platform.
+  project-history:
+    - >
+      Centeractive began developing Retrospective in 2011 as an internal log-analysis
+      tool and released it publicly in 2012. It evolved into a cross-platform desktop
+      application for Windows, macOS, and Linux.
+  related-projects:
+    - >
+      Retrospective consumes Docker and Kubernetes container logs through the locally
+      installed docker and kubectl commands. It also imports OpenSSH configuration and
+      can query Unix hosts over SSH.
+  sources:
+    - https://resources.centeractive.com/reference/6.0.0/RetrospectiveUserManual.pdf
+    - https://retrospective.centeractive.com/
+    - https://retrospective.centeractive.com/history.html
+  summary:
+    - >
+      Retrospective is a proprietary cross-platform desktop application from
+      centeractive for searching, monitoring, correlating, and analyzing logs from local
+      files, remote servers, Windows Event Logs, Docker, and Kubernetes.
+  timeline:
+    - '2011: Centeractive created Retrospective for an internal integration project.'
+    - '2012: Retrospective received its first public release.'
+    - >
+      2012 onward: The application accumulated more than 30 releases and expanded across
+      Windows, macOS, and Linux.
+  usage:
+    - >
+      Users connect with existing SSH, Windows, Docker, or Kubernetes access, select log
+      sources, and combine matching entries from multiple machines into a time-ordered
+      table. Searches execute at the source so only matching lines need to reach the
+      workstation.
+    - >
+      Retrospective complements centralized logging and SIEM systems when logs were not
+      collected, have already aged out, or must be examined directly on a test system,
+      appliance, or customer machine.
+related-packages:
+  - id: brew:kubernetes-cli
+    reason: >
+      Retrospective uses the existing kubectl command to monitor Kubernetes deployments
+      and pods, while kubectl remains the direct CLI for inspecting those workloads and
+      their logs.
+    rel: adjacent_workflow
+    sources:
+      - https://retrospective.centeractive.com/
+      - https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/
+  - id: brew:docker
+    reason: >
+      Retrospective invokes the locally installed Docker CLI to collect and correlate
+      container logs, while Docker's own logs command provides direct per-container
+      access.
+    rel: adjacent_workflow
+    sources:
+      - https://retrospective.centeractive.com/
+      - https://docs.docker.com/reference/cli/docker/container/logs/
 tags:
   - docker
   - kubernetes
@@ -25,14 +94,14 @@ provenance:
   docs-sources:
     - Official Centeractive Retrospective user manual.
   history-sources:
-    - >
-      The official manual documents features and usage but provides insufficient
-      project-origin or adoption history for a reliable narrative.
+    - https://resources.centeractive.com/reference/6.0.0/RetrospectiveUserManual.pdf
+    - https://retrospective.centeractive.com/
+    - https://retrospective.centeractive.com/history.html
   repo-sources:
     - >
-      No official public source-control repository is identified by the official product
-      or documentation surfaces.
-    - https://retrospective.centeractive.com/
+      The official commercial product site identifies centeractive as the developer but
+      publishes no official source-control repository:
+      https://retrospective.centeractive.com/
   tags-sources:
     - https://resources.centeractive.com/reference/6.0.0/RetrospectiveUserManual.pdf
     - source_facts.description
@@ -42,6 +111,6 @@ category-path:
   - log-analysis
 display-name-confidence: high
 docs-confidence: high
-history-confidence: low
+history-confidence: high
 repo-confidence: medium
 tags-confidence: high
