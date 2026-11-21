@@ -9,26 +9,90 @@ config-file-location:
 credentials-file-location:
   unix: ~/.sentryclirc
 history:
-  - >
-    sentry-cli is Sentry's official command-line interface, maintained in the
-    getsentry/sentry-cli repository and implemented as a compiled Rust tool. It grew
-    into the practical bridge between build systems, CI jobs, and the Sentry API: a
-    scriptable way to create and manage releases, upload artifacts, and inspect Sentry
-    data outside the web UI.
-  - >
-    Its ecosystem role is clearest around source maps and debug information. Sentry
-    documentation describes the CLI as the tool used to manage debug information files
-    for iOS and Android, release and source-map management for other platforms, and
-    release artifacts; the JavaScript source-map flow uses sentry-cli to inject Debug
-    IDs and upload artifact bundles.
-  - >
-    Practitioners normally wire sentry-cli into CI/CD rather than run it as a standalone
-    observability console. A build can authenticate via environment variables or
-    ~/.sentryclirc, associate artifacts with an organization and project, upload source
-    maps or native debug files, and make Sentry able to symbolicate crashes or unminify
-    production stack traces after deployment. Distribution mirrors that automation role,
-    with Homebrew, Scoop, winget, Nix, Pacman, Docker, npm-adjacent installers, and
-    direct binary downloads used across developer workstations and CI images.
+  adoption-history:
+    - >
+      sentry-cli became Sentry's build-automation interface across web, mobile, and
+      native development. Official documentation recommends integrating it into CI/CD so
+      production artifacts and their debugging metadata are uploaded together on every
+      deployment.
+    - >
+      The CLI is supported with Sentry's hosted service and compatible self-hosted
+      releases, making it useful both to SaaS users and organizations operating Sentry
+      themselves.
+  package-nerd-significance:
+    - >
+      sentry-cli is a compact bridge between build systems and an observability service.
+      A package-manager installation supplies the same executable used to upload source
+      maps and native debug files, manage releases and commits, send events, and
+      automate other Sentry API workflows.
+    - >
+      Sentry now distinguishes this build-oriented sentry-cli from its newer interactive
+      Sentry CLI. That naming transition is important when selecting packages or reading
+      current documentation.
+  project-history:
+    - >
+      Sentry developed sentry-cli as its official compiled command-line interface for
+      release automation, source maps, debug information files, and other project
+      operations. Its Rust implementation made it straightforward to distribute as a
+      standalone binary across developer workstations and CI images.
+    - >
+      By 2026, Sentry placed the original getsentry/sentry-cli repository into
+      maintenance mode while developing a new interactive CLI in getsentry/cli. The
+      original sentry-cli remains the documented tool for CI/CD pipelines, build
+      processes, artifact uploads, and release automation.
+  related-projects:
+    - >
+      Sentry SDKs record application events, while sentry-cli uploads the release,
+      source-map, code-mapping, or native debug metadata needed to interpret those
+      events.
+    - >
+      Sentry's newer interactive CLI targets human and agent workflows such as issue
+      exploration and API access; it is distinct from the sentry-cli executable
+      represented by this package.
+  sources:
+    - https://docs.sentry.io/cli/
+    - https://docs.sentry.io/cli/configuration/
+    - https://docs.sentry.io/cli/releases/
+    - https://docs.sentry.io/platforms/javascript/sourcemaps/uploading/cli/
+    - https://github.com/getsentry/cli
+    - https://github.com/getsentry/sentry-cli
+  summary:
+    - >
+      sentry-cli is Sentry's official build-oriented command-line client. It connects
+      build and deployment automation to Sentry for release management, source-map and
+      debug-file uploads, code mappings, events, and related project operations.
+  timeline:
+    - >
+      Initial era: Sentry introduced a standalone Rust CLI for releases, artifacts,
+      debug information, and API automation.
+    - >
+      2026: Sentry's documentation explicitly distinguished the build-oriented
+      sentry-cli from a newer interactive Sentry CLI.
+    - >
+      2026: The getsentry/sentry-cli repository entered maintenance mode while
+      getsentry/cli became the active home of the newer command.
+  usage:
+    - >
+      A typical CI job authenticates with an organization token, selects an organization
+      and project, associates commits with a release, and uploads source maps or native
+      debug files. For browser JavaScript, the documented flow injects Debug IDs and
+      uploads artifact bundles before deployment so Sentry can unminify stack traces.
+    - >
+      Configuration is loaded from .sentryclirc files found upward from the working
+      directory, with defaults always loaded from ~/.sentryclirc. Authentication can
+      instead use environment variables or command-line arguments; sentry-cli login
+      writes the token to ~/.sentryclirc.
+related-packages:
+  - id: brew:sentry-native
+    reason: >
+      Use sentry-native to capture crashes in C or C++ applications, then use sentry-cli
+      in the build pipeline to upload the native debug information Sentry needs to
+      symbolicate those crashes.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.sentry.io/platforms/native/
+      - https://docs.sentry.io/cli/dif/
+      - https://github.com/getsentry/sentry-native
 category: developer-tools
 package-manager:
   brew-cask: sentry-cli
