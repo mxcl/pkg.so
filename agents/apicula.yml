@@ -1,0 +1,125 @@
+id: brew:apicula
+display-name: Apicula
+repo: https://github.com/YosysHQ/apicula
+docs:
+  - https://github.com/YosysHQ/apicula/wiki
+  - https://github.com/YosysHQ/apicula#readme
+  - https://github.com/YosysHQ/apicula/tree/master/doc
+config-file-location: null
+credentials-file-location: null
+history:
+  adoption-history:
+    - >
+      Apicula became part of the broader YosysHQ open FPGA ecosystem, supplying Gowin
+      device knowledge and bitstream generation for flows built around Yosys and
+      nextpnr.
+    - >
+      NLnet described Apicula as having reached general usability and funded further
+      work on documentation, I/O primitives, and more advanced Gowin devices between
+      2023 and 2025.
+  package-nerd-significance:
+    - >
+      Apicula extends the reproducible, package-managed open FPGA workflow to low-cost
+      Gowin hardware that would otherwise depend heavily on proprietary vendor tooling.
+      It is also a notable reverse-engineering project: its device databases and
+      technical documentation turn opaque vendor data and bitstreams into reusable open
+      tooling.
+  project-history:
+    - >
+      Project Apicula emerged by 2020 as an effort to document the Gowin FPGA bitstream
+      format and build open-source tools around that knowledge. It uses parsing and
+      fuzzing of vendor data to construct device databases and generate bitstreams.
+    - >
+      The project later joined YosysHQ and developed into the Apycula Python package and
+      command suite. Its principal tools include gowin_pack for generating bitstreams,
+      gowin_unpack for examining them, and gowin_pll for PLL configuration.
+  related-projects:
+    - Yosys synthesizes HDL designs before Apicula's portion of the Gowin flow.
+    - >
+      nextpnr-Himbaechel places and routes the synthesized design and produces the JSON
+      consumed by gowin_pack.
+    - openFPGALoader programs the resulting bitstream onto supported FPGA boards.
+  sources:
+    - https://github.com/YosysHQ/apicula#readme
+    - https://github.com/YosysHQ/apicula/wiki
+    - https://github.com/YosysHQ/nextpnr/issues/510
+    - https://nlnet.nl/project/Apicula-IOprimitives/
+  summary:
+    - >
+      Apicula is an open-source toolkit and body of technical documentation for
+      reverse-engineering, generating, and inspecting Gowin FPGA bitstreams. The
+      installable Python distribution is named Apycula.
+  timeline:
+    - '2020: Public development was underway on Apicula and a Gowin target for nextpnr.'
+    - >
+      2023–2025: NLnet funded work on I/O primitives, documentation, and broader
+      Gowin-device support.
+    - >
+      2026: Apicula remained an actively released component of the YosysHQ open FPGA
+      toolchain.
+  usage:
+    - >
+      A typical flow synthesizes Verilog with Yosys, places and routes it with
+      nextpnr-Himbaechel, converts the resulting JSON netlist into a Gowin bitstream
+      with gowin_pack, and programs the board with openFPGALoader.
+    - >
+      Hardware researchers and contributors also use Apicula's unpacking, parsing,
+      fuzzing, and device-database tools to investigate Gowin architecture and vendor
+      file formats.
+related-packages:
+  - id: brew:yosys
+    reason: >
+      Yosys performs the HDL synthesis stage that produces the netlist used in the
+      official Apicula Gowin build flow.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/YosysHQ/apicula#readme
+      - https://yosyshq.readthedocs.io/projects/yosys/en/latest/
+  - id: brew:openfpgaloader
+    reason: >
+      openFPGALoader programs the Gowin bitstream produced by gowin_pack onto supported
+      boards at the final stage of Apicula's documented flow.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/YosysHQ/apicula#readme
+      - https://trabucayre.github.io/openFPGALoader/
+tags:
+  - bitstream
+  - cli
+  - fpga
+  - gowin
+  - hardware-development
+  - open-source-eda
+  - reverse-engineering
+provenance:
+  category-sources:
+    - https://github.com/YosysHQ/apicula#readme
+    - source_facts.description
+  display-name-sources:
+    - https://github.com/YosysHQ/apicula#readme
+  docs-sources:
+    - The official GitHub wiki provides tool-specific usage guides.
+    - >
+      The official README directs users to the repository's doc directory and documents
+      the complete Gowin tool flow.
+  history-sources:
+    - https://github.com/YosysHQ/apicula#readme
+    - https://github.com/YosysHQ/apicula/wiki
+    - https://github.com/YosysHQ/nextpnr/issues/510
+    - https://nlnet.nl/project/Apicula-IOprimitives/
+  repo-sources:
+    - https://github.com/YosysHQ/apicula#readme
+    - source_facts.homepage
+  tags-sources:
+    - https://github.com/YosysHQ/apicula#readme
+    - https://github.com/YosysHQ/apicula/tree/master/doc
+    - source_facts.executables
+category-confidence: high
+category-path:
+  - developer-tools
+  - fpga
+display-name-confidence: high
+docs-confidence: high
+history-confidence: high
+repo-confidence: high
+tags-confidence: high
