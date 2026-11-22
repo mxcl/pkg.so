@@ -10,28 +10,73 @@ config-file-location:
   unix:
     - .slack/config.json
     - .slack/hooks.json
-credentials-file-location: null
+credentials-file-location:
+  unix: ~/.slack/credentials.json
 history:
-  - >
-    Slack CLI is Slack's official command-line interface for creating, developing,
-    running, and deploying Slack apps. Slack's developer documentation positions it as a
-    tool used with the Bolt frameworks for JavaScript and Python and with the Deno Slack
-    SDK, making it part of Slack's first-party developer workflow rather than a general
-    chat client.
-  - >
-    The CLI reflects Slack's app-platform model: developers authorize it against a
-    workspace with `slack login`, then use commands for app creation, local development,
-    manifests, triggers, datastores, deployment, sandboxing, and CI/CD. Its project
-    initialization flow creates a `.slack` directory with config and hooks files, and
-    can update Node.js or Python project dependency files so existing app projects can
-    be wired into Slack's tooling.
-  - >
-    Distribution is split between Slack-hosted release archives, source code in the
-    `slackapi/slack-cli` repository, and package-manager wrappers such as the Homebrew
-    cask. Practitioners use it to bootstrap Bolt apps, bind local projects to Slack app
-    records, deploy platform apps, issue service tokens for automation, and keep Slack
-    app management in terminal and CI workflows instead of only using the web
-    app-management UI.
+  adoption-history:
+    - >
+      Slack positions the CLI as its official command-line entry point for developers
+      using Bolt for JavaScript or Python and the Deno Slack SDK. Its cross-platform
+      releases support local development and deployment workflows on macOS, Linux, and
+      Windows.
+  package-nerd-significance:
+    - >
+      Slack CLI makes Slack application projects scriptable and reproducible from a
+      terminal. Its project-local configuration, explicit workspace authorization, and
+      open-source implementation make it suitable for developer workstations and
+      automated workflows.
+  project-history:
+    - >
+      Slack developed Slack CLI as an open-source command-line interface for building
+      applications on the Slack Platform. The tool grew to support project creation,
+      authorization, local execution, deployment, manifests, triggers, datastores, and
+      app management.
+    - >
+      A major command and project-layout revision in 2025 standardized project hooks
+      under .slack/hooks.json while retaining transitional compatibility for older
+      layouts.
+  related-projects:
+    - >
+      Slack CLI works with Bolt for JavaScript, Bolt for Python, and the Deno Slack SDK.
+      It authorizes against a Slack workspace and manages applications hosted on the
+      Slack Platform.
+  sources:
+    - https://docs.slack.dev/changelog/
+    - https://docs.slack.dev/tools/slack-cli/
+    - https://docs.slack.dev/tools/slack-cli/guides/authorizing-the-slack-cli/
+    - https://github.com/slackapi/slack-cli
+  summary:
+    - >
+      Slack CLI is Slack's open-source command-line interface for creating, developing,
+      running, and deploying Slack applications.
+  timeline:
+    - '2025-02-27: A major CLI release standardizes the .slack/hooks.json project layout.'
+    - "2025: Slack's developer-tool documentation moves to docs.slack.dev."
+  usage:
+    - >
+      Developers authorize the CLI to a workspace, create or initialize an app project,
+      run it locally, install it into a workspace, deploy it, and manage platform
+      resources from the terminal.
+    - >
+      Project configuration is stored under the project's .slack directory. Workspace
+      authorization data is stored in ~/.slack/credentials.json on Unix-like systems.
+related-packages:
+  - id: cask:slack
+    reason: >
+      The Slack desktop client provides the workspace conversation needed to approve the
+      CLI's authorization ticket and is where users interact with deployed Slack apps.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.slack.dev/tools/slack-cli/guides/authorizing-the-slack-cli/
+      - https://slack.com/help/articles/115004071768-What-is-Slack
+  - id: brew:deno
+    reason: >
+      Use Deno with Slack CLI when building apps against the officially supported Deno
+      Slack SDK rather than a Bolt framework.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.slack.dev/tools/slack-cli/
+      - https://deno.com/
 category: developer-tools
 package-manager:
   brew-cask: slack-cli
