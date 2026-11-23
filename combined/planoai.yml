@@ -1,11 +1,103 @@
 id: brew:planoai
-display-name: planoai
+display-name: Plano
 homepage: https://github.com/katanemo/plano
 repo: https://github.com/katanemo/plano
+docs:
+  - https://docs.planoai.dev/
+  - https://docs.planoai.dev/concepts/llm_providers/supported_providers.html
+  - https://docs.planoai.dev/get_started/quickstart.html
+config-file-location:
+  unix: ./plano_config.yaml
+credentials-file-location:
+  unix: ./.env
+history:
+  adoption-history:
+    - >
+      Plano targets developers who want a common OpenAI-compatible interface across
+      hosted and local model providers without embedding provider-specific routing logic
+      in each application.
+    - >
+      Its adoption surface extends beyond a basic proxy: official documentation covers
+      model routing, agent orchestration, guardrails, observability, OpenAI and
+      Anthropic client compatibility, local Ollama models and arbitrary
+      OpenAI-compatible endpoints.
+  package-nerd-significance:
+    - >
+      Plano packages an AI gateway and agent data plane behind one CLI. It is an example
+      of cloud-native proxy techniques moving into AI application infrastructure, with
+      declarative YAML controlling listeners, providers, routing and policy.
+    - >
+      The CLI's native and optional Docker workflows make it useful for reproducing
+      multi-provider LLM routing locally before deploying a similar configuration in a
+      larger environment.
+  project-history:
+    - >
+      Plano was developed by Katanemo as an AI-native proxy and data plane for agentic
+      applications. Its stated aim is to centralize model routing, agent orchestration,
+      observability and guardrails that applications would otherwise implement
+      separately.
+    - >
+      The project developed an active release series and dedicated documentation
+      covering gateway operation, provider abstraction, preference-aligned routing and
+      local orchestration.
+  related-projects:
+    - >
+      Plano builds its model-egress layer on Envoy concepts and automatically obtains
+      its runtime components on first use.
+    - >
+      Ollama is an officially supported local provider and can also serve Plano's
+      routing model for local development.
+  sources:
+    - https://docs.planoai.dev/concepts/llm_providers/llm_providers.html
+    - https://docs.planoai.dev/concepts/llm_providers/supported_providers.html
+    - https://docs.planoai.dev/get_started/quickstart.html
+    - https://github.com/katanemo/plano#readme
+    - https://github.com/katanemo/plano/releases
+  summary:
+    - >
+      Plano is an AI gateway and data plane for agentic applications. It provides
+      unified model-provider access, routing, orchestration, guardrails and
+      observability through an OpenAI-compatible service managed by the planoai CLI.
+  timeline:
+    - >
+      Early releases: Plano established an Envoy-based model-proxy and agent-routing
+      architecture.
+    - >
+      2026: The 0.4 release line documented expanded provider routing, observability and
+      local orchestration workflows.
+  usage:
+    - >
+      Users describe listeners, model providers, API-key environment variables, routing
+      preferences and guardrails in plano_config.yaml, then start the local gateway with
+      planoai up.
+    - >
+      Provider credentials may be exported as environment variables or placed in a
+      project .env file. The official quickstart also documents zero-config startup,
+      native execution and an optional Docker mode.
+related-packages:
+  - id: brew:ollama
+    reason: >
+      Use Ollama as Plano's documented local model provider or to serve Plano's routing
+      model during local development without a hosted inference service.
+    rel: adjacent_workflow
+    sources:
+      - https://docs.planoai.dev/concepts/llm_providers/supported_providers.html
+      - https://docs.planoai.dev/guides/llm_router.html
+      - https://docs.ollama.com/
+category: ai
 package-manager:
   brew: planoai
 package-manager-url: https://formulae.brew.sh/formula/planoai
 license: Apache-2.0
+tags:
+  - agent-orchestration
+  - ai-gateway
+  - cli
+  - guardrails
+  - llm-proxy
+  - model-routing
+  - observability
+  - openai-compatible
 description: CLI for Plano
 executables:
   - planoai

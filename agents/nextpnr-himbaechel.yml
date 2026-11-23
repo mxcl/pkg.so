@@ -1,0 +1,134 @@
+id: brew:nextpnr-himbaechel
+display-name: nextpnr Himbächel
+repo: null
+docs:
+  - https://github.com/YosysHQ/nextpnr/blob/main/docs/himbaechel.md
+  - https://github.com/YosysHQ/apicula/wiki/Nextpnr%E2%80%90Himbaechel-Gowin
+  - https://github.com/YosysHQ/nextpnr#readme
+config-file-location: null
+credentials-file-location: null
+history:
+  adoption-history:
+    - >
+      nextpnr became a central component of open FPGA toolchains by pairing
+      vendor-neutral placement and routing with device-database projects such as
+      IceStorm, Trellis and Apicula. The Himbächel backend extended that model to larger
+      architectures backed by deduplicated device databases.
+    - >
+      For Gowin devices, the packaged executable sits between Yosys synthesis and
+      Apicula bitstream generation, providing an open alternative to a wholly
+      vendor-controlled implementation flow.
+  package-nerd-significance:
+    - >
+      nextpnr is notable for making FPGA place-and-route software installable and
+      scriptable like an ordinary compiler toolchain. Himbächel is particularly
+      interesting because one packaged engine can support multiple microarchitectures
+      while keeping their chip databases independent.
+    - >
+      The package demonstrates the modular culture of open FPGA tooling: synthesis,
+      device databases, place-and-route, bitstream packing and programming are separate
+      packages that can be upgraded and inspected independently.
+  project-history:
+    - >
+      nextpnr was created as a timing-driven, multi-architecture successor to
+      arachne-pnr. Its official FAQ explains that arachne-pnr proved open iCE40
+      place-and-route was possible but was not designed for multiple FPGA families or
+      more advanced timing-driven algorithms.
+    - >
+      The Himbächel framework arrived with nextpnr 0.6. It followed the earlier Viaduct
+      approach while targeting substantially larger devices whose databases contain
+      extensive repeated structure. Later releases added timing support and an improved
+      Gowin microarchitecture.
+  related-projects:
+    - Yosys produces the synthesized JSON design consumed by nextpnr.
+    - >
+      Project Apicula supplies Gowin device knowledge and turns nextpnr's routed output
+      into a bitstream.
+    - >
+      Other nextpnr backends work with open device projects including IceStorm, Trellis,
+      Oxide, Project Beyond and Project Peppercorn.
+  sources:
+    - https://github.com/YosysHQ/apicula/wiki/Nextpnr%E2%80%90Himbaechel-Gowin
+    - https://github.com/YosysHQ/nextpnr#readme
+    - https://github.com/YosysHQ/nextpnr/blob/main/docs/faq.md
+    - https://github.com/YosysHQ/nextpnr/blob/main/docs/himbaechel.md
+    - https://github.com/YosysHQ/nextpnr/releases
+  summary:
+    - >
+      nextpnr Himbächel is the large-architecture backend of nextpnr, a vendor-neutral,
+      timing-driven open FPGA place-and-route system. The Homebrew formula is oriented
+      toward Gowin devices and the Apicula-based open toolchain.
+  timeline:
+    - '2018: nextpnr emerged as the multi-architecture successor to arachne-pnr.'
+    - '2023: nextpnr 0.6 introduced the Himbächel framework.'
+    - >
+      2024: nextpnr 0.7 added Himbächel timing improvements and an improved Gowin
+      microarchitecture.
+  usage:
+    - >
+      A typical Gowin workflow synthesizes Verilog with Yosys, runs nextpnr-himbaechel
+      with a target device and CST constraint file, then uses Apicula's gowin_pack to
+      create the FPGA bitstream.
+    - >
+      The tool consumes per-project design and constraint files rather than a documented
+      global configuration file. Board pin assignments and target-device selection are
+      integral to each invocation.
+related-packages:
+  - id: brew:yosys
+    reason: >
+      Use Yosys immediately before nextpnr to synthesize HDL into the JSON netlist that
+      nextpnr places and routes.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/YosysHQ/nextpnr#readme
+      - https://github.com/YosysHQ/yosys
+  - id: brew:apicula
+    reason: >
+      Use Apicula with nextpnr-himbaechel for Gowin device data, examples and final
+      bitstream generation.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/YosysHQ/nextpnr#nextpnr-himbaechel
+      - https://github.com/YosysHQ/apicula#readme
+tags:
+  - cli
+  - electronic-design-automation
+  - fpga
+  - gowin
+  - himbaechel
+  - open-hardware
+  - place-and-route
+provenance:
+  category-sources:
+    - https://github.com/YosysHQ/nextpnr#readme
+    - source_facts.description
+  display-name-sources:
+    - https://github.com/YosysHQ/nextpnr#nextpnr-himbaechel
+  docs-sources:
+    - >
+      The official Himbächel architecture document and Apicula wiki provide architecture
+      and command-line guidance.
+    - The official nextpnr README documents the Himbächel target and Gowin flow.
+  history-sources:
+    - https://github.com/YosysHQ/apicula/wiki/Nextpnr%E2%80%90Himbaechel-Gowin
+    - https://github.com/YosysHQ/nextpnr#readme
+    - https://github.com/YosysHQ/nextpnr/blob/main/docs/faq.md
+    - https://github.com/YosysHQ/nextpnr/blob/main/docs/himbaechel.md
+    - https://github.com/YosysHQ/nextpnr/releases
+  repo-sources:
+    - >
+      source_facts.repo is already populated; the repository result is intentionally
+      null per the enrichment rule.
+  tags-sources:
+    - https://github.com/YosysHQ/nextpnr#readme
+    - source_facts.description
+category-confidence: high
+category-path:
+  - developer-tools
+  - electronic-design-automation
+  - fpga
+display-name-confidence: high
+docs-confidence: high
+history-confidence: high
+repo-confidence: high
+tags-confidence: high
