@@ -12,7 +12,16 @@ config-file-location:
     - ~/Library/Thunderbird/profiles.ini
   windows:
     - '%APPDATA%\Thunderbird\profiles.ini'
-credentials-file-location: null
+credentials-file-location:
+  linux:
+    - ~/.thunderbird/<profile>/logins.json
+    - ~/.thunderbird/<profile>/key4.db
+  macos:
+    - ~/Library/Thunderbird/Profiles/<profile>/logins.json
+    - ~/Library/Thunderbird/Profiles/<profile>/key4.db
+  windows:
+    - '%APPDATA%\Thunderbird\Profiles\<profile>\logins.json'
+    - '%APPDATA%\Thunderbird\Profiles\<profile>\key4.db'
 history:
   adoption-history:
     - >
@@ -67,6 +76,27 @@ history:
       development-stage bugs, validate extensions, and report regressions before code
       advances to later release channels. Official guidance recommends a separate
       installation, a dedicated default-daily profile, and frequent profile backups.
+related-packages:
+  - id: cask:mimestream
+    reason: >
+      Choose Mimestream when you need a production-oriented native macOS client tightly
+      integrated with Gmail APIs rather than Thunderbird's continuously changing
+      development channel.
+    rel: alternative
+    sources:
+      - https://developer.thunderbird.net/releases/channels
+      - https://mimestream.com/help/user-guide/supported-accounts
+      - https://mimestream.com/help/user-guide/connecting-google-services
+  - id: cask:mailmate
+    reason: >
+      Choose MailMate for a stable macOS IMAP power-user client with advanced searches,
+      smart mailboxes, Markdown composition, and file-based customization instead of
+      Daily's development-stage changes.
+    rel: alternative
+    sources:
+      - https://developer.thunderbird.net/releases/channels
+      - https://manual.mailmate-app.com/
+      - https://manual.mailmate-app.com/customization
 tags:
   - calendar
   - chat
