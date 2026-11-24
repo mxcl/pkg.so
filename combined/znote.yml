@@ -9,7 +9,15 @@ docs:
 config-file-location:
   unix: <vault>/.znote/mcp.json
   windows: <vault>/.znote/mcp.json
-credentials-file-location: null
+credentials-file-location:
+  unix:
+    - <vault>/<note>.secrets.yaml
+    - <vault>/<note>.local.secrets.yaml
+    - ~/.config/sops/age/keys.txt
+  windows:
+    - <vault>\<note>.secrets.yaml
+    - <vault>\<note>.local.secrets.yaml
+    - '%APPDATA%\sops\age\keys.txt'
 history:
   adoption-history:
     - >
@@ -59,6 +67,26 @@ history:
       in a note. AI blocks can reference local notes and folders, use
       bring-your-own-provider credentials, search the web, or call locally configured
       MCP servers.
+related-packages:
+  - id: cask:notesnook
+    reason: >
+      Choose Notesnook when end-to-end encrypted account synchronization across desktop,
+      web, and mobile matters more than Znote's directly executable local Markdown
+      vaults.
+    rel: alternative
+    sources:
+      - https://doc.znote.io/what-is-znote.html
+      - https://notesnook.com/help/
+      - https://notesnook.com/help/how-is-my-data-encrypted
+  - id: cask:fsnotes
+    reason: >
+      Choose FSNotes for a native Apple-platform Markdown and plain-text notes workflow
+      without Znote's AI, MCP, and executable-notebook emphasis.
+    rel: alternative
+    sources:
+      - https://doc.znote.io/what-is-znote.html
+      - https://fsnot.es/
+      - https://github.com/glushchenko/fsnotes
 category: productivity
 package-manager:
   brew-cask: znote
