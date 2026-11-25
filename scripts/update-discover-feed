@@ -842,6 +842,18 @@ def catalog_shelf_blocks(root: Path, packages: dict[str, dict], published_at: da
     return varied
 
 
+def catalog_shelf_count(group_random: random.Random, remaining_editorials: int, remaining_shelves: int) -> int:
+    """Choose a shelf count without assuming every editorial has a shelf left."""
+    if remaining_editorials == 1:
+        return remaining_shelves
+    target = remaining_shelves // remaining_editorials
+    minimum = max(0, target - 3)
+    if remaining_shelves >= remaining_editorials:
+        minimum = max(1, minimum)
+    maximum = min(target + 3, remaining_shelves)
+    return group_random.randint(minimum, maximum)
+
+
 def rebuild_v2_catalog(
     root: Path,
     head: dict,
@@ -865,13 +877,7 @@ def rebuild_v2_catalog(
             blocks.append(editorial)
             remaining_editorials = len(editorials) - index
             remaining_shelves = len(shelves) - offset
-            if remaining_editorials == 1:
-                shelf_count = remaining_shelves
-            else:
-                target = remaining_shelves // remaining_editorials
-                minimum = max(1, target - 3)
-                maximum = min(target + 3, remaining_shelves - remaining_editorials + 1)
-                shelf_count = group_random.randint(minimum, maximum)
+            shelf_count = catalog_shelf_count(group_random, remaining_editorials, remaining_shelves)
             for shelf in shelves[offset:offset + shelf_count]:
                 shelf = json.loads(json.dumps(shelf))
                 shelf["batchID"] = publication_token(parse_date(editorial["publishedAt"]), ["catalog-shelves", editorial["id"]])
@@ -1613,6 +1619,10 @@ def fixture_response(request: dict) -> dict:
 
 
 def self_test() -> None:
+    shelf_random = random.Random(7)
+    assert catalog_shelf_count(shelf_random, 5, 0) == 0
+    assert catalog_shelf_count(shelf_random, 5, 1) in {0, 1}
+    assert 1 <= catalog_shelf_count(shelf_random, 5, 5) <= 4
     _, normalized = normalize_catalog({
         "generated_at": "2026-07-16T12:00:00Z",
         "formulas": {},
