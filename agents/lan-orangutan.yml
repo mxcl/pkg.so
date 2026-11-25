@@ -1,0 +1,128 @@
+id: brew:lan-orangutan
+display-name: LAN Orangutan
+repo: null
+docs:
+  - https://github.com/291-Group/LAN-Orangutan/blob/main/README.md
+  - https://github.com/291-Group/LAN-Orangutan/blob/main/SECURITY.md
+config-file-location:
+  linux:
+    - ~/.config/lan-orangutan/config.ini
+    - /etc/lan-orangutan/config.ini (when running as root)
+  macos:
+    - ~/Library/Application Support/lan-orangutan/config.ini
+  windows:
+    - '%APPDATA%\lan-orangutan\config.ini'
+credentials-file-location:
+  unix:
+    - <data_dir>/auth
+  windows:
+    - <data_dir>\auth
+history:
+  adoption-history:
+    - >
+      The project publishes a single executable alongside Homebrew and Scoop packages,
+      Linux packages, and a Docker image. Its supported Docker workflow uses Linux host
+      networking because a bridged container cannot discover the physical LAN correctly.
+    - >
+      Its web interface and JSON-capable CLI serve both interactive homelab inventory
+      and automation. Optional Tailscale discovery brings tailnet peers into the same
+      device list.
+  package-nerd-significance:
+    - >
+      LAN Orangutan packages network discovery, persistent device inventory, change
+      tracking, exports, a web dashboard, a REST API, and a CLI into a small self-hosted
+      tool rather than presenting raw scan output alone.
+    - >
+      It is a useful example of a package evolving from a multi-runtime installation
+      into a single-binary deployment while retaining conventional configuration and
+      state directories for service installations.
+  project-history:
+    - >
+      LAN Orangutan began with a Python and PHP implementation installed under
+      /opt/lan-orangutan. Its v3 relaunch replaced that stack with a single Go
+      executable while preserving configuration and device data under /etc/lan-orangutan
+      and /var/lib/lan-orangutan for existing service installations.
+  related-projects:
+    - >
+      Nmap supplies the underlying network scanning capability and is the only required
+      companion executable.
+    - >
+      Tailscale integration reads peers from the local Tailscale CLI and can connect or
+      disconnect the host's tailnet from the dashboard.
+  sources:
+    - https://github.com/291-Group/LAN-Orangutan/blob/main/README.md
+    - https://github.com/291-Group/LAN-Orangutan/blob/main/SECURITY.md
+    - https://github.com/291-Group/LAN-Orangutan/releases
+  summary:
+    - >
+      LAN Orangutan is a self-hosted LAN discovery and device-inventory application for
+      homelab users, combining an nmap-backed scanner with a web dashboard, CLI, REST
+      API, snapshots, labels, and change detection.
+  timeline:
+    - >
+      2026: The v3 relaunch replaced the earlier Python/PHP application with a single Go
+      binary.
+  usage:
+    - >
+      Run orangutan serve for the dashboard or orangutan scan for one-off discovery.
+      Elevated privileges provide MAC addresses and vendor data; unprivileged scans
+      still report IP addresses and hostnames.
+    - >
+      Use the native binary on macOS and Windows. The supported container deployment is
+      Linux with host networking; Docker Desktop's virtualized network cannot reliably
+      scan the physical LAN.
+related-packages:
+  - id: brew:nmap
+    reason: >
+      Nmap is LAN Orangutan's documented scanning engine and must be installed alongside
+      it for network discovery.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/291-Group/LAN-Orangutan/blob/main/README.md
+      - https://nmap.org/
+  - id: brew:tailscale
+    reason: >
+      Install Tailscale on the host to let LAN Orangutan discover tailnet peers and
+      expose connect or disconnect controls in its dashboard.
+    rel: adjacent_workflow
+    sources:
+      - https://github.com/291-Group/LAN-Orangutan/blob/main/README.md
+      - https://tailscale.com/
+tags:
+  - cli
+  - device-inventory
+  - homelab
+  - network-discovery
+  - network-scanner
+  - nmap
+  - rest-api
+  - self-hosted
+  - tailscale
+  - web-dashboard
+provenance:
+  category-sources:
+    - https://github.com/291-Group/LAN-Orangutan/blob/main/README.md
+    - source_facts.description
+  display-name-sources:
+    - https://github.com/291-Group/LAN-Orangutan/blob/main/README.md
+  docs-sources:
+    - >
+      The project explicitly treats its README as the complete manual; SECURITY.md
+      documents authentication and deployment limitations.
+  history-sources:
+    - https://github.com/291-Group/LAN-Orangutan/blob/main/README.md
+    - https://github.com/291-Group/LAN-Orangutan/blob/main/SECURITY.md
+    - https://github.com/291-Group/LAN-Orangutan/releases
+  repo-sources:
+    - source_facts.repo is already populated, so the repository is intentionally not returned.
+  tags-sources:
+    - https://github.com/291-Group/LAN-Orangutan/blob/main/README.md
+category-confidence: high
+category-path:
+  - networking
+  - network-discovery
+display-name-confidence: high
+docs-confidence: high
+history-confidence: high
+repo-confidence: high
+tags-confidence: high
