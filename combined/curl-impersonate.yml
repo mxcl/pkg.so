@@ -2,12 +2,110 @@ id: brew:curl-impersonate
 display-name: curl-impersonate
 homepage: https://curl-impersonate.readthedocs.io/
 repo: https://github.com/lexiforest/curl-impersonate
+docs:
+  - https://curl-impersonate.readthedocs.io/en/latest
+  - https://curl-impersonate.readthedocs.io/en/latest/api_reference.html
+  - https://curl-impersonate.readthedocs.io/en/latest/quick_start.html
+config-file-location:
+  unix:
+    - $CURL_HOME/.curlrc
+    - $XDG_CONFIG_HOME/curlrc
+    - ~/.curlrc
+  windows:
+    - '%USERPROFILE%\.curlrc'
+    - '%APPDATA%\.curlrc'
+    - '%USERPROFILE%\Application Data\.curlrc'
+credentials-file-location:
+  unix:
+    - $NETRC
+    - ~/.netrc
+  windows:
+    - '%USERPROFILE%\.netrc'
+    - '%USERPROFILE%\_netrc'
+history:
+  adoption-history:
+    - >
+      The project occupies a specialist niche among automation, interoperability, and
+      web-testing users who need curl-compatible requests whose TLS and HTTP handshakes
+      resemble mainstream browsers. The maintained fork broadened its appeal with
+      additional browser profiles, operating-system targets, bindings, and prebuilt
+      platform support.
+  package-nerd-significance:
+    - >
+      curl-impersonate is notable because it changes behavior below ordinary HTTP
+      headers: its patched TLS and HTTP stacks reproduce browser handshake
+      characteristics that a custom User-Agent alone cannot supply. It is also an
+      unusually visible example of a package whose value comes from coordinated patches
+      to curl, its TLS backend, protocol settings, and generated browser-profile
+      wrappers.
+  project-history:
+    - >
+      curl-impersonate began as a modified curl distribution for reproducing Chrome and
+      Firefox network fingerprints. The cataloged lexiforest project is an active fork
+      of the original lwthiker project and extended the approach to recent Chrome, Edge,
+      Safari, Firefox, and Tor profiles, along with HTTP/3 and additional build targets.
+  related-projects:
+    - curl is the upstream command-line client and library on which curl-impersonate is based.
+    - >
+      The original lwthiker/curl-impersonate repository established the project;
+      lexiforest/curl-impersonate is the active fork represented here.
+    - >
+      curl_cffi and impers are bindings identified by the maintained project for Python
+      and Node.js/TypeScript workflows.
+  sources:
+    - https://curl-impersonate.readthedocs.io/en/latest/
+    - https://curl-impersonate.readthedocs.io/en/latest/changelog.html
+    - https://curl-impersonate.readthedocs.io/en/latest/quick_start.html
+    - https://curl.se/docs/manpage.html
+    - https://github.com/lexiforest/curl-impersonate
+    - https://github.com/lwthiker/curl-impersonate
+  summary:
+    - >
+      curl-impersonate is a patched curl build and libcurl-compatible library that can
+      reproduce browser-like TLS, HTTP/2, HTTP/3, and header fingerprints. It retains
+      curl-style command-line usage while adding named browser profiles and convenience
+      wrappers.
+  timeline:
+    - >
+      Original project: lwthiker/curl-impersonate established browser-fingerprint
+      impersonation through a patched curl build.
+    - >
+      Active-fork era: lexiforest’s fork expanded browser coverage, bindings, platforms,
+      and HTTP/3 support.
+  usage:
+    - >
+      Users invoke it like curl, selecting a browser profile through a wrapper such as a
+      curl_chrome-style executable or through the --impersonate option. Ordinary curl
+      options remain available, although flags that modify TLS or HTTP behavior can make
+      the resulting signature diverge from the selected browser.
+    - >
+      Because it retains curl’s configuration behavior, it can read the normal curlrc
+      search locations and optional netrc credentials. The official curl documentation
+      warns that credential files should be protected appropriately.
+related-packages:
+  - id: brew:curl
+    reason: >
+      Choose upstream curl for general-purpose URL transfers when browser TLS and HTTP
+      fingerprint impersonation is unnecessary; curl-impersonate is a patched curl
+      distribution specialized for that extra behavior.
+    rel: alternative
+    sources:
+      - https://curl-impersonate.readthedocs.io/en/latest/
+      - https://curl.se/docs/
+category: networking
 package-manager:
   brew: curl-impersonate
 package-manager-url: https://formulae.brew.sh/formula/curl-impersonate
 license: >
   MIT AND Apache-2.0 AND BSD-3-Clause AND curl AND Zlib AND (GPL-2.0-or-later OR
   LGPL-3.0-or-later) AND (Unicode-TOU AND Unicode-DFS-2016)
+tags:
+  - browser-impersonation
+  - cli
+  - http-client
+  - http2
+  - http3
+  - tls-fingerprinting
 description: Curl build that makes HTTP requests look like they came from a real browser
 executables:
   - curl-impersonate
