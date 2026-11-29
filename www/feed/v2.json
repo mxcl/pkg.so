@@ -2,6 +2,608 @@
   "content": [
     {
       "artwork": {
+        "alt": "A human reviews glowing desktop control paths as they pass through an approval gate, branch into managed agent sessions, and return through a verification loop.",
+        "attribution": "Generated with OpenAI image_gen for Package Manager Manager.",
+        "boxColors": {
+          "backgroundEnd": "#2E3278",
+          "backgroundStart": "#151B54",
+          "foreground": "#FFF1CF"
+        },
+        "license": "AI-generated artwork; no third-party source artwork used.",
+        "path": "feed/assets/agent-desktop-control-loop-20261129.png"
+      },
+      "batchID": "20261129T042503Z-aee12df1",
+      "body": "## A bridge, not another model\n\nCoding agents are comfortable inside repositories because files, commands, tests, and diffs already form a machine-readable world. Native desktop applications are different. Their state is distributed across buttons, fields, dialogs, menus, and operating-system permissions. `agent-desktop` addresses that boundary without embedding a model of its own. It reads the accessibility tree exposed by macOS, Windows, or Linux, returns structured elements with scoped references, and lets a calling agent act on those references.\n\nThat distinction matters. Codex can remain responsible for planning, tool selection, and evaluation while agent-desktop serves as a narrow adapter to native controls. Version 1.0.0 arrived on October 28, 2026, so this is a genuinely newer tool under the feed policy. Its history also shows a project moving from an experimental command-line bridge toward a cross-platform interface and C library with documented installation, permission, and safety behavior.\n\nThe appeal is not that accessibility trees solve every computer-use problem. It is that they replace guessed screen coordinates with named controls and explicit state. A button can be selected because the operating system describes it as a button, not because a vision model inferred that a colored rectangle probably means “Save.”\n\n## Observe, act, then observe again\n\nThe practical workflow is a loop. First, the agent asks for a snapshot. Each actionable element receives a reference tied to that snapshot. The agent clicks or types against a reference, then reads the interface again to confirm what changed. That last step is essential: a successful command only proves that the adapter issued an action, not that the application reached the intended state.\n\nA cautious evaluation should begin with harmless data and one well-understood application:\n\n- Grant only the operating-system permissions required for the test.\n- Ask Codex to inspect a window and explain the proposed action before taking it.\n- Perform one reversible action, such as changing a filter or opening a sample file.\n- Capture a fresh snapshot and verify the resulting state independently.\n- Repeat after a dialog, navigation change, or failed action to see how stale references are handled.\n\nThis is also where actual usage exposes the limits. An independent review notes that applications with missing or dense accessibility trees remain weak spots and that no broad independent benchmark yet establishes superiority over vision-based control. Custom canvases, games, remote desktops, and poorly labeled Electron interfaces may publish little useful structure. For those surfaces, screenshots, application APIs, or purpose-built automation can still be the better tool.\n\nPrivacy deserves equal weight. Accessibility snapshots, clipboard reads, screenshots, command output, and debug artifacts can contain private desktop content. They should be treated like logs from a privileged automation system: minimize collection, keep them out of public issue reports, and use low-privilege accounts while evaluating the workflow.\n\n## The agent and the control plane are separate jobs\n\nCodex is the acting agent in this setup. It understands the repository task, decides when native application access is necessary, invokes tools, and reviews the result. agent-desktop does not make Codex inherently safer or more accurate; it gives the agent a different input and action surface. Repository instructions, sandbox choices, approvals, tests, and human review remain the governing controls.\n\nAgent Deck solves another problem that appears once one agent becomes several. Its tmux-backed interface gathers Codex, Claude Code, Gemini CLI, OpenCode, and other sessions into one view, showing which are working, waiting, idle, or in error. It can organize worktrees and surface sessions that need attention. That is useful operational plumbing, but it does not validate the agents' conclusions. An independent pinned-build review found a capable control plane alongside several failing Go test packages, a reminder to test the exact release and workflow before relying on unattended orchestration.\n\nTogether, the three tools form distinct layers: Codex reasons and changes code; agent-desktop bridges into native interfaces; Agent Deck helps a person supervise parallel terminal sessions. Keeping those responsibilities separate makes failures easier to locate. A bad plan belongs to the agent layer, an invisible control belongs to the desktop adapter, and a lost or misreported session belongs to the control plane.\n\n## Start with the boundary map\n\nBefore connecting a coding agent to desktop applications, map the authority it will inherit. Which applications are open? Which accounts are signed in? What private data appears in accessibility labels or clipboard contents? Which actions can be reversed? Where will snapshots and debug output be stored?\n\nThe strongest early use cases are narrow tasks with visible checkpoints: inspecting a local test application, exercising an installer in a disposable environment, or verifying that a desktop build exposes accessible controls. The weakest are vague, high-authority instructions across personal accounts. Structured references make desktop automation more inspectable, but they do not replace judgment. The useful advance is a clearer loop—observe, act, verify—with a human still able to stop it.",
+      "deck": "agent-desktop gives Codex and other agents structured access to native applications, while Agent Deck tackles the separate problem of supervising many sessions.",
+      "id": "editorial:2026-11-29:agents-cross-the-desktop-boundary",
+      "package": {
+        "agentSummary": "agent-desktop lets an external agent inspect and operate native applications through structured accessibility trees, scoped references, and an explicit observe-act-verify loop.",
+        "assessment": {
+          "alternatives": [
+            "Screenshot-based computer-use tools for visually rendered surfaces",
+            "Application APIs or browser automation where stable programmatic interfaces exist"
+          ],
+          "audiences": [
+            "Agent developers automating native desktop applications",
+            "Teams comparing structured computer use with screenshot-based control"
+          ],
+          "caveats": [
+            "Applications exposing incomplete accessibility trees remain difficult or impossible to control",
+            "References become stale as interfaces change and must be refreshed",
+            "Snapshots, clipboard data, and debug artifacts can contain sensitive information"
+          ],
+          "complements": [
+            "Codex or another agent capable of invoking CLI tools",
+            "Low-privilege test accounts and disposable sample data",
+            "Agent Deck when several coding-agent sessions need supervision"
+          ],
+          "prerequisites": [
+            "Operating-system accessibility permissions",
+            "A calling agent that owns planning and verification",
+            "Supported macOS, Windows, or Linux desktop sessions"
+          ],
+          "useCases": [
+            "Read accessible controls as structured JSON",
+            "Click, type, inspect, and verify native application state",
+            "Drive desktop tasks from a separate model or agent harness"
+          ]
+        },
+        "category": "developer-tools",
+        "discovery": {
+          "admittedAt": "2026-11-01",
+          "analytics": {
+            "30": {
+              "count": 1029,
+              "endDate": "2026-11-29",
+              "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+              "startDate": "2026-10-30"
+            },
+            "365": {
+              "count": 1029,
+              "endDate": "2026-11-29",
+              "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
+              "startDate": "2025-11-29"
+            },
+            "90": {
+              "count": 1029,
+              "endDate": "2026-11-29",
+              "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
+              "startDate": "2026-08-31"
+            }
+          },
+          "firstObservedAt": "2026-11-01",
+          "lastVerifiedAt": null,
+          "recentlyDiscovered": true,
+          "status": "official",
+          "trend": {
+            "endDate": "2026-11-29",
+            "growthPercent": null,
+            "installs30d": 1029,
+            "previousMonthlyRate": 0.0,
+            "score": 46.473427,
+            "sources": [
+              "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+              "https://formulae.brew.sh/api/analytics/install-on-request/90d.json"
+            ],
+            "startDate": "2026-08-31"
+          }
+        },
+        "displayName": "agent-desktop",
+        "docs": "https://agent-browser.dev/desktop",
+        "homepage": "https://agent-browser.dev/desktop",
+        "id": "brew:agent-desktop",
+        "installURL": "pkgmgrmgr://install?package=brew%3Aagent-desktop",
+        "lastUpdatedAt": "2026-11-27T17:02:37Z",
+        "manager": "homebrew",
+        "repository": "https://github.com/vercel-labs/agent-desktop",
+        "researchedAt": "2026-11-29T04:25:03Z",
+        "sources": [
+          {
+            "kind": "primary",
+            "title": "agent-desktop upstream documentation",
+            "url": "https://github.com/vercel-labs/agent-desktop"
+          },
+          {
+            "kind": "independent",
+            "title": "Independent review of agent-desktop's accessibility-tree approach",
+            "url": "https://auxfirst.com/news/vercel-agent-desktop-review.html"
+          }
+        ],
+        "upstreamSummary": "Native desktop automation CLI for AI agents",
+        "version": "1.3.1"
+      },
+      "primaryPackageID": "brew:agent-desktop",
+      "publishedAt": "2026-11-29T04:25:03Z",
+      "relatedPackages": [
+        {
+          "agentSummary": "agent-desktop lets an external agent inspect and operate native applications through structured accessibility trees, scoped references, and an explicit observe-act-verify loop.",
+          "assessment": {
+            "alternatives": [
+              "Screenshot-based computer-use tools for visually rendered surfaces",
+              "Application APIs or browser automation where stable programmatic interfaces exist"
+            ],
+            "audiences": [
+              "Agent developers automating native desktop applications",
+              "Teams comparing structured computer use with screenshot-based control"
+            ],
+            "caveats": [
+              "Applications exposing incomplete accessibility trees remain difficult or impossible to control",
+              "References become stale as interfaces change and must be refreshed",
+              "Snapshots, clipboard data, and debug artifacts can contain sensitive information"
+            ],
+            "complements": [
+              "Codex or another agent capable of invoking CLI tools",
+              "Low-privilege test accounts and disposable sample data",
+              "Agent Deck when several coding-agent sessions need supervision"
+            ],
+            "prerequisites": [
+              "Operating-system accessibility permissions",
+              "A calling agent that owns planning and verification",
+              "Supported macOS, Windows, or Linux desktop sessions"
+            ],
+            "useCases": [
+              "Read accessible controls as structured JSON",
+              "Click, type, inspect, and verify native application state",
+              "Drive desktop tasks from a separate model or agent harness"
+            ]
+          },
+          "category": "developer-tools",
+          "discovery": {
+            "admittedAt": "2026-11-01",
+            "analytics": {
+              "30": {
+                "count": 1029,
+                "endDate": "2026-11-29",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+                "startDate": "2026-10-30"
+              },
+              "365": {
+                "count": 1029,
+                "endDate": "2026-11-29",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
+                "startDate": "2025-11-29"
+              },
+              "90": {
+                "count": 1029,
+                "endDate": "2026-11-29",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
+                "startDate": "2026-08-31"
+              }
+            },
+            "firstObservedAt": "2026-11-01",
+            "lastVerifiedAt": null,
+            "recentlyDiscovered": true,
+            "status": "official",
+            "trend": {
+              "endDate": "2026-11-29",
+              "growthPercent": null,
+              "installs30d": 1029,
+              "previousMonthlyRate": 0.0,
+              "score": 46.473427,
+              "sources": [
+                "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+                "https://formulae.brew.sh/api/analytics/install-on-request/90d.json"
+              ],
+              "startDate": "2026-08-31"
+            }
+          },
+          "displayName": "agent-desktop",
+          "docs": "https://agent-browser.dev/desktop",
+          "homepage": "https://agent-browser.dev/desktop",
+          "id": "brew:agent-desktop",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aagent-desktop",
+          "lastUpdatedAt": "2026-11-27T17:02:37Z",
+          "manager": "homebrew",
+          "repository": "https://github.com/vercel-labs/agent-desktop",
+          "researchedAt": "2026-11-29T04:25:03Z",
+          "sources": [
+            {
+              "kind": "primary",
+              "title": "agent-desktop upstream documentation",
+              "url": "https://github.com/vercel-labs/agent-desktop"
+            },
+            {
+              "kind": "independent",
+              "title": "Independent review of agent-desktop's accessibility-tree approach",
+              "url": "https://auxfirst.com/news/vercel-agent-desktop-review.html"
+            }
+          ],
+          "upstreamSummary": "Native desktop automation CLI for AI agents",
+          "version": "1.3.1"
+        },
+        {
+          "agentSummary": "Codex is OpenAI's coding agent for terminal, IDE, web, and delegated workflows, able to inspect repositories, edit files, run commands, and review changes.",
+          "assessment": {
+            "alternatives": [
+              "Claude Code, Gemini CLI, or OpenCode",
+              "Manual development for highly sensitive or ambiguous changes"
+            ],
+            "audiences": [
+              "Developers delegating repository tasks to a coding agent",
+              "Teams seeking terminal-first implementation and review workflows"
+            ],
+            "caveats": [
+              "Command execution and file edits require carefully scoped permissions",
+              "Generated changes still require tests and human review",
+              "Model usage, latency, and behavior depend on account and configuration"
+            ],
+            "complements": [
+              "AGENTS.md files for durable repository guidance",
+              "agent-desktop for native application surfaces without APIs",
+              "Agent Deck for supervising multiple terminal sessions"
+            ],
+            "prerequisites": [
+              "An OpenAI account or supported API configuration",
+              "Clear repository instructions and deliberate permission settings"
+            ],
+            "useCases": [
+              "Implement and test scoped code changes",
+              "Investigate unfamiliar repositories",
+              "Review diffs and explain failures"
+            ]
+          },
+          "category": "ai",
+          "discovery": {
+            "admittedAt": "2026-10-17",
+            "analytics": {
+              "30": {
+                "count": 625435,
+                "endDate": "2026-11-29",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+                "startDate": "2026-10-30"
+              },
+              "365": {
+                "count": 1603788,
+                "endDate": "2026-11-29",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
+                "startDate": "2025-11-29"
+              },
+              "90": {
+                "count": 919230,
+                "endDate": "2026-11-29",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
+                "startDate": "2026-08-31"
+              }
+            },
+            "firstObservedAt": "2026-10-17",
+            "lastVerifiedAt": null,
+            "recentlyDiscovered": false,
+            "status": "official",
+            "trend": {
+              "endDate": "2026-11-29",
+              "growthPercent": 325.8,
+              "installs30d": 625435,
+              "previousMonthlyRate": 146897.5,
+              "score": 27.333721,
+              "sources": [
+                "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+                "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
+              ],
+              "startDate": "2026-08-31"
+            }
+          },
+          "displayName": "Codex",
+          "docs": "https://developers.openai.com/codex",
+          "homepage": "https://github.com/openai/codex",
+          "id": "brew:cask:codex",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Acodex",
+          "lastUpdatedAt": "2026-11-24T00:59:47Z",
+          "manager": "homebrew",
+          "repository": "https://github.com/openai/codex",
+          "researchedAt": "2026-11-29T04:25:03Z",
+          "sources": [
+            {
+              "kind": "primary",
+              "title": "Official Codex documentation",
+              "url": "https://developers.openai.com/codex"
+            },
+            {
+              "kind": "independent",
+              "title": "Thoughtworks Technology Radar, November 2026",
+              "url": "https://www.thoughtworks.com/content/dam/thoughtworks/documents/radar/2026/11/tr_technology_radar_vol_35_en.pdf"
+            }
+          ],
+          "upstreamSummary": "OpenAI's coding agent that runs in your terminal",
+          "version": "0.172.0"
+        },
+        {
+          "agentSummary": "Agent Deck organizes multiple coding-agent sessions in a tmux-backed terminal control plane, surfacing status, worktrees, prompts, remotes, and sessions needing attention.",
+          "assessment": {
+            "alternatives": [
+              "Named tmux windows for a simpler manual setup",
+              "IDE-native agent dashboards for graphical review"
+            ],
+            "audiences": [
+              "Developers running several coding agents concurrently",
+              "Terminal-first teams coordinating isolated worktrees"
+            ],
+            "caveats": [
+              "Status detection depends on supported tools and terminal behavior",
+              "Parallel agents increase review and merge overhead",
+              "An independent test reported several failing Go test packages on its pinned build"
+            ],
+            "complements": [
+              "Codex, Claude Code, Gemini CLI, OpenCode, or Pi",
+              "Git worktrees and disciplined review before integration"
+            ],
+            "prerequisites": [
+              "tmux and at least one supported coding-agent CLI",
+              "A workflow that benefits from parallel sessions"
+            ],
+            "useCases": [
+              "See which agent sessions are running, waiting, idle, or failed",
+              "Fork work into isolated Git worktrees",
+              "Send prompts and revisit session history from one interface"
+            ]
+          },
+          "category": "developer-tools",
+          "discovery": {
+            "admittedAt": "2026-11-27",
+            "analytics": {
+              "30": {
+                "count": 19,
+                "endDate": "2026-11-29",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+                "startDate": "2026-10-30"
+              },
+              "365": {
+                "count": 19,
+                "endDate": "2026-11-29",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
+                "startDate": "2025-11-29"
+              },
+              "90": {
+                "count": 19,
+                "endDate": "2026-11-29",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
+                "startDate": "2026-08-31"
+              }
+            },
+            "firstObservedAt": "2026-11-27",
+            "lastVerifiedAt": null,
+            "recentlyDiscovered": true,
+            "status": "official",
+            "trend": null
+          },
+          "displayName": "agent-deck",
+          "docs": "https://github.com/asheshgoplani/agent-deck",
+          "homepage": "https://github.com/asheshgoplani/agent-deck",
+          "id": "brew:agent-deck",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aagent-deck",
+          "lastUpdatedAt": "2026-11-28T14:52:12Z",
+          "manager": "homebrew",
+          "repository": "https://github.com/asheshgoplani/agent-deck",
+          "researchedAt": "2026-11-29T04:25:03Z",
+          "sources": [
+            {
+              "kind": "primary",
+              "title": "Agent Deck upstream repository",
+              "url": "https://github.com/asheshgoplani/agent-deck"
+            },
+            {
+              "kind": "independent",
+              "title": "Independent Agent Deck build and test review",
+              "url": "https://mrkeyoor.com/repos/agent-deck/"
+            }
+          ],
+          "upstreamSummary": "Terminal command center for AI coding agents",
+          "version": "1.16.41"
+        }
+      ],
+      "selection": {
+        "firstStableReleaseAt": "2026-10-28T01:15:24Z",
+        "firstStableReleaseSourceURL": "https://github.com/vercel-labs/agent-desktop/releases/tag/v1.0.0",
+        "rationale": "newer"
+      },
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "agent-desktop upstream documentation",
+          "url": "https://github.com/vercel-labs/agent-desktop"
+        },
+        {
+          "kind": "primary",
+          "title": "agent-desktop v1.0.0 release",
+          "url": "https://github.com/vercel-labs/agent-desktop/releases/tag/v1.0.0"
+        },
+        {
+          "kind": "primary",
+          "title": "Vercel guide to browser and desktop automation boundaries",
+          "url": "https://vercel.com/i/browser-vs-desktop-automation"
+        },
+        {
+          "kind": "independent",
+          "title": "Independent agent-desktop review",
+          "url": "https://auxfirst.com/news/vercel-agent-desktop-review.html"
+        },
+        {
+          "kind": "primary",
+          "title": "Official Codex documentation",
+          "url": "https://developers.openai.com/codex"
+        },
+        {
+          "kind": "independent",
+          "title": "Thoughtworks Technology Radar, November 2026",
+          "url": "https://www.thoughtworks.com/content/dam/thoughtworks/documents/radar/2026/11/tr_technology_radar_vol_35_en.pdf"
+        },
+        {
+          "kind": "primary",
+          "title": "Agent Deck upstream repository",
+          "url": "https://github.com/asheshgoplani/agent-deck"
+        },
+        {
+          "kind": "independent",
+          "title": "Independent Agent Deck build and test review",
+          "url": "https://mrkeyoor.com/repos/agent-deck/"
+        }
+      ],
+      "title": "When coding agents cross the desktop boundary",
+      "type": "editorial"
+    },
+    {
+      "batchID": "20261129T042503Z-0c78fa7e",
+      "id": "for-you:cloud-infrastructure:20261129T042503Z-f220bb45",
+      "packages": [
+        {
+          "agentSummary": "Fun, full-featured, fully-local simulator for Cloudflare Workers",
+          "category": "cloud-infrastructure",
+          "displayName": "miniflare",
+          "homepage": "https://github.com/cloudflare/workers-sdk/tree/main/packages/miniflare#readme",
+          "id": "npm:miniflare",
+          "installURL": "pkgmgrmgr://install?package=npm%3Aminiflare",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Command-line interface for all things Cloudflare Workers",
+          "category": "cloud-infrastructure",
+          "displayName": "wrangler",
+          "homepage": "https://github.com/cloudflare/workers-sdk#readme",
+          "id": "npm:wrangler",
+          "installURL": "pkgmgrmgr://install?package=npm%3Awrangler",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "AWS CDK Toolkit CLI, the command line tool for CDK apps",
+          "category": "cloud-infrastructure",
+          "displayName": "aws-cdk",
+          "homepage": "https://github.com/aws/aws-cdk",
+          "id": "npm:aws-cdk",
+          "installURL": "pkgmgrmgr://install?package=npm%3Aaws-cdk",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "The command-line interface for Vercel",
+          "category": "cloud-infrastructure",
+          "displayName": "vercel",
+          "homepage": "https://vercel.com",
+          "id": "npm:vercel",
+          "installURL": "pkgmgrmgr://install?package=npm%3Avercel",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Supabase CLI",
+          "category": "cloud-infrastructure",
+          "displayName": "supabase",
+          "homepage": "https://github.com/supabase/cli#readme",
+          "id": "npm:supabase",
+          "installURL": "pkgmgrmgr://install?package=npm%3Asupabase",
+          "manager": "npm"
+        }
+      ],
+      "publishedAt": "2026-11-29T04:25:03Z",
+      "title": "For You in Cloud Infrastructure",
+      "type": "personalizedRecommendations"
+    },
+    {
+      "batchID": "20261129T042503Z-0c78fa7e",
+      "id": "recently-updated:networking:20261129T042503Z-f220bb45",
+      "packages": [
+        {
+          "agentSummary": "Global DNS propagation checker TUI",
+          "category": "networking",
+          "displayName": "dnsglobe",
+          "homepage": "https://github.com/514-labs/dnsglobe",
+          "id": "brew:dnsglobe",
+          "installURL": "pkgmgrmgr://install?package=brew%3Adnsglobe",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Sends magic packets to wake up network-devices",
+          "category": "networking",
+          "displayName": "wakeonlan",
+          "homepage": "https://github.com/jpoliv/wakeonlan",
+          "id": "brew:wakeonlan",
+          "installURL": "pkgmgrmgr://install?package=brew%3Awakeonlan",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Web browser",
+          "category": "networking",
+          "displayName": "Google Chrome Canary",
+          "homepage": "https://www.google.com/chrome/canary/",
+          "id": "brew:cask:google-chrome@canary",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Agoogle-chrome%40canary",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Lightweight cloud messaging system",
+          "category": "networking",
+          "displayName": "nats-streaming-server",
+          "homepage": "https://nats.io",
+          "id": "brew:nats-streaming-server",
+          "installURL": "pkgmgrmgr://install?package=brew%3Anats-streaming-server",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Reverse proxy for NAT traversal",
+          "category": "networking",
+          "displayName": "rathole",
+          "homepage": "https://github.com/rathole-org/rathole",
+          "id": "brew:rathole",
+          "installURL": "pkgmgrmgr://install?package=brew%3Arathole",
+          "manager": "homebrew"
+        }
+      ],
+      "publishedAt": "2026-11-29T04:25:03Z",
+      "title": "Recently Updated in Networking",
+      "type": "recentlyUpdated"
+    },
+    {
+      "batchID": "20261129T042503Z-0c78fa7e",
+      "id": "for-you:language-runtime:20261129T042503Z-f220bb45",
+      "packages": [
+        {
+          "agentSummary": "Runtime typescript and ESM support for Node.js",
+          "category": "language-runtime",
+          "displayName": "jiti",
+          "homepage": "https://github.com/unjs/jiti#readme",
+          "id": "npm:jiti",
+          "installURL": "pkgmgrmgr://install?package=npm%3Ajiti",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Vite as Node.js runtime",
+          "category": "language-runtime",
+          "displayName": "vite-node",
+          "homepage": "https://github.com/antfu-collective/vite-node#readme",
+          "id": "npm:vite-node",
+          "installURL": "pkgmgrmgr://install?package=npm%3Avite-node",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "👷 workerd, Cloudflare's JavaScript/Wasm Runtime",
+          "category": "language-runtime",
+          "displayName": "workerd",
+          "homepage": "https://github.com/cloudflare/workerd#readme",
+          "id": "npm:workerd",
+          "installURL": "pkgmgrmgr://install?package=npm%3Aworkerd",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Run any Edge Function from CLI or Node.js module.",
+          "category": "language-runtime",
+          "displayName": "edge-runtime",
+          "homepage": "https://edge-runtime.vercel.app/packages/runtime",
+          "id": "npm:edge-runtime",
+          "installURL": "pkgmgrmgr://install?package=npm%3Aedge-runtime",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "node",
+          "category": "language-runtime",
+          "displayName": "node",
+          "homepage": "https://github.com/aredridel/node-bin-gen#readme",
+          "id": "npm:node",
+          "installURL": "pkgmgrmgr://install?package=npm%3Anode",
+          "manager": "npm"
+        }
+      ],
+      "publishedAt": "2026-11-29T04:25:03Z",
+      "title": "For You in Language Runtime",
+      "type": "personalizedRecommendations"
+    },
+    {
+      "artwork": {
         "alt": "An abstract Mac workspace with a glowing trackpad, three tiled windows, and a modular status bar.",
         "attribution": "Generated by OpenAI image generation for Package Manager Manager",
         "boxColors": {
@@ -405,60 +1007,6 @@
       ],
       "title": "Feel and Shape the Mac Desktop",
       "type": "editorial"
-    },
-    {
-      "batchID": "20261125T082129Z-386e7f10",
-      "id": "recently-updated:media:20261125T082129Z-f220bb45",
-      "packages": [
-        {
-          "agentSummary": "Performant & minimal syntax highlighter.",
-          "category": "media",
-          "displayName": "ts-syntax-highlighter",
-          "homepage": "https://github.com/stacksjs/ts-syntax-highlighter#readme",
-          "id": "npm:ts-syntax-highlighter",
-          "installURL": "pkgmgrmgr://install?package=npm%3Ats-syntax-highlighter",
-          "manager": "npm"
-        },
-        {
-          "agentSummary": "Cross-platform video editor",
-          "category": "media",
-          "displayName": "OpenShot Video Editor (Daily Build)",
-          "homepage": "https://openshot.org/",
-          "id": "brew:cask:openshot-video-editor@daily",
-          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Aopenshot-video-editor%40daily",
-          "manager": "homebrew"
-        },
-        {
-          "agentSummary": "Photoshop alternative",
-          "category": "media",
-          "displayName": "Compositor",
-          "homepage": "https://robbietilton.com/compositor",
-          "id": "brew:cask:robbietilton-compositor",
-          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Arobbietilton-compositor",
-          "manager": "homebrew"
-        },
-        {
-          "agentSummary": "Python CLI app for downloading Apple Music songs, music videos and post videos",
-          "category": "media",
-          "displayName": "gamdl",
-          "homepage": "https://github.com/glomatico/gamdl",
-          "id": "brew:gamdl",
-          "installURL": "pkgmgrmgr://install?package=brew%3Agamdl",
-          "manager": "homebrew"
-        },
-        {
-          "agentSummary": "Last.fm reporting client for mpd",
-          "category": "media",
-          "displayName": "mpdscribble",
-          "homepage": "https://www.musicpd.org/clients/mpdscribble/",
-          "id": "brew:mpdscribble",
-          "installURL": "pkgmgrmgr://install?package=brew%3Ampdscribble",
-          "manager": "homebrew"
-        }
-      ],
-      "publishedAt": "2026-11-25T08:21:29Z",
-      "title": "Recently Updated in Media",
-      "type": "recentlyUpdated"
     },
     {
       "artwork": {
@@ -927,60 +1475,6 @@
       "type": "editorial"
     },
     {
-      "batchID": "20261121T114412Z-2d19a0f6",
-      "id": "for-you:language-runtime:20261125T082129Z-f220bb45",
-      "packages": [
-        {
-          "agentSummary": "Runtime typescript and ESM support for Node.js",
-          "category": "language-runtime",
-          "displayName": "jiti",
-          "homepage": "https://github.com/unjs/jiti#readme",
-          "id": "npm:jiti",
-          "installURL": "pkgmgrmgr://install?package=npm%3Ajiti",
-          "manager": "npm"
-        },
-        {
-          "agentSummary": "Vite as Node.js runtime",
-          "category": "language-runtime",
-          "displayName": "vite-node",
-          "homepage": "https://github.com/antfu-collective/vite-node#readme",
-          "id": "npm:vite-node",
-          "installURL": "pkgmgrmgr://install?package=npm%3Avite-node",
-          "manager": "npm"
-        },
-        {
-          "agentSummary": "👷 workerd, Cloudflare's JavaScript/Wasm Runtime",
-          "category": "language-runtime",
-          "displayName": "workerd",
-          "homepage": "https://github.com/cloudflare/workerd#readme",
-          "id": "npm:workerd",
-          "installURL": "pkgmgrmgr://install?package=npm%3Aworkerd",
-          "manager": "npm"
-        },
-        {
-          "agentSummary": "Run any Edge Function from CLI or Node.js module.",
-          "category": "language-runtime",
-          "displayName": "edge-runtime",
-          "homepage": "https://edge-runtime.vercel.app/packages/runtime",
-          "id": "npm:edge-runtime",
-          "installURL": "pkgmgrmgr://install?package=npm%3Aedge-runtime",
-          "manager": "npm"
-        },
-        {
-          "agentSummary": "node",
-          "category": "language-runtime",
-          "displayName": "node",
-          "homepage": "https://github.com/aredridel/node-bin-gen#readme",
-          "id": "npm:node",
-          "installURL": "pkgmgrmgr://install?package=npm%3Anode",
-          "manager": "npm"
-        }
-      ],
-      "publishedAt": "2026-11-21T11:44:12Z",
-      "title": "For You in Language Runtime",
-      "type": "personalizedRecommendations"
-    },
-    {
       "artwork": {
         "alt": "A watchful operator reviews three glowing browser task paths as they pass through visible locks and approval checkpoints.",
         "attribution": "Generated with OpenAI image_gen for Package Manager Manager.",
@@ -1367,6 +1861,60 @@
       ],
       "title": "When the browser becomes the agent workbench",
       "type": "editorial"
+    },
+    {
+      "batchID": "20261118T110410Z-af7df52c",
+      "id": "recently-updated:data:20261129T042503Z-f220bb45",
+      "packages": [
+        {
+          "agentSummary": "Manage postgresql database schema migrations",
+          "category": "data",
+          "displayName": "schema-evolution-manager",
+          "homepage": "https://github.com/mbryzek/schema-evolution-manager",
+          "id": "brew:schema-evolution-manager",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aschema-evolution-manager",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Command-line interface for Sanity",
+          "category": "data",
+          "displayName": "sanity",
+          "homepage": "https://www.sanity.io/",
+          "id": "brew:sanity",
+          "installURL": "pkgmgrmgr://install?package=brew%3Asanity",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Lightweight, distributed relational database built on SQLite",
+          "category": "data",
+          "displayName": "rqlite",
+          "homepage": "https://www.rqlite.io/",
+          "id": "brew:rqlite",
+          "installURL": "pkgmgrmgr://install?package=brew%3Arqlite",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Lexical database for the English language",
+          "category": "data",
+          "displayName": "wordnet",
+          "homepage": "https://wordnet.princeton.edu/",
+          "id": "brew:wordnet",
+          "installURL": "pkgmgrmgr://install?package=brew%3Awordnet",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Cube.js command-line interface",
+          "category": "data",
+          "displayName": "cubejs-cli",
+          "homepage": "https://cube.dev/",
+          "id": "brew:cubejs-cli",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acubejs-cli",
+          "manager": "homebrew"
+        }
+      ],
+      "publishedAt": "2026-11-18T11:04:10Z",
+      "title": "Recently Updated in Data",
+      "type": "recentlyUpdated"
     },
     {
       "artwork": {
@@ -1820,84 +2368,57 @@
     },
     {
       "batchID": "20261115T071622Z-b673303d",
-      "id": "new-packages:media:20261125T082129Z-f220bb45",
+      "id": "for-you:media:20261129T042503Z-f220bb45",
       "packages": [
         {
-          "agentSummary": "Download zoomable images from museum websites, image galleries, and map viewers",
+          "agentSummary": "SVGO is a Node.js library and command-line application for optimizing vector images.",
           "category": "media",
-          "displayName": "dezoomify-cli",
-          "homepage": "https://dezoomify.ophir.dev",
-          "id": "brew:dezoomify-cli",
-          "installURL": "pkgmgrmgr://install?package=brew%3Adezoomify-cli",
-          "manager": "homebrew"
+          "displayName": "svgo",
+          "homepage": "https://svgo.dev",
+          "id": "npm:svgo",
+          "installURL": "pkgmgrmgr://install?package=npm%3Asvgo",
+          "manager": "npm"
         },
         {
-          "agentSummary": "Imposition software for laying out books, zines and booklets from PDFs",
+          "agentSummary": "get dimensions of any image file",
           "category": "media",
-          "displayName": "Layout Department",
-          "homepage": "https://layoutdepartment.com/",
-          "id": "brew:cask:layout-department",
-          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Alayout-department",
-          "manager": "homebrew"
+          "displayName": "image-size",
+          "homepage": null,
+          "id": "npm:image-size",
+          "installURL": "pkgmgrmgr://install?package=npm%3Aimage-size",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Fast math typesetting for the web.",
+          "category": "media",
+          "displayName": "katex",
+          "homepage": "https://katex.org",
+          "id": "npm:katex",
+          "installURL": "pkgmgrmgr://install?package=npm%3Akatex",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "QRCode / 2d Barcode api with both server side and client side support using canvas",
+          "category": "media",
+          "displayName": "qrcode",
+          "homepage": null,
+          "id": "npm:qrcode",
+          "installURL": "pkgmgrmgr://install?package=npm%3Aqrcode",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "The smallest and fastest pixel-level image comparison library.",
+          "category": "media",
+          "displayName": "pixelmatch",
+          "homepage": "https://github.com/mapbox/pixelmatch#readme",
+          "id": "npm:pixelmatch",
+          "installURL": "pkgmgrmgr://install?package=npm%3Apixelmatch",
+          "manager": "npm"
         }
       ],
       "publishedAt": "2026-11-15T07:16:22Z",
-      "title": "New Packages in Media",
-      "type": "newPackages"
-    },
-    {
-      "batchID": "20261115T071622Z-b673303d",
-      "id": "recently-updated:networking:20261125T082129Z-f220bb45",
-      "packages": [
-        {
-          "agentSummary": "Network troubleshooting TUI",
-          "category": "networking",
-          "displayName": "network-doctor",
-          "homepage": "https://github.com/heymaikol/network-doctor/",
-          "id": "brew:network-doctor",
-          "installURL": "pkgmgrmgr://install?package=brew%3Anetwork-doctor",
-          "manager": "homebrew"
-        },
-        {
-          "agentSummary": "Universal proxy platform",
-          "category": "networking",
-          "displayName": "sing-box",
-          "homepage": "https://sing-box.sagernet.org",
-          "id": "brew:sing-box",
-          "installURL": "pkgmgrmgr://install?package=brew%3Asing-box",
-          "manager": "homebrew"
-        },
-        {
-          "agentSummary": "Scanner for devices, open ports and security risks on the local network",
-          "category": "networking",
-          "displayName": "DeviceShelf",
-          "homepage": "https://deviceshelf.app/",
-          "id": "brew:cask:deviceshelf",
-          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Adeviceshelf",
-          "manager": "homebrew"
-        },
-        {
-          "agentSummary": "Web browser",
-          "category": "networking",
-          "displayName": "Google Chrome Canary",
-          "homepage": "https://www.google.com/chrome/canary/",
-          "id": "brew:cask:google-chrome@canary",
-          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Agoogle-chrome%40canary",
-          "manager": "homebrew"
-        },
-        {
-          "agentSummary": "Web browser focusing on privacy",
-          "category": "networking",
-          "displayName": "Brave Nightly",
-          "homepage": "https://brave.com/download-nightly/",
-          "id": "brew:cask:brave-browser@nightly",
-          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Abrave-browser%40nightly",
-          "manager": "homebrew"
-        }
-      ],
-      "publishedAt": "2026-11-15T07:16:22Z",
-      "title": "Recently Updated in Networking",
-      "type": "recentlyUpdated"
+      "title": "For You in Media",
+      "type": "personalizedRecommendations"
     },
     {
       "artwork": {
@@ -2249,147 +2770,84 @@
     },
     {
       "batchID": "20261111T124955Z-dbe29ce0",
-      "id": "new-packages:system:20261125T082129Z-f220bb45",
+      "id": "recently-updated:other:20261129T042503Z-f220bb45",
       "packages": [
         {
-          "agentSummary": "Menu bar manager",
-          "category": "system",
-          "displayName": "Dimble",
-          "homepage": "https://dimble.fif7y.com/",
-          "id": "brew:cask:dimble",
-          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Adimble",
+          "agentSummary": "Morse code tutor and command-line tools",
+          "category": "other",
+          "displayName": "unixcw",
+          "homepage": "https://unixcw.sourceforge.net/",
+          "id": "brew:unixcw",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aunixcw",
           "manager": "homebrew"
         },
         {
-          "agentSummary": "Configurable menu bar",
-          "category": "system",
-          "displayName": "StableBar",
-          "homepage": "https://stablebar.app/",
-          "id": "brew:cask:stablebar",
-          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Astablebar",
+          "agentSummary": "F1 Live Timing TUI for all F1 sessions with variable delay to sync to your TV",
+          "category": "other",
+          "displayName": "undercutf1",
+          "homepage": "https://amandhoot.com",
+          "id": "brew:undercutf1",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aundercutf1",
           "manager": "homebrew"
         },
         {
-          "agentSummary": "System-wide haptic feedback for Force Touch trackpads",
-          "category": "system",
-          "displayName": "Tactile",
-          "homepage": "https://tactile.masn.studio/",
-          "id": "brew:cask:tactile",
-          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Atactile",
+          "agentSummary": "Text-based genealogy software",
+          "category": "other",
+          "displayName": "lifelines",
+          "homepage": "https://lifelines.github.io/lifelines/",
+          "id": "brew:lifelines",
+          "installURL": "pkgmgrmgr://install?package=brew%3Alifelines",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Generic library support script",
+          "category": "other",
+          "displayName": "libtool",
+          "homepage": "https://www.gnu.org/software/libtool/",
+          "id": "brew:libtool",
+          "installURL": "pkgmgrmgr://install?package=brew%3Alibtool",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "TIFF library and utilities",
+          "category": "other",
+          "displayName": "libtiff",
+          "homepage": "https://libtiff.gitlab.io/libtiff/",
+          "id": "brew:libtiff",
+          "installURL": "pkgmgrmgr://install?package=brew%3Alibtiff",
           "manager": "homebrew"
         }
       ],
       "publishedAt": "2026-11-11T12:49:55Z",
-      "title": "New Packages in System",
-      "type": "newPackages"
-    },
-    {
-      "batchID": "20261111T124955Z-dbe29ce0",
-      "id": "recently-updated:cloud-infrastructure:20261125T082129Z-f220bb45",
-      "packages": [
-        {
-          "agentSummary": "Develop and deploy code with zero configuration",
-          "category": "cloud-infrastructure",
-          "displayName": "railway",
-          "homepage": "https://railway.com/",
-          "id": "brew:railway",
-          "installURL": "pkgmgrmgr://install?package=brew%3Arailway",
-          "manager": "homebrew"
-        },
-        {
-          "agentSummary": "CLI tool for Cloudflare Workers",
-          "category": "cloud-infrastructure",
-          "displayName": "wrangler",
-          "homepage": "https://developers.cloudflare.com/workers/",
-          "id": "brew:wrangler",
-          "installURL": "pkgmgrmgr://install?package=brew%3Awrangler",
-          "manager": "homebrew"
-        },
-        {
-          "agentSummary": "Missing open-source Kubernetes UI with a built-in MCP server for AI agents",
-          "category": "cloud-infrastructure",
-          "displayName": "kubectl-radar",
-          "homepage": "https://radarhq.io",
-          "id": "brew:kubectl-radar",
-          "installURL": "pkgmgrmgr://install?package=brew%3Akubectl-radar",
-          "manager": "homebrew"
-        },
-        {
-          "agentSummary": "Management tool for the Akuity Platform",
-          "category": "cloud-infrastructure",
-          "displayName": "Akuity CLI",
-          "homepage": "https://akuity.io/",
-          "id": "brew:cask:akuity",
-          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Aakuity",
-          "manager": "homebrew"
-        },
-        {
-          "agentSummary": "Command-line tool for interacting with the balenaCloud and balena API",
-          "category": "cloud-infrastructure",
-          "displayName": "balena-cli",
-          "homepage": "https://docs.balena.io/reference/balena-cli/latest/",
-          "id": "brew:balena-cli",
-          "installURL": "pkgmgrmgr://install?package=brew%3Abalena-cli",
-          "manager": "homebrew"
-        }
-      ],
-      "publishedAt": "2026-11-11T12:49:55Z",
-      "title": "Recently Updated in Cloud Infrastructure",
+      "title": "Recently Updated in Other",
       "type": "recentlyUpdated"
     },
     {
       "batchID": "20261111T124955Z-dbe29ce0",
-      "id": "for-you:system:20261125T082129Z-f220bb45",
+      "id": "new-packages:media:20261129T042503Z-f220bb45",
       "packages": [
         {
-          "agentSummary": "Like which(1) unix command. Find the first instance of an executable in the PATH.",
-          "category": "system",
-          "displayName": "which",
-          "homepage": "https://github.com/npm/node-which#readme",
-          "id": "npm:which",
-          "installURL": "pkgmgrmgr://install?package=npm%3Awhich",
-          "manager": "npm"
+          "agentSummary": "Download zoomable images from museum websites, image galleries, and map viewers",
+          "category": "media",
+          "displayName": "dezoomify-cli",
+          "homepage": "https://dezoomify.ophir.dev",
+          "id": "brew:dezoomify-cli",
+          "installURL": "pkgmgrmgr://install?package=brew%3Adezoomify-cli",
+          "manager": "homebrew"
         },
         {
-          "agentSummary": "A deep deletion module for node (like `rm -rf`)",
-          "category": "system",
-          "displayName": "rimraf",
-          "homepage": "https://github.com/isaacs/rimraf#readme",
-          "id": "npm:rimraf",
-          "installURL": "pkgmgrmgr://install?package=npm%3Arimraf",
-          "manager": "npm"
-        },
-        {
-          "agentSummary": "Recursively mkdir, like `mkdir -p`",
-          "category": "system",
-          "displayName": "mkdirp",
-          "homepage": "https://github.com/isaacs/node-mkdirp#readme",
-          "id": "npm:mkdirp",
-          "installURL": "pkgmgrmgr://install?package=npm%3Amkdirp",
-          "manager": "npm"
-        },
-        {
-          "agentSummary": "Check if the process is running inside a Docker container",
-          "category": "system",
-          "displayName": "is-docker",
-          "homepage": "https://github.com/sindresorhus/is-docker#readme",
-          "id": "npm:is-docker",
-          "installURL": "pkgmgrmgr://install?package=npm%3Ais-docker",
-          "manager": "npm"
-        },
-        {
-          "agentSummary": "Check if the process is running inside a container (Docker/Podman)",
-          "category": "system",
-          "displayName": "is-inside-container",
-          "homepage": "https://github.com/sindresorhus/is-inside-container#readme",
-          "id": "npm:is-inside-container",
-          "installURL": "pkgmgrmgr://install?package=npm%3Ais-inside-container",
-          "manager": "npm"
+          "agentSummary": "Imposition software for laying out books, zines and booklets from PDFs",
+          "category": "media",
+          "displayName": "Layout Department",
+          "homepage": "https://layoutdepartment.com/",
+          "id": "brew:cask:layout-department",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Alayout-department",
+          "manager": "homebrew"
         }
       ],
       "publishedAt": "2026-11-11T12:49:55Z",
-      "title": "For You in System",
-      "type": "personalizedRecommendations"
+      "title": "New Packages in Media",
+      "type": "newPackages"
     },
     {
       "artwork": {
@@ -2715,141 +3173,6 @@
       ],
       "title": "When a wallpaper becomes a compatibility layer",
       "type": "editorial"
-    },
-    {
-      "batchID": "20261108T081534Z-94beb9d5",
-      "id": "new-packages:developer-tools:20261125T082129Z-f220bb45",
-      "packages": [
-        {
-          "agentSummary": "IDE for C# and .NET",
-          "category": "developer-tools",
-          "displayName": "Passenger",
-          "homepage": "https://passenger-ide.net/",
-          "id": "brew:cask:passenger-ide",
-          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Apassenger-ide",
-          "manager": "homebrew"
-        },
-        {
-          "agentSummary": "Terminal command center for AI coding agents",
-          "category": "developer-tools",
-          "displayName": "agent-deck",
-          "homepage": "https://github.com/asheshgoplani/agent-deck",
-          "id": "brew:agent-deck",
-          "installURL": "pkgmgrmgr://install?package=brew%3Aagent-deck",
-          "manager": "homebrew"
-        },
-        {
-          "agentSummary": "Terminal multiplexer and agentic development environment for AI coding agents",
-          "category": "developer-tools",
-          "displayName": "VelaTerm",
-          "homepage": "https://velaterm.com/",
-          "id": "brew:cask:velaterm",
-          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Avelaterm",
-          "manager": "homebrew"
-        },
-        {
-          "agentSummary": "Open source tools for Gowin FPGAs",
-          "category": "developer-tools",
-          "displayName": "apicula",
-          "homepage": "https://github.com/YosysHQ/apicula",
-          "id": "brew:apicula",
-          "installURL": "pkgmgrmgr://install?package=brew%3Aapicula",
-          "manager": "homebrew"
-        },
-        {
-          "agentSummary": "Jupyter notebook TUI with Vim keys, inline plots and rendered LaTeX",
-          "category": "developer-tools",
-          "displayName": "jotter",
-          "homepage": "https://samox73.github.io/jotter/",
-          "id": "brew:jotter",
-          "installURL": "pkgmgrmgr://install?package=brew%3Ajotter",
-          "manager": "homebrew"
-        }
-      ],
-      "publishedAt": "2026-11-08T08:15:34Z",
-      "title": "New Packages in Developer Tools",
-      "type": "newPackages"
-    },
-    {
-      "batchID": "20261108T081534Z-94beb9d5",
-      "id": "for-you:toys:20261125T082129Z-f220bb45",
-      "packages": [
-        {
-          "agentSummary": "Returns from a pool of 15m human-readable IDs",
-          "category": "toys",
-          "displayName": "human-id",
-          "homepage": "https://github.com/RienNeVaPlus/human-id#readme",
-          "id": "npm:human-id",
-          "installURL": "pkgmgrmgr://install?package=npm%3Ahuman-id",
-          "manager": "npm"
-        },
-        {
-          "agentSummary": "Creates ASCII Art from text. A full implementation of the FIGfont spec.",
-          "category": "toys",
-          "displayName": "figlet",
-          "homepage": "https://github.com/patorjk/figlet.js#readme",
-          "id": "npm:figlet",
-          "installURL": "pkgmgrmgr://install?package=npm%3Afiglet",
-          "manager": "npm"
-        },
-        {
-          "agentSummary": "Tell Yeoman what to say",
-          "category": "toys",
-          "displayName": "yosay",
-          "homepage": "https://github.com/yeoman/yosay#readme",
-          "id": "npm:yosay",
-          "installURL": "pkgmgrmgr://install?package=npm%3Ayosay",
-          "manager": "npm"
-        },
-        {
-          "agentSummary": "Generates lorem ipsum placeholder text for Node.js, Deno, browsers, and React Native. Developed with Bun.",
-          "category": "toys",
-          "displayName": "lorem-ipsum",
-          "homepage": null,
-          "id": "npm:lorem-ipsum",
-          "installURL": "pkgmgrmgr://install?package=npm%3Alorem-ipsum",
-          "manager": "npm"
-        },
-        {
-          "agentSummary": "The Yeoman character in your CLI. Like wat.",
-          "category": "toys",
-          "displayName": "yeoman-character",
-          "homepage": "https://github.com/yeoman/yeoman-character#readme",
-          "id": "npm:yeoman-character",
-          "installURL": "pkgmgrmgr://install?package=npm%3Ayeoman-character",
-          "manager": "npm"
-        }
-      ],
-      "publishedAt": "2026-11-08T08:15:34Z",
-      "title": "For You in Toys",
-      "type": "personalizedRecommendations"
-    },
-    {
-      "batchID": "20261108T081534Z-94beb9d5",
-      "id": "new-packages:ai:20261125T082129Z-f220bb45",
-      "packages": [
-        {
-          "agentSummary": "CLI for Gemini models, media generation, and managed agents",
-          "category": "ai",
-          "displayName": "gemini-api-cli",
-          "homepage": "https://github.com/google-gemini/gemini-api-cli",
-          "id": "brew:gemini-api-cli",
-          "installURL": "pkgmgrmgr://install?package=brew%3Agemini-api-cli",
-          "manager": "homebrew"
-        },
-        {
-          "agentSummary": "CLI for Plano",
-          "category": "ai",
-          "displayName": "planoai",
-          "homepage": "https://github.com/katanemo/plano",
-          "id": "brew:planoai",
-          "installURL": "pkgmgrmgr://install?package=brew%3Aplanoai",
-          "manager": "homebrew"
-        }
-      ],
-      "publishedAt": "2026-11-08T08:15:34Z",
-      "title": "New Packages in Ai",
-      "type": "newPackages"
     },
     {
       "artwork": {
@@ -3286,6 +3609,168 @@
       "type": "editorial"
     },
     {
+      "batchID": "20261104T122837Z-b13a6a5f",
+      "id": "recently-updated:developer-tools:20261129T042503Z-f220bb45",
+      "packages": [
+        {
+          "agentSummary": "Code notebooks for Elixir developers",
+          "category": "developer-tools",
+          "displayName": "livebook-cli",
+          "homepage": "https://livebook.dev",
+          "id": "brew:livebook-cli",
+          "installURL": "pkgmgrmgr://install?package=brew%3Alivebook-cli",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Source code beautifier",
+          "category": "developer-tools",
+          "displayName": "uncrustify",
+          "homepage": "https://uncrustify.sourceforge.net/",
+          "id": "brew:uncrustify",
+          "installURL": "pkgmgrmgr://install?package=brew%3Auncrustify",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "PHP Static Analysis Tool",
+          "category": "developer-tools",
+          "displayName": "psalm",
+          "homepage": "https://psalm.dev",
+          "id": "brew:psalm",
+          "installURL": "pkgmgrmgr://install?package=brew%3Apsalm",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Fast Node.js package manager",
+          "category": "developer-tools",
+          "displayName": "aube",
+          "homepage": "https://aube.en.dev",
+          "id": "brew:aube",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aaube",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Generic Python virtualenv management and test command-line tool",
+          "category": "developer-tools",
+          "displayName": "tox",
+          "homepage": "https://tox.wiki/en/latest/",
+          "id": "brew:tox",
+          "installURL": "pkgmgrmgr://install?package=brew%3Atox",
+          "manager": "homebrew"
+        }
+      ],
+      "publishedAt": "2026-11-04T12:28:37Z",
+      "title": "Recently Updated in Developer Tools",
+      "type": "recentlyUpdated"
+    },
+    {
+      "batchID": "20261104T122837Z-b13a6a5f",
+      "id": "for-you:games:20261129T042503Z-f220bb45",
+      "packages": [
+        {
+          "agentSummary": "Query for the status of any game server in Node.JS",
+          "category": "games",
+          "displayName": "gamedig",
+          "homepage": "https://github.com/gamedig/node-gamedig#readme",
+          "id": "npm:gamedig",
+          "installURL": "pkgmgrmgr://install?package=npm%3Agamedig",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "The Stockfish chess engine in Web Assembly (WASM)",
+          "category": "games",
+          "displayName": "stockfish",
+          "homepage": "https://github.com/nmrugg/stockfish.js#readme",
+          "id": "npm:stockfish",
+          "installURL": "pkgmgrmgr://install?package=npm%3Astockfish",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Rom manager for AdvanceMAME/MESS",
+          "category": "games",
+          "displayName": "advancescan",
+          "homepage": "https://www.advancemame.it/scan-readme.html",
+          "id": "brew:advancescan",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aadvancescan",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Near-future Sci-Fi roguelike and tactical squad combat game",
+          "category": "games",
+          "displayName": "allureofthestars",
+          "homepage": "https://allureofthestars.com/",
+          "id": "brew:allureofthestars",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aallureofthestars",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Dungeon exploration game",
+          "category": "games",
+          "displayName": "angband",
+          "homepage": "https://rephial.org/",
+          "id": "brew:angband",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aangband",
+          "manager": "homebrew"
+        }
+      ],
+      "publishedAt": "2026-11-04T12:28:37Z",
+      "title": "For You in Games",
+      "type": "personalizedRecommendations"
+    },
+    {
+      "batchID": "20261104T122837Z-b13a6a5f",
+      "id": "new-packages:developer-tools:20261129T042503Z-f220bb45",
+      "packages": [
+        {
+          "agentSummary": "Terminal command center for AI coding agents",
+          "category": "developer-tools",
+          "displayName": "agent-deck",
+          "homepage": "https://github.com/asheshgoplani/agent-deck",
+          "id": "brew:agent-deck",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aagent-deck",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "IDE for C# and .NET",
+          "category": "developer-tools",
+          "displayName": "Passenger",
+          "homepage": "https://passenger-ide.net/",
+          "id": "brew:cask:passenger-ide",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Apassenger-ide",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Terminal multiplexer and agentic development environment for AI coding agents",
+          "category": "developer-tools",
+          "displayName": "VelaTerm",
+          "homepage": "https://velaterm.com/",
+          "id": "brew:cask:velaterm",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Avelaterm",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Jupyter notebook TUI with Vim keys, inline plots and rendered LaTeX",
+          "category": "developer-tools",
+          "displayName": "jotter",
+          "homepage": "https://samox73.github.io/jotter/",
+          "id": "brew:jotter",
+          "installURL": "pkgmgrmgr://install?package=brew%3Ajotter",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "C/C++ cross-compiler, assembler, and runtime for Commodore 64 and 6502",
+          "category": "developer-tools",
+          "displayName": "oscar64",
+          "homepage": "https://github.com/drmortalwombat/oscar64",
+          "id": "brew:oscar64",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aoscar64",
+          "manager": "homebrew"
+        }
+      ],
+      "publishedAt": "2026-11-04T12:28:37Z",
+      "title": "New Packages in Developer Tools",
+      "type": "newPackages"
+    },
+    {
       "artwork": {
         "alt": "Three coding workstations send colored request paths through a glass gateway toward several abstract model constellations, with shared rule cards below.",
         "attribution": "Generated with OpenAI image_gen for Package Manager Manager.",
@@ -3716,116 +4201,436 @@
       "type": "editorial"
     },
     {
-      "batchID": "20261101T062437Z-1f517f38",
-      "id": "for-you:developer-tools:20261125T082129Z-f220bb45",
-      "packages": [
+      "artwork": {
+        "alt": "A developer supervises luminous terminal streams passing through model-routing orbs and a transparent security gate.",
+        "attribution": "Generated by OpenAI for Package Manager Manager",
+        "boxColors": {
+          "backgroundEnd": "#2A2147",
+          "backgroundStart": "#101A35",
+          "foreground": "#F7F4FF"
+        },
+        "license": "CC BY 4.0",
+        "path": "feed/assets/agent-control-plane-2026-10-28.png"
+      },
+      "batchID": "20261028T110433Z-527be958",
+      "body": "## The terminal is becoming an operations surface\n\nThe first wave of coding-agent tools concentrated on the conversation: type a request, watch a model reason, and review a patch. The practical bottleneck now appears one layer lower. Developers run several agents beside test watchers, build servers, and ordinary shells; some jobs live on a workstation, others on a remote machine. The difficult question is no longer merely which model writes code. It is how a person can see what is running, direct attention to the session that needs judgment, and keep authority understandable.\n\nKero treats that problem as a terminal workspace. Each command runs in a project session backed by the `kerod` daemon, so closing the window does not discard the pane or its scrollback. The sidebar reports whether sessions are working, waiting, idle, failed, or finished. That sounds like a small interface choice, but it changes the supervision loop: the developer can scan state instead of repeatedly polling every terminal. The same model extends to remote hosts reached over SSH or Tailscale, where sessions continue while the laptop sleeps.\n\n## Three separate control loops\n\nKero is strongest when understood as one part of a local control plane, not as an all-purpose agent platform. Three responsibilities deserve separate tools:\n\n- **Session control:** Kero groups persistent terminals by project, exposes agent-aware status, and provides a CLI that can create panes, type commands, wait, and read screens.\n- **Model control:** Magpie runs a local gateway that speaks several common model APIs. Agents can share providers, accounts, local models, and routing groups without every client maintaining a different set of endpoints.\n- **Action control:** Kontext receives supported pre-action events, evaluates local policy, and records the decision and outcome. Observe mode shows what would be denied before a team enables enforcement.\n\nThe separation is useful because each layer fails differently. A terminal session may exit. A provider may exhaust quota before producing a response. A policy decision may be unavailable or may arrive on an event surface that cannot block. Combining those states behind one green indicator would obscure rather than simplify operations. These tools instead expose distinct boundaries that a human can inspect.\n\n## What actual use looks like\n\nImagine a developer maintaining three repositories while a larger build runs on a Linux host. Kero can keep one coding agent and one test watcher in separate panes for each project, with the remote build represented in the same sidebar. The developer jumps to a waiting session, reviews its request, and leaves completed sessions intact for later inspection. Remote access still carries the authority of the connected account, so host access and SSH hygiene remain fundamental.\n\nMagpie can sit underneath those agents when the workflow spans providers. A routing group may choose among configured models or accounts, and its local endpoint translates requests for supported APIs. This is helpful for heterogeneous tooling, but it is not magic redundancy: a single configured account has nothing to fail over to, and local subscription discovery should be disabled if reading supported sign-in stores is unacceptable.\n\nKontext adds a different kind of checkpoint. Teams can begin in observe mode, collect evidence about which commands or resources policies would affect, and only then enable denial on supported synchronous hooks. Its documentation is explicit about the boundary: receiving an event does not mean every action can be stopped, and an unavailable decision may leave the agent's own permission system in charge. That makes agent-native permissions a complement, not a feature to switch off.\n\n## Why Kero is the newer center of gravity\n\nKero's upstream repository appeared in July 2026, and its v2.0.0 release in October documented a cross-platform rewrite for macOS, Windows, and Linux. It is therefore early software, yet its design captures a durable shift: agent work is becoming a collection of processes to supervise rather than a single chat to watch. The project also builds on Ghostty's terminal library and acknowledges prior agent-oriented multiplexers, placing it in a lineage of terminal tools rather than pretending the category began with AI.\n\nThe attractive workflow is deliberately composable. Use Kero to know **where attention is needed**. Use a gateway such as Magpie when multiple providers genuinely need one local routing surface. Add policy tooling such as Kontext when the environment requires attributable decisions before consequential actions. None removes the need to review diffs, protect credentials, scope operating-system accounts, or understand the remote machines involved. Together, however, they make those responsibilities visible at the points where a developer can still act.",
+      "deck": "Kero, Magpie, and Kontext separate three jobs that become inseparable at scale: supervising sessions, routing models, and constraining what agents may do.",
+      "id": "editorial:2026-10-28:a-local-control-plane-for-coding-agents",
+      "package": {
+        "agentSummary": "Kero keeps coding-agent terminals alive by project, surfaces sessions needing attention, and extends the same supervised workspace to remote hosts through SSH or Tailscale.",
+        "assessment": {
+          "alternatives": [
+            "A conventional terminal multiplexer when agent-aware status and native project grouping are unnecessary",
+            "Herdr for another agent-focused terminal multiplexer approach"
+          ],
+          "audiences": [
+            "Developers supervising several coding agents or long-running terminal jobs",
+            "Teams that keep build or test workloads on remote development hosts"
+          ],
+          "caveats": [
+            "Remote control carries the authority of the connected operating-system account",
+            "Updating a remote daemon restarts its sessions and ends programs running inside them"
+          ],
+          "complements": [
+            "Magpie for routing different coding agents through shared model providers",
+            "Kontext for observing or enforcing policy around supported agent actions"
+          ],
+          "prerequisites": [
+            "A supported macOS, Windows, or Linux system",
+            "SSH or Tailscale connectivity for remote-host workflows"
+          ],
+          "useCases": [
+            "Group persistent agent sessions by repository and jump to work needing attention",
+            "Control remote terminal sessions while retaining scrollback and project context"
+          ]
+        },
+        "category": "developer-tools",
+        "discovery": {
+          "admittedAt": "2026-10-17",
+          "analytics": {
+            "30": {
+              "count": 136,
+              "endDate": "2026-10-28",
+              "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+              "startDate": "2026-09-28"
+            },
+            "365": {
+              "count": 138,
+              "endDate": "2026-10-28",
+              "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
+              "startDate": "2025-10-28"
+            },
+            "90": {
+              "count": 136,
+              "endDate": "2026-10-28",
+              "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
+              "startDate": "2026-07-30"
+            }
+          },
+          "firstObservedAt": "2026-10-17",
+          "lastVerifiedAt": null,
+          "recentlyDiscovered": false,
+          "status": "official",
+          "trend": {
+            "endDate": "2026-10-28",
+            "growthPercent": null,
+            "installs30d": 136,
+            "previousMonthlyRate": 0.0,
+            "score": 19.029977,
+            "sources": [
+              "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+              "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
+            ],
+            "startDate": "2026-07-30"
+          }
+        },
+        "displayName": "Kero",
+        "docs": "https://kero.sh/docs",
+        "homepage": "https://kero.sh/",
+        "id": "brew:cask:kero",
+        "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Akero",
+        "lastUpdatedAt": "2026-10-27T11:42:04Z",
+        "manager": "homebrew",
+        "repository": "https://github.com/egoist/kero",
+        "researchedAt": "2026-10-28T11:04:33Z",
+        "sources": [
+          {
+            "kind": "primary",
+            "title": "Kero repository and usage guide",
+            "url": "https://github.com/egoist/kero"
+          },
+          {
+            "kind": "primary",
+            "title": "Kero remote hosts documentation",
+            "url": "https://github.com/egoist/kero/blob/main/docs/remote.md"
+          }
+        ],
+        "upstreamSummary": "Terminal app optimised for agents",
+        "version": "2.1.24"
+      },
+      "primaryPackageID": "brew:cask:kero",
+      "publishedAt": "2026-10-28T11:04:33Z",
+      "relatedPackages": [
         {
-          "agentSummary": "The semantic version parser used by npm.",
+          "agentSummary": "Kero keeps coding-agent terminals alive by project, surfaces sessions needing attention, and extends the same supervised workspace to remote hosts through SSH or Tailscale.",
+          "assessment": {
+            "alternatives": [
+              "A conventional terminal multiplexer when agent-aware status and native project grouping are unnecessary",
+              "Herdr for another agent-focused terminal multiplexer approach"
+            ],
+            "audiences": [
+              "Developers supervising several coding agents or long-running terminal jobs",
+              "Teams that keep build or test workloads on remote development hosts"
+            ],
+            "caveats": [
+              "Remote control carries the authority of the connected operating-system account",
+              "Updating a remote daemon restarts its sessions and ends programs running inside them"
+            ],
+            "complements": [
+              "Magpie for routing different coding agents through shared model providers",
+              "Kontext for observing or enforcing policy around supported agent actions"
+            ],
+            "prerequisites": [
+              "A supported macOS, Windows, or Linux system",
+              "SSH or Tailscale connectivity for remote-host workflows"
+            ],
+            "useCases": [
+              "Group persistent agent sessions by repository and jump to work needing attention",
+              "Control remote terminal sessions while retaining scrollback and project context"
+            ]
+          },
           "category": "developer-tools",
-          "displayName": "semver",
-          "homepage": "https://github.com/npm/node-semver#readme",
-          "id": "npm:semver",
-          "installURL": "pkgmgrmgr://install?package=npm%3Asemver",
-          "manager": "npm"
+          "discovery": {
+            "admittedAt": "2026-10-17",
+            "analytics": {
+              "30": {
+                "count": 136,
+                "endDate": "2026-10-28",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+                "startDate": "2026-09-28"
+              },
+              "365": {
+                "count": 138,
+                "endDate": "2026-10-28",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
+                "startDate": "2025-10-28"
+              },
+              "90": {
+                "count": 136,
+                "endDate": "2026-10-28",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
+                "startDate": "2026-07-30"
+              }
+            },
+            "firstObservedAt": "2026-10-17",
+            "lastVerifiedAt": null,
+            "recentlyDiscovered": false,
+            "status": "official",
+            "trend": {
+              "endDate": "2026-10-28",
+              "growthPercent": null,
+              "installs30d": 136,
+              "previousMonthlyRate": 0.0,
+              "score": 19.029977,
+              "sources": [
+                "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+                "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
+              ],
+              "startDate": "2026-07-30"
+            }
+          },
+          "displayName": "Kero",
+          "docs": "https://kero.sh/docs",
+          "homepage": "https://kero.sh/",
+          "id": "brew:cask:kero",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Akero",
+          "lastUpdatedAt": "2026-10-27T11:42:04Z",
+          "manager": "homebrew",
+          "repository": "https://github.com/egoist/kero",
+          "researchedAt": "2026-10-28T11:04:33Z",
+          "sources": [
+            {
+              "kind": "primary",
+              "title": "Kero repository and usage guide",
+              "url": "https://github.com/egoist/kero"
+            },
+            {
+              "kind": "primary",
+              "title": "Kero remote hosts documentation",
+              "url": "https://github.com/egoist/kero/blob/main/docs/remote.md"
+            }
+          ],
+          "upstreamSummary": "Terminal app optimised for agents",
+          "version": "2.1.24"
         },
         {
-          "agentSummary": "RFC9562 UUIDs",
-          "category": "developer-tools",
-          "displayName": "uuid",
-          "homepage": "https://github.com/uuidjs/uuid#readme",
-          "id": "npm:uuid",
-          "installURL": "pkgmgrmgr://install?package=npm%3Auuid",
-          "manager": "npm"
+          "agentSummary": "Magpie presents models, accounts, subscriptions, and local runtimes through one local gateway, translating several agent APIs and failing over between configured providers.",
+          "assessment": {
+            "alternatives": [
+              "Direct per-agent provider configuration for simpler single-agent setups",
+              "A dedicated hosted model gateway when local account and routing control are not required"
+            ],
+            "audiences": [
+              "Developers using multiple coding agents, model providers, or subscription accounts",
+              "Operators wanting a local compatibility layer across several model APIs"
+            ],
+            "caveats": [
+              "Provider failover only works when multiple eligible accounts or routing members are configured",
+              "Subscription discovery reads supported agents' local sign-in material unless disabled"
+            ],
+            "complements": [
+              "Kero for supervising the terminal sessions that consume the gateway",
+              "Kontext for policy decisions and action evidence around supported agents"
+            ],
+            "prerequisites": [
+              "Provider API keys, local models, or supported subscription sign-ins",
+              "Careful review before allowing account discovery from local credential stores"
+            ],
+            "useCases": [
+              "Point different agents at one local endpoint and choose models centrally",
+              "Build ordered or quota-aware routing groups across accounts and providers"
+            ]
+          },
+          "category": "ai",
+          "discovery": {
+            "admittedAt": "2026-10-26",
+            "analytics": {
+              "30": {
+                "count": 126,
+                "endDate": "2026-10-28",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+                "startDate": "2026-09-28"
+              },
+              "365": {
+                "count": 126,
+                "endDate": "2026-10-28",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
+                "startDate": "2025-10-28"
+              },
+              "90": {
+                "count": 126,
+                "endDate": "2026-10-28",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
+                "startDate": "2026-07-30"
+              }
+            },
+            "firstObservedAt": "2026-10-26",
+            "lastVerifiedAt": null,
+            "recentlyDiscovered": true,
+            "status": "official",
+            "trend": {
+              "endDate": "2026-10-28",
+              "growthPercent": null,
+              "installs30d": 126,
+              "previousMonthlyRate": 0.0,
+              "score": 18.240955,
+              "sources": [
+                "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+                "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
+              ],
+              "startDate": "2026-07-30"
+            }
+          },
+          "displayName": "magpie",
+          "docs": "https://usemagpie.ai/docs/integrate",
+          "homepage": "https://usemagpie.ai/",
+          "id": "brew:cask:magpie",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Amagpie",
+          "lastUpdatedAt": "2026-10-28T07:08:52Z",
+          "manager": "homebrew",
+          "repository": "https://github.com/yetone/magpie-releases",
+          "researchedAt": "2026-10-28T11:04:33Z",
+          "sources": [
+            {
+              "kind": "primary",
+              "title": "Magpie repository and quick start",
+              "url": "https://github.com/yetone/magpie"
+            },
+            {
+              "kind": "primary",
+              "title": "Magpie gateway routing and fallback",
+              "url": "https://github.com/yetone/magpie/blob/main/docs/subsystems/gateway-routing.md"
+            }
+          ],
+          "upstreamSummary": "Model gateway for AI coding agents",
+          "version": "0.1.1800"
         },
         {
-          "agentSummary": "An extremely fast JavaScript and CSS bundler and minifier.",
-          "category": "developer-tools",
-          "displayName": "esbuild",
-          "homepage": "https://github.com/evanw/esbuild#readme",
-          "id": "npm:esbuild",
-          "installURL": "pkgmgrmgr://install?package=npm%3Aesbuild",
-          "manager": "npm"
-        },
-        {
-          "agentSummary": "resolve like require.resolve() on behalf of files asynchronously and synchronously",
-          "category": "developer-tools",
-          "displayName": "resolve",
-          "homepage": "https://github.com/browserify/resolve#readme",
-          "id": "npm:resolve",
-          "installURL": "pkgmgrmgr://install?package=npm%3Aresolve",
-          "manager": "npm"
-        },
-        {
-          "agentSummary": "Native-ESM powered web dev build tool",
-          "category": "developer-tools",
-          "displayName": "vite",
-          "homepage": "https://vite.dev",
-          "id": "npm:vite",
-          "installURL": "pkgmgrmgr://install?package=npm%3Avite",
-          "manager": "npm"
+          "agentSummary": "Kontext inserts local policy decisions before supported agent actions, records attributable evidence, and lets teams observe prospective denials before enabling enforcement.",
+          "assessment": {
+            "alternatives": [
+              "Native permission controls supplied by each coding agent",
+              "Post-execution audit logging when preventive policy is not required"
+            ],
+            "audiences": [
+              "Security teams introducing coding agents into sensitive development environments",
+              "Developers who need inspectable local policy and action records"
+            ],
+            "caveats": [
+              "Only supported synchronous event surfaces can block actions before execution",
+              "Policy errors or unavailable decisions may allow the agent's own permissions to govern"
+            ],
+            "complements": [
+              "Kero for visible session supervision",
+              "Magpie for local model and provider routing"
+            ],
+            "prerequisites": [
+              "A supported agent and hook surface",
+              "A deliberate observe-mode period before production enforcement"
+            ],
+            "useCases": [
+              "Observe which supported agent actions a proposed policy would deny",
+              "Enforce deterministic boundaries on synchronous hooks that can stop an action"
+            ]
+          },
+          "category": "security",
+          "discovery": {
+            "admittedAt": "2026-10-17",
+            "analytics": {
+              "30": {
+                "count": 30,
+                "endDate": "2026-10-28",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+                "startDate": "2026-09-28"
+              },
+              "365": {
+                "count": 30,
+                "endDate": "2026-10-28",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
+                "startDate": "2025-10-28"
+              },
+              "90": {
+                "count": 30,
+                "endDate": "2026-10-28",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
+                "startDate": "2026-07-30"
+              }
+            },
+            "firstObservedAt": "2026-10-17",
+            "lastVerifiedAt": null,
+            "recentlyDiscovered": false,
+            "status": "official",
+            "trend": {
+              "endDate": "2026-10-28",
+              "growthPercent": null,
+              "installs30d": 30,
+              "previousMonthlyRate": 0.0,
+              "score": 6.867974,
+              "sources": [
+                "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+                "https://formulae.brew.sh/api/analytics/install-on-request/90d.json"
+              ],
+              "startDate": "2026-07-30"
+            }
+          },
+          "displayName": "kontext",
+          "docs": "https://docs.kontext.security/",
+          "homepage": "https://kontext.security",
+          "id": "brew:kontext",
+          "installURL": "pkgmgrmgr://install?package=brew%3Akontext",
+          "lastUpdatedAt": "2026-10-27T14:49:22Z",
+          "manager": "homebrew",
+          "repository": "https://github.com/kontext-security/kontext",
+          "researchedAt": "2026-10-28T11:04:33Z",
+          "sources": [
+            {
+              "kind": "primary",
+              "title": "Kontext runtime security documentation",
+              "url": "https://github.com/kontext-security/kontext"
+            },
+            {
+              "kind": "primary",
+              "title": "Kontext v0.1.0 release",
+              "url": "https://github.com/kontext-security/kontext/releases/tag/v0.1.0"
+            }
+          ],
+          "upstreamSummary": "Identity, credentials, and governance for AI agents",
+          "version": "1.15.0"
         }
       ],
-      "publishedAt": "2026-11-01T06:24:37Z",
-      "title": "For You in Developer Tools",
-      "type": "personalizedRecommendations"
-    },
-    {
-      "batchID": "20261101T062437Z-1f517f38",
-      "id": "recently-updated:security:20261125T082129Z-f220bb45",
-      "packages": [
+      "selection": {
+        "firstStableReleaseAt": "2026-10-20T08:23:00Z",
+        "firstStableReleaseSourceURL": "https://github.com/egoist/kero/releases/tag/v2.0.0",
+        "rationale": "newer"
+      },
+      "sources": [
         {
-          "agentSummary": "Collect a dossier on a person by username from thousands of sites",
-          "category": "security",
-          "displayName": "maigret",
-          "homepage": "https://github.com/soxoj/maigret",
-          "id": "brew:maigret",
-          "installURL": "pkgmgrmgr://install?package=brew%3Amaigret",
-          "manager": "homebrew"
+          "kind": "primary",
+          "title": "Kero repository and usage guide",
+          "url": "https://github.com/egoist/kero"
         },
         {
-          "agentSummary": "Open-source code analysis platform based on code property graphs",
-          "category": "security",
-          "displayName": "joern",
-          "homepage": "https://joern.io/",
-          "id": "brew:joern",
-          "installURL": "pkgmgrmgr://install?package=brew%3Ajoern",
-          "manager": "homebrew"
+          "kind": "primary",
+          "title": "Kero v2.0.0 release",
+          "url": "https://github.com/egoist/kero/releases/tag/v2.0.0"
         },
         {
-          "agentSummary": "Securely store and access AWS credentials in development environments",
-          "category": "security",
-          "displayName": "aws-vault",
-          "homepage": "https://github.com/ByteNess/aws-vault",
-          "id": "brew:aws-vault",
-          "installURL": "pkgmgrmgr://install?package=brew%3Aaws-vault",
-          "manager": "homebrew"
+          "kind": "primary",
+          "title": "Kero remote hosts documentation",
+          "url": "https://github.com/egoist/kero/blob/main/docs/remote.md"
         },
         {
-          "agentSummary": "Cargo plugin for linting your dependencies",
-          "category": "security",
-          "displayName": "cargo-deny",
-          "homepage": "https://github.com/EmbarkStudios/cargo-deny",
-          "id": "brew:cargo-deny",
-          "installURL": "pkgmgrmgr://install?package=brew%3Acargo-deny",
-          "manager": "homebrew"
+          "kind": "primary",
+          "title": "Magpie repository and quick start",
+          "url": "https://github.com/yetone/magpie"
         },
         {
-          "agentSummary": "Web security auditing toolkit",
-          "category": "security",
-          "displayName": "Caido",
-          "homepage": "https://caido.io/",
-          "id": "brew:cask:caido",
-          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Acaido",
-          "manager": "homebrew"
+          "kind": "primary",
+          "title": "Magpie gateway routing and fallback",
+          "url": "https://github.com/yetone/magpie/blob/main/docs/subsystems/gateway-routing.md"
+        },
+        {
+          "kind": "primary",
+          "title": "Kontext runtime security documentation",
+          "url": "https://github.com/kontext-security/kontext"
         }
       ],
-      "publishedAt": "2026-11-01T06:24:37Z",
-      "title": "Recently Updated in Security",
-      "type": "recentlyUpdated"
+      "title": "A Local Control Plane for Coding Agents",
+      "type": "editorial"
     }
   ],
-  "generatedAt": "2026-11-28T07:49:32Z",
-  "nextPageURL": "https://pkg.so/discover/feed/v2/pages/20261128T074932Z-961663a1.json",
-  "pageID": "20261128T074932Z-15f8c673",
+  "generatedAt": "2026-11-29T04:25:03Z",
+  "nextPageURL": "https://pkg.so/discover/feed/v2/pages/20261129T042503Z-16365da3.json",
+  "pageID": "20261129T042503Z-1f5152bb",
   "schemaVersion": 2
 }

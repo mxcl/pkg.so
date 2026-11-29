@@ -2,6 +2,173 @@
   "content": [
     {
       "artwork": {
+        "alt": "A human reviews glowing desktop control paths as they pass through an approval gate, branch into managed agent sessions, and return through a verification loop.",
+        "attribution": "Generated with OpenAI image_gen for Package Manager Manager.",
+        "boxColors": {
+          "backgroundEnd": "#2E3278",
+          "backgroundStart": "#151B54",
+          "foreground": "#FFF1CF"
+        },
+        "license": "AI-generated artwork; no third-party source artwork used.",
+        "path": "feed/assets/agent-desktop-control-loop-20261129.png"
+      },
+      "body": "## A bridge, not another model\n\nCoding agents are comfortable inside repositories because files, commands, tests, and diffs already form a machine-readable world. Native desktop applications are different. Their state is distributed across buttons, fields, dialogs, menus, and operating-system permissions. `agent-desktop` addresses that boundary without embedding a model of its own. It reads the accessibility tree exposed by macOS, Windows, or Linux, returns structured elements with scoped references, and lets a calling agent act on those references.\n\nThat distinction matters. Codex can remain responsible for planning, tool selection, and evaluation while agent-desktop serves as a narrow adapter to native controls. Version 1.0.0 arrived on October 28, 2026, so this is a genuinely newer tool under the feed policy. Its history also shows a project moving from an experimental command-line bridge toward a cross-platform interface and C library with documented installation, permission, and safety behavior.\n\nThe appeal is not that accessibility trees solve every computer-use problem. It is that they replace guessed screen coordinates with named controls and explicit state. A button can be selected because the operating system describes it as a button, not because a vision model inferred that a colored rectangle probably means “Save.”\n\n## Observe, act, then observe again\n\nThe practical workflow is a loop. First, the agent asks for a snapshot. Each actionable element receives a reference tied to that snapshot. The agent clicks or types against a reference, then reads the interface again to confirm what changed. That last step is essential: a successful command only proves that the adapter issued an action, not that the application reached the intended state.\n\nA cautious evaluation should begin with harmless data and one well-understood application:\n\n- Grant only the operating-system permissions required for the test.\n- Ask Codex to inspect a window and explain the proposed action before taking it.\n- Perform one reversible action, such as changing a filter or opening a sample file.\n- Capture a fresh snapshot and verify the resulting state independently.\n- Repeat after a dialog, navigation change, or failed action to see how stale references are handled.\n\nThis is also where actual usage exposes the limits. An independent review notes that applications with missing or dense accessibility trees remain weak spots and that no broad independent benchmark yet establishes superiority over vision-based control. Custom canvases, games, remote desktops, and poorly labeled Electron interfaces may publish little useful structure. For those surfaces, screenshots, application APIs, or purpose-built automation can still be the better tool.\n\nPrivacy deserves equal weight. Accessibility snapshots, clipboard reads, screenshots, command output, and debug artifacts can contain private desktop content. They should be treated like logs from a privileged automation system: minimize collection, keep them out of public issue reports, and use low-privilege accounts while evaluating the workflow.\n\n## The agent and the control plane are separate jobs\n\nCodex is the acting agent in this setup. It understands the repository task, decides when native application access is necessary, invokes tools, and reviews the result. agent-desktop does not make Codex inherently safer or more accurate; it gives the agent a different input and action surface. Repository instructions, sandbox choices, approvals, tests, and human review remain the governing controls.\n\nAgent Deck solves another problem that appears once one agent becomes several. Its tmux-backed interface gathers Codex, Claude Code, Gemini CLI, OpenCode, and other sessions into one view, showing which are working, waiting, idle, or in error. It can organize worktrees and surface sessions that need attention. That is useful operational plumbing, but it does not validate the agents' conclusions. An independent pinned-build review found a capable control plane alongside several failing Go test packages, a reminder to test the exact release and workflow before relying on unattended orchestration.\n\nTogether, the three tools form distinct layers: Codex reasons and changes code; agent-desktop bridges into native interfaces; Agent Deck helps a person supervise parallel terminal sessions. Keeping those responsibilities separate makes failures easier to locate. A bad plan belongs to the agent layer, an invisible control belongs to the desktop adapter, and a lost or misreported session belongs to the control plane.\n\n## Start with the boundary map\n\nBefore connecting a coding agent to desktop applications, map the authority it will inherit. Which applications are open? Which accounts are signed in? What private data appears in accessibility labels or clipboard contents? Which actions can be reversed? Where will snapshots and debug output be stored?\n\nThe strongest early use cases are narrow tasks with visible checkpoints: inspecting a local test application, exercising an installer in a disposable environment, or verifying that a desktop build exposes accessible controls. The weakest are vague, high-authority instructions across personal accounts. Structured references make desktop automation more inspectable, but they do not replace judgment. The useful advance is a clearer loop—observe, act, verify—with a human still able to stop it.",
+      "deck": "agent-desktop gives Codex and other agents structured access to native applications, while Agent Deck tackles the separate problem of supervising many sessions.",
+      "id": "editorial:2026-11-29:agents-cross-the-desktop-boundary",
+      "primaryPackageID": "brew:agent-desktop",
+      "publishedAt": "2026-11-29T04:25:03Z",
+      "relatedPackageIDs": [
+        "brew:agent-desktop",
+        "brew:cask:codex",
+        "brew:agent-deck"
+      ],
+      "selection": {
+        "firstStableReleaseAt": "2026-10-28T01:15:24Z",
+        "firstStableReleaseSourceURL": "https://github.com/vercel-labs/agent-desktop/releases/tag/v1.0.0",
+        "rationale": "newer"
+      },
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "agent-desktop upstream documentation",
+          "url": "https://github.com/vercel-labs/agent-desktop"
+        },
+        {
+          "kind": "primary",
+          "title": "agent-desktop v1.0.0 release",
+          "url": "https://github.com/vercel-labs/agent-desktop/releases/tag/v1.0.0"
+        },
+        {
+          "kind": "primary",
+          "title": "Vercel guide to browser and desktop automation boundaries",
+          "url": "https://vercel.com/i/browser-vs-desktop-automation"
+        },
+        {
+          "kind": "independent",
+          "title": "Independent agent-desktop review",
+          "url": "https://auxfirst.com/news/vercel-agent-desktop-review.html"
+        },
+        {
+          "kind": "primary",
+          "title": "Official Codex documentation",
+          "url": "https://developers.openai.com/codex"
+        },
+        {
+          "kind": "independent",
+          "title": "Thoughtworks Technology Radar, November 2026",
+          "url": "https://www.thoughtworks.com/content/dam/thoughtworks/documents/radar/2026/11/tr_technology_radar_vol_35_en.pdf"
+        },
+        {
+          "kind": "primary",
+          "title": "Agent Deck upstream repository",
+          "url": "https://github.com/asheshgoplani/agent-deck"
+        },
+        {
+          "kind": "independent",
+          "title": "Independent Agent Deck build and test review",
+          "url": "https://mrkeyoor.com/repos/agent-deck/"
+        }
+      ],
+      "title": "When coding agents cross the desktop boundary",
+      "type": "editorial"
+    },
+    {
+      "candidatePackageIDs": [
+        "brew:cask:vercel",
+        "brew:cask:b451c/quickmd/quickmd",
+        "brew:agent-desktop",
+        "brew:vsview",
+        "brew:bfs",
+        "brew:cask:openscreen",
+        "brew:xfr",
+        "brew:act",
+        "brew:cask:hyperframes",
+        "brew:filmcraft-cli",
+        "brew:cask:solidcraft",
+        "brew:cask:fif7y/tap/dimble",
+        "brew:engram",
+        "brew:netbird",
+        "brew:open-code-review",
+        "brew:apicula",
+        "brew:git-delta",
+        "brew:cask:tinycast",
+        "brew:ktop",
+        "brew:cask:tactile",
+        "brew:cask:hyprmac",
+        "brew:cask:seb-graf/tap/stablebar",
+        "brew:cask:localsend",
+        "brew:cask:jarvis322/tap/sysdata"
+      ],
+      "fallbackPackageIDs": [
+        "brew:agent-desktop",
+        "brew:cask:jarvis322/tap/sysdata",
+        "brew:cask:localsend",
+        "brew:cask:tactile",
+        "brew:cask:seb-graf/tap/stablebar",
+        "brew:cask:hyprmac",
+        "brew:ktop",
+        "brew:cask:tinycast",
+        "brew:open-code-review",
+        "brew:git-delta",
+        "brew:apicula",
+        "brew:netbird",
+        "brew:engram",
+        "brew:cask:hyperframes",
+        "brew:cask:fif7y/tap/dimble",
+        "brew:filmcraft-cli",
+        "brew:cask:solidcraft",
+        "brew:cask:openscreen",
+        "brew:xfr",
+        "brew:act",
+        "brew:vsview",
+        "brew:bfs",
+        "brew:cask:b451c/quickmd/quickmd",
+        "brew:cask:vercel"
+      ],
+      "id": "for-you",
+      "title": "For You",
+      "type": "personalizedRecommendations"
+    },
+    {
+      "id": "new-packages",
+      "packageIDs": [
+        "brew:macpow",
+        "brew:ku",
+        "brew:agent-deck",
+        "brew:cask:dimble",
+        "brew:cask:passenger-ide",
+        "brew:gemini-api-cli",
+        "brew:meow",
+        "brew:cask:anomaly-spaceman",
+        "brew:cask:velaterm",
+        "brew:cask:tactile",
+        "brew:cask:hyprmac",
+        "brew:jotter"
+      ],
+      "title": "New Packages",
+      "type": "newPackages"
+    },
+    {
+      "id": "recently-updated",
+      "packageIDs": [
+        "brew:macpow",
+        "brew:ku",
+        "brew:agent-deck",
+        "brew:cask:dimble",
+        "brew:agent-desktop",
+        "brew:cask:passenger-ide",
+        "brew:gemini-api-cli",
+        "brew:meow",
+        "brew:cask:anomaly-spaceman",
+        "brew:cask:velaterm",
+        "brew:cask:localsend",
+        "brew:cask:tactile"
+      ],
+      "title": "Recently Updated",
+      "type": "recentlyUpdated"
+    },
+    {
+      "artwork": {
         "alt": "An abstract Mac workspace with a glowing trackpad, three tiled windows, and a modular status bar.",
         "attribution": "Generated by OpenAI image generation for Package Manager Manager",
         "boxColors": {
@@ -61,101 +228,6 @@
       ],
       "title": "Feel and Shape the Mac Desktop",
       "type": "editorial"
-    },
-    {
-      "candidatePackageIDs": [
-        "brew:cask:vercel",
-        "brew:cask:b451c/quickmd/quickmd",
-        "brew:agent-desktop",
-        "brew:vsview",
-        "brew:bfs",
-        "brew:cask:openscreen",
-        "brew:xfr",
-        "brew:act",
-        "brew:cask:hyperframes",
-        "brew:filmcraft-cli",
-        "brew:cask:solidcraft",
-        "brew:cask:fif7y/tap/dimble",
-        "brew:engram",
-        "brew:netbird",
-        "brew:open-code-review",
-        "brew:apicula",
-        "brew:git-delta",
-        "brew:cask:tinycast",
-        "brew:ktop",
-        "brew:cask:tactile",
-        "brew:cask:hyprmac",
-        "brew:cask:seb-graf/tap/stablebar",
-        "brew:cask:localsend",
-        "brew:cask:jarvis322/tap/sysdata"
-      ],
-      "fallbackPackageIDs": [
-        "brew:cask:jarvis322/tap/sysdata",
-        "brew:cask:localsend",
-        "brew:cask:tactile",
-        "brew:cask:seb-graf/tap/stablebar",
-        "brew:cask:hyprmac",
-        "brew:ktop",
-        "brew:cask:tinycast",
-        "brew:open-code-review",
-        "brew:git-delta",
-        "brew:apicula",
-        "brew:netbird",
-        "brew:engram",
-        "brew:cask:hyperframes",
-        "brew:cask:fif7y/tap/dimble",
-        "brew:filmcraft-cli",
-        "brew:cask:solidcraft",
-        "brew:cask:openscreen",
-        "brew:xfr",
-        "brew:act",
-        "brew:vsview",
-        "brew:bfs",
-        "brew:agent-desktop",
-        "brew:cask:b451c/quickmd/quickmd",
-        "brew:cask:vercel"
-      ],
-      "id": "for-you",
-      "title": "For You",
-      "type": "personalizedRecommendations"
-    },
-    {
-      "id": "new-packages",
-      "packageIDs": [
-        "brew:cask:dimble",
-        "brew:cask:passenger-ide",
-        "brew:agent-deck",
-        "brew:gemini-api-cli",
-        "brew:meow",
-        "brew:cask:anomaly-spaceman",
-        "brew:cask:velaterm",
-        "brew:cask:tactile",
-        "brew:cask:hyprmac",
-        "brew:jotter",
-        "brew:cask:mistral-vibe-app",
-        "brew:cask:hyperframes"
-      ],
-      "title": "New Packages",
-      "type": "newPackages"
-    },
-    {
-      "id": "recently-updated",
-      "packageIDs": [
-        "brew:cask:dimble",
-        "brew:cask:passenger-ide",
-        "brew:agent-deck",
-        "brew:gemini-api-cli",
-        "brew:meow",
-        "brew:cask:anomaly-spaceman",
-        "brew:cask:velaterm",
-        "brew:cask:localsend",
-        "brew:cask:tactile",
-        "brew:cask:hyprmac",
-        "brew:jotter",
-        "brew:ktop"
-      ],
-      "title": "Recently Updated",
-      "type": "recentlyUpdated"
     },
     {
       "artwork": {
@@ -795,61 +867,9 @@
       ],
       "title": "Pyrefly 1.0: A Type Checker Meets the Real Project",
       "type": "editorial"
-    },
-    {
-      "artwork": {
-        "alt": "An unattended diagnostic workstation links glowing network paths to layered disk maps in a dark geometric systems landscape.",
-        "attribution": "Generated by OpenAI image generation for Package Manager Manager",
-        "boxColors": {
-          "backgroundEnd": "#123746",
-          "backgroundStart": "#081826",
-          "foreground": "#F7FAFC"
-        },
-        "license": "OpenAI-generated artwork; use permitted for this editorial",
-        "path": "feed/assets/diagnose-before-you-kill.png"
-      },
-      "body": "## A port conflict is a symptom, not a diagnosis\n\nThe familiar development error—an address is already in use—looks like a one-line problem. The tempting response is also one line: find a PID and kill it. That works until the process is a database with unflushed work, a container runtime supporting another project, or a service that will immediately restart. **PortKiller** packages this common investigation into a desktop tool, showing local listeners and their owners before offering the consequential action. Its first v1.0.0 release appeared in December 2025, and the project has since expanded beyond its original macOS implementation.\n\nThat visible sequence matters. Discovery comes before intervention: identify the port, inspect the process, decide whether it is stale, and only then stop it. PortKiller shortens the path, but it cannot supply the missing operational context. A familiar executable name may still belong to the wrong workspace; a process may be supervised; a privileged service may require administrative approval. The polished button does not make termination reversible.\n\n## Two interfaces for the same local question\n\nPortKiller is aimed at developers who want a persistent desktop view, watched ports, and a direct action. **portop** approaches the same question from the terminal. The young project exposes TCP and UDP port ownership in a keyboard-driven interface, making it convenient in an SSH session or beside a terminal-native workflow. Its earliest published release dates to August 2026, so its pre-1.0 status should be read literally: useful ideas are arriving quickly, but interface and platform behavior may still move.\n\nThe tools overlap, yet they encourage different habits:\n\n- Use PortKiller when a visual, always-nearby monitor reduces repeated local friction.\n- Use portop when inspection belongs in the terminal or on a remote machine.\n- Fall back to `lsof`, `ss`, or `netstat` when the result must be scripted, recorded, or reproduced precisely.\n\nIn every case, verify the command line, parent process, working context, and restart policy before terminating anything. Process details can also be incomplete without elevated privileges. Running the whole inspector as an administrator merely to see more is not automatically the safer tradeoff; grant only the access the diagnosis actually requires.\n\n## When the busy port is not the real bottleneck\n\nLocal failures often travel in packs. A server that appears hung may be blocked on storage, rebuilding an index, rotating logs, or waiting while a nearly full volume struggles. **DiskWatch** broadens the investigation without becoming a general system monitor. Its terminal dashboard brings together capacity, device and filesystem views, read/write rates, latency, SMART health, volume topology, and recently changing paths. The project first published releases in May 2026 and explicitly frames itself as read-only.\n\nIts most useful design choice may be the honesty of its gaps. The upstream guide distinguishes measurements available on macOS from those available on Linux, says when `smartctl` is needed, and notes that hot-file watchers report path events—not byte counts or the responsible PID. Some latency values are rolling approximations rather than true per-operation histograms. That makes the dashboard a triage surface, not forensic proof. A suspicious path should lead to a platform tracer or application log; a SMART warning should lead to backup verification and the drive vendor's diagnostics.\n\nDiskWatch also rejects several seductive forms of scope creep. It does not delete files, repair disks, persist a monitoring database, or claim to benchmark maximum performance. Those omissions keep observation separate from mutation, the same boundary that matters when resolving a port conflict.\n\n## Prefer a ladder of evidence\n\nThese three packages are best understood as rungs on a diagnostic ladder. Start with the narrowest view that can answer the question. PortKiller or portop can reveal who owns the socket. Service-manager state and logs can explain why it exists. DiskWatch can show whether storage pressure is part of the behavior. Lower-level operating-system tools can then confirm the specific hypothesis.\n\nA practical workflow is simple:\n\n1. **Observe** the listener or resource pressure without changing state.\n2. **Identify** the owning process, project, supervisor, and affected data.\n3. **Confirm** with a scriptable native tool when the decision carries risk.\n4. **Act** only after choosing a graceful shutdown path or accepting the cost of force.\n\nThe attraction of these newer tools is not that they replace Unix diagnostics. They organize the first minute of an investigation. Done well, that minute prevents a small port collision from turning into a lost database session—or a disk warning from being dismissed as just another stuck server.",
-      "deck": "PortKiller, portop, and DiskWatch represent a useful new generation of local observability tools: immediate answers, narrow scope, and clearer boundaries around destructive action.",
-      "id": "editorial:2026-10-18:diagnose-the-port-before-you-kill-it",
-      "primaryPackageID": "brew:cask:portkiller",
-      "publishedAt": "2026-10-18T10:30:40Z",
-      "relatedPackageIDs": [
-        "brew:cask:portkiller",
-        "brew:portop",
-        "brew:diskwatch"
-      ],
-      "selection": {
-        "firstStableReleaseAt": "2025-12-16T02:25:02Z",
-        "firstStableReleaseSourceURL": "https://github.com/productdevbook/port-killer/releases/tag/v1.0.0",
-        "rationale": "newer"
-      },
-      "sources": [
-        {
-          "kind": "primary",
-          "title": "PortKiller repository and product guide",
-          "url": "https://github.com/productdevbook/port-killer"
-        },
-        {
-          "kind": "primary",
-          "title": "PortKiller v1.0.0 release",
-          "url": "https://github.com/productdevbook/port-killer/releases/tag/v1.0.0"
-        },
-        {
-          "kind": "primary",
-          "title": "portop repository and usage guide",
-          "url": "https://github.com/padovanl/portop"
-        },
-        {
-          "kind": "primary",
-          "title": "DiskWatch repository and measurement guide",
-          "url": "https://github.com/matthart1983/diskwatch"
-        }
-      ],
-      "title": "Diagnose the port before you kill it",
-      "type": "editorial"
     }
   ],
-  "generatedAt": "2026-11-28T07:49:32Z",
+  "generatedAt": "2026-11-29T04:25:03Z",
   "packages": {
     "brew:act": {
       "agentSummary": "act runs GitHub Actions workflows locally through containers, shortening feedback loops and reusing CI definitions as developer tasks before commits reach hosted runners.",
@@ -955,38 +975,33 @@
       "version": "0.2.98"
     },
     "brew:agent-deck": {
-      "agentSummary": "Terminal control center for running multiple AI coding agents, tracking session state, attaching to work, and organizing local or remote workflows across projects.",
+      "agentSummary": "Agent Deck organizes multiple coding-agent sessions in a tmux-backed terminal control plane, surfacing status, worktrees, prompts, remotes, and sessions needing attention.",
       "assessment": {
         "alternatives": [
-          "Running agents in separate terminal tabs",
-          "Claude Squad",
-          "VelaTerm"
+          "Named tmux windows for a simpler manual setup",
+          "IDE-native agent dashboards for graphical review"
         ],
         "audiences": [
-          "Developers running several coding-agent sessions",
-          "Teams supervising agent work across projects",
-          "Terminal users who want a unified session dashboard"
+          "Developers running several coding agents concurrently",
+          "Terminal-first teams coordinating isolated worktrees"
         ],
         "caveats": [
-          "It coordinates external agents rather than replacing their subscriptions or authentication",
-          "Remote and unattended workflows add configuration and security responsibilities",
-          "Its broad feature set may exceed the needs of a single-session workflow"
+          "Status detection depends on supported tools and terminal behavior",
+          "Parallel agents increase review and merge overhead",
+          "An independent test reported several failing Go test packages on its pinned build"
         ],
         "complements": [
-          "Claude Code",
-          "Codex",
-          "Gemini CLI",
-          "Git worktrees and Docker sandboxes"
+          "Codex, Claude Code, Gemini CLI, OpenCode, or Pi",
+          "Git worktrees and disciplined review before integration"
         ],
         "prerequisites": [
-          "macOS, Linux, or Windows through WSL",
-          "At least one supported coding-agent CLI",
-          "tmux for managed terminal sessions"
+          "tmux and at least one supported coding-agent CLI",
+          "A workflow that benefits from parallel sessions"
         ],
         "useCases": [
-          "Launch and monitor multiple coding agents",
-          "Attach to waiting or active sessions from one TUI",
-          "Organize local, sandboxed, and remote agent work"
+          "See which agent sessions are running, waiting, idle, or failed",
+          "Fork work into isolated Git worktrees",
+          "Send prompts and revisit session history from one interface"
         ]
       },
       "category": "developer-tools",
@@ -994,22 +1009,22 @@
         "admittedAt": "2026-11-27",
         "analytics": {
           "30": {
-            "count": 4,
-            "endDate": "2026-11-27",
+            "count": 19,
+            "endDate": "2026-11-29",
             "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
-            "startDate": "2026-10-28"
+            "startDate": "2026-10-30"
           },
           "365": {
-            "count": 4,
-            "endDate": "2026-11-27",
+            "count": 19,
+            "endDate": "2026-11-29",
             "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
-            "startDate": "2025-11-27"
+            "startDate": "2025-11-29"
           },
           "90": {
-            "count": 4,
-            "endDate": "2026-11-27",
+            "count": 19,
+            "endDate": "2026-11-29",
             "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
-            "startDate": "2026-08-29"
+            "startDate": "2026-08-31"
           }
         },
         "firstObservedAt": "2026-11-27",
@@ -1023,58 +1038,55 @@
       "homepage": "https://github.com/asheshgoplani/agent-deck",
       "id": "brew:agent-deck",
       "installURL": "pkgmgrmgr://install?package=brew%3Aagent-deck",
-      "lastUpdatedAt": "2026-11-26T21:46:33Z",
+      "lastUpdatedAt": "2026-11-28T14:52:12Z",
       "manager": "homebrew",
       "repository": "https://github.com/asheshgoplani/agent-deck",
-      "researchedAt": "2026-11-27T08:31:20Z",
+      "researchedAt": "2026-11-29T04:25:03Z",
       "sources": [
         {
           "kind": "primary",
-          "title": "Agent Deck repository and overview",
+          "title": "Agent Deck upstream repository",
           "url": "https://github.com/asheshgoplani/agent-deck"
         },
         {
-          "kind": "primary",
-          "title": "Agent Deck session and configuration guide",
-          "url": "https://github.com/asheshgoplani/agent-deck/blob/main/docs/guide/sessions.md"
-        },
-        {
-          "kind": "primary",
-          "title": "Agent Deck v0.1.0 release",
-          "url": "https://github.com/asheshgoplani/agent-deck/releases/tag/v0.1.0"
+          "kind": "independent",
+          "title": "Independent Agent Deck build and test review",
+          "url": "https://mrkeyoor.com/repos/agent-deck/"
         }
       ],
       "upstreamSummary": "Terminal command center for AI coding agents",
-      "version": "1.16.40"
+      "version": "1.16.41"
     },
     "brew:agent-desktop": {
-      "agentSummary": "agent-desktop exposes native accessibility trees as structured JSON, letting external AI agents inspect and operate desktop interfaces without relying on pixel matching.",
+      "agentSummary": "agent-desktop lets an external agent inspect and operate native applications through structured accessibility trees, scoped references, and an explicit observe-act-verify loop.",
       "assessment": {
         "alternatives": [
-          "Screenshot and coordinate based computer-use systems",
-          "Platform-specific UI automation frameworks"
+          "Screenshot-based computer-use tools for visually rendered surfaces",
+          "Application APIs or browser automation where stable programmatic interfaces exist"
         ],
         "audiences": [
           "Agent developers automating native desktop applications",
-          "Test and tooling teams needing structured cross-platform UI access"
+          "Teams comparing structured computer use with screenshot-based control"
         ],
         "caveats": [
-          "Snapshots, clipboard reads, and debug artifacts may contain private desktop content",
-          "Element references become stale when interfaces change and must be refreshed",
-          "Accessibility-tree quality varies by application and platform"
+          "Applications exposing incomplete accessibility trees remain difficult or impossible to control",
+          "References become stale as interfaces change and must be refreshed",
+          "Snapshots, clipboard data, and debug artifacts can contain sensitive information"
         ],
         "complements": [
-          "A coding agent capable of consuming JSON command results",
-          "agent-browser for browser-specific automation"
+          "Codex or another agent capable of invoking CLI tools",
+          "Low-privilege test accounts and disposable sample data",
+          "Agent Deck when several coding-agent sessions need supervision"
         ],
         "prerequisites": [
           "Operating-system accessibility permissions",
-          "An external agent or automation loop; the tool contains no model"
+          "A calling agent that owns planning and verification",
+          "Supported macOS, Windows, or Linux desktop sessions"
         ],
         "useCases": [
-          "Snapshot interactive controls and act on stable element references",
-          "Drive macOS, Windows, or Linux applications from an agent loop",
-          "Expose desktop actions as MCP tools or through a C library"
+          "Read accessible controls as structured JSON",
+          "Click, type, inspect, and verify native application state",
+          "Drive desktop tasks from a separate model or agent harness"
         ]
       },
       "category": "developer-tools",
@@ -1082,22 +1094,22 @@
         "admittedAt": "2026-11-01",
         "analytics": {
           "30": {
-            "count": 792,
-            "endDate": "2026-11-19",
+            "count": 1029,
+            "endDate": "2026-11-29",
             "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
-            "startDate": "2026-10-20"
+            "startDate": "2026-10-30"
           },
           "365": {
-            "count": 792,
-            "endDate": "2026-11-19",
+            "count": 1029,
+            "endDate": "2026-11-29",
             "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
-            "startDate": "2025-11-19"
+            "startDate": "2025-11-29"
           },
           "90": {
-            "count": 792,
-            "endDate": "2026-11-19",
+            "count": 1029,
+            "endDate": "2026-11-29",
             "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
-            "startDate": "2026-08-21"
+            "startDate": "2026-08-31"
           }
         },
         "firstObservedAt": "2026-11-01",
@@ -1105,16 +1117,16 @@
         "recentlyDiscovered": true,
         "status": "official",
         "trend": {
-          "endDate": "2026-11-19",
+          "endDate": "2026-11-29",
           "growthPercent": null,
-          "installs30d": 792,
+          "installs30d": 1029,
           "previousMonthlyRate": 0.0,
-          "score": 42.228122,
+          "score": 46.473427,
           "sources": [
             "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
             "https://formulae.brew.sh/api/analytics/install-on-request/90d.json"
           ],
-          "startDate": "2026-08-21"
+          "startDate": "2026-08-31"
         }
       },
       "displayName": "agent-desktop",
@@ -1122,20 +1134,20 @@
       "homepage": "https://agent-browser.dev/desktop",
       "id": "brew:agent-desktop",
       "installURL": "pkgmgrmgr://install?package=brew%3Aagent-desktop",
-      "lastUpdatedAt": "2026-11-13T23:41:46Z",
+      "lastUpdatedAt": "2026-11-27T17:02:37Z",
       "manager": "homebrew",
       "repository": "https://github.com/vercel-labs/agent-desktop",
-      "researchedAt": "2026-11-19T09:01:50Z",
+      "researchedAt": "2026-11-29T04:25:03Z",
       "sources": [
         {
           "kind": "primary",
-          "title": "agent-desktop official repository",
+          "title": "agent-desktop upstream documentation",
           "url": "https://github.com/vercel-labs/agent-desktop"
         },
         {
-          "kind": "primary",
-          "title": "agent-desktop installation documentation",
-          "url": "https://agent-browser.dev/desktop/installation"
+          "kind": "independent",
+          "title": "Independent review of agent-desktop's accessibility-tree approach",
+          "url": "https://auxfirst.com/news/vercel-agent-desktop-review.html"
         }
       ],
       "upstreamSummary": "Native desktop automation CLI for AI agents",
@@ -1712,34 +1724,34 @@
       "version": "0.52.1.1"
     },
     "brew:cask:codex": {
-      "agentSummary": "Open-source agent harness works through terminal, app, and IDE interfaces to inspect repositories, use tools, edit files, and carry bounded tasks forward.",
+      "agentSummary": "Codex is OpenAI's coding agent for terminal, IDE, web, and delegated workflows, able to inspect repositories, edit files, run commands, and review changes.",
       "assessment": {
         "alternatives": [
-          "Other terminal coding agents",
-          "IDE-native coding assistants",
-          "Purpose-built automation scripts for deterministic jobs"
+          "Claude Code, Gemini CLI, or OpenCode",
+          "Manual development for highly sensitive or ambiguous changes"
         ],
         "audiences": [
-          "Developers delegating repository work to a coding agent",
-          "Teams embedding an inspectable agent loop into engineering workflows"
+          "Developers delegating repository tasks to a coding agent",
+          "Teams seeking terminal-first implementation and review workflows"
         ],
         "caveats": [
-          "Tool access and approval settings should match the consequences of the task",
-          "Generated changes still require proportionate review and testing",
-          "The open-source harness and integration surface are separate from model access and managed services"
+          "Command execution and file edits require carefully scoped permissions",
+          "Generated changes still require tests and human review",
+          "Model usage, latency, and behavior depend on account and configuration"
         ],
         "complements": [
-          "Agent Desktop for native application controls",
-          "BrowserOS neo for authenticated browser sessions"
+          "AGENTS.md files for durable repository guidance",
+          "agent-desktop for native application surfaces without APIs",
+          "Agent Deck for supervising multiple terminal sessions"
         ],
         "prerequisites": [
-          "An OpenAI account or configured API access as appropriate",
-          "A repository or working directory with explicitly scoped permissions"
+          "An OpenAI account or supported API configuration",
+          "Clear repository instructions and deliberate permission settings"
         ],
         "useCases": [
-          "Investigating and changing a local codebase",
-          "Running bounded noninteractive agent jobs",
-          "Coordinating tools while preserving approval and sandbox boundaries"
+          "Implement and test scoped code changes",
+          "Investigate unfamiliar repositories",
+          "Review diffs and explain failures"
         ]
       },
       "category": "ai",
@@ -1747,22 +1759,22 @@
         "admittedAt": "2026-10-17",
         "analytics": {
           "30": {
-            "count": 453632,
-            "endDate": "2026-11-15",
+            "count": 625435,
+            "endDate": "2026-11-29",
             "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
-            "startDate": "2026-10-16"
+            "startDate": "2026-10-30"
           },
           "365": {
-            "count": 1331929,
-            "endDate": "2026-11-15",
+            "count": 1603788,
+            "endDate": "2026-11-29",
             "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
-            "startDate": "2025-11-15"
+            "startDate": "2025-11-29"
           },
           "90": {
-            "count": 698276,
-            "endDate": "2026-11-15",
+            "count": 919230,
+            "endDate": "2026-11-29",
             "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
-            "startDate": "2026-08-17"
+            "startDate": "2026-08-31"
           }
         },
         "firstObservedAt": "2026-10-17",
@@ -1770,16 +1782,16 @@
         "recentlyDiscovered": false,
         "status": "official",
         "trend": {
-          "endDate": "2026-11-15",
-          "growthPercent": 270.9,
-          "installs30d": 453632,
-          "previousMonthlyRate": 122322.0,
-          "score": 24.033,
+          "endDate": "2026-11-29",
+          "growthPercent": 325.8,
+          "installs30d": 625435,
+          "previousMonthlyRate": 146897.5,
+          "score": 27.333721,
           "sources": [
             "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
             "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
           ],
-          "startDate": "2026-08-17"
+          "startDate": "2026-08-31"
         }
       },
       "displayName": "Codex",
@@ -1787,24 +1799,24 @@
       "homepage": "https://github.com/openai/codex",
       "id": "brew:cask:codex",
       "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Acodex",
-      "lastUpdatedAt": "2026-11-13T09:43:29Z",
+      "lastUpdatedAt": "2026-11-24T00:59:47Z",
       "manager": "homebrew",
       "repository": "https://github.com/openai/codex",
-      "researchedAt": "2026-11-15T07:16:22Z",
+      "researchedAt": "2026-11-29T04:25:03Z",
       "sources": [
         {
           "kind": "primary",
-          "title": "Codex as an open agent harness",
-          "url": "https://developers.openai.com/blog/codex-as-a-platform"
+          "title": "Official Codex documentation",
+          "url": "https://developers.openai.com/codex"
         },
         {
-          "kind": "primary",
-          "title": "Codex documentation",
-          "url": "https://developers.openai.com/codex"
+          "kind": "independent",
+          "title": "Thoughtworks Technology Radar, November 2026",
+          "url": "https://www.thoughtworks.com/content/dam/thoughtworks/documents/radar/2026/11/tr_technology_radar_vol_35_en.pdf"
         }
       ],
       "upstreamSummary": "OpenAI's coding agent that runs in your terminal",
-      "version": "0.169.0"
+      "version": "0.172.0"
     },
     "brew:cask:dimble": {
       "agentSummary": "Dimble is a native macOS menu-bar manager that hides, orders, searches, and automates status items while preserving Live Activities and keeping usage data local.",
@@ -2763,108 +2775,6 @@
       "upstreamSummary": "Model gateway for AI coding agents",
       "version": "0.1.2500"
     },
-    "brew:cask:mistral-vibe-app": {
-      "agentSummary": "Mistral Vibe provides unified coding and professional agents across terminal, editor, desktop, web, and mobile, with inspectable tool calls and approval controls.",
-      "assessment": {
-        "alternatives": [
-          "Codex",
-          "Claude Code",
-          "General-purpose chat and coding-agent applications"
-        ],
-        "audiences": [
-          "Developers using Mistral models for coding",
-          "Professionals running research, drafting, and multi-step agent tasks"
-        ],
-        "caveats": [
-          "Model and connected-tool use can send selected context to external services",
-          "Agent actions require review and appropriately narrow permissions",
-          "Capabilities and availability vary across Vibe surfaces and plans"
-        ],
-        "complements": [
-          "Source control and code review",
-          "MCP servers and connectors",
-          "Mistral model APIs"
-        ],
-        "prerequisites": [
-          "A Mistral account or configured compatible model provider",
-          "Appropriate credentials for connected tools"
-        ],
-        "useCases": [
-          "Run coding tasks in a terminal, editor, desktop app, or cloud session",
-          "Research and draft with connected tools",
-          "Review tool calls and approve sensitive actions",
-          "Continue work across supported devices"
-        ]
-      },
-      "category": "ai",
-      "discovery": {
-        "admittedAt": "2026-11-19",
-        "analytics": {
-          "30": {
-            "count": 65,
-            "endDate": "2026-11-24",
-            "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
-            "startDate": "2026-10-25"
-          },
-          "365": {
-            "count": 65,
-            "endDate": "2026-11-24",
-            "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
-            "startDate": "2025-11-24"
-          },
-          "90": {
-            "count": 65,
-            "endDate": "2026-11-24",
-            "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
-            "startDate": "2026-08-26"
-          }
-        },
-        "firstObservedAt": "2026-11-19",
-        "lastVerifiedAt": null,
-        "recentlyDiscovered": true,
-        "status": "official",
-        "trend": {
-          "endDate": "2026-11-24",
-          "growthPercent": null,
-          "installs30d": 65,
-          "previousMonthlyRate": 0.0,
-          "score": 12.178868,
-          "sources": [
-            "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
-            "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
-          ],
-          "startDate": "2026-08-26"
-        }
-      },
-      "displayName": "Mistral Vibe",
-      "docs": "https://docs.mistral.ai/vibe",
-      "homepage": "https://mistral.ai/products/vibe/",
-      "id": "brew:cask:mistral-vibe-app",
-      "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Amistral-vibe-app",
-      "lastUpdatedAt": "2026-11-23T10:27:41Z",
-      "manager": "homebrew",
-      "repository": "https://github.com/mistralai/mistral-vibe",
-      "researchedAt": "2026-11-24T07:00:03Z",
-      "sources": [
-        {
-          "kind": "primary",
-          "title": "Mistral Vibe documentation",
-          "url": "https://docs.mistral.ai/vibe"
-        },
-        {
-          "kind": "primary",
-          "title": "Mistral Vibe upstream repository",
-          "url": "https://github.com/mistralai/mistral-vibe"
-        },
-        {
-          "kind": "primary",
-          "title": "Mistral Vibe initial public release",
-          "url": "https://github.com/mistralai/mistral-vibe/releases/tag/v1.0.3"
-        }
-      ],
-      "upstreamSummary": "AI chat and coding agent",
-      "version": "1.5.0"
-    },
     "brew:cask:nanako0129/tap/syrtis": {
       "agentSummary": "Syrtis reads local coding-agent session logs to show tokens, costs, quotas, model breakdowns, and activity trends in a privacy-conscious macOS menu-bar dashboard.",
       "assessment": {
@@ -3335,90 +3245,6 @@
       ],
       "upstreamSummary": "IDE for C# and .NET",
       "version": "0.4.6"
-    },
-    "brew:cask:portkiller": {
-      "agentSummary": "Monitors local ports from a desktop menu-bar application and can terminate owning processes, favoring quick intervention while making destructive actions deliberately visible.",
-      "assessment": {
-        "alternatives": [
-          "portop",
-          "lsof followed by kill",
-          "Operating-system activity monitors"
-        ],
-        "audiences": [
-          "Application developers repeatedly encountering occupied local ports",
-          "Desktop users who want a visible port monitor"
-        ],
-        "caveats": [
-          "Terminating the wrong process can discard work or interrupt another service",
-          "Platform implementations and feature coverage differ",
-          "Protected or privileged processes may require elevated permission"
-        ],
-        "complements": [
-          "Terminal socket inspection tools",
-          "Container and local-development dashboards"
-        ],
-        "prerequisites": [
-          "A supported desktop operating system",
-          "Permission to inspect and terminate the selected process"
-        ],
-        "useCases": [
-          "Find the process holding a development server port",
-          "Stop a selected local process after verifying its identity",
-          "Keep watched ports visible from the desktop"
-        ]
-      },
-      "category": "developer-tools",
-      "discovery": {
-        "admittedAt": "2026-10-18",
-        "analytics": {
-          "30": {
-            "count": 17,
-            "endDate": "2026-10-18",
-            "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
-            "startDate": "2026-09-18"
-          },
-          "365": {
-            "count": 17,
-            "endDate": "2026-10-18",
-            "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
-            "startDate": "2025-10-18"
-          },
-          "90": {
-            "count": 17,
-            "endDate": "2026-10-18",
-            "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
-            "startDate": "2026-07-20"
-          }
-        },
-        "firstObservedAt": "2026-10-18",
-        "lastVerifiedAt": null,
-        "recentlyDiscovered": true,
-        "status": "official",
-        "trend": null
-      },
-      "displayName": "PortKiller",
-      "docs": "https://github.com/productdevbook/port-killer#readme",
-      "homepage": "https://github.com/productdevbook/port-killer",
-      "id": "brew:cask:portkiller",
-      "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Aportkiller",
-      "lastUpdatedAt": "2026-10-17T13:09:36Z",
-      "manager": "homebrew",
-      "repository": "https://github.com/productdevbook/port-killer",
-      "researchedAt": "2026-10-18T10:30:40Z",
-      "sources": [
-        {
-          "kind": "primary",
-          "title": "PortKiller repository and product guide",
-          "url": "https://github.com/productdevbook/port-killer"
-        },
-        {
-          "kind": "primary",
-          "title": "PortKiller release history",
-          "url": "https://github.com/productdevbook/port-killer/releases"
-        }
-      ],
-      "upstreamSummary": "Monitor listening ports and kill their processes",
-      "version": "3.4.0"
     },
     "brew:cask:seb-graf/tap/stablebar": {
       "agentSummary": "StableBar is a native, settings-driven macOS menu-bar replacement with draggable widgets, themes, popups, and workspace integrations for several popular tiling window managers.",
@@ -4420,102 +4246,6 @@
       "upstreamSummary": "CLI for interacting with Chainloop",
       "version": "1.134.0"
     },
-    "brew:diskwatch": {
-      "agentSummary": "Presents read-only disk capacity, I/O, latency, health, volume, and hot-file signals in one terminal dashboard, with explicit limits for unavailable measurements.",
-      "assessment": {
-        "alternatives": [
-          "iostat plus df and smartctl",
-          "btop",
-          "Platform storage utilities"
-        ],
-        "audiences": [
-          "Developers investigating a suddenly busy workstation",
-          "Operators diagnosing one macOS or Linux host"
-        ],
-        "caveats": [
-          "Hot-file watchers report changed paths rather than bytes or responsible processes",
-          "Some latency and queue metrics are estimates or unavailable by platform",
-          "It diagnoses but does not clean, repair, benchmark, or back up disks"
-        ],
-        "complements": [
-          "smartctl",
-          "iostat and platform-specific tracing",
-          "Backup and capacity-management systems"
-        ],
-        "prerequisites": [
-          "A supported macOS or Linux host",
-          "smartmontools when full SMART attribute tables are needed"
-        ],
-        "useCases": [
-          "Correlate disk throughput, latency, capacity, and health",
-          "See recently changing paths before choosing a deeper tracing tool",
-          "Check a host interactively over SSH"
-        ]
-      },
-      "category": "system",
-      "discovery": {
-        "admittedAt": "2026-10-17",
-        "analytics": {
-          "30": {
-            "count": 216,
-            "endDate": "2026-10-18",
-            "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
-            "startDate": "2026-09-18"
-          },
-          "365": {
-            "count": 734,
-            "endDate": "2026-10-18",
-            "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
-            "startDate": "2025-10-18"
-          },
-          "90": {
-            "count": 555,
-            "endDate": "2026-10-18",
-            "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
-            "startDate": "2026-07-20"
-          }
-        },
-        "firstObservedAt": "2026-10-17",
-        "lastVerifiedAt": null,
-        "recentlyDiscovered": false,
-        "status": "official",
-        "trend": {
-          "endDate": "2026-10-18",
-          "growthPercent": 27.4,
-          "installs30d": 216,
-          "previousMonthlyRate": 169.5,
-          "score": 1.283071,
-          "sources": [
-            "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
-            "https://formulae.brew.sh/api/analytics/install-on-request/90d.json"
-          ],
-          "startDate": "2026-07-20"
-        }
-      },
-      "displayName": "diskwatch",
-      "docs": "https://github.com/matthart1983/diskwatch#readme",
-      "homepage": "https://www.netwatchlabs.com/labs/diskwatch",
-      "id": "brew:diskwatch",
-      "installURL": "pkgmgrmgr://install?package=brew%3Adiskwatch",
-      "lastUpdatedAt": "2026-10-18T00:15:15Z",
-      "manager": "homebrew",
-      "repository": "https://github.com/matthart1983/diskwatch",
-      "researchedAt": "2026-10-18T10:30:40Z",
-      "sources": [
-        {
-          "kind": "primary",
-          "title": "DiskWatch repository and measurement guide",
-          "url": "https://github.com/matthart1983/diskwatch"
-        },
-        {
-          "kind": "primary",
-          "title": "DiskWatch release history",
-          "url": "https://github.com/matthart1983/diskwatch/releases"
-        }
-      ],
-      "upstreamSummary": "Cross-platform disk diagnostics TUI",
-      "version": "0.6.1"
-    },
     "brew:engram": {
       "agentSummary": "Engram gives coding agents persistent local memory through SQLite and FTS5, exposing recall and storage through MCP, HTTP, CLI, TUI, and editor integrations.",
       "assessment": {
@@ -5284,6 +5014,172 @@
       "upstreamSummary": "Top-like tool for your Kubernetes clusters",
       "version": "0.7.6"
     },
+    "brew:ku": {
+      "agentSummary": "ku is a read-only-first Kubernetes terminal interface for browsing resources, following logs, editing objects deliberately, and opening shells with keyboard-driven navigation.",
+      "assessment": {
+        "alternatives": [
+          "k9s for a mature terminal Kubernetes interface",
+          "Headlamp or Lens for a graphical cluster view"
+        ],
+        "audiences": [
+          "Kubernetes operators who prefer terminal workflows",
+          "Developers needing quick cluster inspection"
+        ],
+        "caveats": [
+          "Edit mode can make consequential cluster changes",
+          "Terminal interaction is less approachable for occasional operators",
+          "The project is young and pre-1.0"
+        ],
+        "complements": [
+          "kubectl for scripted and declarative operations",
+          "Version-controlled manifests for reviewed changes"
+        ],
+        "prerequisites": [
+          "A working kubeconfig and cluster credentials",
+          "Familiarity with Kubernetes resource semantics"
+        ],
+        "useCases": [
+          "Browse namespaced and cluster resources",
+          "Follow pod logs and inspect object details",
+          "Enter explicit edit mode for mutations"
+        ]
+      },
+      "category": "cloud-infrastructure",
+      "discovery": {
+        "admittedAt": "2026-11-29",
+        "analytics": {
+          "30": {
+            "count": 8,
+            "endDate": "2026-11-29",
+            "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+            "startDate": "2026-10-30"
+          },
+          "365": {
+            "count": 8,
+            "endDate": "2026-11-29",
+            "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
+            "startDate": "2025-11-29"
+          },
+          "90": {
+            "count": 8,
+            "endDate": "2026-11-29",
+            "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
+            "startDate": "2026-08-31"
+          }
+        },
+        "firstObservedAt": "2026-11-29",
+        "lastVerifiedAt": null,
+        "recentlyDiscovered": true,
+        "status": "official",
+        "trend": null
+      },
+      "displayName": "ku",
+      "docs": "https://github.com/bjarneo/ku/blob/main/docs/configuration.md",
+      "homepage": "https://github.com/bjarneo/ku",
+      "id": "brew:ku",
+      "installURL": "pkgmgrmgr://install?package=brew%3Aku",
+      "lastUpdatedAt": "2026-11-28T20:09:47Z",
+      "manager": "homebrew",
+      "repository": "https://github.com/bjarneo/ku",
+      "researchedAt": "2026-11-29T04:25:03Z",
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "ku upstream repository",
+          "url": "https://github.com/bjarneo/ku"
+        },
+        {
+          "kind": "independent",
+          "title": "ku installation and first-run review",
+          "url": "https://hysenlabs.com/projects/bjarneo-ku"
+        }
+      ],
+      "upstreamSummary": "Keyboard-driven Kubernetes terminal interface",
+      "version": "0.14.0"
+    },
+    "brew:macpow": {
+      "agentSummary": "macpow exposes Apple Silicon power, temperature, frequency, utilization, and process-energy signals in a terminal tree while distinguishing measured values from estimates.",
+      "assessment": {
+        "alternatives": [
+          "powermetrics for Apple's command-line power telemetry",
+          "GUI system monitors for a less detailed overview"
+        ],
+        "audiences": [
+          "Apple Silicon developers investigating energy use",
+          "Mac owners comparing workload power behavior"
+        ],
+        "caveats": [
+          "Some values are estimates or upper bounds rather than direct measurements",
+          "Sensor availability and freshness vary by Mac model",
+          "The project remains pre-1.0"
+        ],
+        "complements": [
+          "Activity Monitor for conventional process inspection",
+          "Repeatable workload scripts for before-and-after comparisons"
+        ],
+        "prerequisites": [
+          "An Apple Silicon Mac running macOS 12 or later",
+          "Comfort interpreting low-level hardware telemetry"
+        ],
+        "useCases": [
+          "Watch component power and thermal signals in real time",
+          "Attribute energy use to processes",
+          "Compare measured readings with modeled estimates"
+        ]
+      },
+      "category": "system",
+      "discovery": {
+        "admittedAt": "2026-11-28",
+        "analytics": {
+          "30": {
+            "count": 23,
+            "endDate": "2026-11-29",
+            "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+            "startDate": "2026-10-30"
+          },
+          "365": {
+            "count": 23,
+            "endDate": "2026-11-29",
+            "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
+            "startDate": "2025-11-29"
+          },
+          "90": {
+            "count": 23,
+            "endDate": "2026-11-29",
+            "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
+            "startDate": "2026-08-31"
+          }
+        },
+        "firstObservedAt": "2026-11-28",
+        "lastVerifiedAt": null,
+        "recentlyDiscovered": true,
+        "status": "official",
+        "trend": null
+      },
+      "displayName": "macpow",
+      "docs": "https://github.com/k06a/macpow#readme",
+      "homepage": "https://github.com/k06a/macpow",
+      "id": "brew:macpow",
+      "installURL": "pkgmgrmgr://install?package=brew%3Amacpow",
+      "lastUpdatedAt": "2026-11-28T22:23:59Z",
+      "manager": "homebrew",
+      "repository": "https://github.com/k06a/macpow",
+      "researchedAt": "2026-11-29T04:25:03Z",
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "macpow upstream repository and telemetry guide",
+          "url": "https://github.com/k06a/macpow"
+        },
+        {
+          "kind": "primary",
+          "title": "macpow v0.1.0 release",
+          "url": "https://github.com/k06a/macpow/releases/tag/v0.1.0"
+        }
+      ],
+      "upstreamSummary": "Real-time power consumption monitor for Apple Silicon Macs",
+      "version": "0.1.20"
+    },
     "brew:meow": {
       "agentSummary": "Rust proxy kernel implementing Clash Meta-style routing, multiple tunneling protocols, transparent proxying, DNS features, persistent operational logs, a REST API, and dashboard.",
       "assessment": {
@@ -5581,99 +5477,6 @@
       ],
       "upstreamSummary": "AI-powered code review tool with deterministic pipelines and an LLM agent",
       "version": "1.14.1"
-    },
-    "brew:portop": {
-      "agentSummary": "Shows TCP and UDP listeners in a keyboard-driven terminal interface, linking ports to processes and offering focused inspection before an operator decides what to stop.",
-      "assessment": {
-        "alternatives": [
-          "lsof",
-          "ss",
-          "netstat"
-        ],
-        "audiences": [
-          "Developers diagnosing local port conflicts",
-          "Operators who prefer keyboard-driven terminal tools"
-        ],
-        "caveats": [
-          "It is a young pre-1.0 project with a changing interface",
-          "Process visibility can be limited by operating-system permissions"
-        ],
-        "complements": [
-          "lsof and ss for scriptable follow-up",
-          "Application logs and service managers"
-        ],
-        "prerequisites": [
-          "A supported macOS or Linux terminal",
-          "Sufficient operating-system permission to inspect process ownership"
-        ],
-        "useCases": [
-          "Identify which process owns a listening TCP or UDP port",
-          "Watch local socket activity without assembling several shell commands"
-        ]
-      },
-      "category": "networking",
-      "discovery": {
-        "admittedAt": "2026-10-17",
-        "analytics": {
-          "30": {
-            "count": 162,
-            "endDate": "2026-10-18",
-            "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
-            "startDate": "2026-09-18"
-          },
-          "365": {
-            "count": 162,
-            "endDate": "2026-10-18",
-            "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
-            "startDate": "2025-10-18"
-          },
-          "90": {
-            "count": 162,
-            "endDate": "2026-10-18",
-            "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
-            "startDate": "2026-07-20"
-          }
-        },
-        "firstObservedAt": "2026-10-17",
-        "lastVerifiedAt": null,
-        "recentlyDiscovered": false,
-        "status": "official",
-        "trend": {
-          "endDate": "2026-10-18",
-          "growthPercent": null,
-          "installs30d": 162,
-          "previousMonthlyRate": 0.0,
-          "score": 20.906466,
-          "sources": [
-            "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
-            "https://formulae.brew.sh/api/analytics/install-on-request/90d.json"
-          ],
-          "startDate": "2026-07-20"
-        }
-      },
-      "displayName": "portop",
-      "docs": "https://github.com/padovanl/portop#readme",
-      "homepage": "https://github.com/padovanl/portop",
-      "id": "brew:portop",
-      "installURL": "pkgmgrmgr://install?package=brew%3Aportop",
-      "lastUpdatedAt": "2026-10-18T02:56:37Z",
-      "manager": "homebrew",
-      "repository": "https://github.com/padovanl/portop",
-      "researchedAt": "2026-10-18T10:30:40Z",
-      "sources": [
-        {
-          "kind": "primary",
-          "title": "portop repository and usage guide",
-          "url": "https://github.com/padovanl/portop"
-        },
-        {
-          "kind": "primary",
-          "title": "portop upstream releases",
-          "url": "https://github.com/padovanl/portop/releases"
-        }
-      ],
-      "upstreamSummary": "Terminal UI showing which processes are using TCP and UDP ports",
-      "version": "0.3.0"
     },
     "brew:pyrefly": {
       "agentSummary": "Pyrefly combines a fast Python type checker with language-server features, incremental migration tools, configuration presets, and production use across large Meta and open-source codebases.",
@@ -6232,7 +6035,7 @@
   },
   "schemaVersion": 1,
   "source": {
-    "generatedAt": "2026-11-28T07:48:16Z",
+    "generatedAt": "2026-11-29T04:23:29Z",
     "url": "https://www.automicvault.com/db.json"
   }
 }
