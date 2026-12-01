@@ -1,0 +1,3198 @@
+{
+  "content": [
+    {
+      "batchID": "20261104T122837Z-b13a6a5f",
+      "id": "for-you:science:20261129T042503Z-f220bb45",
+      "packages": [
+        {
+          "agentSummary": "Miller Rabin algorithm for primality test",
+          "category": "science",
+          "displayName": "miller-rabin",
+          "homepage": "https://github.com/indutny/miller-rabin",
+          "id": "npm:miller-rabin",
+          "installURL": "pkgmgrmgr://install?package=npm%3Amiller-rabin",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Math.js is an extensive math library for JavaScript and Node.js. It features a flexible expression parser with support for symbolic computation, comes with a large set of built-in functions and constants, and offers an integrated solution to work with dif",
+          "category": "science",
+          "displayName": "mathjs",
+          "homepage": "https://mathjs.org",
+          "id": "npm:mathjs",
+          "installURL": "pkgmgrmgr://install?package=npm%3Amathjs",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Simple and Performant Language detection library (pure JS and zero dependencies)",
+          "category": "science",
+          "displayName": "tinyld",
+          "homepage": null,
+          "id": "npm:tinyld",
+          "installURL": "pkgmgrmgr://install?package=npm%3Atinyld",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "convert wkt to geojson",
+          "category": "science",
+          "displayName": "wellknown",
+          "homepage": "https://github.com/mapbox/wellknown#readme",
+          "id": "npm:wellknown",
+          "installURL": "pkgmgrmgr://install?package=npm%3Awellknown",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Porter Stemmer algorithm",
+          "category": "science",
+          "displayName": "stemmer",
+          "homepage": "https://words.github.io/stemmer/",
+          "id": "npm:stemmer",
+          "installURL": "pkgmgrmgr://install?package=npm%3Astemmer",
+          "manager": "npm"
+        }
+      ],
+      "publishedAt": "2026-11-04T12:28:37Z",
+      "title": "For You in Science",
+      "type": "personalizedRecommendations"
+    },
+    {
+      "artwork": {
+        "alt": "Three coding workstations send colored request paths through a glass gateway toward several abstract model constellations, with shared rule cards below.",
+        "attribution": "Generated with OpenAI image_gen for Package Manager Manager.",
+        "boxColors": {
+          "backgroundEnd": "#123F55",
+          "backgroundStart": "#061B2D",
+          "foreground": "#FFF1D6"
+        },
+        "license": "AI-generated artwork; no third-party source artwork used.",
+        "path": "feed/assets/opencodex-routing-crossroads.png"
+      },
+      "batchID": "20261101T062437Z-83e3cd9e",
+      "body": "## A gateway arrives between tool and model\n\nCoding agents usually begin with a simple pairing: one client, one vendor, one account. That simplicity erodes when a developer wants a local model for private work, a hosted model for difficult tasks, or the same provider behind several clients. OpenCodex inserts a local gateway at that boundary. Its documentation says it accepts the OpenAI Responses and Chat Completions APIs plus Anthropic Messages, then translates requests into the protocol a configured provider expects. Codex, Claude Code, Claude Desktop, and other supported tools can keep their familiar interfaces while the gateway manages providers and models.\n\nThe project is genuinely new rather than merely new to Homebrew. Its first upstream release, v0.1.0 in June 2026, called itself the initial release and documented the first proxy, adapters, configuration injection, model router, and dashboard. That history matters because the package is moving quickly: a wide support matrix today is evidence of ambition, not a substitute for long operational experience.\n\n## What the local hop actually changes\n\nThe documented personal workflow is short: install the CLI, run `ocx start`, and open the dashboard on the local port. `ocx service` moves the gateway into the background. From there, a user adds providers, chooses models, and lets OpenCodex maintain supported client configurations. The useful abstraction is not merely “another model picker.” It is a translation and routing layer that can keep multiple clients pointed at one locally managed endpoint.\n\nThat layer also becomes a trust boundary. Provider keys, prompts, tool calls, logs, and account state may pass through it. A local process is not automatically a harmless process. Before using it with production repositories, confirm where credentials are stored, which interface the service binds to, what the dashboard exposes, and whether logs retain sensitive request content. API compatibility deserves equally practical testing. Streaming, cancellation, reasoning traces, images, and tool calls can differ across clients and providers; the project itself qualifies support according to what each combination can carry.\n\nA disciplined trial can stay small:\n\n- Use a disposable repository and one provider account.\n- Route one supported client through the gateway and test plain chat, tool calls, cancellation, and a failed request.\n- Inspect the generated client configuration and the gateway logs.\n- Rotate the credential, restart the service, and verify what state persists.\n- Add a second model only after the first route behaves predictably.\n\nThese checks establish actual behavior without treating catalog installation activity as evidence of reliability or unique users.\n\n## Magpie chooses routes; rulesync carries intent\n\nMagpie tackles overlapping routing work through a broader cross-platform application. Its upstream guide describes desktop, terminal, web, TUI, Docker, and Termux surfaces. A user can select models for supported agents, configure provider accounts or subscription logins, and build fallback groups. When a quota is exhausted, Magpie can move to another account or route; with no fallback configured, the error reaches the agent. Optional local masking can replace keys, passwords, and email addresses before a request leaves the machine, but the documentation is explicit that masking is off by default.\n\nThat makes Magpie attractive for people who want a visible control plane and account failover. It also makes model identity less static. An automatic fallback can keep work moving while changing the model that completes it, which may affect style, tool behavior, cost, or reproducibility. Teams should record routing choices alongside important evaluations instead of assuming the client name identifies the model.\n\nRulesync works at a different layer. It does not proxy requests or manage provider credentials. It starts from unified rule files and generates configuration for multiple AI development tools. The outputs are ordinary files that teams can commit and review. Pairing rulesync with a gateway can therefore separate **what the agent should know** from **which model receives the request**. That separation is clean only if generated files are reviewed: different clients interpret instructions, scopes, and precedence differently, so identical source text does not guarantee identical behavior.\n\n## Choose the smallest boundary that solves the problem\n\nFor one client and one provider, direct configuration remains the easiest system to understand. OpenCodex becomes compelling when API translation and managed client configuration remove repeated work. Magpie fits users who value a graphical cross-platform control surface, multiple accounts, and explicit fallback routes. Rulesync helps when the recurring pain is duplicated repository guidance rather than model access.\n\nWhichever boundary is chosen, keep the failure path visible. Know how to stop the local service, revoke its credentials, bypass it, and reproduce a task against the provider directly. A gateway can make model choice flexible, but the durable engineering gain comes from making that choice observable, reviewable, and reversible.",
+      "deck": "OpenCodex, Magpie, and rulesync separate three concerns that are easy to blur: API translation, provider routing, and portable agent instructions.",
+      "id": "editorial:2026-11-01:who-chooses-the-model",
+      "package": {
+        "agentSummary": "OpenCodex is a local translation gateway that lets Codex, Claude Code, and other coding tools use multiple model providers through managed configurations.",
+        "assessment": {
+          "alternatives": [
+            "Magpie for a cross-platform app with account fallback and privacy masking",
+            "Direct provider configuration for a simpler single-client workflow"
+          ],
+          "audiences": [
+            "Developers using several coding-agent clients or model providers",
+            "Teams evaluating local control over model routing"
+          ],
+          "caveats": [
+            "A gateway becomes a local trust point for credentials and prompts",
+            "Translated APIs cannot guarantee identical capabilities across every client, model, and provider",
+            "The project is young and its supported-tool matrix can change quickly"
+          ],
+          "complements": [
+            "Provider-side usage and quota monitoring",
+            "Repository-specific agent instructions",
+            "A secret-management workflow"
+          ],
+          "prerequisites": [
+            "A supported coding-agent client",
+            "Provider credentials or a compatible local model endpoint",
+            "Node.js for the documented CLI installation"
+          ],
+          "useCases": [
+            "Route supported coding tools to different model providers",
+            "Translate among Responses, Chat Completions, and Anthropic Messages APIs",
+            "Manage providers, models, and accounts through a local dashboard"
+          ]
+        },
+        "category": "ai",
+        "discovery": {
+          "admittedAt": "2026-11-01",
+          "analytics": {
+            "30": {
+              "count": 16,
+              "endDate": "2026-11-01",
+              "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+              "startDate": "2026-10-02"
+            },
+            "365": {
+              "count": 16,
+              "endDate": "2026-11-01",
+              "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
+              "startDate": "2025-11-01"
+            },
+            "90": {
+              "count": 16,
+              "endDate": "2026-11-01",
+              "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
+              "startDate": "2026-08-03"
+            }
+          },
+          "firstObservedAt": "2026-11-01",
+          "lastVerifiedAt": null,
+          "recentlyDiscovered": true,
+          "status": "official",
+          "trend": null
+        },
+        "displayName": "OpenCodex",
+        "docs": "https://opencodex.me/getting-started/installation",
+        "homepage": "https://opencodex.me/",
+        "id": "brew:cask:opencodex",
+        "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Aopencodex",
+        "lastUpdatedAt": "2026-11-01T04:14:17Z",
+        "manager": "homebrew",
+        "repository": "https://github.com/lidge-jun/opencodex",
+        "researchedAt": "2026-11-01T06:24:37Z",
+        "sources": [
+          {
+            "kind": "primary",
+            "title": "OpenCodex upstream repository",
+            "url": "https://github.com/lidge-jun/opencodex"
+          },
+          {
+            "kind": "primary",
+            "title": "OpenCodex documentation",
+            "url": "https://opencodex.me/"
+          },
+          {
+            "kind": "primary",
+            "title": "OpenCodex v0.1.0 initial release",
+            "url": "https://github.com/lidge-jun/opencodex/releases/tag/v0.1.0"
+          }
+        ],
+        "upstreamSummary": "Proxy that connects AI coding agents to other LLM providers",
+        "version": "2.95.0"
+      },
+      "primaryPackageID": "brew:cask:opencodex",
+      "publishedAt": "2026-11-01T06:24:37Z",
+      "relatedPackages": [
+        {
+          "agentSummary": "OpenCodex is a local translation gateway that lets Codex, Claude Code, and other coding tools use multiple model providers through managed configurations.",
+          "assessment": {
+            "alternatives": [
+              "Magpie for a cross-platform app with account fallback and privacy masking",
+              "Direct provider configuration for a simpler single-client workflow"
+            ],
+            "audiences": [
+              "Developers using several coding-agent clients or model providers",
+              "Teams evaluating local control over model routing"
+            ],
+            "caveats": [
+              "A gateway becomes a local trust point for credentials and prompts",
+              "Translated APIs cannot guarantee identical capabilities across every client, model, and provider",
+              "The project is young and its supported-tool matrix can change quickly"
+            ],
+            "complements": [
+              "Provider-side usage and quota monitoring",
+              "Repository-specific agent instructions",
+              "A secret-management workflow"
+            ],
+            "prerequisites": [
+              "A supported coding-agent client",
+              "Provider credentials or a compatible local model endpoint",
+              "Node.js for the documented CLI installation"
+            ],
+            "useCases": [
+              "Route supported coding tools to different model providers",
+              "Translate among Responses, Chat Completions, and Anthropic Messages APIs",
+              "Manage providers, models, and accounts through a local dashboard"
+            ]
+          },
+          "category": "ai",
+          "discovery": {
+            "admittedAt": "2026-11-01",
+            "analytics": {
+              "30": {
+                "count": 16,
+                "endDate": "2026-11-01",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+                "startDate": "2026-10-02"
+              },
+              "365": {
+                "count": 16,
+                "endDate": "2026-11-01",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
+                "startDate": "2025-11-01"
+              },
+              "90": {
+                "count": 16,
+                "endDate": "2026-11-01",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
+                "startDate": "2026-08-03"
+              }
+            },
+            "firstObservedAt": "2026-11-01",
+            "lastVerifiedAt": null,
+            "recentlyDiscovered": true,
+            "status": "official",
+            "trend": null
+          },
+          "displayName": "OpenCodex",
+          "docs": "https://opencodex.me/getting-started/installation",
+          "homepage": "https://opencodex.me/",
+          "id": "brew:cask:opencodex",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Aopencodex",
+          "lastUpdatedAt": "2026-11-01T04:14:17Z",
+          "manager": "homebrew",
+          "repository": "https://github.com/lidge-jun/opencodex",
+          "researchedAt": "2026-11-01T06:24:37Z",
+          "sources": [
+            {
+              "kind": "primary",
+              "title": "OpenCodex upstream repository",
+              "url": "https://github.com/lidge-jun/opencodex"
+            },
+            {
+              "kind": "primary",
+              "title": "OpenCodex documentation",
+              "url": "https://opencodex.me/"
+            },
+            {
+              "kind": "primary",
+              "title": "OpenCodex v0.1.0 initial release",
+              "url": "https://github.com/lidge-jun/opencodex/releases/tag/v0.1.0"
+            }
+          ],
+          "upstreamSummary": "Proxy that connects AI coding agents to other LLM providers",
+          "version": "2.95.0"
+        },
+        {
+          "agentSummary": "Magpie combines a local model gateway with desktop, terminal, and web controls, routing several coding agents across providers, accounts, subscriptions, and fallback groups.",
+          "assessment": {
+            "alternatives": [
+              "OpenCodex for a gateway centered on API translation and managed client configs",
+              "Direct per-agent provider configuration"
+            ],
+            "audiences": [
+              "Developers who use multiple coding agents and providers",
+              "Users who prefer a graphical control surface for routing"
+            ],
+            "caveats": [
+              "Privacy masking is off by default and must be enabled deliberately",
+              "Automatic fallback can change the model serving a task",
+              "Centralized routing expands the impact of a compromised local configuration"
+            ],
+            "complements": [
+              "Provider quota monitoring",
+              "Rulesync for portable agent instructions",
+              "Local-model runtimes"
+            ],
+            "prerequisites": [
+              "At least one supported coding agent",
+              "Provider credentials, a subscription login, or a local model",
+              "A supported desktop, terminal, Docker, or Termux environment"
+            ],
+            "useCases": [
+              "Choose a model for each supported agent",
+              "Fail over between configured accounts or routing groups",
+              "Mask selected prompt secrets locally before requests leave the machine"
+            ]
+          },
+          "category": "ai",
+          "discovery": {
+            "admittedAt": "2026-10-26",
+            "analytics": {
+              "30": {
+                "count": 301,
+                "endDate": "2026-11-01",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+                "startDate": "2026-10-02"
+              },
+              "365": {
+                "count": 301,
+                "endDate": "2026-11-01",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
+                "startDate": "2025-11-01"
+              },
+              "90": {
+                "count": 301,
+                "endDate": "2026-11-01",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
+                "startDate": "2026-08-03"
+              }
+            },
+            "firstObservedAt": "2026-10-26",
+            "lastVerifiedAt": null,
+            "recentlyDiscovered": true,
+            "status": "official",
+            "trend": {
+              "endDate": "2026-11-01",
+              "growthPercent": null,
+              "installs30d": 301,
+              "previousMonthlyRate": 0.0,
+              "score": 28.317109,
+              "sources": [
+                "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+                "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
+              ],
+              "startDate": "2026-08-03"
+            }
+          },
+          "displayName": "magpie",
+          "docs": "https://usemagpie.ai/docs/integrate",
+          "homepage": "https://usemagpie.ai/",
+          "id": "brew:cask:magpie",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Amagpie",
+          "lastUpdatedAt": "2026-11-01T04:00:00Z",
+          "manager": "homebrew",
+          "repository": "https://github.com/yetone/magpie-releases",
+          "researchedAt": "2026-11-01T06:24:37Z",
+          "sources": [
+            {
+              "kind": "primary",
+              "title": "Magpie upstream repository",
+              "url": "https://github.com/yetone/magpie"
+            },
+            {
+              "kind": "primary",
+              "title": "Magpie documentation",
+              "url": "https://usemagpie.ai/docs"
+            },
+            {
+              "kind": "primary",
+              "title": "Magpie reference",
+              "url": "https://github.com/yetone/magpie/blob/main/docs/reference.md"
+            }
+          ],
+          "upstreamSummary": "Model gateway for AI coding agents",
+          "version": "0.1.2500"
+        },
+        {
+          "agentSummary": "Rulesync generates tool-specific agent instruction files from one auditable source, helping teams carry shared conventions across assistants without hand-maintaining duplicate configurations.",
+          "assessment": {
+            "alternatives": [
+              "Maintaining each agent's instruction file directly",
+              "A small project-specific generation script"
+            ],
+            "audiences": [
+              "Teams standardizing instructions across coding agents",
+              "Developers who switch among several assistant tools"
+            ],
+            "caveats": [
+              "Generated formats inherit differences in each target tool's instruction model",
+              "Teams must review generated files instead of assuming semantic equivalence",
+              "It manages rules, not provider credentials or model routing"
+            ],
+            "complements": [
+              "OpenCodex or Magpie for model routing",
+              "Git for auditing instruction changes",
+              "Repository-specific security policy"
+            ],
+            "prerequisites": [
+              "A repository using one or more supported AI development tools",
+              "A review process for generated instruction changes"
+            ],
+            "useCases": [
+              "Author shared agent rules once",
+              "Generate tool-specific configuration files",
+              "Commit and review generated instructions"
+            ]
+          },
+          "category": "ai",
+          "discovery": {
+            "admittedAt": "2026-10-17",
+            "analytics": {
+              "30": {
+                "count": 415,
+                "endDate": "2026-11-01",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+                "startDate": "2026-10-02"
+              },
+              "365": {
+                "count": 5040,
+                "endDate": "2026-11-01",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
+                "startDate": "2025-11-01"
+              },
+              "90": {
+                "count": 1559,
+                "endDate": "2026-11-01",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
+                "startDate": "2026-08-03"
+              }
+            },
+            "firstObservedAt": "2026-10-17",
+            "lastVerifiedAt": null,
+            "recentlyDiscovered": false,
+            "status": "official",
+            "trend": null
+          },
+          "displayName": "rulesync",
+          "docs": "https://rulesync.dyoshikawa.com/",
+          "homepage": "https://github.com/dyoshikawa/rulesync",
+          "id": "brew:rulesync",
+          "installURL": "pkgmgrmgr://install?package=brew%3Arulesync",
+          "lastUpdatedAt": "2026-10-31T21:26:29Z",
+          "manager": "homebrew",
+          "repository": "https://github.com/dyoshikawa/rulesync",
+          "researchedAt": "2026-11-01T06:24:37Z",
+          "sources": [
+            {
+              "kind": "primary",
+              "title": "Rulesync documentation",
+              "url": "https://rulesync.dyoshikawa.com/"
+            },
+            {
+              "kind": "primary",
+              "title": "Rulesync upstream repository",
+              "url": "https://github.com/dyoshikawa/rulesync"
+            }
+          ],
+          "upstreamSummary": "Unified AI rules management CLI tool",
+          "version": "43.4.0"
+        }
+      ],
+      "selection": {
+        "firstStableReleaseAt": "2026-06-19T15:28:23Z",
+        "firstStableReleaseSourceURL": "https://github.com/lidge-jun/opencodex/releases/tag/v0.1.0",
+        "rationale": "newer"
+      },
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "OpenCodex upstream repository",
+          "url": "https://github.com/lidge-jun/opencodex"
+        },
+        {
+          "kind": "primary",
+          "title": "OpenCodex documentation",
+          "url": "https://opencodex.me/"
+        },
+        {
+          "kind": "primary",
+          "title": "OpenCodex v0.1.0 initial release",
+          "url": "https://github.com/lidge-jun/opencodex/releases/tag/v0.1.0"
+        },
+        {
+          "kind": "primary",
+          "title": "Magpie upstream repository",
+          "url": "https://github.com/yetone/magpie"
+        },
+        {
+          "kind": "primary",
+          "title": "Magpie documentation",
+          "url": "https://usemagpie.ai/docs"
+        },
+        {
+          "kind": "primary",
+          "title": "Rulesync documentation",
+          "url": "https://rulesync.dyoshikawa.com/"
+        },
+        {
+          "kind": "primary",
+          "title": "Rulesync upstream repository",
+          "url": "https://github.com/dyoshikawa/rulesync"
+        }
+      ],
+      "title": "Who should choose the model?",
+      "type": "editorial"
+    },
+    {
+      "batchID": "20261101T062437Z-1f517f38",
+      "id": "recently-updated:language-runtime:20261129T042503Z-f220bb45",
+      "packages": [
+        {
+          "agentSummary": "Rye is a homoiconic programming language focused on fluid expressions",
+          "category": "language-runtime",
+          "displayName": "ryelang",
+          "homepage": "https://ryelang.org/",
+          "id": "brew:ryelang",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aryelang",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Open-source, cross-platform JavaScript runtime environment",
+          "category": "language-runtime",
+          "displayName": "node@24",
+          "homepage": "https://nodejs.org/",
+          "id": "brew:node@24",
+          "installURL": "pkgmgrmgr://install?package=brew%3Anode%4024",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Standalone Luau script runtime",
+          "category": "language-runtime",
+          "displayName": "lune",
+          "homepage": "https://lune-org.github.io/docs",
+          "id": "brew:lune",
+          "installURL": "pkgmgrmgr://install?package=brew%3Alune",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Java-based scripting language",
+          "category": "language-runtime",
+          "displayName": "groovy",
+          "homepage": "https://www.groovy-lang.org/",
+          "id": "brew:groovy",
+          "installURL": "pkgmgrmgr://install?package=brew%3Agroovy",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "SDK for Groovy: a Java-based scripting language",
+          "category": "language-runtime",
+          "displayName": "groovysdk",
+          "homepage": "https://www.groovy-lang.org/",
+          "id": "brew:groovysdk",
+          "installURL": "pkgmgrmgr://install?package=brew%3Agroovysdk",
+          "manager": "homebrew"
+        }
+      ],
+      "publishedAt": "2026-11-01T06:24:37Z",
+      "title": "Recently Updated in Language Runtime",
+      "type": "recentlyUpdated"
+    },
+    {
+      "batchID": "20261101T062437Z-1f517f38",
+      "id": "for-you:other:20261129T042503Z-f220bb45",
+      "packages": [
+        {
+          "agentSummary": "opencontrol is available through npm for installation and management in Package Manager Manager.",
+          "category": "other",
+          "displayName": "opencontrol",
+          "homepage": null,
+          "id": "npm:opencontrol",
+          "installURL": "pkgmgrmgr://install?package=npm%3Aopencontrol",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "conjure-lite is available through npm for installation and management in Package Manager Manager.",
+          "category": "other",
+          "displayName": "conjure-lite",
+          "homepage": null,
+          "id": "npm:conjure-lite",
+          "installURL": "pkgmgrmgr://install?package=npm%3Aconjure-lite",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "dooboolab welcome console message.",
+          "category": "other",
+          "displayName": "dooboolab-welcome",
+          "homepage": null,
+          "id": "npm:dooboolab-welcome",
+          "installURL": "pkgmgrmgr://install?package=npm%3Adooboolab-welcome",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "bluefairy is available through npm for installation and management in Package Manager Manager.",
+          "category": "other",
+          "displayName": "bluefairy",
+          "homepage": null,
+          "id": "npm:bluefairy",
+          "installURL": "pkgmgrmgr://install?package=npm%3Abluefairy",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Software for laser cutting, blade cutting and pen drawing",
+          "category": "other",
+          "displayName": "Bambu Suite",
+          "homepage": "https://bambulab.com/en/download/suite",
+          "id": "brew:cask:bambusuite",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Abambusuite",
+          "manager": "homebrew"
+        }
+      ],
+      "publishedAt": "2026-11-01T06:24:37Z",
+      "title": "For You in Other",
+      "type": "personalizedRecommendations"
+    },
+    {
+      "batchID": "20261101T062437Z-1f517f38",
+      "id": "recently-updated:developer-tools:20261129T042503Z-f220bb45",
+      "packages": [
+        {
+          "agentSummary": "Tool and a library for bi-directional translation between SPIR-V and LLVM IR",
+          "category": "developer-tools",
+          "displayName": "spirv-llvm-translator",
+          "homepage": "https://github.com/KhronosGroup/SPIRV-LLVM-Translator",
+          "id": "brew:spirv-llvm-translator",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aspirv-llvm-translator",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Persistent architectural memory and structural cognition for AI coding agents",
+          "category": "developer-tools",
+          "displayName": "openlore",
+          "homepage": "https://github.com/clay-good/OpenLore",
+          "id": "brew:openlore",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aopenlore",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Language server for just",
+          "category": "developer-tools",
+          "displayName": "just-lsp",
+          "homepage": "https://github.com/terror/just-lsp",
+          "id": "brew:just-lsp",
+          "installURL": "pkgmgrmgr://install?package=brew%3Ajust-lsp",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Fast, disk space efficient package manager",
+          "category": "developer-tools",
+          "displayName": "pnpm",
+          "homepage": "https://pnpm.io/",
+          "id": "brew:pnpm",
+          "installURL": "pkgmgrmgr://install?package=brew%3Apnpm",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Manage applications and infrastructure on Massdriver Cloud",
+          "category": "developer-tools",
+          "displayName": "massdriver",
+          "homepage": "https://www.massdriver.cloud/",
+          "id": "brew:massdriver",
+          "installURL": "pkgmgrmgr://install?package=brew%3Amassdriver",
+          "manager": "homebrew"
+        }
+      ],
+      "publishedAt": "2026-11-01T06:24:37Z",
+      "title": "Recently Updated in Developer Tools",
+      "type": "recentlyUpdated"
+    },
+    {
+      "artwork": {
+        "alt": "A developer supervises luminous terminal streams passing through model-routing orbs and a transparent security gate.",
+        "attribution": "Generated by OpenAI for Package Manager Manager",
+        "boxColors": {
+          "backgroundEnd": "#2A2147",
+          "backgroundStart": "#101A35",
+          "foreground": "#F7F4FF"
+        },
+        "license": "CC BY 4.0",
+        "path": "feed/assets/agent-control-plane-2026-10-28.png"
+      },
+      "batchID": "20261028T110433Z-527be958",
+      "body": "## The terminal is becoming an operations surface\n\nThe first wave of coding-agent tools concentrated on the conversation: type a request, watch a model reason, and review a patch. The practical bottleneck now appears one layer lower. Developers run several agents beside test watchers, build servers, and ordinary shells; some jobs live on a workstation, others on a remote machine. The difficult question is no longer merely which model writes code. It is how a person can see what is running, direct attention to the session that needs judgment, and keep authority understandable.\n\nKero treats that problem as a terminal workspace. Each command runs in a project session backed by the `kerod` daemon, so closing the window does not discard the pane or its scrollback. The sidebar reports whether sessions are working, waiting, idle, failed, or finished. That sounds like a small interface choice, but it changes the supervision loop: the developer can scan state instead of repeatedly polling every terminal. The same model extends to remote hosts reached over SSH or Tailscale, where sessions continue while the laptop sleeps.\n\n## Three separate control loops\n\nKero is strongest when understood as one part of a local control plane, not as an all-purpose agent platform. Three responsibilities deserve separate tools:\n\n- **Session control:** Kero groups persistent terminals by project, exposes agent-aware status, and provides a CLI that can create panes, type commands, wait, and read screens.\n- **Model control:** Magpie runs a local gateway that speaks several common model APIs. Agents can share providers, accounts, local models, and routing groups without every client maintaining a different set of endpoints.\n- **Action control:** Kontext receives supported pre-action events, evaluates local policy, and records the decision and outcome. Observe mode shows what would be denied before a team enables enforcement.\n\nThe separation is useful because each layer fails differently. A terminal session may exit. A provider may exhaust quota before producing a response. A policy decision may be unavailable or may arrive on an event surface that cannot block. Combining those states behind one green indicator would obscure rather than simplify operations. These tools instead expose distinct boundaries that a human can inspect.\n\n## What actual use looks like\n\nImagine a developer maintaining three repositories while a larger build runs on a Linux host. Kero can keep one coding agent and one test watcher in separate panes for each project, with the remote build represented in the same sidebar. The developer jumps to a waiting session, reviews its request, and leaves completed sessions intact for later inspection. Remote access still carries the authority of the connected account, so host access and SSH hygiene remain fundamental.\n\nMagpie can sit underneath those agents when the workflow spans providers. A routing group may choose among configured models or accounts, and its local endpoint translates requests for supported APIs. This is helpful for heterogeneous tooling, but it is not magic redundancy: a single configured account has nothing to fail over to, and local subscription discovery should be disabled if reading supported sign-in stores is unacceptable.\n\nKontext adds a different kind of checkpoint. Teams can begin in observe mode, collect evidence about which commands or resources policies would affect, and only then enable denial on supported synchronous hooks. Its documentation is explicit about the boundary: receiving an event does not mean every action can be stopped, and an unavailable decision may leave the agent's own permission system in charge. That makes agent-native permissions a complement, not a feature to switch off.\n\n## Why Kero is the newer center of gravity\n\nKero's upstream repository appeared in July 2026, and its v2.0.0 release in October documented a cross-platform rewrite for macOS, Windows, and Linux. It is therefore early software, yet its design captures a durable shift: agent work is becoming a collection of processes to supervise rather than a single chat to watch. The project also builds on Ghostty's terminal library and acknowledges prior agent-oriented multiplexers, placing it in a lineage of terminal tools rather than pretending the category began with AI.\n\nThe attractive workflow is deliberately composable. Use Kero to know **where attention is needed**. Use a gateway such as Magpie when multiple providers genuinely need one local routing surface. Add policy tooling such as Kontext when the environment requires attributable decisions before consequential actions. None removes the need to review diffs, protect credentials, scope operating-system accounts, or understand the remote machines involved. Together, however, they make those responsibilities visible at the points where a developer can still act.",
+      "deck": "Kero, Magpie, and Kontext separate three jobs that become inseparable at scale: supervising sessions, routing models, and constraining what agents may do.",
+      "id": "editorial:2026-10-28:a-local-control-plane-for-coding-agents",
+      "package": {
+        "agentSummary": "Kero keeps coding-agent terminals alive by project, surfaces sessions needing attention, and extends the same supervised workspace to remote hosts through SSH or Tailscale.",
+        "assessment": {
+          "alternatives": [
+            "A conventional terminal multiplexer when agent-aware status and native project grouping are unnecessary",
+            "Herdr for another agent-focused terminal multiplexer approach"
+          ],
+          "audiences": [
+            "Developers supervising several coding agents or long-running terminal jobs",
+            "Teams that keep build or test workloads on remote development hosts"
+          ],
+          "caveats": [
+            "Remote control carries the authority of the connected operating-system account",
+            "Updating a remote daemon restarts its sessions and ends programs running inside them"
+          ],
+          "complements": [
+            "Magpie for routing different coding agents through shared model providers",
+            "Kontext for observing or enforcing policy around supported agent actions"
+          ],
+          "prerequisites": [
+            "A supported macOS, Windows, or Linux system",
+            "SSH or Tailscale connectivity for remote-host workflows"
+          ],
+          "useCases": [
+            "Group persistent agent sessions by repository and jump to work needing attention",
+            "Control remote terminal sessions while retaining scrollback and project context"
+          ]
+        },
+        "category": "developer-tools",
+        "discovery": {
+          "admittedAt": "2026-10-17",
+          "analytics": {
+            "30": {
+              "count": 136,
+              "endDate": "2026-10-28",
+              "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+              "startDate": "2026-09-28"
+            },
+            "365": {
+              "count": 138,
+              "endDate": "2026-10-28",
+              "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
+              "startDate": "2025-10-28"
+            },
+            "90": {
+              "count": 136,
+              "endDate": "2026-10-28",
+              "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
+              "startDate": "2026-07-30"
+            }
+          },
+          "firstObservedAt": "2026-10-17",
+          "lastVerifiedAt": null,
+          "recentlyDiscovered": false,
+          "status": "official",
+          "trend": {
+            "endDate": "2026-10-28",
+            "growthPercent": null,
+            "installs30d": 136,
+            "previousMonthlyRate": 0.0,
+            "score": 19.029977,
+            "sources": [
+              "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+              "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
+            ],
+            "startDate": "2026-07-30"
+          }
+        },
+        "displayName": "Kero",
+        "docs": "https://kero.sh/docs",
+        "homepage": "https://kero.sh/",
+        "id": "brew:cask:kero",
+        "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Akero",
+        "lastUpdatedAt": "2026-10-27T11:42:04Z",
+        "manager": "homebrew",
+        "repository": "https://github.com/egoist/kero",
+        "researchedAt": "2026-10-28T11:04:33Z",
+        "sources": [
+          {
+            "kind": "primary",
+            "title": "Kero repository and usage guide",
+            "url": "https://github.com/egoist/kero"
+          },
+          {
+            "kind": "primary",
+            "title": "Kero remote hosts documentation",
+            "url": "https://github.com/egoist/kero/blob/main/docs/remote.md"
+          }
+        ],
+        "upstreamSummary": "Terminal app optimised for agents",
+        "version": "2.1.24"
+      },
+      "primaryPackageID": "brew:cask:kero",
+      "publishedAt": "2026-10-28T11:04:33Z",
+      "relatedPackages": [
+        {
+          "agentSummary": "Kero keeps coding-agent terminals alive by project, surfaces sessions needing attention, and extends the same supervised workspace to remote hosts through SSH or Tailscale.",
+          "assessment": {
+            "alternatives": [
+              "A conventional terminal multiplexer when agent-aware status and native project grouping are unnecessary",
+              "Herdr for another agent-focused terminal multiplexer approach"
+            ],
+            "audiences": [
+              "Developers supervising several coding agents or long-running terminal jobs",
+              "Teams that keep build or test workloads on remote development hosts"
+            ],
+            "caveats": [
+              "Remote control carries the authority of the connected operating-system account",
+              "Updating a remote daemon restarts its sessions and ends programs running inside them"
+            ],
+            "complements": [
+              "Magpie for routing different coding agents through shared model providers",
+              "Kontext for observing or enforcing policy around supported agent actions"
+            ],
+            "prerequisites": [
+              "A supported macOS, Windows, or Linux system",
+              "SSH or Tailscale connectivity for remote-host workflows"
+            ],
+            "useCases": [
+              "Group persistent agent sessions by repository and jump to work needing attention",
+              "Control remote terminal sessions while retaining scrollback and project context"
+            ]
+          },
+          "category": "developer-tools",
+          "discovery": {
+            "admittedAt": "2026-10-17",
+            "analytics": {
+              "30": {
+                "count": 136,
+                "endDate": "2026-10-28",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+                "startDate": "2026-09-28"
+              },
+              "365": {
+                "count": 138,
+                "endDate": "2026-10-28",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
+                "startDate": "2025-10-28"
+              },
+              "90": {
+                "count": 136,
+                "endDate": "2026-10-28",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
+                "startDate": "2026-07-30"
+              }
+            },
+            "firstObservedAt": "2026-10-17",
+            "lastVerifiedAt": null,
+            "recentlyDiscovered": false,
+            "status": "official",
+            "trend": {
+              "endDate": "2026-10-28",
+              "growthPercent": null,
+              "installs30d": 136,
+              "previousMonthlyRate": 0.0,
+              "score": 19.029977,
+              "sources": [
+                "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+                "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
+              ],
+              "startDate": "2026-07-30"
+            }
+          },
+          "displayName": "Kero",
+          "docs": "https://kero.sh/docs",
+          "homepage": "https://kero.sh/",
+          "id": "brew:cask:kero",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Akero",
+          "lastUpdatedAt": "2026-10-27T11:42:04Z",
+          "manager": "homebrew",
+          "repository": "https://github.com/egoist/kero",
+          "researchedAt": "2026-10-28T11:04:33Z",
+          "sources": [
+            {
+              "kind": "primary",
+              "title": "Kero repository and usage guide",
+              "url": "https://github.com/egoist/kero"
+            },
+            {
+              "kind": "primary",
+              "title": "Kero remote hosts documentation",
+              "url": "https://github.com/egoist/kero/blob/main/docs/remote.md"
+            }
+          ],
+          "upstreamSummary": "Terminal app optimised for agents",
+          "version": "2.1.24"
+        },
+        {
+          "agentSummary": "Magpie presents models, accounts, subscriptions, and local runtimes through one local gateway, translating several agent APIs and failing over between configured providers.",
+          "assessment": {
+            "alternatives": [
+              "Direct per-agent provider configuration for simpler single-agent setups",
+              "A dedicated hosted model gateway when local account and routing control are not required"
+            ],
+            "audiences": [
+              "Developers using multiple coding agents, model providers, or subscription accounts",
+              "Operators wanting a local compatibility layer across several model APIs"
+            ],
+            "caveats": [
+              "Provider failover only works when multiple eligible accounts or routing members are configured",
+              "Subscription discovery reads supported agents' local sign-in material unless disabled"
+            ],
+            "complements": [
+              "Kero for supervising the terminal sessions that consume the gateway",
+              "Kontext for policy decisions and action evidence around supported agents"
+            ],
+            "prerequisites": [
+              "Provider API keys, local models, or supported subscription sign-ins",
+              "Careful review before allowing account discovery from local credential stores"
+            ],
+            "useCases": [
+              "Point different agents at one local endpoint and choose models centrally",
+              "Build ordered or quota-aware routing groups across accounts and providers"
+            ]
+          },
+          "category": "ai",
+          "discovery": {
+            "admittedAt": "2026-10-26",
+            "analytics": {
+              "30": {
+                "count": 126,
+                "endDate": "2026-10-28",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+                "startDate": "2026-09-28"
+              },
+              "365": {
+                "count": 126,
+                "endDate": "2026-10-28",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
+                "startDate": "2025-10-28"
+              },
+              "90": {
+                "count": 126,
+                "endDate": "2026-10-28",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
+                "startDate": "2026-07-30"
+              }
+            },
+            "firstObservedAt": "2026-10-26",
+            "lastVerifiedAt": null,
+            "recentlyDiscovered": true,
+            "status": "official",
+            "trend": {
+              "endDate": "2026-10-28",
+              "growthPercent": null,
+              "installs30d": 126,
+              "previousMonthlyRate": 0.0,
+              "score": 18.240955,
+              "sources": [
+                "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+                "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
+              ],
+              "startDate": "2026-07-30"
+            }
+          },
+          "displayName": "magpie",
+          "docs": "https://usemagpie.ai/docs/integrate",
+          "homepage": "https://usemagpie.ai/",
+          "id": "brew:cask:magpie",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Amagpie",
+          "lastUpdatedAt": "2026-10-28T07:08:52Z",
+          "manager": "homebrew",
+          "repository": "https://github.com/yetone/magpie-releases",
+          "researchedAt": "2026-10-28T11:04:33Z",
+          "sources": [
+            {
+              "kind": "primary",
+              "title": "Magpie repository and quick start",
+              "url": "https://github.com/yetone/magpie"
+            },
+            {
+              "kind": "primary",
+              "title": "Magpie gateway routing and fallback",
+              "url": "https://github.com/yetone/magpie/blob/main/docs/subsystems/gateway-routing.md"
+            }
+          ],
+          "upstreamSummary": "Model gateway for AI coding agents",
+          "version": "0.1.1800"
+        },
+        {
+          "agentSummary": "Kontext inserts local policy decisions before supported agent actions, records attributable evidence, and lets teams observe prospective denials before enabling enforcement.",
+          "assessment": {
+            "alternatives": [
+              "Native permission controls supplied by each coding agent",
+              "Post-execution audit logging when preventive policy is not required"
+            ],
+            "audiences": [
+              "Security teams introducing coding agents into sensitive development environments",
+              "Developers who need inspectable local policy and action records"
+            ],
+            "caveats": [
+              "Only supported synchronous event surfaces can block actions before execution",
+              "Policy errors or unavailable decisions may allow the agent's own permissions to govern"
+            ],
+            "complements": [
+              "Kero for visible session supervision",
+              "Magpie for local model and provider routing"
+            ],
+            "prerequisites": [
+              "A supported agent and hook surface",
+              "A deliberate observe-mode period before production enforcement"
+            ],
+            "useCases": [
+              "Observe which supported agent actions a proposed policy would deny",
+              "Enforce deterministic boundaries on synchronous hooks that can stop an action"
+            ]
+          },
+          "category": "security",
+          "discovery": {
+            "admittedAt": "2026-10-17",
+            "analytics": {
+              "30": {
+                "count": 30,
+                "endDate": "2026-10-28",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+                "startDate": "2026-09-28"
+              },
+              "365": {
+                "count": 30,
+                "endDate": "2026-10-28",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
+                "startDate": "2025-10-28"
+              },
+              "90": {
+                "count": 30,
+                "endDate": "2026-10-28",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
+                "startDate": "2026-07-30"
+              }
+            },
+            "firstObservedAt": "2026-10-17",
+            "lastVerifiedAt": null,
+            "recentlyDiscovered": false,
+            "status": "official",
+            "trend": {
+              "endDate": "2026-10-28",
+              "growthPercent": null,
+              "installs30d": 30,
+              "previousMonthlyRate": 0.0,
+              "score": 6.867974,
+              "sources": [
+                "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+                "https://formulae.brew.sh/api/analytics/install-on-request/90d.json"
+              ],
+              "startDate": "2026-07-30"
+            }
+          },
+          "displayName": "kontext",
+          "docs": "https://docs.kontext.security/",
+          "homepage": "https://kontext.security",
+          "id": "brew:kontext",
+          "installURL": "pkgmgrmgr://install?package=brew%3Akontext",
+          "lastUpdatedAt": "2026-10-27T14:49:22Z",
+          "manager": "homebrew",
+          "repository": "https://github.com/kontext-security/kontext",
+          "researchedAt": "2026-10-28T11:04:33Z",
+          "sources": [
+            {
+              "kind": "primary",
+              "title": "Kontext runtime security documentation",
+              "url": "https://github.com/kontext-security/kontext"
+            },
+            {
+              "kind": "primary",
+              "title": "Kontext v0.1.0 release",
+              "url": "https://github.com/kontext-security/kontext/releases/tag/v0.1.0"
+            }
+          ],
+          "upstreamSummary": "Identity, credentials, and governance for AI agents",
+          "version": "1.15.0"
+        }
+      ],
+      "selection": {
+        "firstStableReleaseAt": "2026-10-20T08:23:00Z",
+        "firstStableReleaseSourceURL": "https://github.com/egoist/kero/releases/tag/v2.0.0",
+        "rationale": "newer"
+      },
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "Kero repository and usage guide",
+          "url": "https://github.com/egoist/kero"
+        },
+        {
+          "kind": "primary",
+          "title": "Kero v2.0.0 release",
+          "url": "https://github.com/egoist/kero/releases/tag/v2.0.0"
+        },
+        {
+          "kind": "primary",
+          "title": "Kero remote hosts documentation",
+          "url": "https://github.com/egoist/kero/blob/main/docs/remote.md"
+        },
+        {
+          "kind": "primary",
+          "title": "Magpie repository and quick start",
+          "url": "https://github.com/yetone/magpie"
+        },
+        {
+          "kind": "primary",
+          "title": "Magpie gateway routing and fallback",
+          "url": "https://github.com/yetone/magpie/blob/main/docs/subsystems/gateway-routing.md"
+        },
+        {
+          "kind": "primary",
+          "title": "Kontext runtime security documentation",
+          "url": "https://github.com/kontext-security/kontext"
+        }
+      ],
+      "title": "A Local Control Plane for Coding Agents",
+      "type": "editorial"
+    },
+    {
+      "batchID": "20261028T110433Z-f79c05ad",
+      "id": "for-you:toys:20261129T042503Z-f220bb45",
+      "packages": [
+        {
+          "agentSummary": "Returns from a pool of 15m human-readable IDs",
+          "category": "toys",
+          "displayName": "human-id",
+          "homepage": "https://github.com/RienNeVaPlus/human-id#readme",
+          "id": "npm:human-id",
+          "installURL": "pkgmgrmgr://install?package=npm%3Ahuman-id",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Creates ASCII Art from text. A full implementation of the FIGfont spec.",
+          "category": "toys",
+          "displayName": "figlet",
+          "homepage": "https://github.com/patorjk/figlet.js#readme",
+          "id": "npm:figlet",
+          "installURL": "pkgmgrmgr://install?package=npm%3Afiglet",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Tell Yeoman what to say",
+          "category": "toys",
+          "displayName": "yosay",
+          "homepage": "https://github.com/yeoman/yosay#readme",
+          "id": "npm:yosay",
+          "installURL": "pkgmgrmgr://install?package=npm%3Ayosay",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Generates lorem ipsum placeholder text for Node.js, Deno, browsers, and React Native. Developed with Bun.",
+          "category": "toys",
+          "displayName": "lorem-ipsum",
+          "homepage": null,
+          "id": "npm:lorem-ipsum",
+          "installURL": "pkgmgrmgr://install?package=npm%3Alorem-ipsum",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "The Yeoman character in your CLI. Like wat.",
+          "category": "toys",
+          "displayName": "yeoman-character",
+          "homepage": "https://github.com/yeoman/yeoman-character#readme",
+          "id": "npm:yeoman-character",
+          "installURL": "pkgmgrmgr://install?package=npm%3Ayeoman-character",
+          "manager": "npm"
+        }
+      ],
+      "publishedAt": "2026-10-28T11:04:33Z",
+      "title": "For You in Toys",
+      "type": "personalizedRecommendations"
+    },
+    {
+      "artwork": {
+        "alt": "An operator oversees three glowing agent workspaces connected by branching task paths in a dark terminal control room.",
+        "attribution": "Generated with OpenAI image_gen for Package Manager Manager.",
+        "boxColors": {
+          "backgroundEnd": "#164252",
+          "backgroundStart": "#071B2A",
+          "foreground": "#FFF1D6"
+        },
+        "license": "AI-generated artwork; no third-party source artwork used.",
+        "path": "feed/assets/agent-terminal-workspaces.png"
+      },
+      "batchID": "20261025T102927Z-fa7c6db9",
+      "body": "## The terminal is becoming a control surface\n\nCoding agents changed the shape of terminal work. A single prompt can run for minutes, stop for a decision, launch tests, or finish while the developer is reading another diff. Multiplying that by several projects turns a row of indistinguishable tabs into an attention problem. Kero’s answer is to treat each command as a durable **session** with an observable state, not merely as a process attached to a window. Its documentation describes working, waiting, idle, error, and exited states, plus a shortcut that jumps to the pane requiring attention. That is a modest idea with practical consequences: the interface is organized around what needs a human next.\n\nKero appeared publicly in 2026, and its v2.0.0 release is the first stable release in the upstream release history. The project is still young, so this is not a claim of mature adoption. It is evidence of a new tool entering a quickly changing category. The useful question is not whether it replaces every terminal, but whether its session model matches how someone actually supervises agents.\n\n## Persistence moves outside the window\n\nKero runs sessions in a small daemon named `kerod`. Closing the graphical application leaves those sessions running; reopening it restores panes and scrollback. The same architecture supports remote hosts over SSH or Tailscale, allowing an agent to continue on a workstation or cloud machine while the laptop sleeps. The Kero CLI can also create sessions, split panes, type input, wait, and read screens. In other words, an agent can operate neighboring sessions as part of a larger task.\n\nThat design is useful when work is long-lived, but it changes the trust boundary. A persistent daemon retains active processes after the window disappears, and remote hosts add credentials, network reachability, and another machine’s security posture. Notifications indicate that work finished or became blocked; they do not prove that the result is correct. A sensible trial should begin with disposable repositories and explicit resource limits.\n\nAn actual evaluation can be concrete:\n\n- Start two agent sessions and one test watcher in a temporary project.\n- Close and reopen Kero, then verify process state and scrollback.\n- Trigger a question or failure and check whether the attention state is accurate.\n- Repeat on a remote host, then confirm which credentials and ports were required.\n\nThese checks measure the documented workflow without treating installation counts as evidence of individual users or reliability.\n\n## Three products, three different boundaries\n\nKaku is closer to a polished general-purpose Mac terminal. It builds on WezTerm, supplies fonts, themes, shell integration, and familiar Mac shortcuts, while retaining Lua customization. It can run coding agents, but its primary promise is a pleasant terminal with useful defaults. Choose that boundary when the terminal itself is the product and agent supervision can remain in ordinary tabs or panes.\n\nGhostex takes the opposite direction. Its upstream documentation describes chat views, readable diffs, queued prompts, worktrees, embedded browser panes, session search, and mobile access. It can hand a session between different agents and lets agents create and steer other sessions through a command. That makes it closer to an integrated agent workspace than a terminal with status indicators. The tradeoff is a larger surface area: more application features, more state, and more remote-access decisions to understand.\n\nKero sits between them. It keeps a terminal-first mental model but adds persistence, status, project grouping, and agent-drivable session control. The comparison is editorial rather than an official compatibility claim: these projects do not need to integrate with one another, and their rapid release cycles make feature matrices perishable.\n\n## Decide by the handoff you need\n\nThe central choice is where the human-agent handoff should live. Kaku leaves it mostly inside the command-line program. Kero elevates session state and attention routing while preserving terminal interaction. Ghostex moves the handoff into chat, review, previews, and cross-device access.\n\nBefore adopting any of them, document the failure path. What happens when an agent requests approval, a daemon restarts, a remote connection drops, or a session consumes excessive resources? Confirm how to terminate work independently of the interface. Review whether transcripts, commands, and remote credentials persist, and decide which repositories are appropriate for experimental tooling.\n\nAgent-oriented terminals are valuable precisely because ordinary terminals reveal too little about parallel asynchronous work. Their dashboards can reduce attention switching, but they can also make many autonomous processes feel safer than they are. The strongest workflow pairs visibility with mundane controls: isolated branches or worktrees, bounded permissions, reviewable diffs, tests, and a reliable way to stop everything.",
+      "deck": "Kero, Kaku, and Ghostex draw different boundaries around persistent sessions, attention, review, and remote supervision for coding agents.",
+      "id": "editorial:2026-10-25:agent-terminals-become-control-surfaces",
+      "package": {
+        "agentSummary": "Kero keeps coding-agent sessions alive in a daemon, surfaces which panes need attention, and can coordinate local or remote work from one terminal sidebar.",
+        "assessment": {
+          "alternatives": [
+            "Kaku for a polished general Mac terminal",
+            "Ghostex for a fuller chat-and-review workspace"
+          ],
+          "audiences": [
+            "Developers supervising several coding agents",
+            "Teams using remote development hosts"
+          ],
+          "caveats": [
+            "A young project whose workflows may change",
+            "Remote operation adds host and network security responsibilities"
+          ],
+          "complements": [
+            "SSH or Tailscale for remote hosts",
+            "Ghostty themes and configuration"
+          ],
+          "prerequisites": [
+            "A supported macOS, Windows, or Linux system",
+            "An installed coding-agent CLI for agent workflows"
+          ],
+          "useCases": [
+            "Keep long-running agent sessions alive",
+            "Jump to blocked or completed panes",
+            "Drive sessions through a CLI"
+          ]
+        },
+        "category": "developer-tools",
+        "discovery": {
+          "admittedAt": "2026-10-17",
+          "analytics": {
+            "30": {
+              "count": 56,
+              "endDate": "2026-10-25",
+              "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+              "startDate": "2026-09-25"
+            },
+            "365": {
+              "count": 58,
+              "endDate": "2026-10-25",
+              "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
+              "startDate": "2025-10-25"
+            },
+            "90": {
+              "count": 56,
+              "endDate": "2026-10-25",
+              "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
+              "startDate": "2026-07-27"
+            }
+          },
+          "firstObservedAt": "2026-10-17",
+          "lastVerifiedAt": null,
+          "recentlyDiscovered": false,
+          "status": "official",
+          "trend": {
+            "endDate": "2026-10-25",
+            "growthPercent": null,
+            "installs30d": 56,
+            "previousMonthlyRate": 0.0,
+            "score": 11.00707,
+            "sources": [
+              "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+              "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
+            ],
+            "startDate": "2026-07-27"
+          }
+        },
+        "displayName": "Kero",
+        "docs": "https://kero.sh/docs",
+        "homepage": "https://kero.sh/",
+        "id": "brew:cask:kero",
+        "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Akero",
+        "lastUpdatedAt": "2026-10-25T07:12:48Z",
+        "manager": "homebrew",
+        "repository": "https://github.com/egoist/kero",
+        "researchedAt": "2026-10-25T10:29:27Z",
+        "sources": [
+          {
+            "kind": "primary",
+            "title": "Kero upstream repository",
+            "url": "https://github.com/egoist/kero"
+          },
+          {
+            "kind": "primary",
+            "title": "Kero introduction",
+            "url": "https://github.com/egoist/kero/blob/main/docs/index.md"
+          },
+          {
+            "kind": "primary",
+            "title": "Kero v2.0.0 release",
+            "url": "https://github.com/egoist/kero/releases/tag/v2.0.0"
+          }
+        ],
+        "upstreamSummary": "Terminal app optimised for agents",
+        "version": "2.1.18"
+      },
+      "primaryPackageID": "brew:cask:kero",
+      "publishedAt": "2026-10-25T10:29:27Z",
+      "relatedPackages": [
+        {
+          "agentSummary": "Kero keeps coding-agent sessions alive in a daemon, surfaces which panes need attention, and can coordinate local or remote work from one terminal sidebar.",
+          "assessment": {
+            "alternatives": [
+              "Kaku for a polished general Mac terminal",
+              "Ghostex for a fuller chat-and-review workspace"
+            ],
+            "audiences": [
+              "Developers supervising several coding agents",
+              "Teams using remote development hosts"
+            ],
+            "caveats": [
+              "A young project whose workflows may change",
+              "Remote operation adds host and network security responsibilities"
+            ],
+            "complements": [
+              "SSH or Tailscale for remote hosts",
+              "Ghostty themes and configuration"
+            ],
+            "prerequisites": [
+              "A supported macOS, Windows, or Linux system",
+              "An installed coding-agent CLI for agent workflows"
+            ],
+            "useCases": [
+              "Keep long-running agent sessions alive",
+              "Jump to blocked or completed panes",
+              "Drive sessions through a CLI"
+            ]
+          },
+          "category": "developer-tools",
+          "discovery": {
+            "admittedAt": "2026-10-17",
+            "analytics": {
+              "30": {
+                "count": 56,
+                "endDate": "2026-10-25",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+                "startDate": "2026-09-25"
+              },
+              "365": {
+                "count": 58,
+                "endDate": "2026-10-25",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
+                "startDate": "2025-10-25"
+              },
+              "90": {
+                "count": 56,
+                "endDate": "2026-10-25",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
+                "startDate": "2026-07-27"
+              }
+            },
+            "firstObservedAt": "2026-10-17",
+            "lastVerifiedAt": null,
+            "recentlyDiscovered": false,
+            "status": "official",
+            "trend": {
+              "endDate": "2026-10-25",
+              "growthPercent": null,
+              "installs30d": 56,
+              "previousMonthlyRate": 0.0,
+              "score": 11.00707,
+              "sources": [
+                "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+                "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
+              ],
+              "startDate": "2026-07-27"
+            }
+          },
+          "displayName": "Kero",
+          "docs": "https://kero.sh/docs",
+          "homepage": "https://kero.sh/",
+          "id": "brew:cask:kero",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Akero",
+          "lastUpdatedAt": "2026-10-25T07:12:48Z",
+          "manager": "homebrew",
+          "repository": "https://github.com/egoist/kero",
+          "researchedAt": "2026-10-25T10:29:27Z",
+          "sources": [
+            {
+              "kind": "primary",
+              "title": "Kero upstream repository",
+              "url": "https://github.com/egoist/kero"
+            },
+            {
+              "kind": "primary",
+              "title": "Kero introduction",
+              "url": "https://github.com/egoist/kero/blob/main/docs/index.md"
+            },
+            {
+              "kind": "primary",
+              "title": "Kero v2.0.0 release",
+              "url": "https://github.com/egoist/kero/releases/tag/v2.0.0"
+            }
+          ],
+          "upstreamSummary": "Terminal app optimised for agents",
+          "version": "2.1.18"
+        },
+        {
+          "agentSummary": "Kaku packages a WezTerm-based Mac terminal with curated themes, fonts, shell integration, shortcuts, and AI-oriented conveniences while retaining Lua customization for deeper tuning.",
+          "assessment": {
+            "alternatives": [
+              "WezTerm directly",
+              "Kero for persistent agent-session supervision"
+            ],
+            "audiences": [
+              "Mac developers wanting a polished terminal",
+              "WezTerm users who prefer curated defaults"
+            ],
+            "caveats": [
+              "Mac-only focus",
+              "Curated defaults may overlap with an existing terminal configuration"
+            ],
+            "complements": [
+              "WezTerm configuration concepts",
+              "Command-line coding agents"
+            ],
+            "prerequisites": [
+              "A supported macOS system"
+            ],
+            "useCases": [
+              "Run shells and coding agents",
+              "Use preconfigured themes and shortcuts",
+              "Extend behavior with Lua"
+            ]
+          },
+          "category": "developer-tools",
+          "discovery": {
+            "admittedAt": "2026-10-17",
+            "analytics": {
+              "30": {
+                "count": 482,
+                "endDate": "2026-10-25",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+                "startDate": "2026-09-25"
+              },
+              "365": {
+                "count": 811,
+                "endDate": "2026-10-25",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
+                "startDate": "2025-10-25"
+              },
+              "90": {
+                "count": 513,
+                "endDate": "2026-10-25",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
+                "startDate": "2026-07-27"
+              }
+            },
+            "firstObservedAt": "2026-10-17",
+            "lastVerifiedAt": null,
+            "recentlyDiscovered": false,
+            "status": "official",
+            "trend": {
+              "endDate": "2026-10-25",
+              "growthPercent": 3009.7,
+              "installs30d": 482,
+              "previousMonthlyRate": 15.5,
+              "score": 26.249943,
+              "sources": [
+                "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+                "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
+              ],
+              "startDate": "2026-07-27"
+            }
+          },
+          "displayName": "Kaku",
+          "docs": "https://github.com/tw93/Kaku/blob/main/docs/cli.md",
+          "homepage": "https://github.com/tw93/Kaku",
+          "id": "brew:cask:kaku",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Akaku",
+          "lastUpdatedAt": "2026-10-22T07:24:46Z",
+          "manager": "homebrew",
+          "repository": "https://github.com/tw93/Kaku",
+          "researchedAt": "2026-10-25T10:29:27Z",
+          "sources": [
+            {
+              "kind": "primary",
+              "title": "Kaku upstream repository",
+              "url": "https://github.com/tw93/Kaku"
+            },
+            {
+              "kind": "primary",
+              "title": "Kaku documentation",
+              "url": "https://kaku.fun/docs/"
+            }
+          ],
+          "upstreamSummary": "Terminal optimised for AI coding",
+          "version": "0.26.1"
+        },
+        {
+          "agentSummary": "Ghostex combines persistent multi-agent sessions with chat, diff review, worktrees, browser previews, and mobile access, creating a broader workspace than a conventional terminal emulator.",
+          "assessment": {
+            "alternatives": [
+              "Kero for a narrower terminal-first supervisor",
+              "Kaku for a conventional customizable terminal"
+            ],
+            "audiences": [
+              "Developers coordinating many coding agents",
+              "Users who want desktop and mobile access to sessions"
+            ],
+            "caveats": [
+              "Its broad feature surface increases operational complexity",
+              "Remote and mobile access require careful trust and network configuration"
+            ],
+            "complements": [
+              "Tailscale for remote access",
+              "Git worktrees",
+              "Browser-based prototype review"
+            ],
+            "prerequisites": [
+              "A supported desktop or mobile platform",
+              "At least one coding-agent CLI"
+            ],
+            "useCases": [
+              "Review agent diffs",
+              "Queue follow-up prompts",
+              "Separate tasks with worktrees",
+              "Resume and search prior sessions"
+            ]
+          },
+          "category": "developer-tools",
+          "discovery": {
+            "admittedAt": "2026-10-17",
+            "analytics": {
+              "30": {
+                "count": 298,
+                "endDate": "2026-10-25",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+                "startDate": "2026-09-25"
+              },
+              "365": {
+                "count": 302,
+                "endDate": "2026-10-25",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
+                "startDate": "2025-10-25"
+              },
+              "90": {
+                "count": 302,
+                "endDate": "2026-10-25",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
+                "startDate": "2026-07-27"
+              }
+            },
+            "firstObservedAt": "2026-10-17",
+            "lastVerifiedAt": null,
+            "recentlyDiscovered": false,
+            "status": "official",
+            "trend": {
+              "endDate": "2026-10-25",
+              "growthPercent": null,
+              "installs30d": 298,
+              "previousMonthlyRate": 2.0,
+              "score": 26.657052,
+              "sources": [
+                "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+                "https://formulae.brew.sh/api/analytics/cask-install/90d.json"
+              ],
+              "startDate": "2026-07-27"
+            }
+          },
+          "displayName": "Ghostex",
+          "docs": "https://github.com/maddada/Ghostex#readme",
+          "homepage": "https://ghostex.dev/",
+          "id": "brew:cask:ghostex",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Aghostex",
+          "lastUpdatedAt": "2026-10-25T01:30:02Z",
+          "manager": "homebrew",
+          "repository": "https://github.com/maddada/Ghostex",
+          "researchedAt": "2026-10-25T10:29:27Z",
+          "sources": [
+            {
+              "kind": "primary",
+              "title": "Ghostex upstream repository",
+              "url": "https://github.com/maddada/Ghostex"
+            },
+            {
+              "kind": "primary",
+              "title": "Ghostex product site",
+              "url": "https://ghostex.dev"
+            },
+            {
+              "kind": "primary",
+              "title": "Ghostex releases",
+              "url": "https://github.com/maddada/Ghostex/releases"
+            }
+          ],
+          "upstreamSummary": "Workspace for running and reviewing multiple CLI coding agents",
+          "version": "10.34.0"
+        }
+      ],
+      "selection": {
+        "firstStableReleaseAt": "2026-10-20T08:23:00Z",
+        "firstStableReleaseSourceURL": "https://github.com/egoist/kero/releases/tag/v2.0.0",
+        "rationale": "newer"
+      },
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "Kero upstream repository",
+          "url": "https://github.com/egoist/kero"
+        },
+        {
+          "kind": "primary",
+          "title": "Kero introduction",
+          "url": "https://github.com/egoist/kero/blob/main/docs/index.md"
+        },
+        {
+          "kind": "primary",
+          "title": "Kero remote hosts documentation",
+          "url": "https://github.com/egoist/kero/blob/main/docs/remote.md"
+        },
+        {
+          "kind": "primary",
+          "title": "Kero v2.0.0 release",
+          "url": "https://github.com/egoist/kero/releases/tag/v2.0.0"
+        },
+        {
+          "kind": "primary",
+          "title": "Kaku upstream repository",
+          "url": "https://github.com/tw93/Kaku"
+        },
+        {
+          "kind": "primary",
+          "title": "Kaku documentation",
+          "url": "https://kaku.fun/docs/"
+        },
+        {
+          "kind": "primary",
+          "title": "Ghostex upstream repository",
+          "url": "https://github.com/maddada/Ghostex"
+        },
+        {
+          "kind": "primary",
+          "title": "Ghostex product site",
+          "url": "https://ghostex.dev"
+        }
+      ],
+      "title": "When terminals become control surfaces",
+      "type": "editorial"
+    },
+    {
+      "batchID": "20261025T102927Z-7b8f4d42",
+      "id": "recently-updated:cloud-infrastructure:20261129T042503Z-f220bb45",
+      "packages": [
+        {
+          "agentSummary": "Command-line interface for Render",
+          "category": "cloud-infrastructure",
+          "displayName": "render",
+          "homepage": "https://render.com/docs/cli",
+          "id": "brew:render",
+          "installURL": "pkgmgrmgr://install?package=brew%3Arender",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Command-line utility for Meshery, the cloud native management plane",
+          "category": "cloud-infrastructure",
+          "displayName": "mesheryctl",
+          "homepage": "https://meshery.io",
+          "id": "brew:mesheryctl",
+          "installURL": "pkgmgrmgr://install?package=brew%3Amesheryctl",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Desktop client for IT management notifications and sessions",
+          "category": "cloud-infrastructure",
+          "displayName": "OpenFrame Console",
+          "homepage": "https://openframe.ai/",
+          "id": "brew:cask:openframe-console",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Aopenframe-console",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Helm-inspired infrastructure-as-code package deployer",
+          "category": "cloud-infrastructure",
+          "displayName": "yoke",
+          "homepage": "https://yokecd.github.io/docs/",
+          "id": "brew:yoke",
+          "installURL": "pkgmgrmgr://install?package=brew%3Ayoke",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Command-line client for the Arcane Docker management platform",
+          "category": "cloud-infrastructure",
+          "displayName": "arcane-cli",
+          "homepage": "https://getarcane.app",
+          "id": "brew:arcane-cli",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aarcane-cli",
+          "manager": "homebrew"
+        }
+      ],
+      "publishedAt": "2026-10-25T10:29:27Z",
+      "title": "Recently Updated in Cloud Infrastructure",
+      "type": "recentlyUpdated"
+    },
+    {
+      "batchID": "20261025T102927Z-7b8f4d42",
+      "id": "for-you:games:20261129T042503Z-f220bb45",
+      "packages": [
+        {
+          "agentSummary": "Query for the status of any game server in Node.JS",
+          "category": "games",
+          "displayName": "gamedig",
+          "homepage": "https://github.com/gamedig/node-gamedig#readme",
+          "id": "npm:gamedig",
+          "installURL": "pkgmgrmgr://install?package=npm%3Agamedig",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "The Stockfish chess engine in Web Assembly (WASM)",
+          "category": "games",
+          "displayName": "stockfish",
+          "homepage": "https://github.com/nmrugg/stockfish.js#readme",
+          "id": "npm:stockfish",
+          "installURL": "pkgmgrmgr://install?package=npm%3Astockfish",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Rom manager for AdvanceMAME/MESS",
+          "category": "games",
+          "displayName": "advancescan",
+          "homepage": "https://www.advancemame.it/scan-readme.html",
+          "id": "brew:advancescan",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aadvancescan",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Near-future Sci-Fi roguelike and tactical squad combat game",
+          "category": "games",
+          "displayName": "allureofthestars",
+          "homepage": "https://allureofthestars.com/",
+          "id": "brew:allureofthestars",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aallureofthestars",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Dungeon exploration game",
+          "category": "games",
+          "displayName": "angband",
+          "homepage": "https://rephial.org/",
+          "id": "brew:angband",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aangband",
+          "manager": "homebrew"
+        }
+      ],
+      "publishedAt": "2026-10-25T10:29:27Z",
+      "title": "For You in Games",
+      "type": "personalizedRecommendations"
+    },
+    {
+      "artwork": {
+        "alt": "Indigo project files flow through a luminous geometric analysis prism and resolve into a network of validated cyan and coral nodes.",
+        "attribution": "Generated with OpenAI image generation for Package Manager Manager.",
+        "boxColors": {
+          "backgroundEnd": "#102B55",
+          "backgroundStart": "#081A35",
+          "foreground": "#F7FBFF"
+        },
+        "license": "OpenAI terms of use",
+        "path": "feed/assets/pyrefly-static-analysis-2026-10-22.png"
+      },
+      "batchID": "20261022T070248Z-74faafac",
+      "body": "## From alpha to stable\n\nMeta introduced Pyrefly publicly in May 2025 as a type checker and language-server project derived from its experience with Pyre. One year later, the [Pyrefly 1.0 release notes](https://github.com/facebook/pyrefly/blob/main/release_notes/release-notes-v1.0.0.md) marked the project stable on May 12, 2026. The notes say it had become the default type checker for Instagram and was adopted by projects including PyTorch and JAX. Those are upstream claims, but they establish a stronger production story than a synthetic benchmark alone.\n\nStability does not mean every Python project will receive the same diagnostics as mypy, Pyright, or ty. Pyrefly performs aggressive inference even when code has few annotations. That can reveal real inconsistencies in lightly typed code, while also flagging patterns that a more gradual checker accepts. The practical question is therefore not whether one checker wins in the abstract, but whether its model helps a particular codebase.\n\n## Migration is an experiment, not a switch\n\nPyrefly's [migration guide](https://pyrefly.org/en/docs/migrating-to-pyrefly/) recommends an incremental route: generate configuration, run it alongside an existing checker, and use a baseline or targeted suppressions to isolate new findings from inherited work. This lets a team compare diagnostic categories before changing a required CI gate. **A baseline is a migration instrument, not proof that existing errors are harmless**; assign owners and reduce it over time.\n\nAn independent evaluation from [Posit](https://opensource.posit.co/blog/2026-03-31_python-type-checkers/) compared Pyrefly, ty, Basedpyright, and Zuban across editor features, correctness, performance, and ecosystem health. Posit chose Pyrefly for Positron's data-science IDE workload, citing its inference and language-server experience, but explicitly said it was not a runaway winner. Basedpyright was more mature, while ty had a different gradual philosophy and faster measurements in Posit's setup. That is a useful pattern for adoption: test representative repositories and interactive tasks, document what matters, and preserve an exit path.\n\n## Let uv fix the environment boundary\n\nA checker can only reason about imports it resolves. If a developer's editor, a local command, and CI point at different interpreters or dependency sets, their results may disagree before the checker evaluates any interesting application logic. uv can make that boundary explicit by managing Python versions, locking dependencies, and synchronizing an environment from the lockfile. Its [project documentation](https://docs.astral.sh/uv/concepts/projects/sync/) explains that exact synchronization also removes packages absent from the lockfile, so teams should review the first sync rather than treating it as a harmless install command.\n\nFor a trial, pin the checker in the project or CI tool environment, select the same supported Python version everywhere, and run Pyrefly through the same locked context. uv is a companion here, not a requirement: an existing reproducible environment manager can serve the same purpose. The important result is that a diagnostic can be reproduced by another developer and by CI.\n\n## FastAPI makes annotations operational\n\nFastAPI is a revealing test case because type hints cross the boundary between editor assistance and runtime behavior. The framework uses annotations to parse requests, validate values, build OpenAPI schemas, and drive interactive documentation. Its [response-model guide](https://github.com/fastapi/fastapi/blob/master/docs/en/docs/tutorial/response-model.md) also shows how declared output types affect validation, documentation, and serialization.\n\nPyrefly can catch mismatched calls and inconsistent application types before execution, but it cannot prove that an HTTP client sends the expected payload, authentication rules hold, or a database transaction behaves correctly. Keep runtime and integration tests. During migration, compare generated OpenAPI output and send representative requests through the service; this catches changes at the framework boundary that static analysis is not designed to observe.\n\n## A practical rollout\n\nStart with one service or library whose owners can judge the results. Record the current checker's output, run Pyrefly beside it, and classify the differences instead of immediately suppressing them. Generate configuration with the migration tooling, review every broad exclusion, and create a baseline only for findings that cannot be addressed in the trial.\n\nNext, reproduce the environment in CI, pinning the interpreter and dependencies with uv or the team's existing lock workflow. For a FastAPI service, run both the static check and the API test suite, then compare its OpenAPI schema. Promote Pyrefly to a required check only after the team has defined ownership for new diagnostics and a schedule for shrinking the baseline. Stable software makes that evaluation reasonable; a measured rollout makes it trustworthy.",
+      "deck": "A stable checker is only the start; environments, migration strategy, and runtime API boundaries determine whether its diagnostics become useful engineering feedback.",
+      "id": "editorial:2026-10-22:pyrefly-stable-types-in-a-real-python-project",
+      "package": {
+        "agentSummary": "Pyrefly combines a fast Python type checker with language-server features, incremental migration tools, configuration presets, and production use across large Meta and open-source codebases.",
+        "assessment": {
+          "alternatives": [
+            "mypy.",
+            "Pyright or Basedpyright.",
+            "ty."
+          ],
+          "audiences": [
+            "Python teams adding static analysis to application or library code.",
+            "IDE users who want navigation and diagnostics from the same engine."
+          ],
+          "caveats": [
+            "Aggressive inference can produce different diagnostics from gradual or established checkers.",
+            "A baseline can make migration manageable but may also conceal debt if it is never reduced.",
+            "Performance and compatibility should be measured on the team's own repositories and CI environment."
+          ],
+          "complements": [
+            "uv for reproducible Python environments.",
+            "FastAPI for a framework where annotations also shape API behavior.",
+            "Runtime tests such as pytest."
+          ],
+          "prerequisites": [
+            "A Python project whose dependencies and interpreter can be resolved consistently.",
+            "Review of generated configuration, diagnostics, and suppression baselines."
+          ],
+          "useCases": [
+            "Run type checks in continuous integration.",
+            "Provide language-server navigation, hover information, and diagnostics.",
+            "Migrate incrementally from an existing checker using a baseline."
+          ]
+        },
+        "category": "developer-tools",
+        "discovery": {
+          "admittedAt": "2026-10-17",
+          "analytics": {
+            "30": {
+              "count": 1408,
+              "endDate": "2026-10-22",
+              "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+              "startDate": "2026-09-22"
+            },
+            "365": {
+              "count": 5245,
+              "endDate": "2026-10-22",
+              "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
+              "startDate": "2025-10-22"
+            },
+            "90": {
+              "count": 1588,
+              "endDate": "2026-10-22",
+              "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
+              "startDate": "2026-07-24"
+            }
+          },
+          "firstObservedAt": "2026-10-17",
+          "lastVerifiedAt": null,
+          "recentlyDiscovered": false,
+          "status": "official",
+          "trend": {
+            "endDate": "2026-10-22",
+            "growthPercent": 1464.4,
+            "installs30d": 1408,
+            "previousMonthlyRate": 90.0,
+            "score": 27.486851,
+            "sources": [
+              "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+              "https://formulae.brew.sh/api/analytics/install-on-request/90d.json"
+            ],
+            "startDate": "2026-07-24"
+          }
+        },
+        "displayName": "pyrefly",
+        "docs": "https://pyrefly.org/",
+        "homepage": "https://pyrefly.org/",
+        "id": "brew:pyrefly",
+        "installURL": "pkgmgrmgr://install?package=brew%3Apyrefly",
+        "lastUpdatedAt": "2026-10-15T18:41:02Z",
+        "manager": "homebrew",
+        "repository": "https://github.com/facebook/pyrefly",
+        "researchedAt": "2026-10-22T07:02:48Z",
+        "sources": [
+          {
+            "kind": "primary",
+            "title": "Pyrefly 1.0 stable release notes",
+            "url": "https://github.com/facebook/pyrefly/blob/main/release_notes/release-notes-v1.0.0.md"
+          },
+          {
+            "kind": "primary",
+            "title": "Pyrefly migration guide",
+            "url": "https://pyrefly.org/en/docs/migrating-to-pyrefly/"
+          },
+          {
+            "kind": "independent",
+            "title": "Posit's Python type-checker evaluation",
+            "url": "https://opensource.posit.co/blog/2026-03-31_python-type-checkers/"
+          }
+        ],
+        "upstreamSummary": "Fast type checker and IDE for Python",
+        "version": "1.4.0"
+      },
+      "primaryPackageID": "brew:pyrefly",
+      "publishedAt": "2026-10-22T07:02:48Z",
+      "relatedPackages": [
+        {
+          "agentSummary": "Pyrefly combines a fast Python type checker with language-server features, incremental migration tools, configuration presets, and production use across large Meta and open-source codebases.",
+          "assessment": {
+            "alternatives": [
+              "mypy.",
+              "Pyright or Basedpyright.",
+              "ty."
+            ],
+            "audiences": [
+              "Python teams adding static analysis to application or library code.",
+              "IDE users who want navigation and diagnostics from the same engine."
+            ],
+            "caveats": [
+              "Aggressive inference can produce different diagnostics from gradual or established checkers.",
+              "A baseline can make migration manageable but may also conceal debt if it is never reduced.",
+              "Performance and compatibility should be measured on the team's own repositories and CI environment."
+            ],
+            "complements": [
+              "uv for reproducible Python environments.",
+              "FastAPI for a framework where annotations also shape API behavior.",
+              "Runtime tests such as pytest."
+            ],
+            "prerequisites": [
+              "A Python project whose dependencies and interpreter can be resolved consistently.",
+              "Review of generated configuration, diagnostics, and suppression baselines."
+            ],
+            "useCases": [
+              "Run type checks in continuous integration.",
+              "Provide language-server navigation, hover information, and diagnostics.",
+              "Migrate incrementally from an existing checker using a baseline."
+            ]
+          },
+          "category": "developer-tools",
+          "discovery": {
+            "admittedAt": "2026-10-17",
+            "analytics": {
+              "30": {
+                "count": 1408,
+                "endDate": "2026-10-22",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+                "startDate": "2026-09-22"
+              },
+              "365": {
+                "count": 5245,
+                "endDate": "2026-10-22",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
+                "startDate": "2025-10-22"
+              },
+              "90": {
+                "count": 1588,
+                "endDate": "2026-10-22",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
+                "startDate": "2026-07-24"
+              }
+            },
+            "firstObservedAt": "2026-10-17",
+            "lastVerifiedAt": null,
+            "recentlyDiscovered": false,
+            "status": "official",
+            "trend": {
+              "endDate": "2026-10-22",
+              "growthPercent": 1464.4,
+              "installs30d": 1408,
+              "previousMonthlyRate": 90.0,
+              "score": 27.486851,
+              "sources": [
+                "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+                "https://formulae.brew.sh/api/analytics/install-on-request/90d.json"
+              ],
+              "startDate": "2026-07-24"
+            }
+          },
+          "displayName": "pyrefly",
+          "docs": "https://pyrefly.org/",
+          "homepage": "https://pyrefly.org/",
+          "id": "brew:pyrefly",
+          "installURL": "pkgmgrmgr://install?package=brew%3Apyrefly",
+          "lastUpdatedAt": "2026-10-15T18:41:02Z",
+          "manager": "homebrew",
+          "repository": "https://github.com/facebook/pyrefly",
+          "researchedAt": "2026-10-22T07:02:48Z",
+          "sources": [
+            {
+              "kind": "primary",
+              "title": "Pyrefly 1.0 stable release notes",
+              "url": "https://github.com/facebook/pyrefly/blob/main/release_notes/release-notes-v1.0.0.md"
+            },
+            {
+              "kind": "primary",
+              "title": "Pyrefly migration guide",
+              "url": "https://pyrefly.org/en/docs/migrating-to-pyrefly/"
+            },
+            {
+              "kind": "independent",
+              "title": "Posit's Python type-checker evaluation",
+              "url": "https://opensource.posit.co/blog/2026-03-31_python-type-checkers/"
+            }
+          ],
+          "upstreamSummary": "Fast type checker and IDE for Python",
+          "version": "1.4.0"
+        },
+        {
+          "agentSummary": "uv manages Python interpreters, environments, dependencies, lockfiles, workspaces, scripts, and tools through one fast CLI, with exact synchronization and a shared package cache.",
+          "assessment": {
+            "alternatives": [
+              "pip, venv, and pip-tools.",
+              "Poetry or PDM.",
+              "pyenv for interpreter selection."
+            ],
+            "audiences": [
+              "Python application and library maintainers.",
+              "Teams standardizing local and continuous-integration environments."
+            ],
+            "caveats": [
+              "Exact synchronization removes packages that are not represented by the lockfile.",
+              "Managed Python distributions may differ from system or organization-provided interpreters.",
+              "Migration should include review of dependency resolution and CI cache behavior."
+            ],
+            "complements": [
+              "Pyrefly in a pinned analysis environment.",
+              "FastAPI application projects and their test suites."
+            ],
+            "prerequisites": [
+              "A reviewed pyproject configuration and lockfile policy.",
+              "CI cache and interpreter choices that match the project's support matrix."
+            ],
+            "useCases": [
+              "Lock and synchronize project dependencies.",
+              "Install and select Python versions.",
+              "Run tools, scripts, and workspace commands."
+            ]
+          },
+          "category": "developer-tools",
+          "discovery": {
+            "admittedAt": "2026-10-17",
+            "analytics": {
+              "30": {
+                "count": 210512,
+                "endDate": "2026-10-22",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+                "startDate": "2026-09-22"
+              },
+              "365": {
+                "count": 1964266,
+                "endDate": "2026-10-22",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
+                "startDate": "2025-10-22"
+              },
+              "90": {
+                "count": 550091,
+                "endDate": "2026-10-22",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
+                "startDate": "2026-07-24"
+              }
+            },
+            "firstObservedAt": "2026-10-17",
+            "lastVerifiedAt": null,
+            "recentlyDiscovered": false,
+            "status": "official",
+            "trend": {
+              "endDate": "2026-10-22",
+              "growthPercent": 24.0,
+              "installs30d": 210512,
+              "previousMonthlyRate": 169789.5,
+              "score": 3.291987,
+              "sources": [
+                "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+                "https://formulae.brew.sh/api/analytics/install-on-request/90d.json"
+              ],
+              "startDate": "2026-07-24"
+            }
+          },
+          "displayName": "uv",
+          "docs": "https://docs.astral.sh/uv",
+          "homepage": "https://docs.astral.sh/uv/",
+          "id": "brew:uv",
+          "installURL": "pkgmgrmgr://install?package=brew%3Auv",
+          "lastUpdatedAt": "2026-10-22T04:52:41Z",
+          "manager": "homebrew",
+          "repository": "https://github.com/astral-sh/uv",
+          "researchedAt": "2026-10-22T07:02:48Z",
+          "sources": [
+            {
+              "kind": "primary",
+              "title": "uv project repository and feature overview",
+              "url": "https://github.com/astral-sh/uv"
+            },
+            {
+              "kind": "primary",
+              "title": "uv project locking and synchronization",
+              "url": "https://docs.astral.sh/uv/concepts/projects/sync/"
+            },
+            {
+              "kind": "primary",
+              "title": "uv Python version management",
+              "url": "https://docs.astral.sh/uv/concepts/python-versions/"
+            }
+          ],
+          "upstreamSummary": "Extremely fast Python package installer and resolver, written in Rust",
+          "version": "0.13.4"
+        },
+        {
+          "agentSummary": "FastAPI turns standard Python type hints into request parsing, runtime validation, OpenAPI schemas, interactive documentation, and editor assistance for typed web APIs.",
+          "assessment": {
+            "alternatives": [
+              "Django REST Framework.",
+              "Flask combined with a validation and schema library.",
+              "Litestar."
+            ],
+            "audiences": [
+              "Python teams building typed HTTP APIs.",
+              "Developers who want API schemas derived from application declarations."
+            ],
+            "caveats": [
+              "A static checker does not replace tests of network inputs, authentication, persistence, or deployment behavior.",
+              "Response annotations and explicit response models need deliberate review to avoid unintended serialization.",
+              "Blocking work inside asynchronous handlers can still harm service performance."
+            ],
+            "complements": [
+              "Pyrefly for static feedback on application code.",
+              "uv for locking and synchronizing the service environment."
+            ],
+            "prerequisites": [
+              "A supported Python environment with an ASGI server and Pydantic dependencies.",
+              "Runtime, integration, and schema tests in addition to static analysis."
+            ],
+            "useCases": [
+              "Validate and parse typed request data.",
+              "Serialize response models and generate OpenAPI documentation.",
+              "Build asynchronous or synchronous ASGI services."
+            ]
+          },
+          "category": "developer-tools",
+          "discovery": {
+            "admittedAt": "2026-10-17",
+            "analytics": {
+              "30": {
+                "count": 495,
+                "endDate": "2026-10-22",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+                "startDate": "2026-09-22"
+              },
+              "365": {
+                "count": 7038,
+                "endDate": "2026-10-22",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
+                "startDate": "2025-10-22"
+              },
+              "90": {
+                "count": 1108,
+                "endDate": "2026-10-22",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
+                "startDate": "2026-07-24"
+              }
+            },
+            "firstObservedAt": "2026-10-17",
+            "lastVerifiedAt": null,
+            "recentlyDiscovered": false,
+            "status": "official",
+            "trend": {
+              "endDate": "2026-10-22",
+              "growthPercent": 61.5,
+              "installs30d": 495,
+              "previousMonthlyRate": 306.5,
+              "score": 3.535127,
+              "sources": [
+                "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+                "https://formulae.brew.sh/api/analytics/install-on-request/90d.json"
+              ],
+              "startDate": "2026-07-24"
+            }
+          },
+          "displayName": "fastapi",
+          "docs": "https://fastapi.tiangolo.com/",
+          "homepage": "https://fastapi.tiangolo.com/",
+          "id": "brew:fastapi",
+          "installURL": "pkgmgrmgr://install?package=brew%3Afastapi",
+          "lastUpdatedAt": "2026-10-22T04:33:33Z",
+          "manager": "homebrew",
+          "repository": "https://github.com/fastapi/fastapi",
+          "researchedAt": "2026-10-22T07:02:48Z",
+          "sources": [
+            {
+              "kind": "primary",
+              "title": "FastAPI and Python type hints",
+              "url": "https://github.com/fastapi/fastapi/blob/master/docs/en/docs/python-types.md"
+            },
+            {
+              "kind": "primary",
+              "title": "FastAPI response models",
+              "url": "https://github.com/fastapi/fastapi/blob/master/docs/en/docs/tutorial/response-model.md"
+            },
+            {
+              "kind": "primary",
+              "title": "FastAPI project overview",
+              "url": "https://github.com/fastapi/fastapi/blob/master/README.md?plain=1"
+            }
+          ],
+          "upstreamSummary": "CLI for FastAPI framework",
+          "version": "0.155.0"
+        }
+      ],
+      "selection": {
+        "firstStableReleaseAt": "2026-05-12T00:00:00Z",
+        "firstStableReleaseSourceURL": "https://github.com/facebook/pyrefly/blob/main/release_notes/release-notes-v1.0.0.md",
+        "rationale": "newer"
+      },
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "Pyrefly 1.0 stable release notes",
+          "url": "https://github.com/facebook/pyrefly/blob/main/release_notes/release-notes-v1.0.0.md"
+        },
+        {
+          "kind": "primary",
+          "title": "Meta's introduction to Pyrefly",
+          "url": "https://engineering.fb.com/2025/05/15/developer-tools/introducing-pyrefly-a-new-type-checker-and-ide-experience-for-python/"
+        },
+        {
+          "kind": "primary",
+          "title": "Pyrefly migration guide",
+          "url": "https://pyrefly.org/en/docs/migrating-to-pyrefly/"
+        },
+        {
+          "kind": "independent",
+          "title": "Posit's Python type-checker evaluation",
+          "url": "https://opensource.posit.co/blog/2026-03-31_python-type-checkers/"
+        },
+        {
+          "kind": "primary",
+          "title": "uv project locking and synchronization",
+          "url": "https://docs.astral.sh/uv/concepts/projects/sync/"
+        },
+        {
+          "kind": "primary",
+          "title": "FastAPI response models",
+          "url": "https://github.com/fastapi/fastapi/blob/master/docs/en/docs/tutorial/response-model.md"
+        }
+      ],
+      "title": "Pyrefly 1.0: A Type Checker Meets the Real Project",
+      "type": "editorial"
+    },
+    {
+      "batchID": "20261022T070248Z-d7a3111f",
+      "id": "recently-updated:system:20261129T042503Z-f220bb45",
+      "packages": [
+        {
+          "agentSummary": "Flash La Fonera and Atheros chipset compatible devices",
+          "category": "system",
+          "displayName": "fon-flash-cli",
+          "homepage": "https://www.gargoyle-router.com/wiki/doku.php?id=fon_flash",
+          "id": "brew:fon-flash-cli",
+          "installURL": "pkgmgrmgr://install?package=brew%3Afon-flash-cli",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Generic machine emulator and virtualizer",
+          "category": "system",
+          "displayName": "qemu",
+          "homepage": "https://www.qemu.org/",
+          "id": "brew:qemu",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aqemu",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Dynamic Island for the MacBook notch",
+          "category": "system",
+          "displayName": "Atoll",
+          "homepage": "https://getatoll.app/",
+          "id": "brew:cask:atoll",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Aatoll",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Clears caches and junk files by moving them to the Trash",
+          "category": "system",
+          "displayName": "Purge",
+          "homepage": "https://purgemac.com/",
+          "id": "brew:cask:purge",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Apurge",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Store securely encrypted backups in the cloud",
+          "category": "system",
+          "displayName": "Duplicati",
+          "homepage": "https://duplicati.com/",
+          "id": "brew:cask:duplicati",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Aduplicati",
+          "manager": "homebrew"
+        }
+      ],
+      "publishedAt": "2026-10-22T07:02:48Z",
+      "title": "Recently Updated in System",
+      "type": "recentlyUpdated"
+    },
+    {
+      "batchID": "20261022T070248Z-d7a3111f",
+      "id": "for-you:language-runtime:20261129T042503Z-f220bb45",
+      "packages": [
+        {
+          "agentSummary": "Runtime typescript and ESM support for Node.js",
+          "category": "language-runtime",
+          "displayName": "jiti",
+          "homepage": "https://github.com/unjs/jiti#readme",
+          "id": "npm:jiti",
+          "installURL": "pkgmgrmgr://install?package=npm%3Ajiti",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Vite as Node.js runtime",
+          "category": "language-runtime",
+          "displayName": "vite-node",
+          "homepage": "https://github.com/antfu-collective/vite-node#readme",
+          "id": "npm:vite-node",
+          "installURL": "pkgmgrmgr://install?package=npm%3Avite-node",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "👷 workerd, Cloudflare's JavaScript/Wasm Runtime",
+          "category": "language-runtime",
+          "displayName": "workerd",
+          "homepage": "https://github.com/cloudflare/workerd#readme",
+          "id": "npm:workerd",
+          "installURL": "pkgmgrmgr://install?package=npm%3Aworkerd",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Run any Edge Function from CLI or Node.js module.",
+          "category": "language-runtime",
+          "displayName": "edge-runtime",
+          "homepage": "https://edge-runtime.vercel.app/packages/runtime",
+          "id": "npm:edge-runtime",
+          "installURL": "pkgmgrmgr://install?package=npm%3Aedge-runtime",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "node",
+          "category": "language-runtime",
+          "displayName": "node",
+          "homepage": "https://github.com/aredridel/node-bin-gen#readme",
+          "id": "npm:node",
+          "installURL": "pkgmgrmgr://install?package=npm%3Anode",
+          "manager": "npm"
+        }
+      ],
+      "publishedAt": "2026-10-22T07:02:48Z",
+      "title": "For You in Language Runtime",
+      "type": "personalizedRecommendations"
+    },
+    {
+      "artwork": {
+        "alt": "An unattended diagnostic workstation links glowing network paths to layered disk maps in a dark geometric systems landscape.",
+        "attribution": "Generated by OpenAI image generation for Package Manager Manager",
+        "boxColors": {
+          "backgroundEnd": "#123746",
+          "backgroundStart": "#081826",
+          "foreground": "#F7FAFC"
+        },
+        "license": "OpenAI-generated artwork; use permitted for this editorial",
+        "path": "feed/assets/diagnose-before-you-kill.png"
+      },
+      "batchID": "20261018T103040Z-ef34dedb",
+      "body": "## A port conflict is a symptom, not a diagnosis\n\nThe familiar development error—an address is already in use—looks like a one-line problem. The tempting response is also one line: find a PID and kill it. That works until the process is a database with unflushed work, a container runtime supporting another project, or a service that will immediately restart. **PortKiller** packages this common investigation into a desktop tool, showing local listeners and their owners before offering the consequential action. Its first v1.0.0 release appeared in December 2025, and the project has since expanded beyond its original macOS implementation.\n\nThat visible sequence matters. Discovery comes before intervention: identify the port, inspect the process, decide whether it is stale, and only then stop it. PortKiller shortens the path, but it cannot supply the missing operational context. A familiar executable name may still belong to the wrong workspace; a process may be supervised; a privileged service may require administrative approval. The polished button does not make termination reversible.\n\n## Two interfaces for the same local question\n\nPortKiller is aimed at developers who want a persistent desktop view, watched ports, and a direct action. **portop** approaches the same question from the terminal. The young project exposes TCP and UDP port ownership in a keyboard-driven interface, making it convenient in an SSH session or beside a terminal-native workflow. Its earliest published release dates to August 2026, so its pre-1.0 status should be read literally: useful ideas are arriving quickly, but interface and platform behavior may still move.\n\nThe tools overlap, yet they encourage different habits:\n\n- Use PortKiller when a visual, always-nearby monitor reduces repeated local friction.\n- Use portop when inspection belongs in the terminal or on a remote machine.\n- Fall back to `lsof`, `ss`, or `netstat` when the result must be scripted, recorded, or reproduced precisely.\n\nIn every case, verify the command line, parent process, working context, and restart policy before terminating anything. Process details can also be incomplete without elevated privileges. Running the whole inspector as an administrator merely to see more is not automatically the safer tradeoff; grant only the access the diagnosis actually requires.\n\n## When the busy port is not the real bottleneck\n\nLocal failures often travel in packs. A server that appears hung may be blocked on storage, rebuilding an index, rotating logs, or waiting while a nearly full volume struggles. **DiskWatch** broadens the investigation without becoming a general system monitor. Its terminal dashboard brings together capacity, device and filesystem views, read/write rates, latency, SMART health, volume topology, and recently changing paths. The project first published releases in May 2026 and explicitly frames itself as read-only.\n\nIts most useful design choice may be the honesty of its gaps. The upstream guide distinguishes measurements available on macOS from those available on Linux, says when `smartctl` is needed, and notes that hot-file watchers report path events—not byte counts or the responsible PID. Some latency values are rolling approximations rather than true per-operation histograms. That makes the dashboard a triage surface, not forensic proof. A suspicious path should lead to a platform tracer or application log; a SMART warning should lead to backup verification and the drive vendor's diagnostics.\n\nDiskWatch also rejects several seductive forms of scope creep. It does not delete files, repair disks, persist a monitoring database, or claim to benchmark maximum performance. Those omissions keep observation separate from mutation, the same boundary that matters when resolving a port conflict.\n\n## Prefer a ladder of evidence\n\nThese three packages are best understood as rungs on a diagnostic ladder. Start with the narrowest view that can answer the question. PortKiller or portop can reveal who owns the socket. Service-manager state and logs can explain why it exists. DiskWatch can show whether storage pressure is part of the behavior. Lower-level operating-system tools can then confirm the specific hypothesis.\n\nA practical workflow is simple:\n\n1. **Observe** the listener or resource pressure without changing state.\n2. **Identify** the owning process, project, supervisor, and affected data.\n3. **Confirm** with a scriptable native tool when the decision carries risk.\n4. **Act** only after choosing a graceful shutdown path or accepting the cost of force.\n\nThe attraction of these newer tools is not that they replace Unix diagnostics. They organize the first minute of an investigation. Done well, that minute prevents a small port collision from turning into a lost database session—or a disk warning from being dismissed as just another stuck server.",
+      "deck": "PortKiller, portop, and DiskWatch represent a useful new generation of local observability tools: immediate answers, narrow scope, and clearer boundaries around destructive action.",
+      "id": "editorial:2026-10-18:diagnose-the-port-before-you-kill-it",
+      "package": {
+        "agentSummary": "Monitors local ports from a desktop menu-bar application and can terminate owning processes, favoring quick intervention while making destructive actions deliberately visible.",
+        "assessment": {
+          "alternatives": [
+            "portop",
+            "lsof followed by kill",
+            "Operating-system activity monitors"
+          ],
+          "audiences": [
+            "Application developers repeatedly encountering occupied local ports",
+            "Desktop users who want a visible port monitor"
+          ],
+          "caveats": [
+            "Terminating the wrong process can discard work or interrupt another service",
+            "Platform implementations and feature coverage differ",
+            "Protected or privileged processes may require elevated permission"
+          ],
+          "complements": [
+            "Terminal socket inspection tools",
+            "Container and local-development dashboards"
+          ],
+          "prerequisites": [
+            "A supported desktop operating system",
+            "Permission to inspect and terminate the selected process"
+          ],
+          "useCases": [
+            "Find the process holding a development server port",
+            "Stop a selected local process after verifying its identity",
+            "Keep watched ports visible from the desktop"
+          ]
+        },
+        "category": "developer-tools",
+        "discovery": {
+          "admittedAt": "2026-10-18",
+          "analytics": {
+            "30": {
+              "count": 17,
+              "endDate": "2026-10-18",
+              "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+              "startDate": "2026-09-18"
+            },
+            "365": {
+              "count": 17,
+              "endDate": "2026-10-18",
+              "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
+              "startDate": "2025-10-18"
+            },
+            "90": {
+              "count": 17,
+              "endDate": "2026-10-18",
+              "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
+              "startDate": "2026-07-20"
+            }
+          },
+          "firstObservedAt": "2026-10-18",
+          "lastVerifiedAt": null,
+          "recentlyDiscovered": true,
+          "status": "official",
+          "trend": null
+        },
+        "displayName": "PortKiller",
+        "docs": "https://github.com/productdevbook/port-killer#readme",
+        "homepage": "https://github.com/productdevbook/port-killer",
+        "id": "brew:cask:portkiller",
+        "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Aportkiller",
+        "lastUpdatedAt": "2026-10-17T13:09:36Z",
+        "manager": "homebrew",
+        "repository": "https://github.com/productdevbook/port-killer",
+        "researchedAt": "2026-10-18T10:30:40Z",
+        "sources": [
+          {
+            "kind": "primary",
+            "title": "PortKiller repository and product guide",
+            "url": "https://github.com/productdevbook/port-killer"
+          },
+          {
+            "kind": "primary",
+            "title": "PortKiller release history",
+            "url": "https://github.com/productdevbook/port-killer/releases"
+          }
+        ],
+        "upstreamSummary": "Monitor listening ports and kill their processes",
+        "version": "3.4.0"
+      },
+      "primaryPackageID": "brew:cask:portkiller",
+      "publishedAt": "2026-10-18T10:30:40Z",
+      "relatedPackages": [
+        {
+          "agentSummary": "Monitors local ports from a desktop menu-bar application and can terminate owning processes, favoring quick intervention while making destructive actions deliberately visible.",
+          "assessment": {
+            "alternatives": [
+              "portop",
+              "lsof followed by kill",
+              "Operating-system activity monitors"
+            ],
+            "audiences": [
+              "Application developers repeatedly encountering occupied local ports",
+              "Desktop users who want a visible port monitor"
+            ],
+            "caveats": [
+              "Terminating the wrong process can discard work or interrupt another service",
+              "Platform implementations and feature coverage differ",
+              "Protected or privileged processes may require elevated permission"
+            ],
+            "complements": [
+              "Terminal socket inspection tools",
+              "Container and local-development dashboards"
+            ],
+            "prerequisites": [
+              "A supported desktop operating system",
+              "Permission to inspect and terminate the selected process"
+            ],
+            "useCases": [
+              "Find the process holding a development server port",
+              "Stop a selected local process after verifying its identity",
+              "Keep watched ports visible from the desktop"
+            ]
+          },
+          "category": "developer-tools",
+          "discovery": {
+            "admittedAt": "2026-10-18",
+            "analytics": {
+              "30": {
+                "count": 17,
+                "endDate": "2026-10-18",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/30d.json",
+                "startDate": "2026-09-18"
+              },
+              "365": {
+                "count": 17,
+                "endDate": "2026-10-18",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/365d.json",
+                "startDate": "2025-10-18"
+              },
+              "90": {
+                "count": 17,
+                "endDate": "2026-10-18",
+                "source": "https://formulae.brew.sh/api/analytics/cask-install/90d.json",
+                "startDate": "2026-07-20"
+              }
+            },
+            "firstObservedAt": "2026-10-18",
+            "lastVerifiedAt": null,
+            "recentlyDiscovered": true,
+            "status": "official",
+            "trend": null
+          },
+          "displayName": "PortKiller",
+          "docs": "https://github.com/productdevbook/port-killer#readme",
+          "homepage": "https://github.com/productdevbook/port-killer",
+          "id": "brew:cask:portkiller",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Aportkiller",
+          "lastUpdatedAt": "2026-10-17T13:09:36Z",
+          "manager": "homebrew",
+          "repository": "https://github.com/productdevbook/port-killer",
+          "researchedAt": "2026-10-18T10:30:40Z",
+          "sources": [
+            {
+              "kind": "primary",
+              "title": "PortKiller repository and product guide",
+              "url": "https://github.com/productdevbook/port-killer"
+            },
+            {
+              "kind": "primary",
+              "title": "PortKiller release history",
+              "url": "https://github.com/productdevbook/port-killer/releases"
+            }
+          ],
+          "upstreamSummary": "Monitor listening ports and kill their processes",
+          "version": "3.4.0"
+        },
+        {
+          "agentSummary": "Shows TCP and UDP listeners in a keyboard-driven terminal interface, linking ports to processes and offering focused inspection before an operator decides what to stop.",
+          "assessment": {
+            "alternatives": [
+              "lsof",
+              "ss",
+              "netstat"
+            ],
+            "audiences": [
+              "Developers diagnosing local port conflicts",
+              "Operators who prefer keyboard-driven terminal tools"
+            ],
+            "caveats": [
+              "It is a young pre-1.0 project with a changing interface",
+              "Process visibility can be limited by operating-system permissions"
+            ],
+            "complements": [
+              "lsof and ss for scriptable follow-up",
+              "Application logs and service managers"
+            ],
+            "prerequisites": [
+              "A supported macOS or Linux terminal",
+              "Sufficient operating-system permission to inspect process ownership"
+            ],
+            "useCases": [
+              "Identify which process owns a listening TCP or UDP port",
+              "Watch local socket activity without assembling several shell commands"
+            ]
+          },
+          "category": "networking",
+          "discovery": {
+            "admittedAt": "2026-10-17",
+            "analytics": {
+              "30": {
+                "count": 162,
+                "endDate": "2026-10-18",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+                "startDate": "2026-09-18"
+              },
+              "365": {
+                "count": 162,
+                "endDate": "2026-10-18",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
+                "startDate": "2025-10-18"
+              },
+              "90": {
+                "count": 162,
+                "endDate": "2026-10-18",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
+                "startDate": "2026-07-20"
+              }
+            },
+            "firstObservedAt": "2026-10-17",
+            "lastVerifiedAt": null,
+            "recentlyDiscovered": false,
+            "status": "official",
+            "trend": {
+              "endDate": "2026-10-18",
+              "growthPercent": null,
+              "installs30d": 162,
+              "previousMonthlyRate": 0.0,
+              "score": 20.906466,
+              "sources": [
+                "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+                "https://formulae.brew.sh/api/analytics/install-on-request/90d.json"
+              ],
+              "startDate": "2026-07-20"
+            }
+          },
+          "displayName": "portop",
+          "docs": "https://github.com/padovanl/portop#readme",
+          "homepage": "https://github.com/padovanl/portop",
+          "id": "brew:portop",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aportop",
+          "lastUpdatedAt": "2026-10-18T02:56:37Z",
+          "manager": "homebrew",
+          "repository": "https://github.com/padovanl/portop",
+          "researchedAt": "2026-10-18T10:30:40Z",
+          "sources": [
+            {
+              "kind": "primary",
+              "title": "portop repository and usage guide",
+              "url": "https://github.com/padovanl/portop"
+            },
+            {
+              "kind": "primary",
+              "title": "portop upstream releases",
+              "url": "https://github.com/padovanl/portop/releases"
+            }
+          ],
+          "upstreamSummary": "Terminal UI showing which processes are using TCP and UDP ports",
+          "version": "0.3.0"
+        },
+        {
+          "agentSummary": "Presents read-only disk capacity, I/O, latency, health, volume, and hot-file signals in one terminal dashboard, with explicit limits for unavailable measurements.",
+          "assessment": {
+            "alternatives": [
+              "iostat plus df and smartctl",
+              "btop",
+              "Platform storage utilities"
+            ],
+            "audiences": [
+              "Developers investigating a suddenly busy workstation",
+              "Operators diagnosing one macOS or Linux host"
+            ],
+            "caveats": [
+              "Hot-file watchers report changed paths rather than bytes or responsible processes",
+              "Some latency and queue metrics are estimates or unavailable by platform",
+              "It diagnoses but does not clean, repair, benchmark, or back up disks"
+            ],
+            "complements": [
+              "smartctl",
+              "iostat and platform-specific tracing",
+              "Backup and capacity-management systems"
+            ],
+            "prerequisites": [
+              "A supported macOS or Linux host",
+              "smartmontools when full SMART attribute tables are needed"
+            ],
+            "useCases": [
+              "Correlate disk throughput, latency, capacity, and health",
+              "See recently changing paths before choosing a deeper tracing tool",
+              "Check a host interactively over SSH"
+            ]
+          },
+          "category": "system",
+          "discovery": {
+            "admittedAt": "2026-10-17",
+            "analytics": {
+              "30": {
+                "count": 216,
+                "endDate": "2026-10-18",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+                "startDate": "2026-09-18"
+              },
+              "365": {
+                "count": 734,
+                "endDate": "2026-10-18",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/365d.json",
+                "startDate": "2025-10-18"
+              },
+              "90": {
+                "count": 555,
+                "endDate": "2026-10-18",
+                "source": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
+                "startDate": "2026-07-20"
+              }
+            },
+            "firstObservedAt": "2026-10-17",
+            "lastVerifiedAt": null,
+            "recentlyDiscovered": false,
+            "status": "official",
+            "trend": {
+              "endDate": "2026-10-18",
+              "growthPercent": 27.4,
+              "installs30d": 216,
+              "previousMonthlyRate": 169.5,
+              "score": 1.283071,
+              "sources": [
+                "https://formulae.brew.sh/api/analytics/install-on-request/30d.json",
+                "https://formulae.brew.sh/api/analytics/install-on-request/90d.json"
+              ],
+              "startDate": "2026-07-20"
+            }
+          },
+          "displayName": "diskwatch",
+          "docs": "https://github.com/matthart1983/diskwatch#readme",
+          "homepage": "https://www.netwatchlabs.com/labs/diskwatch",
+          "id": "brew:diskwatch",
+          "installURL": "pkgmgrmgr://install?package=brew%3Adiskwatch",
+          "lastUpdatedAt": "2026-10-18T00:15:15Z",
+          "manager": "homebrew",
+          "repository": "https://github.com/matthart1983/diskwatch",
+          "researchedAt": "2026-10-18T10:30:40Z",
+          "sources": [
+            {
+              "kind": "primary",
+              "title": "DiskWatch repository and measurement guide",
+              "url": "https://github.com/matthart1983/diskwatch"
+            },
+            {
+              "kind": "primary",
+              "title": "DiskWatch release history",
+              "url": "https://github.com/matthart1983/diskwatch/releases"
+            }
+          ],
+          "upstreamSummary": "Cross-platform disk diagnostics TUI",
+          "version": "0.6.1"
+        }
+      ],
+      "selection": {
+        "firstStableReleaseAt": "2025-12-16T02:25:02Z",
+        "firstStableReleaseSourceURL": "https://github.com/productdevbook/port-killer/releases/tag/v1.0.0",
+        "rationale": "newer"
+      },
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "PortKiller repository and product guide",
+          "url": "https://github.com/productdevbook/port-killer"
+        },
+        {
+          "kind": "primary",
+          "title": "PortKiller v1.0.0 release",
+          "url": "https://github.com/productdevbook/port-killer/releases/tag/v1.0.0"
+        },
+        {
+          "kind": "primary",
+          "title": "portop repository and usage guide",
+          "url": "https://github.com/padovanl/portop"
+        },
+        {
+          "kind": "primary",
+          "title": "DiskWatch repository and measurement guide",
+          "url": "https://github.com/matthart1983/diskwatch"
+        }
+      ],
+      "title": "Diagnose the port before you kill it",
+      "type": "editorial"
+    },
+    {
+      "batchID": "20261018T103040Z-fd56ff4d",
+      "id": "recently-updated:data:20261129T042503Z-f220bb45",
+      "packages": [
+        {
+          "agentSummary": "Git for Data",
+          "category": "data",
+          "displayName": "dolt",
+          "homepage": "https://www.dolthub.com",
+          "id": "brew:dolt",
+          "installURL": "pkgmgrmgr://install?package=brew%3Adolt",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "SQLite fork with Git-style version control via prolly trees",
+          "category": "data",
+          "displayName": "doltlite",
+          "homepage": "https://github.com/dolthub/doltlite",
+          "id": "brew:doltlite",
+          "installURL": "pkgmgrmgr://install?package=brew%3Adoltlite",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Neighborhood graph and tree for indexing high-dimensional data",
+          "category": "data",
+          "displayName": "ngt",
+          "homepage": "https://github.com/NGT-labs/NGT",
+          "id": "brew:ngt",
+          "installURL": "pkgmgrmgr://install?package=brew%3Angt",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Fast, safe-by-design, driverless, Vim-first DB TUI with ER diagrams",
+          "category": "data",
+          "displayName": "sabiql",
+          "homepage": "https://github.com/riii111/sabiql",
+          "id": "brew:sabiql",
+          "installURL": "pkgmgrmgr://install?package=brew%3Asabiql",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "CLI utility for manipulating SQLite databases",
+          "category": "data",
+          "displayName": "sqlite-utils",
+          "homepage": "https://sqlite-utils.datasette.io/",
+          "id": "brew:sqlite-utils",
+          "installURL": "pkgmgrmgr://install?package=brew%3Asqlite-utils",
+          "manager": "homebrew"
+        }
+      ],
+      "publishedAt": "2026-10-18T10:30:40Z",
+      "title": "Recently Updated in Data",
+      "type": "recentlyUpdated"
+    },
+    {
+      "batchID": "20261018T103040Z-fd56ff4d",
+      "id": "for-you:system:20261129T042503Z-f220bb45",
+      "packages": [
+        {
+          "agentSummary": "Like which(1) unix command. Find the first instance of an executable in the PATH.",
+          "category": "system",
+          "displayName": "which",
+          "homepage": "https://github.com/npm/node-which#readme",
+          "id": "npm:which",
+          "installURL": "pkgmgrmgr://install?package=npm%3Awhich",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "A deep deletion module for node (like `rm -rf`)",
+          "category": "system",
+          "displayName": "rimraf",
+          "homepage": "https://github.com/isaacs/rimraf#readme",
+          "id": "npm:rimraf",
+          "installURL": "pkgmgrmgr://install?package=npm%3Arimraf",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Recursively mkdir, like `mkdir -p`",
+          "category": "system",
+          "displayName": "mkdirp",
+          "homepage": "https://github.com/isaacs/node-mkdirp#readme",
+          "id": "npm:mkdirp",
+          "installURL": "pkgmgrmgr://install?package=npm%3Amkdirp",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Check if the process is running inside a Docker container",
+          "category": "system",
+          "displayName": "is-docker",
+          "homepage": "https://github.com/sindresorhus/is-docker#readme",
+          "id": "npm:is-docker",
+          "installURL": "pkgmgrmgr://install?package=npm%3Ais-docker",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Check if the process is running inside a container (Docker/Podman)",
+          "category": "system",
+          "displayName": "is-inside-container",
+          "homepage": "https://github.com/sindresorhus/is-inside-container#readme",
+          "id": "npm:is-inside-container",
+          "installURL": "pkgmgrmgr://install?package=npm%3Ais-inside-container",
+          "manager": "npm"
+        }
+      ],
+      "publishedAt": "2026-10-18T10:30:40Z",
+      "title": "For You in System",
+      "type": "personalizedRecommendations"
+    },
+    {
+      "artwork": {
+        "alt": "Reviewable request cards flow into ivory files, then branch through glowing braided connections toward distinct API environments and a central vault.",
+        "attribution": "Generated with OpenAI image_gen for Package Manager Manager.",
+        "boxColors": {
+          "backgroundEnd": "#102F3C",
+          "backgroundStart": "#071A25",
+          "foreground": "#F4E7D2"
+        },
+        "license": "AI-generated artwork; no third-party source artwork used.",
+        "path": "feed/assets/noodle-file-first-api-workflows-20261015.png"
+      },
+      "batchID": "20261015T075024Z-e26bf66f",
+      "body": "## The collection is a directory, not a database\n\nAPI clients often begin as scratchpads: send a request, inspect the response, and keep enough state around to repeat it. Noodle makes a stronger choice. A collection is a directory of readable YAML request files, with dotenv-style environments and optional settings alongside them. The same files feed its terminal interface and command-line runner. That makes an API workflow visible to an editor, a diff, and ordinary repository review rather than trapping the useful definition inside one application's private store.\n\nThe [collections guide](https://noodlerest.dev/docs/guides/collections/) explains the boundary carefully. Noodle creates `.noodle` UI state and `.timeline` response history inside a collection, but warns that timeline data may include sensitive payloads and should stay out of version control. The durable request definition and the local execution residue occupy neighboring directories, not the same trust category. A good adoption therefore starts with ignore rules and a review of exactly which files a team intends to share.\n\n## Exploration and automation use the same source\n\nNoodle's terminal workspace can edit, send, and inspect a single request, but the collection model continues into ordered runs. Environments select endpoints and ordinary variables; captured response values can feed later requests; assertions can fail checks; CSV or JSON rows can drive repeated iterations. The [runner documentation](https://noodlerest.dev/docs/guides/collection-runner/) describes selection, ordering, fail-fast behavior, tags, and data files. The CLI can run the same collection in CI and return structured results.\n\nThat continuity is the main appeal. A request investigated interactively does not need to be translated into a separate test format before it becomes repeatable. It also creates a responsibility: a successful interactive request is not automatically a durable test. Teams still need explicit assertions, controlled test data, stable environments, and failure handling. Formatting and audit commands can modify files, so their diffs belong in review just like changes made in an editor.\n\nSecrets receive a similarly explicit boundary. Declarations remain in environment files while values can live in the operating-system credential vault or process environment. The documentation notes that scripts can read selected secrets and should be treated as trusted code. On headless Linux, vault access also depends on a usable D-Bus session and unlocked keyring. File-first is helpful because the behavior is inspectable; it does not make an untrusted collection safe to execute.\n\n## Slumber shows the established version of the idea\n\nNoodle is not the first terminal client to make source files central. [Slumber](https://github.com/LucasPickering/slumber) defines request recipes in a collection file and exposes them through a TUI, CLI, and Python package. It supports profiles, dynamic templates, imports, JSONPath response browsing, and locally stored history. Its February 2026 5.0 release reorganized commands and redesigned the interface while keeping collection-format breakage relatively narrow, useful evidence that source-first clients still have compatibility decisions to manage as they mature.\n\nThe structural difference is worth testing rather than declaring a winner. Noodle's directory of per-request YAML files can align naturally with a project's folders and granular diffs. Slumber's collection and recipe model is established, compact, and backed by years of releases. Both can keep request definitions local and reviewable; both can also evaluate dynamic behavior, retain response history, or expose secrets when configured carelessly. `curl` or HTTPie remains a simpler fit when a team only needs a few independent commands.\n\n## Early usage evidence is small but concrete\n\nNoodle's first non-prerelease, [v0.1.0](https://github.com/wilfredinni/noodle/releases/tag/v0.1.0), appeared on July 3, 2026. At research time, Homebrew's public formula analytics reported 83 install events across the available 90-day and 365-day windows, including 48 in the last 30 days. These are manager-specific events, not unique users, and they exclude direct installers and upgrades outside Homebrew. They show real packaging activity, but not broad adoption or production reliability.\n\nFor comparison, the same Homebrew endpoint reported 495 Slumber install events in its 365-day window. That difference is consistent with Slumber's longer history, but the counts are too narrow to rank the tools' total audiences. GitHub release assets and repository interest have similar limitations: they indicate retrieval or attention, not whether a collection became part of a dependable team workflow.\n\n## Evaluate the boundary before the feature list\n\nA useful trial starts with one noncritical API and a deliberately small collection. Import or write a few requests, place the shareable files under Git, and confirm that UI state, response history, and secret values remain outside the commit. Run the same request interactively and from the CLI, then add one assertion and one captured value. Review what appears in logs and structured output when the request fails.\n\nNext, ask another developer to reproduce the run from a clean checkout using their own environment values. If the collection requires scripts, review them as executable code. If CI is the destination, verify headless secret injection rather than assuming a desktop keyring will exist. Finally, repeat the exercise in Slumber or a few explicit shell commands. The important result is not the richest terminal screen. It is a request workflow whose source, secrets, generated history, and automation behavior have boundaries the whole team can explain.",
+      "deck": "A new terminal client treats request definitions as ordinary project files; the useful test is how safely those files move from exploration to automation.",
+      "id": "editorial:2026-10-15:noodle-file-first-api-workflows",
+      "package": {
+        "agentSummary": "Noodle keeps API requests in reviewable YAML collections, combining an interactive terminal client with repeatable CLI runs, assertions, captures, scripting, and guarded secret storage.",
+        "assessment": {
+          "alternatives": [
+            "Slumber for a mature source-first terminal HTTP client",
+            "curl or HTTPie for individual command-line requests",
+            "Graphical clients such as Postman or Insomnia"
+          ],
+          "audiences": [
+            "Developers who want API collections beside application code",
+            "Terminal-first teams reviewing HTTP workflows in Git"
+          ],
+          "caveats": [
+            "The project is young and its collection format is still evolving",
+            "Timeline history can contain response data and should normally stay out of version control",
+            "Collection scripts are trusted code and can read selected secrets"
+          ],
+          "complements": [
+            "Git for reviewing and sharing request definitions",
+            "A CI system for repeatable collection runs"
+          ],
+          "prerequisites": [
+            "A terminal on a supported Linux or macOS system",
+            "An initialized directory of YAML requests for collection workflows"
+          ],
+          "useCases": [
+            "Explore and edit HTTP requests in a terminal interface",
+            "Run ordered API checks with environments, assertions, captures, and data files",
+            "Import existing OpenAPI, Postman, or Insomnia collections"
+          ]
+        },
+        "category": "developer-tools",
+        "displayName": "noodle",
+        "docs": "https://noodlerest.dev/docs",
+        "homepage": "https://noodlerest.dev",
+        "id": "brew:noodle",
+        "installURL": "pkgmgrmgr://install?package=brew%3Anoodle",
+        "lastUpdatedAt": "2026-10-14T19:58:08Z",
+        "manager": "homebrew",
+        "repository": "https://github.com/wilfredinni/noodle",
+        "researchedAt": "2026-10-15T07:50:24Z",
+        "sources": [
+          {
+            "kind": "primary",
+            "title": "Noodle project repository",
+            "url": "https://github.com/wilfredinni/noodle"
+          },
+          {
+            "kind": "primary",
+            "title": "Noodle collections guide",
+            "url": "https://noodlerest.dev/docs/guides/collections/"
+          },
+          {
+            "kind": "primary",
+            "title": "Noodle v0.1.0 release",
+            "url": "https://github.com/wilfredinni/noodle/releases/tag/v0.1.0"
+          }
+        ],
+        "upstreamSummary": "Terminal REST client with file-based collections",
+        "version": "0.10.0"
+      },
+      "primaryPackageID": "brew:noodle",
+      "publishedAt": "2026-10-15T07:50:24Z",
+      "relatedPackages": [
+        {
+          "agentSummary": "Noodle keeps API requests in reviewable YAML collections, combining an interactive terminal client with repeatable CLI runs, assertions, captures, scripting, and guarded secret storage.",
+          "assessment": {
+            "alternatives": [
+              "Slumber for a mature source-first terminal HTTP client",
+              "curl or HTTPie for individual command-line requests",
+              "Graphical clients such as Postman or Insomnia"
+            ],
+            "audiences": [
+              "Developers who want API collections beside application code",
+              "Terminal-first teams reviewing HTTP workflows in Git"
+            ],
+            "caveats": [
+              "The project is young and its collection format is still evolving",
+              "Timeline history can contain response data and should normally stay out of version control",
+              "Collection scripts are trusted code and can read selected secrets"
+            ],
+            "complements": [
+              "Git for reviewing and sharing request definitions",
+              "A CI system for repeatable collection runs"
+            ],
+            "prerequisites": [
+              "A terminal on a supported Linux or macOS system",
+              "An initialized directory of YAML requests for collection workflows"
+            ],
+            "useCases": [
+              "Explore and edit HTTP requests in a terminal interface",
+              "Run ordered API checks with environments, assertions, captures, and data files",
+              "Import existing OpenAPI, Postman, or Insomnia collections"
+            ]
+          },
+          "category": "developer-tools",
+          "displayName": "noodle",
+          "docs": "https://noodlerest.dev/docs",
+          "homepage": "https://noodlerest.dev",
+          "id": "brew:noodle",
+          "installURL": "pkgmgrmgr://install?package=brew%3Anoodle",
+          "lastUpdatedAt": "2026-10-14T19:58:08Z",
+          "manager": "homebrew",
+          "repository": "https://github.com/wilfredinni/noodle",
+          "researchedAt": "2026-10-15T07:50:24Z",
+          "sources": [
+            {
+              "kind": "primary",
+              "title": "Noodle project repository",
+              "url": "https://github.com/wilfredinni/noodle"
+            },
+            {
+              "kind": "primary",
+              "title": "Noodle collections guide",
+              "url": "https://noodlerest.dev/docs/guides/collections/"
+            },
+            {
+              "kind": "primary",
+              "title": "Noodle v0.1.0 release",
+              "url": "https://github.com/wilfredinni/noodle/releases/tag/v0.1.0"
+            }
+          ],
+          "upstreamSummary": "Terminal REST client with file-based collections",
+          "version": "0.10.0"
+        },
+        {
+          "agentSummary": "Slumber is a mature source-first HTTP client whose local collections drive a terminal interface, command-line automation, Python access, profiles, templates, imports, and response history.",
+          "assessment": {
+            "alternatives": [
+              "Noodle for directory-based YAML requests and collection runs",
+              "curl or HTTPie for lightweight individual requests",
+              "Graphical API clients"
+            ],
+            "audiences": [
+              "Developers seeking an established terminal HTTP client",
+              "Teams that want shareable request recipes under version control"
+            ],
+            "caveats": [
+              "Dynamic templates can execute commands, so shared collections require code-review discipline",
+              "Major releases can reorganize commands or adjust the collection format",
+              "Local request history may retain sensitive response data"
+            ],
+            "complements": [
+              "Git for source-first collection review",
+              "Shell scripts or Python programs that call its noninteractive interfaces"
+            ],
+            "prerequisites": [
+              "A supported terminal environment",
+              "A Slumber collection file for reusable recipes"
+            ],
+            "useCases": [
+              "Define and execute reusable HTTP request recipes",
+              "Switch endpoints and credentials through profiles and templates",
+              "Use the same collections from a TUI, CLI, or Python package"
+            ]
+          },
+          "category": "developer-tools",
+          "displayName": "slumber",
+          "docs": "https://slumber.lucaspickering.me/",
+          "homepage": "https://slumber.lucaspickering.me/",
+          "id": "brew:slumber",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aslumber",
+          "lastUpdatedAt": "2026-10-15T01:22:14Z",
+          "manager": "homebrew",
+          "repository": "https://github.com/LucasPickering/slumber",
+          "researchedAt": "2026-10-15T07:50:24Z",
+          "sources": [
+            {
+              "kind": "primary",
+              "title": "Slumber project repository",
+              "url": "https://github.com/LucasPickering/slumber"
+            },
+            {
+              "kind": "primary",
+              "title": "Slumber official documentation",
+              "url": "https://slumber.lucaspickering.me/"
+            },
+            {
+              "kind": "primary",
+              "title": "Slumber release history",
+              "url": "https://github.com/LucasPickering/slumber/releases"
+            }
+          ],
+          "upstreamSummary": "Terminal-based HTTP/REST client",
+          "version": "5.4.0"
+        }
+      ],
+      "selection": {
+        "firstStableReleaseAt": "2026-07-03T20:32:47Z",
+        "firstStableReleaseSourceURL": "https://github.com/wilfredinni/noodle/releases/tag/v0.1.0",
+        "rationale": "newer"
+      },
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "Noodle project repository",
+          "url": "https://github.com/wilfredinni/noodle"
+        },
+        {
+          "kind": "primary",
+          "title": "Noodle collections guide",
+          "url": "https://noodlerest.dev/docs/guides/collections/"
+        },
+        {
+          "kind": "primary",
+          "title": "Noodle collection runner guide",
+          "url": "https://noodlerest.dev/docs/guides/collection-runner/"
+        },
+        {
+          "kind": "primary",
+          "title": "Noodle automation and secret-handling guide",
+          "url": "https://noodlerest.dev/docs/guides/automation/"
+        },
+        {
+          "kind": "primary",
+          "title": "Noodle v0.1.0 release",
+          "url": "https://github.com/wilfredinni/noodle/releases/tag/v0.1.0"
+        },
+        {
+          "kind": "independent",
+          "title": "Homebrew analytics for Noodle",
+          "url": "https://formulae.brew.sh/api/formula/noodle.json"
+        },
+        {
+          "kind": "primary",
+          "title": "Slumber project documentation",
+          "url": "https://github.com/LucasPickering/slumber"
+        },
+        {
+          "kind": "primary",
+          "title": "Slumber release history",
+          "url": "https://github.com/LucasPickering/slumber/releases"
+        },
+        {
+          "kind": "independent",
+          "title": "Homebrew analytics for Slumber",
+          "url": "https://formulae.brew.sh/api/formula/slumber.json"
+        }
+      ],
+      "title": "Noodle and the API Collection You Can Review",
+      "type": "editorial"
+    },
+    {
+      "batchID": "20261015T075024Z-7e6fc329",
+      "id": "recently-updated:media:20261129T042503Z-f220bb45",
+      "packages": [
+        {
+          "agentSummary": "Play, record, convert, and stream select audio and video codecs",
+          "category": "media",
+          "displayName": "ffmpeg@8",
+          "homepage": "https://ffmpeg.org/",
+          "id": "brew:ffmpeg@8",
+          "installURL": "pkgmgrmgr://install?package=brew%3Affmpeg%408",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Library for reading, processing and writing images",
+          "category": "media",
+          "displayName": "openimageio",
+          "homepage": "https://openimageio.readthedocs.io/en/stable/",
+          "id": "brew:openimageio",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aopenimageio",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Headless VectorCraft CLI and MCP server to convert, inspect and script artwork",
+          "category": "media",
+          "displayName": "vectorcraft-cli",
+          "homepage": "https://getartcraft.com/apps/vectorcraft",
+          "id": "brew:vectorcraft-cli",
+          "installURL": "pkgmgrmgr://install?package=brew%3Avectorcraft-cli",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Tools and libraries to manipulate images in many formats",
+          "category": "media",
+          "displayName": "imagemagick@6",
+          "homepage": "https://legacy.imagemagick.org/",
+          "id": "brew:imagemagick@6",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aimagemagick%406",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Tools and libraries to manipulate images in many formats",
+          "category": "media",
+          "displayName": "imagemagick-full",
+          "homepage": "https://imagemagick.org",
+          "id": "brew:imagemagick-full",
+          "installURL": "pkgmgrmgr://install?package=brew%3Aimagemagick-full",
+          "manager": "homebrew"
+        }
+      ],
+      "publishedAt": "2026-10-15T07:50:24Z",
+      "title": "Recently Updated in Media",
+      "type": "recentlyUpdated"
+    },
+    {
+      "batchID": "20261015T075024Z-7e6fc329",
+      "id": "new-packages:system:20261129T042503Z-f220bb45",
+      "packages": [
+        {
+          "agentSummary": "Find and install updates for installed applications",
+          "category": "system",
+          "displayName": "Floodtide",
+          "homepage": "https://bhopstudio.com/floodtide",
+          "id": "brew:cask:floodtide",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Afloodtide",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Configurable menu bar",
+          "category": "system",
+          "displayName": "StableBar",
+          "homepage": "https://stablebar.app/",
+          "id": "brew:cask:stablebar",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Astablebar",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "Real-time power consumption monitor for Apple Silicon Macs",
+          "category": "system",
+          "displayName": "macpow",
+          "homepage": "https://github.com/k06a/macpow",
+          "id": "brew:macpow",
+          "installURL": "pkgmgrmgr://install?package=brew%3Amacpow",
+          "manager": "homebrew"
+        },
+        {
+          "agentSummary": "System-wide haptic feedback for Force Touch trackpads",
+          "category": "system",
+          "displayName": "Tactile",
+          "homepage": "https://tactile.masn.studio/",
+          "id": "brew:cask:tactile",
+          "installURL": "pkgmgrmgr://install?package=brew%3Acask%3Atactile",
+          "manager": "homebrew"
+        }
+      ],
+      "publishedAt": "2026-10-15T07:50:24Z",
+      "title": "New Packages in System",
+      "type": "newPackages"
+    },
+    {
+      "batchID": "20261015T075024Z-7e6fc329",
+      "id": "for-you:ai:20261129T042503Z-f220bb45",
+      "packages": [
+        {
+          "agentSummary": "The open agent skills ecosystem",
+          "category": "ai",
+          "displayName": "skills",
+          "homepage": "https://github.com/vercel-labs/skills#readme",
+          "id": "npm:skills",
+          "installURL": "pkgmgrmgr://install?package=npm%3Askills",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "Multi-channel AI gateway with extensible messaging integrations",
+          "category": "ai",
+          "displayName": "openclaw",
+          "homepage": "https://github.com/openclaw/openclaw#readme",
+          "id": "npm:openclaw",
+          "installURL": "pkgmgrmgr://install?package=npm%3Aopenclaw",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "opencode-ai is available through npm for installation and management in Package Manager Manager.",
+          "category": "ai",
+          "displayName": "opencode-ai",
+          "homepage": null,
+          "id": "npm:opencode-ai",
+          "installURL": "pkgmgrmgr://install?package=npm%3Aopencode-ai",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "MCP server for Chrome DevTools",
+          "category": "ai",
+          "displayName": "chrome-devtools-mcp",
+          "homepage": "https://github.com/ChromeDevTools/chrome-devtools-mcp#readme",
+          "id": "npm:chrome-devtools-mcp",
+          "installURL": "pkgmgrmgr://install?package=npm%3Achrome-devtools-mcp",
+          "manager": "npm"
+        },
+        {
+          "agentSummary": "A home for your AI agents",
+          "category": "ai",
+          "displayName": "agents",
+          "homepage": null,
+          "id": "npm:agents",
+          "installURL": "pkgmgrmgr://install?package=npm%3Aagents",
+          "manager": "npm"
+        }
+      ],
+      "publishedAt": "2026-10-15T07:50:24Z",
+      "title": "For You in Ai",
+      "type": "personalizedRecommendations"
+    }
+  ],
+  "generatedAt": "2026-12-01T05:04:34Z",
+  "nextPageURL": "https://pkg.so/discover/feed/v2/pages/20261201T050434Z-39b829d1.json",
+  "pageID": "20261201T050434Z-1f4acc65",
+  "schemaVersion": 2
+}
