@@ -263,7 +263,7 @@ fn render_page(
     // Preserve all source descriptions; URL-only evidence also gets ordinary links.
     let mut history_view = package.clone();
     history_view.data.full["history"]["sources"] = json!([]);
-    body.push_str(&render_history(&history_view, locale));
+    body.push_str(&render_history(&history_view, locale, None));
     body.push_str("<section class=\"pkg-section\" aria-labelledby=\"history-citations-title\"><h2 id=\"history-citations-title\">Sources</h2><ul>");
     let citations = value_array(project, "citations");
     let mut linked = std::collections::BTreeSet::new();

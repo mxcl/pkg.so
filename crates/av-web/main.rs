@@ -745,8 +745,7 @@ fn dynamic_response_for_path(db_path: &Path, path: &str, feed_root: &Path) -> Re
             body,
         )?));
     }
-    // Only explicit frozen English history routes exist; no ecosystem/localized fan-out.
-    if path.ends_with("/history/") || path == "/sitemap-history.xml" {
+    if path == "/sitemap-history.xml" || (path.ends_with("/history/") && project_history::is_history_path(path)) {
         let connection = open_database(db_path)?;
         if let Some((body, content_type)) = project_history::response(&connection, path)? {
             return Ok(Some(dynamic_stored_response(&connection, path, content_type, body)?));
@@ -821,28 +820,26 @@ fn dynamic_response_for_path(db_path: &Path, path: &str, feed_root: &Path) -> Re
             render_package_json(&package)?,
             "application/json; charset=utf-8",
         ))
-    } else if let Some((provider, slug, markdown)) = package_route(&canonical_path) {
+    } else if let Some((provider, slug, page)) = package_route(&canonical_path) {
         let Some(package) = package_by_provider_slug(&connection, provider, slug)? else {
             return Ok(None);
         };
-        let stories = if locale.code == "en" && package.indexable {
-            blog::package_stories(feed_root, &package.package_key)
-        } else { Vec::new() };
-        if markdown {
-            if !package.indexable {
-                return Ok(None);
-            }
-            let generated_at = metadata_string(&connection, "generated_at")?.unwrap_or_default();
-            Some((
-                render_package_markdown(&package, locale, &generated_at, &stories),
-                "text/markdown; charset=utf-8",
-            ))
+        if matches!(page, PackagePage::History) {
+            render_package_history_page(&package, locale)
+                .map(|body| (body, "text/html; charset=utf-8"))
         } else {
+            let stories = if locale.code == "en" && package.indexable {
+                blog::package_stories(feed_root, &package.package_key)
+            } else { Vec::new() };
             let generated_at = metadata_string(&connection, "generated_at")?.unwrap_or_default();
-            Some((
-                render_package_page(&package, locale, &generated_at, &stories),
-                "text/html; charset=utf-8",
-            ))
+            if matches!(page, PackagePage::Markdown) {
+                if !package.indexable {
+                    return Ok(None);
+                }
+                Some((render_package_markdown(&package, locale, &generated_at, &stories), "text/markdown; charset=utf-8"))
+            } else {
+                Some((render_package_page(&package, locale, &generated_at, &stories), "text/html; charset=utf-8"))
+            }
         }
     } else if let Some((slug, markdown)) = hub_route(&canonical_path) {
         let Some(hub) = hub_by_slug(&connection, slug)? else {
@@ -915,15 +912,20 @@ fn canonical_pkg_route(path: &str) -> (&'static Locale, String) {
     (locale, canonical)
 }
 
-fn package_route(path: &str) -> Option<(&str, &str, bool)> {
+enum PackagePage { Full, Markdown, History }
+
+fn package_route(path: &str) -> Option<(&str, &str, PackagePage)> {
     let rest = path.strip_prefix("/pkg/")?;
     let parts = rest.split('/').collect::<Vec<_>>();
     match parts.as_slice() {
         [provider, slug, "index.html"] if PROVIDERS.contains(provider) => {
-            Some((provider, slug, false))
+            Some((provider, slug, PackagePage::Full))
         }
         [provider, slug, "index.md"] if PROVIDERS.contains(provider) => {
-            Some((provider, slug, true))
+            Some((provider, slug, PackagePage::Markdown))
+        }
+        [provider, slug, "history", "index.html"] if PROVIDERS.contains(provider) => {
+            Some((provider, slug, PackagePage::History))
         }
         _ => None,
     }
@@ -1764,7 +1766,8 @@ fn render_package_page(package: &PackageRow, locale: &Locale, generated_at: &str
     body.push_str(&render_overview(package, locale));
     if locale.code == "en" { body.push_str(&discovery::package_evidence(package)); }
     body.push_str(&blog::stories_html(stories));
-    body.push_str(&render_history(package, locale));
+    let history_path = format!("{}history/", locale_path(&package.path, locale));
+    body.push_str(&render_history(package, locale, Some(&history_path)));
     body.push_str(&render_security(package, locale));
     body.push_str(&render_file_locations(package, locale));
     body.push_str(&render_executables(package, locale));
@@ -2352,7 +2355,24 @@ fn render_overview(package: &PackageRow, locale: &Locale) -> String {
     )
 }
 
-fn render_history(package: &PackageRow, locale: &Locale) -> String {
+fn render_package_history_page(package: &PackageRow, locale: &Locale) -> Option<String> {
+    let history = render_history(package, locale, None);
+    if history.is_empty() {
+        return None;
+    }
+    let title = format!("{} · {}", package.display_name, tx(locale, "historyTitle", "Project history and usage"));
+    let path = locale_path(&package.path, locale);
+    let body = format!(
+        r#"{}<main><nav class="breadcrumbs" aria-label="{}"><a href="{}">{}</a><span>/</span><span aria-current="page">{}</span></nav><h1>{}</h1>{}</main>{}"#,
+        site_nav(locale), html_escape(&tx(locale, "breadcrumbs", "Breadcrumbs")),
+        html_escape(&path), html_escape(&package.display_name), html_escape(&tx(locale, "history", "history")),
+        html_escape(&title), history, site_footer(locale)
+    );
+    Some(html_doc(locale, &format!("{title} | {SITE_NAME}"), &title,
+        &format!("{SITE_ORIGIN}{path}history/"), "noindex,follow", "", "{}", &body, ""))
+}
+
+fn render_history(package: &PackageRow, locale: &Locale, link: Option<&str>) -> String {
     let Some(history) = full_value(package, "history").filter(|value| value.is_object()) else {
         return String::new();
     };
@@ -2415,9 +2435,14 @@ fn render_history(package: &PackageRow, locale: &Locale) -> String {
     if articles.is_empty() && body.is_empty() {
         return String::new();
     }
+    let label = html_escape(&tx(locale, "history", "history"));
+    let label = match link {
+        Some(path) => format!(r#"<a href="{}">{label}</a>"#, html_escape(path)),
+        None => label,
+    };
     format!(
         r#"<section class="pkg-section split-section" id="history" aria-labelledby="history-title"><div><p class="section-kicker">{}</p><h2 id="history-title">{}</h2>{}</div><div class="detail-stack">{}</div></section>"#,
-        html_escape(&tx(locale, "history", "history")),
+        label,
         html_escape(&tx(locale, "historyTitle", "Project history and usage")),
         body,
         articles
@@ -7112,6 +7137,26 @@ mod tests {
         let html = String::from_utf8(fallback.body).unwrap();
         assert!(!html.contains("latest-post-title"));
         assert!(html.contains("pkg-search-title"));
+    }
+
+    #[test]
+    fn package_history_pages_link_in_both_directions() {
+        let db = test_database();
+        let feed = tempdir().unwrap();
+        let page = |path: &str| dynamic_response_for_path(db.path(), path, feed.path())
+            .unwrap().map(|response| String::from_utf8(response.body).unwrap());
+        for prefix in ["", "/fr"] {
+            let package = format!("{prefix}/brew/awscli/");
+            let history = format!("{package}history/");
+            assert!(page(&package).unwrap().contains(&format!(r#"<a href="{history}">"#)));
+            let html = page(&history).unwrap();
+            assert_eq!(html, page(history.trim_end_matches('/')).unwrap());
+            assert!(html.contains(&format!(r#"<a href="{package}">awscli</a>"#)));
+            assert!(html.contains(&format!(r#"rel="canonical" href="{SITE_ORIGIN}{history}""#)));
+            assert!(html.contains("2013: AWS CLI v1 public documentation"));
+        }
+        assert!(page("/cargo/ripgrep/history/").is_none());
+        assert!(page("/brew/missing/history/").is_none());
     }
 
     #[test]
